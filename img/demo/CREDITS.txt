@@ -1,0 +1,8 @@
+Demo photos from Unsplash (https://unsplash.com), used under the Unsplash License
+(free for commercial and non-commercial use, no permission needed). Sample only.
+1.jpg  https://unsplash.com/photos/aC5_EFhq7Fs   (photo-1621621667797)
+2.jpg  photo-1620704041410  (wedding arch)
+3.jpg  photo-1529634597503  (hands and rings)
+4.jpg  photo-1525258946800  (bridal bouquet)
+5.jpg  https://unsplash.com/photos/SUwPo4ErQCc   (henna hands, photo-1621801306185)
+6.jpg  photo-1481980235850  (rings)
