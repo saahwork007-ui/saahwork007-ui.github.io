@@ -234,11 +234,52 @@ textarea.in{min-height:90px;resize:vertical}
 .lxt-w svg{position:absolute;inset:0;width:100%;height:100%}
 .lxt-w i{position:absolute;inset:16%;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:20px;box-shadow:0 10px 24px -12px rgba(0,0,0,.35)}
 
+/* ---------- editable site sections (v0.4) ---------- */
+.hero .stage .hero-img{width:100%;max-width:440px;aspect-ratio:4/5;object-fit:cover;border-radius:220px 220px 26px 26px;display:block;margin:auto;box-shadow:0 30px 60px -30px rgba(30,28,26,.45)}
+.band.has-img{background-size:cover;background-position:center}
+.csec{display:grid;gap:40px;align-items:center}
+.csec.has-img{grid-template-columns:1fr 1fr}
+.csec.side>img{order:-1}
+.csec img{width:100%;border-radius:var(--r);aspect-ratio:4/3;object-fit:cover;display:block}
+.csec .head{margin-bottom:22px}
+.cgal{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px}
+.cgal figure{margin:0}
+.cgal img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:14px;display:block}
+.cgal figcaption{font-size:14px;color:var(--mu);margin-top:8px;text-align:center}
+.cwide{position:relative;margin:0}
+.cwide img{width:100%;height:min(70vh,620px);object-fit:cover;display:block}
+.cwide .cap{position:absolute;inset:auto 0 0;padding:60px 24px 34px;text-align:center;color:#fff;background:linear-gradient(transparent,rgba(30,28,26,.7))}
+.cwide .cap h2{color:#fff;margin:0}
+.cq{margin:0;background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:26px}
+.cq p{margin:0 0 14px;font-size:17px}
+.cq cite{font-style:normal;font-weight:700;color:var(--goldt)}
+@media (max-width:760px){.csec.has-img{grid-template-columns:1fr}.csec.side>img{order:0}}
+
+/* ---------- dashboard: site editor + section lists ---------- */
+.sited{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:22px;align-items:start}
+.sited .pvw{position:sticky;top:14px}
+.sited .pvw iframe{width:100%;height:calc(100vh - 140px);border:1px solid var(--line);border-radius:14px;background:#fff;display:block;margin:auto;transition:width .3s}
+.sited .pvw.mob iframe{width:390px;max-width:100%}
+.scard{background:var(--paper);border:1px solid var(--line);border-radius:14px;margin-bottom:10px}
+.scard.off{opacity:.55}
+.scard>.sh{display:flex;align-items:center;gap:8px;padding:10px 12px}
+.scard>.sh b{flex:1;font-size:15px}
+.scard>.sh .btn{min-height:34px;padding:0 10px}
+.scard>.sb{padding:4px 14px 16px;border-top:1px solid var(--line)}
+.scard .tg{display:flex;align-items:center;gap:6px;font-size:14px;white-space:nowrap}
+.litem{border:1px dashed var(--line);border-radius:12px;padding:10px 12px;margin-top:10px;position:relative}
+.litem>.x{position:absolute;top:8px;left:8px;min-height:28px;padding:0 9px}
+.imgf{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:4px}
+.imgf img{width:84px;height:64px;object-fit:cover;border-radius:8px;border:1px solid var(--line)}
+.addrow{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+@media (max-width:1100px){.sited{grid-template-columns:1fr}.sited .pvw{position:static}.sited .pvw iframe{height:70vh}}
+
 </style>
 </head>
 <body>
 <div id="app" tabindex="-1"><div class="err-page"><p>جاري التحميل…</p></div></div>
 <noscript><p style="text-align:center;padding:40px">تحتاج الدعوة تفعيل JavaScript في المتصفح.</p></noscript>
+<script>window.WAAD_STATIC = {"whatsapp":""};</script>
 <script>
 //---------------------------------------------------------------------
 //
@@ -2806,7 +2847,7 @@ var qrcode = function() {
   function orderToInvite(db, { id }) {
     const o = db.orders.find(x => x.id === id); if (!o) err(404, 'غير موجود');
     if (o.inviteId && db.invites.some(i => i.id === o.inviteId)) return { ok: true, id: o.inviteId };
-    const d = blankInvite(o.template || 'garden');
+    const d = applyTemplateDefaults(db, blankInvite(o.template || 'garden'));
     const parts = o.names.split(/\s*(?:&|و|and|\+|،|,)\s*/).filter(Boolean);
     if (parts[0]) d.bride = parts[0]; if (parts[1]) d.groom = parts[1];
     if (o.date) d.events[0].date = o.date;
@@ -2822,17 +2863,32 @@ var qrcode = function() {
     if (!x) { x = { id: 'c-' + uid(6), createdAt: now() }; db.templates.push(x); }
     x.name = clip(t.name || 'قالب جديد', 60); x.base = clip(t.base || 'ivory', 40);
     x.overrides = clone(t.overrides || {}); x.published = !!t.published; x.updatedAt = now();
+    x.sections = Array.isArray(t.sections) ? clone(t.sections).slice(0, 40) : undefined;
+    x.defaults = t.defaults && typeof t.defaults === 'object' ? clone(t.defaults) : undefined;
+    if (JSON.stringify(x).length > 6e6) err(413, 'القالب كبير جداً: صغّروا الصور');
     return { ok: true, id: x.id };
   }
   function deleteTemplate(db, { id }) { db.templates = db.templates.filter(t => t.id !== id); return { ok: true }; }
   function getSettings(db) { return clone(db.settings); }
   function saveSettings(db, s) {
     db.settings.brand = clip(s.brand || 'وعد', 40); db.settings.whatsapp = clip(s.whatsapp, 30); db.settings.currency = clip(s.currency || '$', 5);
-    if (Array.isArray(s.packages)) db.settings.packages = s.packages.slice(0, 6).map(p => ({ id: clip(p.id, 20), name: clip(p.name, 40), price: +p.price || 0 }));
+    if (Array.isArray(s.packages)) db.settings.packages = s.packages.slice(0, 6).map(p => ({ id: clip(p.id, 20), name: clip(p.name, 40), price: +p.price || 0, feats: Array.isArray(p.feats) ? p.feats.slice(0, 20).map(x => clip(x, 120)) : undefined }));
+    if (s.site !== undefined) {
+      if (s.site && JSON.stringify(s.site).length > 8e6) err(413, 'محتوى الموقع كبير جداً: صغّروا الصور');
+      db.settings.site = s.site ? clone(s.site) : null;
+    }
     return { ok: true };
   }
   function exportDb(db) { return clone(db); }
-  function publicSettings(db) { return { brand: db.settings.brand, whatsapp: db.settings.whatsapp, currency: db.settings.currency, packages: clone(db.settings.packages) }; }
+  function publicSettings(db) { return { brand: db.settings.brand, whatsapp: db.settings.whatsapp, currency: db.settings.currency, packages: clone(db.settings.packages), site: db.settings.site ? clone(db.settings.site) : null }; }
+  // a factory template may bring default texts, photos and sections into a new invitation
+  function applyTemplateDefaults(db, d) {
+    const t = db.templates.find(x => x.id === d.template);
+    if (!t) return d;
+    if (t.defaults) Object.keys(t.defaults).forEach(k => { const v = t.defaults[k]; if (v !== '' && v != null && !(Array.isArray(v) && !v.length)) d[k] = clone(v); });
+    if (t.sections) d.sections = clone(t.sections);
+    return d;
+  }
 
   // ---------- demo content ----------
   function seed(db) {
@@ -2953,9 +3009,49 @@ var qrcode = function() {
 
   const byId = id => T.find(t => t.id === id);
   // merge base + overrides ({p:{...}, f:{...}, opening, ambient, density, orn, hero})
+  // invitation sections, in their default order. Each invitation (or template) may reorder, hide, rename or add its own.
+  const SECTIONS = [
+    { id: 'hero', name: 'الواجهة: الأسماء والغلاف' },
+    { id: 'letter', name: 'الترحيب', title: 'أحبّاءنا الأعزاء' },
+    { id: 'countdown', name: 'العدّ التنازلي', title: 'العدّ التنازلي' },
+    { id: 'timeline', name: 'برنامج اليوم', title: 'برنامج اليوم' },
+    { id: 'band1', name: 'صورة فاصلة (الصورة 2)' },
+    { id: 'events', name: 'المناسبات', title: 'المناسبات' },
+    { id: 'dress', name: 'اللباس', title: 'اللباس' },
+    { id: 'rsvp', name: 'تأكيد الحضور', title: 'نرجو تأكيد الحضور' },
+    { id: 'wishes', name: 'حائط التهاني', title: 'تهاني الأحباب' },
+    { id: 'contact', name: 'التواصل', title: 'للتنسيق والاستفسار' },
+    { id: 'band2', name: 'صورة فاصلة (الصورة 5)' },
+    { id: 'gallery', name: 'معرض الصور', title: 'من قصتنا' },
+    { id: 'map', name: 'الموقع والخريطة', title: 'الموقع' },
+    { id: 'closing', name: 'الختام' }
+  ];
+  const CUSTOM_KINDS = { text: 'نص وصورة', photo: 'صورة كاملة', quote: 'عبارة أو آية' };
+  // the final ordered list: the invitation's own list, else the template's, else the default; sections added later slot in at their default place
+  function sectionOrder(d, tpl) {
+    const src = d && d.sections && d.sections.length ? d.sections : tpl && tpl.sections && tpl.sections.length ? tpl.sections : [];
+    const out = src.filter(s => s && (s.custom ? CUSTOM_KINDS[s.custom] : SECTIONS.some(x => x.id === s.id))).map(s => Object.assign({}, s));
+    SECTIONS.forEach((x, i) => {
+      if (out.some(s => s.id === x.id)) return;
+      const prev = SECTIONS.slice(0, i).reverse().find(p => out.some(s => s.id === p.id));
+      const at = prev ? out.findIndex(s => s.id === prev.id) + 1 : 0;
+      out.splice(at, 0, { id: x.id, on: true });
+    });
+    return out;
+  }
+
+  // texts, photos and sections a factory template brings into an invitation
+  function applyDefaults(d, t) {
+    if (!t) return d;
+    const df = t.defaults || {};
+    Object.keys(df).forEach(k => { const v = df[k]; if (v !== '' && v != null && !(Array.isArray(v) && !v.length)) d[k] = JSON.parse(JSON.stringify(v)); });
+    if (t.sections && t.sections.length) d.sections = JSON.parse(JSON.stringify(t.sections));
+    return d;
+  }
+
   function resolve(id, custom, overrides) {
-    let base = byId(id), extra = null;
-    if (!base && custom) { const c = custom.find(x => x.id === id); if (c) { base = byId(c.base) || T[0]; extra = c.overrides; } }
+    let base = byId(id), extra = null, cust = null;
+    if (!base && custom) { const c = custom.find(x => x.id === id); if (c) { base = byId(c.base) || T[0]; extra = c.overrides; cust = c; } }
     base = base || T[0];
     const out = JSON.parse(JSON.stringify(base));
     [extra, overrides].forEach(o => {
@@ -2970,6 +3066,8 @@ var qrcode = function() {
     if (out.dark === undefined) out.dark = lum(out.p.bg) < .35;
     out.layout = out.layout || 'classic';
     out.f.s = out.f.s || out.f.d;
+    // a factory template carries its own default sections, texts and photos
+    if (cust) { if (cust.sections) out.sections = JSON.parse(JSON.stringify(cust.sections)); if (cust.defaults) out.defaults = JSON.parse(JSON.stringify(cust.defaults)); }
     return out;
   }
   function lum(hex) {
@@ -2979,7 +3077,7 @@ var qrcode = function() {
   }
   function contrast(a, b) { const x = lum(a), y = lum(b); return (Math.max(x, y) + .05) / (Math.min(x, y) + .05); }
 
-  window.WaadTemplates = { list: T, byId, resolve, contrast, OPENINGS, AMBIENTS, ORNS, HEROS, LAYOUTS, FONTS_D, FONTS_B, FONTS_S, FONT_URL };
+  window.WaadTemplates = { applyDefaults, SECTIONS, CUSTOM_KINDS, sectionOrder, list: T, byId, resolve, contrast, OPENINGS, AMBIENTS, ORNS, HEROS, LAYOUTS, FONTS_D, FONTS_B, FONTS_S, FONT_URL };
 })();
 
 </script>
@@ -3538,10 +3636,14 @@ var qrcode = function() {
     const max = g ? (+g.seats || 1) : (+d.maxSeats || 6);
     const deadline = d.rsvpDeadline ? fmt(d.rsvpDeadline, '12:00', d.months) : null;
     const lineC = p.ink;
+    const order = window.WaadTemplates.sectionOrder(d, tpl);
+    const titles = {}; order.forEach(s => { if (s.title) titles[s.id] = s.title; });
+    const T = (id, def) => esc(titles[id] || def);
+    const S = {};
     let h = '';
 
     // hero
-    h += `<header class="lx-hero">
+    S.hero = `<header class="lx-hero">
       <div class="lx-top" data-rv><div><b>${esc(main ? dmy(main.date) : '')}</b><span>التاريخ</span></div><div><b>${esc(place(d))}</b><span>المكان</span></div></div>
       <div class="wrap">
         ${g ? `<div class="lx-to" data-rv="1">إلى ${esc(g.name)}</div>` : ''}
@@ -3553,21 +3655,21 @@ var qrcode = function() {
     </header>`;
 
     // letter
-    if (d.welcome || d.hosts) h += `<section class="lx-letter"><div class="wrap">
-      <h2 class="sc" data-rv>${esc(d.greeting || 'أحبّاءنا الأعزاء')}</h2>
+    if (d.welcome || d.hosts) S.letter = `<section class="lx-letter"><div class="wrap">
+      <h2 class="sc" data-rv>${T('letter', d.greeting || 'أحبّاءنا الأعزاء')}</h2>
       ${d.hosts ? `<p class="lead" data-rv="1">${esc(d.hosts)} ${esc(d.intro || '')}</p>` : ''}
       ${d.welcome ? `<p class="lead" data-rv="2">${nl(d.welcome)}</p>` : ''}
       ${d.showVerse && d.verse && photos[1] ? `<p data-rv="3" style="font-family:'Amiri',serif;font-size:18px;color:var(--mu)">﴿ ${esc(d.verse)} ﴾</p>` : ''}
     </div><div class="lx-dv rv-r" data-rv>${dove(lineC, p.light || '#fff')}</div></section>`;
 
     // countdown
-    if (f0 && f0.date > new Date()) h += `<section><div class="wrap"><h2 class="sc" data-rv>العدّ التنازلي</h2><div class="lx-cd cd" data-rv="1" aria-live="off"><div><b data-k="d">0</b><span>يوم</span></div><em>:</em><div><b data-k="h">0</b><span>ساعة</span></div><em>:</em><div><b data-k="m">0</b><span>دقيقة</span></div><em>:</em><div><b data-k="s">0</b><span>ثانية</span></div></div></div></section>`;
+    if (f0 && f0.date > new Date()) S.countdown = `<section><div class="wrap"><h2 class="sc" data-rv>${T('countdown', 'العدّ التنازلي')}</h2><div class="lx-cd cd" data-rv="1" aria-live="off"><div><b data-k="d">0</b><span>يوم</span></div><em>:</em><div><b data-k="h">0</b><span>ساعة</span></div><em>:</em><div><b data-k="m">0</b><span>دقيقة</span></div><em>:</em><div><b data-k="s">0</b><span>ثانية</span></div></div></div></section>`;
 
     // timeline card (first event + schedule)
     if (main) {
       const x = fmt(main.date, main.time, d.months);
       const sched = d.schedule || [];
-      h += `<section><div class="wrap"><h2 class="sc" data-rv>برنامج اليوم</h2>
+      S.timeline = `<section><div class="wrap"><h2 class="sc" data-rv>${T('timeline', 'برنامج اليوم')}</h2>
         <div class="lx-card" data-rv="1"><div class="lx-pill">${esc(x.greg.replace(/\s*\d{4}$/, ''))}</div>
           <ol class="lx-tl">
           ${sched.map((s, i) => `<li><b><time>${esc(s.time)}</time> - ${esc(s.text)}</b>${i === 0 ? `<small>${esc(main.venue)}${main.address ? '، ' + esc(main.address) : ''}</small>` : ''}</li>`).join('')}</ol>
@@ -3575,12 +3677,12 @@ var qrcode = function() {
     }
 
     // a photo band between sections
-    if (photos[1]) h += `<div class="lx-photo band" data-par><img src="${esc(photos[1])}" alt="صورة للعروسين" loading="lazy"></div>`;
-    else if (d.showVerse && d.verse) h += quoteBand(tpl, '﴿ ' + esc(d.verse) + ' ﴾');
+    if (photos[1]) S.band1 = `<div class="lx-photo band" data-par><img src="${esc(photos[1])}" alt="صورة للعروسين" loading="lazy"></div>`;
+    else if (d.showVerse && d.verse) S.band1 = quoteBand(tpl, '﴿ ' + esc(d.verse) + ' ﴾');
 
     // events: one card each with map + calendar
     if (events.length) {
-      h += `<section><div class="wrap">${events.map((e, i) => {
+      S.events = `<section><div class="wrap">${titles.events ? `<h2 class="sc" data-rv>${T('events', '')}</h2>` : ''}${events.map((e, i) => {
         const x = fmt(e.date, e.time, d.months);
         return `<div class="lx-card lx-ev" data-rv="${i % 2}"><h3>${esc(e.name)}</h3><div class="when">${esc(x.day)}، ${esc(x.greg)}</div><div class="hj">${esc(x.hijri)}</div><div class="when">الساعة ${esc(x.time)}</div><div class="where"><b>${esc(e.venue)}</b><br><span class="muted">${esc(e.address)}</span></div><div class="btns">${e.map ? `<a class="b" href="${esc(e.map)}" target="_blank" rel="noopener">الخريطة</a>` : ''}<a class="b" href="${esc(gcal(e, d))}" target="_blank" rel="noopener">أضف للتقويم</a></div>${notch(lineC)}</div>`;
       }).join('')}</div></section>`;
@@ -3590,7 +3692,7 @@ var qrcode = function() {
     const dr = d.dress || {};
     if (dr.text || (dr.colors || []).length || dr.men || dr.women) {
       const pol = (src, i) => `<div class="lx-pol ${i ? 'rv-l' : 'rv-r'}" data-rv>${src ? `<img src="${esc(src)}" alt="" loading="lazy">` : `<div class="ph" style="background:linear-gradient(160deg,${esc((dr.colors || [])[i] || p.soft)},${esc((dr.colors || [])[i + 1] || p.bg)})">${sprig(tpl, 120, i, 5 + i)}</div>`}</div>`;
-      h += `<section><div class="wrap"><h2 class="sc" data-rv>اللباس</h2>${dr.text ? `<p class="lead" data-rv="1">${esc(dr.text)}</p>` : ''}
+      S.dress = `<section><div class="wrap"><h2 class="sc" data-rv>${T('dress', 'اللباس')}</h2>${dr.text ? `<p class="lead" data-rv="1">${esc(dr.text)}</p>` : ''}
         ${(dr.colors || []).length ? `<div class="lx-sw" data-rv="2">${dr.colors.map(c => `<i style="background:${esc(c)}" title="${esc(c)}"></i>`).join('')}</div>` : ''}
         ${dr.men ? `<div class="lx-dress"><div class="tx" data-rv><b>الرجال:</b><p>${esc(dr.men)}</p>${arrow(lineC, 1)}</div>${pol(photos[2], 0)}</div>` : ''}
         ${dr.women ? `<div class="lx-dress rev"><div class="tx" data-rv><b>السيدات:</b><p>${esc(dr.women)}</p>${arrow(lineC)}</div>${pol(photos[3], 1)}</div>` : ''}
@@ -3598,8 +3700,8 @@ var qrcode = function() {
     }
 
     // RSVP
-    h += `<section id="rsvp"><div class="wrap"><div class="lx-card top" data-rv><svg class="lx-notch t" viewBox="0 0 90 16" aria-hidden="true" style="position:absolute;left:50%;top:-8px;width:90px;transform:translateX(-50%);background:var(--bg);padding:0 8px;box-sizing:content-box"><path d="M0 8H32M58 8H90" stroke="${lineC}" stroke-width="2.4" stroke-linecap="round"/><circle cx="45" cy="8" r="2.4" fill="${lineC}"/></svg>
-      <form class="lx-form" novalidate><h2 class="sc">نرجو تأكيد الحضور</h2>${deadline ? `<p class="muted" style="text-align:center;margin:-6px 0 0">قبل ${esc(deadline.greg)}</p>` : ''}
+    S.rsvp = `<section id="rsvp"><div class="wrap"><div class="lx-card top" data-rv><svg class="lx-notch t" viewBox="0 0 90 16" aria-hidden="true" style="position:absolute;left:50%;top:-8px;width:90px;transform:translateX(-50%);background:var(--bg);padding:0 8px;box-sizing:content-box"><path d="M0 8H32M58 8H90" stroke="${lineC}" stroke-width="2.4" stroke-linecap="round"/><circle cx="45" cy="8" r="2.4" fill="${lineC}"/></svg>
+      <form class="lx-form" novalidate><h2 class="sc">${T('rsvp', 'نرجو تأكيد الحضور')}</h2>${deadline ? `<p class="muted" style="text-align:center;margin:-6px 0 0">قبل ${esc(deadline.greg)}</p>` : ''}
         <label for="wiName">الاسم</label><input id="wiName" name="name" autocomplete="name" value="${esc(g ? g.name : '')}" required>
         <label id="wiAttL">هل ستحضرون؟</label>
         <div class="seg" role="group" aria-labelledby="wiAttL"><button type="button" data-att="yes" aria-pressed="true">نعم، بكل سرور</button><button type="button" data-att="no" aria-pressed="false">للأسف، لن أستطيع</button></div>
@@ -3617,32 +3719,40 @@ var qrcode = function() {
 
     // wishes
     if (d.wishesOn) {
-      h += `<section><div class="wrap"><h2 class="sc" data-rv>تهاني الأحباب</h2><div class="wishes">${(pl.wishes || []).map(w => `<div class="wish" data-rv><b>${esc(w.name)}</b>${esc(w.text)}</div>`).join('') || '<p class="muted" data-rv>كونوا أول من يكتب تهنئة</p>'}</div>
+      S.wishes = `<section><div class="wrap"><h2 class="sc" data-rv>${T('wishes', 'تهاني الأحباب')}</h2><div class="wishes">${(pl.wishes || []).map(w => `<div class="wish" data-rv><b>${esc(w.name)}</b>${esc(w.text)}</div>`).join('') || '<p class="muted" data-rv>كونوا أول من يكتب تهنئة</p>'}</div>
         <form class="lx-card lx-form wf" data-rv="1" novalidate><label for="wiWN">اسمكم</label><input id="wiWN" maxlength="60" required><label for="wiWT">التهنئة</label><textarea id="wiWT" maxlength="400" required></textarea><div class="err" role="alert"></div><button class="b pri">أرسلوا التهنئة</button><div class="done" role="status" hidden></div>${notch(lineC)}</form></div></section>`;
     }
 
     // organiser
     if (d.contact && (d.contact.name || d.contact.phone)) {
       const ph = String(d.contact.phone || '').replace(/[^\d+]/g, '');
-      h += `<section><div class="wrap"><h2 class="sc" data-rv>للتنسيق والاستفسار</h2><p class="lead" data-rv="1">إذا كان عندكم أي سؤال، تواصلوا مع ${esc(d.contact.name)}</p>${ph ? `<a class="phone-big" data-rv="2" href="tel:${esc(ph)}">${esc(d.contact.phone)}</a><div class="btns" data-rv="2"><a class="b" href="https://wa.me/${esc(ph.replace('+', ''))}" target="_blank" rel="noopener">واتساب</a></div>` : ''}</div></section>`;
+      S.contact = `<section><div class="wrap"><h2 class="sc" data-rv>${T('contact', 'للتنسيق والاستفسار')}</h2><p class="lead" data-rv="1">إذا كان عندكم أي سؤال، تواصلوا مع ${esc(d.contact.name)}</p>${ph ? `<a class="phone-big" data-rv="2" href="tel:${esc(ph)}">${esc(d.contact.phone)}</a><div class="btns" data-rv="2"><a class="b" href="https://wa.me/${esc(ph.replace('+', ''))}" target="_blank" rel="noopener">واتساب</a></div>` : ''}</div></section>`;
     }
 
     // photo band 2
-    if (photos[4]) h += `<div class="lx-photo band" data-par><img src="${esc(photos[4])}" alt="صورة للعروسين" loading="lazy"></div>`;
+    if (photos[4]) S.band2 = `<div class="lx-photo band" data-par><img src="${esc(photos[4])}" alt="صورة للعروسين" loading="lazy"></div>`;
 
     // gallery (remaining photos as polaroids)
     const rest = photos.slice(5);
-    if (rest.length) h += `<section><div class="wrap"><h2 class="sc" data-rv>من قصتنا</h2>${rest.map((u, i) => `<div class="lx-pol ${i % 2 ? 'rv-l' : 'rv-r'}" data-rv style="width:78%;margin:${i ? '-20px' : '0'} ${i % 2 ? '0 0 0 auto' : 'auto 0 0'}"><img src="${esc(u)}" alt="" loading="lazy"></div>`).join('')}</div></section>`;
+    if (rest.length) S.gallery = `<section><div class="wrap"><h2 class="sc" data-rv>${T('gallery', 'من قصتنا')}</h2>${rest.map((u, i) => `<div class="lx-pol ${i % 2 ? 'rv-l' : 'rv-r'}" data-rv style="width:78%;margin:${i ? '-20px' : '0'} ${i % 2 ? '0 0 0 auto' : 'auto 0 0'}"><img src="${esc(u)}" alt="" loading="lazy"></div>`).join('')}</div></section>`;
 
     // location map
     const loc = main && (main.address || main.venue);
     if (loc) {
       const q = encodeURIComponent([main.venue, main.address].filter(Boolean).join(' '));
-      h += `<section><div class="wrap"><h2 class="sc" data-rv>الموقع</h2><div class="lx-map" data-rv="1"><div class="fb"><b>${esc(main.venue)}</b><span class="muted">${esc(main.address)}</span>${main.map ? `<a class="b" href="${esc(main.map)}" target="_blank" rel="noopener">افتح الخريطة</a>` : ''}</div>${main.lat || d.mapEmbed === true ? `<iframe loading="lazy" title="خريطة ${esc(main.venue)}" referrerpolicy="no-referrer" src="https://maps.google.com/maps?q=${main.lat ? encodeURIComponent(main.lat) : q}&z=15&output=embed"></iframe>` : mapArt(tpl)}</div></div></section>`;
+      S.map = `<section><div class="wrap"><h2 class="sc" data-rv>${T('map', 'الموقع')}</h2><div class="lx-map" data-rv="1"><div class="fb"><b>${esc(main.venue)}</b><span class="muted">${esc(main.address)}</span>${main.map ? `<a class="b" href="${esc(main.map)}" target="_blank" rel="noopener">افتح الخريطة</a>` : ''}</div>${main.lat || d.mapEmbed === true ? `<iframe loading="lazy" title="خريطة ${esc(main.venue)}" referrerpolicy="no-referrer" src="https://maps.google.com/maps?q=${main.lat ? encodeURIComponent(main.lat) : q}&z=15&output=embed"></iframe>` : mapArt(tpl)}</div></div></section>`;
     }
 
     // closing
-    h += `<footer class="lx-close"><div class="wrap">${sprig(tpl, 200, 0, 9).replace('class="lx-sprig"', 'class="lx-sprig" data-rv')}<p class="sc" data-rv="1">${esc(d.closing || 'نتمنى أن نراكم')}</p><p class="nm" data-rv="2">${esc(d.bride)} و${esc(d.groom)}</p><div data-rv="3">${heartLine(lineC)}</div><p class="muted" style="margin-top:34px;font-size:13px">صُنعت بحب مع <b>وعد</b></p></div></footer>`;
+    S.closing = `<footer class="lx-close"><div class="wrap">${sprig(tpl, 200, 0, 9).replace('class="lx-sprig"', 'class="lx-sprig" data-rv')}<p class="sc" data-rv="1">${esc(d.closing || 'نتمنى أن نراكم')}</p><p class="nm" data-rv="2">${esc(d.bride)} و${esc(d.groom)}</p><div data-rv="3">${heartLine(lineC)}</div><p class="muted" style="margin-top:34px;font-size:13px">صُنعت بحب مع <b>وعد</b></p></div></footer>`;
+    // custom sections added by the team
+    const custom = s => {
+      const ti = s.title ? `<h2 class="sc" data-rv>${esc(s.title)}</h2>` : '';
+      if (s.custom === 'photo') return s.img ? `${s.title ? `<section style="padding-bottom:18px"><div class="wrap">${ti}</div></section>` : ''}<div class="lx-photo band" data-par><img src="${esc(s.img)}" alt="${esc(s.title || '')}" loading="lazy"></div>${s.text ? `<section style="padding-top:18px"><div class="wrap"><p class="lead" data-rv>${nl(s.text)}</p></div></section>` : ''}` : '';
+      if (s.custom === 'quote') return s.text ? (s.title ? `<section style="padding-bottom:0"><div class="wrap">${ti}</div></section>` : '') + quoteBand(tpl, nl(s.text)) : '';
+      return (ti || s.text || s.img) ? `<section><div class="wrap">${ti}${s.text ? `<p class="lead" data-rv="1">${nl(s.text)}</p>` : ''}${s.img ? `<div class="lx-pol rv-r" data-rv style="width:86%;margin:22px auto 0"><img src="${esc(s.img)}" alt="" loading="lazy"></div>` : ''}</div></section>` : '';
+    };
+    h = order.filter(s => s.on !== false).map(s => s.custom ? custom(s) : (S[s.id] || '')).join('\n');
     if (d.music) h += `<button class="mus" type="button" aria-label="تشغيل الموسيقى" aria-pressed="false"><svg class="pl" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg><svg class="pz" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg></button>`;
     return h;
   }
@@ -3839,7 +3949,11 @@ var qrcode = function() {
     let h = '';
     if (luxe) h = window.WaadLuxe.build(pl, tpl, { esc, nl, fmt, gcal });
     else {
-    h += `<section class="hero h-${tpl.hero}"><div class="wrap"><div class="hcard">
+    const order = window.WaadTemplates.sectionOrder(d, tpl);
+    const titles = {}; order.forEach(s => { if (s.title) titles[s.id] = s.title; });
+    const T = (id, def) => esc(titles[id] || def);
+    const S = {};
+    S.hero = `<section class="hero h-${tpl.hero}"><div class="wrap"><div class="hcard">
       ${g ? `<div class="to" data-rv>إلى ${esc(g.name)}</div>` : ''}
       <div data-rv="1">${O()}</div>
       <p class="hosts" data-rv="2">${esc(d.hosts)}</p>
@@ -3850,35 +3964,35 @@ var qrcode = function() {
       ${d.showVerse && d.verse ? `<p class="verse" data-rv="5">﴿ ${esc(d.verse)} ﴾</p>` : ''}
     </div></div></section>`;
 
-    if (f0 && f0.date > new Date()) h += `<section><div class="wrap"><h2 data-rv>باقي على الفرح</h2><div class="cd" data-rv="1" aria-live="off"><div><b data-k="d">0</b><span>يوم</span></div><div><b data-k="h">0</b><span>ساعة</span></div><div><b data-k="m">0</b><span>دقيقة</span></div><div><b data-k="s">0</b><span>ثانية</span></div></div></div></section>`;
+    if (f0 && f0.date > new Date()) S.countdown = `<section><div class="wrap"><h2 data-rv>${T('countdown', 'باقي على الفرح')}</h2><div class="cd" data-rv="1" aria-live="off"><div><b data-k="d">0</b><span>يوم</span></div><div><b data-k="h">0</b><span>ساعة</span></div><div><b data-k="m">0</b><span>دقيقة</span></div><div><b data-k="s">0</b><span>ثانية</span></div></div></div></section>`;
 
-    if (d.welcome) h += `<section><div class="wrap"><div data-rv>${O(140)}</div><p data-rv="1" style="font-size:18px;max-width:440px;margin:16px auto 0">${nl(d.welcome)}</p></div></section>`;
+    if (d.welcome) S.letter = `<section><div class="wrap">${titles.letter ? `<h2 data-rv>${T('letter', '')}</h2>` : `<div data-rv>${O(140)}</div>`}<p data-rv="1" style="font-size:18px;max-width:440px;margin:16px auto 0">${nl(d.welcome)}</p></div></section>`;
 
     if (events.length) {
-      h += `<section><div class="wrap"><h2 data-rv>${events.length > 1 ? 'المناسبات' : 'موعدنا'}</h2>`;
+      let eh = `<section><div class="wrap"><h2 data-rv>${T('events', events.length > 1 ? 'المناسبات' : 'موعدنا')}</h2>`;
       events.forEach((e, i) => {
         const x = fmt(e.date, e.time, d.months);
-        h += `<div class="card ev" data-rv="${i % 3}"><h3>${esc(e.name)}</h3><div class="when">${esc(x.day)}، ${esc(x.greg)}</div><div class="hj muted">${esc(x.hijri)}</div><div class="when" style="margin-top:4px">الساعة ${esc(x.time)}</div>
+        eh += `<div class="card ev" data-rv="${i % 3}"><h3>${esc(e.name)}</h3><div class="when">${esc(x.day)}، ${esc(x.greg)}</div><div class="hj muted">${esc(x.hijri)}</div><div class="when" style="margin-top:4px">الساعة ${esc(x.time)}</div>
           <div class="where"><b>${esc(e.venue)}</b><br><span class="muted">${esc(e.address)}</span></div>
           <div class="btns">${e.map ? `<a class="b" href="${esc(e.map)}" target="_blank" rel="noopener">الموقع على الخريطة</a>` : ''}<a class="b" href="${esc(gcal(e, d))}" target="_blank" rel="noopener">أضف للتقويم</a></div></div>`;
       });
-      h += `</div></section>`;
+      S.events = eh + `</div></section>`;
     }
 
     if (d.schedule && d.schedule.length) {
-      h += `<section><div class="wrap"><h2 data-rv>برنامج الحفل</h2><ol class="tl card" data-rv="1">${d.schedule.map(s => `<li><time>${esc(s.time)}</time><span>${esc(s.text)}</span></li>`).join('')}</ol></div></section>`;
+      S.timeline = `<section><div class="wrap"><h2 data-rv>${T('timeline', 'برنامج الحفل')}</h2><ol class="tl card" data-rv="1">${d.schedule.map(s => `<li><time>${esc(s.time)}</time><span>${esc(s.text)}</span></li>`).join('')}</ol></div></section>`;
     }
 
     if (d.dress && (d.dress.text || (d.dress.colors || []).length)) {
-      h += `<section><div class="wrap"><h2 data-rv>اللباس</h2><p data-rv="1">${esc(d.dress.text)}</p>${(d.dress.colors || []).length ? `<div class="dots" data-rv="2">${d.dress.colors.map(c => `<i style="background:${esc(c)}" title="${esc(c)}"></i>`).join('')}</div>` : ''}</div></section>`;
+      S.dress = `<section><div class="wrap"><h2 data-rv>${T('dress', 'اللباس')}</h2><p data-rv="1">${esc(d.dress.text)}</p>${(d.dress.colors || []).length ? `<div class="dots" data-rv="2">${d.dress.colors.map(c => `<i style="background:${esc(c)}" title="${esc(c)}"></i>`).join('')}</div>` : ''}</div></section>`;
     }
 
     if (d.photos && d.photos.length) {
-      h += `<section><div class="wrap"><h2 data-rv>من قصتنا</h2><div class="gal">${d.photos.slice(0, 7).map((u, i) => `<img data-rv="${i % 3}" src="${esc(u)}" alt="صورة ${i + 1} للعروسين" loading="lazy">`).join('')}</div></div></section>`;
+      S.gallery = `<section><div class="wrap"><h2 data-rv>${T('gallery', 'من قصتنا')}</h2><div class="gal">${d.photos.slice(0, 7).map((u, i) => `<img data-rv="${i % 3}" src="${esc(u)}" alt="صورة ${i + 1} للعروسين" loading="lazy">`).join('')}</div></div></section>`;
     }
 
     // RSVP
-    h += `<section id="rsvp"><div class="wrap"><h2 data-rv>تأكيد الحضور</h2>${deadline ? `<p class="muted" data-rv="1">نرجو الرد قبل ${esc(deadline.greg)}</p>` : ''}
+    S.rsvp = `<section id="rsvp"><div class="wrap"><h2 data-rv>${T('rsvp', 'تأكيد الحضور')}</h2>${deadline ? `<p class="muted" data-rv="1">نرجو الرد قبل ${esc(deadline.greg)}</p>` : ''}
       <form class="card" data-rv="2" novalidate>
         <label for="wiName">الاسم</label><input id="wiName" name="name" autocomplete="name" value="${esc(g ? g.name : '')}" required>
         <label id="wiAttL">هل ستحضرون؟</label>
@@ -3896,16 +4010,23 @@ var qrcode = function() {
       </form></div></section>`;
 
     if (d.wishesOn) {
-      h += `<section><div class="wrap"><h2 data-rv>تهاني الأحباب</h2><div class="wishes">${(pl.wishes || []).map(w => `<div class="wish" data-rv><b>${esc(w.name)}</b>${esc(w.text)}</div>`).join('') || '<p class="muted" data-rv>كونوا أول من يكتب تهنئة</p>'}</div>
+      S.wishes = `<section><div class="wrap"><h2 data-rv>${T('wishes', 'تهاني الأحباب')}</h2><div class="wishes">${(pl.wishes || []).map(w => `<div class="wish" data-rv><b>${esc(w.name)}</b>${esc(w.text)}</div>`).join('') || '<p class="muted" data-rv>كونوا أول من يكتب تهنئة</p>'}</div>
         <form class="card wf" data-rv="1" novalidate><label for="wiWN">اسمكم</label><input id="wiWN" maxlength="60" required><label for="wiWT">التهنئة</label><textarea id="wiWT" maxlength="400" required></textarea><div class="err" role="alert"></div><button class="b pri" style="width:100%">أرسلوا التهنئة</button><div class="done" role="status" hidden></div></form></div></section>`;
     }
 
     if (d.contact && (d.contact.name || d.contact.phone)) {
       const ph = String(d.contact.phone || '').replace(/[^\d+]/g, '');
-      h += `<section><div class="wrap"><h2 data-rv>للاستفسار</h2><p data-rv="1">${esc(d.contact.name)}</p><div class="btns" data-rv="2">${ph ? `<a class="b" href="tel:${esc(ph)}">اتصال</a><a class="b" href="https://wa.me/${esc(ph.replace('+', ''))}" target="_blank" rel="noopener">واتساب</a>` : ''}</div></div></section>`;
+      S.contact = `<section><div class="wrap"><h2 data-rv>${T('contact', 'للاستفسار')}</h2><p data-rv="1">${esc(d.contact.name)}</p><div class="btns" data-rv="2">${ph ? `<a class="b" href="tel:${esc(ph)}">اتصال</a><a class="b" href="https://wa.me/${esc(ph.replace('+', ''))}" target="_blank" rel="noopener">واتساب</a>` : ''}</div></div></section>`;
     }
 
-    h += `<footer><div class="wrap"><div data-rv>${O()}</div><p class="closing" data-rv="1">${esc(d.closing)}</p><p class="names" data-rv="2" style="font-size:34px">${esc(d.bride)} &amp; ${esc(d.groom)}</p><p class="muted" style="margin-top:30px">صُنعت بحب مع <b>وعد</b></p></div></footer>`;
+    const custom = s => {
+      const ti = s.title ? `<h2 data-rv>${esc(s.title)}</h2>` : '';
+      if (s.custom === 'photo') return s.img ? `<section><div class="wrap">${ti}<img class="cimg" data-rv="1" src="${esc(s.img)}" alt="${esc(s.title || '')}" loading="lazy" style="width:100%;border-radius:18px;display:block">${s.text ? `<p data-rv="2" style="margin-top:14px">${nl(s.text)}</p>` : ''}</div></section>` : '';
+      if (s.custom === 'quote') return s.text ? `<section><div class="wrap">${ti}<div data-rv>${O(140)}</div><p class="verse" data-rv="1">${nl(s.text)}</p></div></section>` : '';
+      return (ti || s.text || s.img) ? `<section><div class="wrap">${ti}${s.text ? `<p data-rv="1" style="font-size:18px;max-width:440px;margin:0 auto">${nl(s.text)}</p>` : ''}${s.img ? `<img data-rv="2" src="${esc(s.img)}" alt="" loading="lazy" style="width:100%;border-radius:18px;margin-top:18px;display:block">` : ''}</div></section>` : '';
+    };
+    S.closing = `<footer><div class="wrap"><div data-rv>${O()}</div><p class="closing" data-rv="1">${esc(d.closing)}</p><p class="names" data-rv="2" style="font-size:34px">${esc(d.bride)} &amp; ${esc(d.groom)}</p><p class="muted" style="margin-top:30px">صُنعت بحب مع <b>وعد</b></p></div></footer>`;
+    h = order.filter(s => s.on !== false).map(s => s.custom ? custom(s) : (S[s.id] || '')).join('\n');
     if (d.music) h += `<button class="mus" type="button" aria-label="تشغيل الموسيقى" aria-pressed="false"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9 17.5a2.5 2.5 0 1 1-2.5-2.5c.3 0 .6 0 .9.1V5l11-2v12.5a2.5 2.5 0 1 1-2.5-2.5c.3 0 .6 0 .9.1V7.2L9 8.4z"/></svg></button>`;
     }
     wi.innerHTML = h;
@@ -4006,10 +4127,14 @@ var qrcode = function() {
   }
   function saveLocal() { try { localStorage.setItem(KEY, JSON.stringify(db)); return true; } catch (e) { return false; } }
 
+  // Static build (GitHub Pages): set by tools/build-pages.js. There is no server, so skip the ping.
+  const STATIC = window.WAAD_STATIC || null;
+
   async function init() {
+    if (STATIC) { mode = 'local'; db = loadLocal(); admin = true; saveLocal(); return mode; }
     if (location.protocol === 'http:' || location.protocol === 'https:') {
       try {
-        const ctl = new AbortController(); const t = setTimeout(() => ctl.abort(), 2500);
+        const ctl = new AbortController(); const t = setTimeout(() => ctl.abort(), 1200);
         const r = await fetch('api/ping', { cache: 'no-store', signal: ctl.signal }); clearTimeout(t);
         const j = r.ok ? await r.json() : null;
         if (j && j.server) { mode = 'server'; admin = !!j.admin; return mode; }
@@ -4069,7 +4194,7 @@ var qrcode = function() {
   function resetLocal() { if (mode !== 'local') return; db = Core.seed(Core.emptyDb()); saveLocal(); }
   function exportLocal() { return JSON.stringify(db, null, 1); }
 
-  window.WaadAPI = { init, call, login, logout, upload, resetLocal, exportLocal, get mode() { return mode; }, get admin() { return admin; } };
+  window.WaadAPI = { init, call, login, logout, upload, resetLocal, exportLocal, get mode() { return mode; }, get admin() { return admin; }, get isStatic() { return !!STATIC; }, get staticConfig() { return STATIC; } };
 })();
 
 </script>
@@ -4197,6 +4322,105 @@ var qrcode = function() {
 
 </script>
 <script>
+/* Waad site content: every text, image and section of the home page, editable from the dashboard (#/admin/site).
+   DEFAULT is the built-in content; settings.site holds the team's edits. SCHEMA describes the editor fields. */
+(function () {
+  'use strict';
+  const clone = o => JSON.parse(JSON.stringify(o));
+
+  const DEFAULT = {
+    nav: { cta: 'اطلبوا دعوتكم' },
+    footer: { text: 'دعوات أعراس رقمية بالعربي' },
+    sections: [
+      { id: 'hero', type: 'hero', on: true, eyebrow: 'دعوات أعراس رقمية · عربي من الأساس', title: 'دعوة عرسكم\nتُفتح على الجوال', em: 'مثل ظرف حقيقي',
+        lead: 'قوالب متحركة مصممة بذوق عربي: عصافير تطير، وورد يتساقط، وافتتاح يفاجئ ضيوفكم. ومعها تأكيد حضور ولوحة تعرفون منها كل شيء.',
+        cta1: 'شوفوا القوالب', cta2: 'جرّبوا دعوة حيّة', ticks: ['جاهزة خلال 48 ساعة', 'ضيوف بلا حد', 'تعديلات مجانية'], badge: 'أكّدوا الحضور الآن', img: '' },
+      { id: 'templates', type: 'templates', on: true, eyebrow: 'القوالب', title: 'اختاروا الإحساس، ونحن نكمّل الباقي', text: 'كل قالب فيه افتتاح خاص وحركة خاصة. اضغطوا «معاينة حيّة» وشوفوه كما سيراه ضيوفكم.', count: 8 },
+      { id: 'steps', type: 'steps', on: true, eyebrow: 'كيف تشتغل', title: 'ثلاث خطوات، وتوصل الدعوة لكل الضيوف', items: [
+        { t: 'اختاروا القالب', x: 'وابعتولنا الأسماء والموعد والمكان، ولو حابين صوركم وأغنيتكم.' },
+        { t: 'نصمّم ونرسل لكم', x: 'خلال 48 ساعة توصلكم الدعوة مع رابط للوحة العروسين. التعديلات علينا.' },
+        { t: 'أرسلوها وتابعوا', x: 'كل ضيف برابطه. الردود والأعداد توصل للوحتكم أولاً بأول.' }] },
+      { id: 'features', type: 'features', on: true, eyebrow: 'المزايا', title: 'كل ما تحتاجونه في دعوة واحدة', items: [
+        { ic: 'bird', t: 'افتتاح وحركة', x: 'أنواع افتتاح (ظرف، ختم، ستارة، قوس، إكليل…) وعصافير وورود ونجوم تتحرك فوق الدعوة.' },
+        { ic: 'users', t: 'رابط باسم كل ضيف', x: 'كل عائلة يوصلها رابط باسمها وبعدد المقاعد المحجوزة لها.' },
+        { ic: 'rsvp', t: 'تأكيد حضور ذكي', x: 'لكل مناسبة على حدة: كتب الكتاب، الحنّة، والزفاف. وأسئلة تختارونها.' },
+        { ic: 'eye', t: 'مين فتح الدعوة', x: 'تعرفون مين شاف الدعوة ومين لسا، وتذكّرون غير المؤكدين برسالة جاهزة.' },
+        { ic: 'moon', t: 'هجري وميلادي', x: 'التاريخ بالتقويمين، وعدّاد تنازلي للفرح، وإضافة للتقويم بضغطة.' },
+        { ic: 'seat', t: 'الطاولات', x: 'رقم طاولة لكل ضيف يظهر له بعد تأكيد حضوره.' },
+        { ic: 'qr', t: 'QR للطباعة', x: 'رمز للدعوة العامة ولكل ضيف، للطباعة على كرت أو على باب القاعة.' },
+        { ic: 'heart', t: 'حائط التهاني', x: 'الضيوف يكتبون تهانيهم، وتظهر بعد موافقتكم.' },
+        { ic: 'music', t: 'موسيقى وصور', x: 'أغنيتكم تشتغل مع فتح الدعوة، ومعرض صور من قصتكم.' },
+        { ic: 'lock', t: 'دعوة خاصة', x: 'قفل برمز للدعوات العائلية، ونسخة منفصلة للنساء أو الرجال.' },
+        { ic: 'wa', t: 'إرسال واتساب', x: 'رسالة الدعوة جاهزة لكل ضيف، تُرسل من رقمكم بضغطة.' },
+        { ic: 'cal', t: 'لوحة للعروسين', x: 'كل الردود والأعداد في مكان واحد، مع تصدير لملف Excel.' }] },
+      { id: 'compare', type: 'compare', on: true, eyebrow: 'المقارنة', title: 'ليش وعد؟', c1: 'وعد', c2: 'دعوة PDF أو صورة', c3: 'كرت ورقي', rows: [
+        { t: 'افتتاح متحرك وموسيقى', a: true, b: false, c: false }, { t: 'تأكيد حضور وأعداد', a: true, b: false, c: false },
+        { t: 'رابط باسم كل ضيف', a: true, b: false, c: true }, { t: 'معرفة من فتح الدعوة', a: true, b: false, c: false },
+        { t: 'تعديل بعد الإرسال', a: true, b: false, c: false }, { t: 'هجري وميلادي', a: true, b: true, c: true },
+        { t: 'خريطة وتقويم بضغطة', a: true, b: false, c: false }, { t: 'بدون طباعة وتوزيع', a: true, b: true, c: false }] },
+      { id: 'pricing', type: 'pricing', on: true, eyebrow: 'الأسعار', title: 'سعر واحد، وضيوف بلا حد', text: 'الأسعار مبدئية للنسخة الأولى.', per: 'مرة واحدة', hot: 2, feats: [
+        'صفحة «احجزوا التاريخ»\nافتتاح متحرك\nعدّاد تنازلي\nمشاركة واتساب',
+        'كل شيء في الباقة الأولى\nتأكيد حضور لكل مناسبة\nروابط بأسماء الضيوف\nلوحة العروسين + Excel\nQR للطباعة\nموسيقى وصور',
+        'كل شيء في «الدعوة»\nألوان وخطوط على ذوقكم\nحركة أو افتتاح خاص\nطاولات وتذكيرات\nنسخة نساء/رجال'] },
+      { id: 'faq', type: 'faq', on: true, eyebrow: 'أسئلة', title: 'أسئلة تتكرر', items: [
+        { q: 'كم ضيف أقدر أدعو؟', a: 'بلا حد. الرابط واحد أو لكل ضيف رابطه، والسعر نفسه.' },
+        { q: 'هل يحتاج الضيف تطبيق؟', a: 'لا. الدعوة صفحة تُفتح من أي جوال بالمتصفح.' },
+        { q: 'أقدر أعدّل بعد ما أرسل؟', a: 'نعم. أي تعديل يظهر فوراً على نفس الرابط.' },
+        { q: 'كيف أعرف مين أكّد؟', a: 'من لوحة العروسين: كل الردود والأعداد، ومين فتح الدعوة ومين لسا.' },
+        { q: 'هل في دعوة منفصلة للنساء؟', a: 'نعم. نعمل نسختين من الدعوة وتتابعونهم من نفس الحساب.' },
+        { q: 'وين تنحفظ بيانات ضيوفنا؟', a: 'ما نشاركها مع أحد، ونحذفها بعد المناسبة بفترة تتفقون عليها معنا.' }] },
+      { id: 'band', type: 'band', on: true, title: 'جاهزين نبدأ دعوتكم؟', text: 'اختاروا قالب، وخلال 48 ساعة تكون الدعوة جاهزة.', cta1: 'اطلبوا الآن', cta2: 'القوالب', img: '' }
+    ]
+  };
+
+  const ICONS = { bird: 'عصفور', users: 'أشخاص', rsvp: 'صح', eye: 'عين', moon: 'هلال', seat: 'كرسي', qr: 'QR', heart: 'قلب', music: 'موسيقى', lock: 'قفل', wa: 'رسالة', cal: 'تقويم' };
+
+  // editor fields per section type: [key, label, kind, sub-fields for lists]
+  const SCHEMA = {
+    hero: { name: 'الواجهة الرئيسية', fields: [['eyebrow', 'السطر الصغير فوق العنوان', 'text'], ['title', 'العنوان (كل سطر في سطر)', 'area'], ['em', 'السطر المميز بالذهبي', 'text'], ['lead', 'الفقرة', 'area'], ['cta1', 'الزر الأول (القوالب)', 'text'], ['cta2', 'الزر الثاني (دعوة حيّة)', 'text'], ['ticks', 'نقاط تحت الأزرار (كل نقطة في سطر)', 'lines'], ['badge', 'نص الشارة على الجوال', 'text'], ['img', 'صورة بدل الجوال المتحرك (اختياري)', 'img']] },
+    templates: { name: 'معرض القوالب', fields: [['eyebrow', 'السطر الصغير', 'text'], ['title', 'العنوان', 'text'], ['text', 'الوصف', 'area'], ['count', 'عدد القوالب المعروضة', 'num']] },
+    steps: { name: 'كيف تشتغل', fields: [['eyebrow', 'السطر الصغير', 'text'], ['title', 'العنوان', 'text'], ['items', 'الخطوات', 'list', [['t', 'العنوان', 'text'], ['x', 'الشرح', 'area']]]] },
+    features: { name: 'المزايا', fields: [['eyebrow', 'السطر الصغير', 'text'], ['title', 'العنوان', 'text'], ['items', 'المزايا', 'list', [['ic', 'الأيقونة', 'icon'], ['t', 'العنوان', 'text'], ['x', 'الشرح', 'area']]]] },
+    compare: { name: 'جدول المقارنة', fields: [['eyebrow', 'السطر الصغير', 'text'], ['title', 'العنوان', 'text'], ['c1', 'العمود 1', 'text'], ['c2', 'العمود 2', 'text'], ['c3', 'العمود 3', 'text'], ['rows', 'الصفوف', 'list', [['t', 'الميزة', 'text'], ['a', 'العمود 1', 'bool'], ['b', 'العمود 2', 'bool'], ['c', 'العمود 3', 'bool']]]] },
+    pricing: { name: 'الأسعار', fields: [['eyebrow', 'السطر الصغير', 'text'], ['title', 'العنوان', 'text'], ['text', 'ملاحظة', 'text'], ['per', 'بجانب السعر', 'text'], ['hot', 'رقم الباقة المميزة (1، 2، 3)', 'num'], ['feats', 'مزايا كل باقة', 'pkgfeats']], note: 'أسماء الباقات وأسعارها من صفحة الإعدادات.' },
+    faq: { name: 'الأسئلة', fields: [['eyebrow', 'السطر الصغير', 'text'], ['title', 'العنوان', 'text'], ['items', 'الأسئلة', 'list', [['q', 'السؤال', 'text'], ['a', 'الجواب', 'area']]]] },
+    band: { name: 'الدعوة للطلب (أسفل الصفحة)', fields: [['title', 'العنوان', 'text'], ['text', 'النص', 'area'], ['cta1', 'زر الطلب', 'text'], ['cta2', 'زر القوالب', 'text'], ['img', 'صورة خلفية (اختياري)', 'img']] },
+    // sections the team adds
+    text: { name: 'قسم نص وصورة', custom: true, fields: [['eyebrow', 'السطر الصغير', 'text'], ['title', 'العنوان', 'text'], ['text', 'النص', 'area'], ['img', 'صورة', 'img'], ['side', 'الصورة على اليسار', 'bool'], ['btn', 'نص الزر (اختياري)', 'text'], ['href', 'رابط الزر', 'text'], ['alt', 'خلفية ملونة', 'bool']] },
+    gallery: { name: 'معرض صور', custom: true, fields: [['eyebrow', 'السطر الصغير', 'text'], ['title', 'العنوان', 'text'], ['text', 'وصف', 'area'], ['imgs', 'الصور', 'list', [['img', 'صورة', 'img'], ['cap', 'تعليق', 'text']]]] },
+    image: { name: 'صورة عريضة', custom: true, fields: [['img', 'الصورة', 'img'], ['title', 'عنوان فوق الصورة', 'text'], ['text', 'سطر تحت العنوان', 'text']] },
+    quotes: { name: 'آراء العملاء', custom: true, fields: [['eyebrow', 'السطر الصغير', 'text'], ['title', 'العنوان', 'text'], ['items', 'الآراء', 'list', [['x', 'النص', 'area'], ['n', 'الاسم', 'text']]]], note: 'اكتبوا آراء عملاء حقيقيين فقط وبموافقتهم.' }
+  };
+  const NEW = {
+    text: { eyebrow: '', title: 'عنوان القسم', text: 'اكتبوا هنا نص القسم.', img: '', side: false, btn: '', href: '', alt: false },
+    gallery: { eyebrow: '', title: 'من أعمالنا', text: '', imgs: [] },
+    image: { img: '', title: '', text: '' },
+    quotes: { eyebrow: 'قالوا عنّا', title: 'آراء العرسان', items: [] }
+  };
+  const BLANK_ITEM = { steps: { t: '', x: '' }, features: { ic: 'heart', t: '', x: '' }, compare: { t: '', a: true, b: false, c: false }, faq: { q: '', a: '' }, gallery: { img: '', cap: '' }, quotes: { x: '', n: '' } };
+
+  // team edits laid over the defaults: built-in sections keep any field the edit leaves out
+  function merge(site) {
+    const out = clone(DEFAULT);
+    if (!site || typeof site !== 'object') return out;
+    if (site.nav) Object.assign(out.nav, site.nav);
+    if (site.footer) Object.assign(out.footer, site.footer);
+    if (Array.isArray(site.sections)) {
+      const list = site.sections.filter(s => s && SCHEMA[s.type]).map(s => {
+        const def = DEFAULT.sections.find(d => d.id === s.id);
+        return def ? Object.assign(clone(def), s) : Object.assign(clone(NEW[s.type] || {}), s);
+      });
+      DEFAULT.sections.forEach((d, i) => { if (!list.some(s => s.id === d.id)) list.splice(Math.min(i, list.length), 0, clone(d)); });
+      out.sections = list;
+    }
+    return out;
+  }
+
+  window.WaadSite = { DEFAULT, SCHEMA, NEW, BLANK_ITEM, ICONS, merge };
+})();
+
+</script>
+<script>
 /* Waad team dashboard: #/admin. Overview, invitations + editor, orders, template factory, settings. */
 (function () {
   'use strict';
@@ -4218,7 +4442,7 @@ var qrcode = function() {
 
   function shell(cur, inner) {
     const W = window.Waad;
-    const links = [['', 'نظرة عامة'], ['invites', 'الدعوات'], ['orders', 'الطلبات', counts.orders], ['factory', 'مصنع القوالب'], ['settings', 'الإعدادات']];
+    const links = [['', 'نظرة عامة'], ['invites', 'الدعوات'], ['orders', 'الطلبات', counts.orders], ['factory', 'مصنع القوالب'], ['site', 'محتوى الموقع'], ['settings', 'الإعدادات']];
     app.innerHTML = `<div class="dash"><aside class="side"><a class="logo" href="#/">${W.LOGO('#F4EFE6')}<span>وعد</span></a>
       ${links.map(l => `<a class="t" href="#/admin${l[0] ? '/' + l[0] : ''}"${cur === l[0] ? ' aria-current="page"' : ''}><span>${l[1]}</span>${l[2] ? `<span class="cnt">${l[2]}</span>` : ''}</a>`).join('')}
       <div class="foot">${API.mode === 'local' ? 'وضع تجريبي: البيانات في هذا المتصفح' : '<a href="#" data-logout style="color:#D8CFC1">تسجيل الخروج</a>'}</div></aside>
@@ -4239,6 +4463,7 @@ var qrcode = function() {
     if (a === 'orders') return orders();
     if (a === 'factory') return factory(b);
     if (a === 'settings') return settingsPage();
+    if (a === 'site') return siteEditor();
     return overview();
   }
 
@@ -4331,6 +4556,7 @@ var qrcode = function() {
           <p class="note" style="margin-top:14px">للتصميم الفاخر التحريري:</p><div class="row"><div>${txt('headline', 'العنوان الكبير', ' placeholder="ندعوكم لحضور حفل زفافنا"')}</div><div>${txt('greeting', 'التحية', ' placeholder="أحبّاءنا الأعزاء"')}</div></div>${txt('city', 'المدينة (أعلى الدعوة)', ' placeholder="عمّان"')}
           <div class="row"><div><label class="fl">رابط الدعوة</label><input class="in" id="slugIn" dir="ltr" value="${esc(inv.slug)}"></div><div><label class="fl">أسماء الأشهر</label><select class="in" data-p="months"><option value="levant"${cur.months !== 'gulf' ? ' selected' : ''}>أيار، حزيران (شامي)</option><option value="gulf"${cur.months === 'gulf' ? ' selected' : ''}>مايو، يونيو</option></select></div></div></div></details>
         <details open><summary>التصميم</summary><div><label class="fl">القالب</label><select class="in" data-p="template">${tplList.map(([v, n]) => `<option value="${esc(v)}"${cur.template === v ? ' selected' : ''}>${esc(n)}</option>`).join('')}</select><p class="note">التخصيص تحت يغيّر هذه الدعوة فقط.</p>${designControls('overrides', t, cur.overrides)}</div></details>
+        <details><summary>الأقسام وترتيبها</summary><div><p class="note">رتّبوا أقسام الدعوة، أخفوا ما لا تحتاجونه، غيّروا العناوين، أو أضيفوا أقساماً بنص وصور.</p>${sectionsHtml(TP.sectionOrder(cur, W.tplOf(cur.template)))}</div></details>
         <details><summary>المناسبات (${(cur.events || []).length})</summary><div>${R.events}<button type="button" class="btn sm" data-addr="events" style="margin-top:10px">+ مناسبة</button></div></details>
         <details><summary>برنامج الحفل</summary><div>${R.schedule}<button type="button" class="btn sm" data-addr="schedule" style="margin-top:10px">+ فقرة</button></div></details>
         <details><summary>اللباس</summary><div>${area('dress.text', 'ملاحظة اللباس')}<div class="row"><div>${area('dress.men', 'لباس الرجال')}</div><div>${area('dress.women', 'لباس السيدات')}</div></div><label class="fl">ألوان الحفل</label><div>${R.colors}<button type="button" class="btn sm" data-addr="dress.colors">+ لون</button></div></div></details>
@@ -4349,12 +4575,18 @@ var qrcode = function() {
     const later = debounce(() => preview(false), 450);
     const redraw = () => { const open = $$('#edForm details').map(d => d.open); $('#edForm').innerHTML = form(); $$('#edForm details').forEach((d, i) => { d.open = open[i] !== undefined ? open[i] : d.open; }); preview(false); };
     const ed = $('#edForm');
+    bindSections(ed, cur, () => W.tplOf(cur.template), () => { dirty = true; later(); }, redraw);
     ed.addEventListener('input', e => {
       const i = e.target; if (!i.dataset.p) return;
       let v = i.type === 'checkbox' ? i.checked : i.value;
       if (i.dataset.p === 'maxSeats') v = parseInt(v) || 6;
       set(cur, i.dataset.p, v); dirty = true;
-      if (i.dataset.p === 'template') { cur.overrides = {}; redraw(); return; }
+      if (i.dataset.p === 'template') {
+        cur.overrides = {};
+        const nt = W.tplOf(cur.template);
+        if ((nt.defaults || nt.sections) && confirm('هذا القالب فيه نصوص وصور وأقسام جاهزة. تطبيقها على هذه الدعوة؟')) TP.applyDefaults(cur, nt);
+        redraw(); return;
+      }
       later();
     });
     ed.addEventListener('click', async e => {
@@ -4434,17 +4666,24 @@ var qrcode = function() {
     const ex = allCustom.find(c => c.id === id);
     const cur = ex ? JSON.parse(JSON.stringify(ex)) : { name: 'قالب جديد', base: TP.byId(qBase) ? qBase : 'garden', overrides: {}, published: false };
     cur.overrides = cur.overrides || {};
+    cur.defaults = cur.defaults || {};
+    const dtxt = (k, l, area) => `<label class="fl" for="fd_${k}">${l}</label>${area ? `<textarea class="in" id="fd_${k}" data-p="defaults.${k}">${esc(cur.defaults[k] || '')}</textarea>` : `<input class="in" id="fd_${k}" data-p="defaults.${k}" value="${esc(cur.defaults[k] || '')}">`}`;
     const draw = () => {
       const t = TP.resolve(cur.base, null, cur.overrides);
       $('#fxForm').innerHTML = `<div class="panel"><label class="fl" for="tn">اسم القالب</label><input class="in" id="tn" data-k="name" value="${esc(cur.name)}"><label class="fl">مبني على</label><select class="in" data-k="base">${TP.list.map(b => `<option value="${b.id}"${cur.base === b.id ? ' selected' : ''}>${esc(b.name)}</option>`).join('')}</select>
         <label style="display:flex;gap:8px;align-items:center;margin-top:14px"><input type="checkbox" data-k="published"${cur.published ? ' checked' : ''}> منشور في معرض القوالب</label></div>
-        <div class="panel"><h2>التصميم</h2>${designControls('overrides', t, cur.overrides)}</div>`;
+        <div class="panel"><h2>التصميم</h2>${designControls('overrides', t, cur.overrides)}</div>
+        <div class="panel"><h2>النصوص الجاهزة</h2><p class="note">تدخل في كل دعوة جديدة من هذا القالب. اتركوا الحقل فارغاً لاستعمال النص الأصلي.</p>
+          <div class="row"><div>${dtxt('headline', 'العنوان الكبير')}</div><div>${dtxt('greeting', 'التحية')}</div></div>${dtxt('hosts', 'الداعون')}${dtxt('intro', 'جملة الدعوة')}${dtxt('welcome', 'كلمة الترحيب', 1)}${dtxt('verse', 'الآية أو العبارة')}${dtxt('closing', 'جملة الختام')}</div>
+        <div class="panel"><h2>الصور الجاهزة</h2><p class="note">تظهر في معاينة القالب وتدخل في الدعوات الجديدة. الأولى غلاف، والثانية والخامسة بين الأقسام، والثالثة والرابعة بجانب اللباس. بدون صور تُستعمل صور المعاينة.</p>
+          <div>${(cur.defaults.photos || []).map((u, i) => `<span style="display:inline-block;position:relative;margin:4px"><img src="${esc(u)}" alt="" style="width:74px;height:74px;object-fit:cover;border-radius:10px"><button type="button" class="btn sm danger" style="position:absolute;top:-6px;left:-6px;min-height:26px;padding:0 8px" data-fprm="${i}" aria-label="حذف الصورة">✕</button></span>`).join('')}</div><input type="file" accept="image/*" multiple data-fpup class="in" style="margin-top:8px"></div>
+        <div class="panel"><h2>أقسام الدعوة</h2><p class="note">الترتيب والعناوين والأقسام الإضافية لكل دعوة جديدة من هذا القالب.</p>${sectionsHtml(TP.sectionOrder(cur, null))}</div>`;
       preview(false);
     };
     shell('factory', `<div class="top"><div><a href="#/admin/factory">← مصنع القوالب</a><h1 style="margin:4px 0 0">${ex ? 'تعديل قالب' : 'قالب جديد'}</h1></div><div class="acts"><button class="btn pri" data-save>حفظ القالب</button>${ex ? '<button class="btn danger" data-del>حذف</button>' : ''}</div></div>
       <div class="ed"><div id="fxForm"></div><div class="pv"><div id="pvPhone"></div><div class="acts"><button class="btn sm" data-replay>إعادة الافتتاح</button></div></div></div>`);
     const P = W.phone($('#pvPhone'));
-    const preview = op => { const t = TP.resolve(cur.base, null, cur.overrides); P.show(W.samplePayload(cur.base), t, { skipOpening: !op }); contrastReport($('[data-contrast]'), t); };
+    const preview = op => { const t = TP.resolve(cur.base, null, cur.overrides); const pl = W.samplePayload(cur.base); TP.applyDefaults(pl.data, { defaults: cur.defaults, sections: cur.sections }); P.show(pl, t, { skipOpening: !op }); contrastReport($('[data-contrast]'), t); };
     const later = debounce(() => preview(false), 400);
     const fx = $('#fxForm');
     fx.addEventListener('input', e => {
@@ -4456,11 +4695,143 @@ var qrcode = function() {
       const b = e.target.closest('button'); if (!b) return;
       if (b.dataset.harm) { const t = TP.resolve(cur.base, null, cur.overrides); cur.overrides.p = harmony(t.p.accent, b.dataset.harm === 'dark'); draw(); }
       if (b.hasAttribute('data-reset')) { cur.overrides = {}; draw(); }
+      if (b.dataset.fprm !== undefined) { cur.defaults.photos.splice(+b.dataset.fprm, 1); draw(); }
     });
+    fx.addEventListener('change', async e => {
+      const f = e.target; if (!f.hasAttribute('data-fpup') || !f.files.length) return;
+      try { for (const file of [...f.files].slice(0, 8)) cur.defaults.photos = (cur.defaults.photos || []).concat(await API.upload(file, {})).slice(0, 8); W.toast('تم الرفع'); draw(); } catch (x) { W.toast(x.message); }
+    });
+    bindSections(fx, cur, () => null, () => later(), draw);
     $('[data-save]').addEventListener('click', async () => { const r = await API.call('saveTemplate', cur); cur.id = r.id; await W.reloadPublic(); W.toast('تم حفظ القالب'); if (!ex) location.replace('#/admin/factory/' + r.id); });
     const del = $('[data-del]'); if (del) del.addEventListener('click', async () => { if (!confirm('حذف القالب «' + cur.name + '»؟ الدعوات المبنية عليه ترجع للقالب الأصلي.')) return; await API.call('deleteTemplate', { id: cur.id }); await W.reloadPublic(); location.hash = '#/admin/factory'; });
     $('[data-replay]').addEventListener('click', () => { preview(true); setTimeout(() => P.open(), 1500); });
     draw(); preview(true); setTimeout(() => P.open(), 1500);
+  }
+
+  // ---------- invitation sections: order, show/hide, titles, custom sections (used by the editor and the factory) ----------
+  function sectionsHtml(list) {
+    const { esc } = window.Waad;
+    return list.map((s, i) => {
+      const def = TP.SECTIONS.find(x => x.id === s.id);
+      const name = s.custom ? TP.CUSTOM_KINDS[s.custom] : def.name;
+      const canTitle = !!s.custom || (def && def.title !== undefined);
+      let body = '';
+      if (canTitle) body += `<label class="fl" for="xt_${i}">العنوان${s.custom ? '' : ' (اتركوه فارغاً للعنوان الأصلي)'}</label><input class="in" id="xt_${i}" data-xt="${i}.title" value="${esc(s.title || '')}" placeholder="${esc((def && def.title) || '')}">`;
+      if (s.custom) body += `<label class="fl" for="xx_${i}">${s.custom === 'quote' ? 'العبارة' : s.custom === 'photo' ? 'تعليق تحت الصورة (اختياري)' : 'النص'}</label><textarea class="in" id="xx_${i}" data-xt="${i}.text">${esc(s.text || '')}</textarea>`;
+      if (s.custom && s.custom !== 'quote') body += `<label class="fl">الصورة</label><div class="imgf">${s.img ? `<img src="${esc(s.img)}" alt="">` : ''}<input type="file" accept="image/*" class="in" style="max-width:260px" data-xup="${i}">${s.img ? `<button type="button" class="btn sm danger" data-xclr="${i}">إزالة</button>` : ''}</div>`;
+      return `<div class="scard${s.on === false ? ' off' : ''}"><div class="sh"><b>${esc(name)}${s.custom && s.title ? ' · ' + esc(s.title) : ''}</b>
+        <label class="tg"><input type="checkbox" data-xon="${i}"${s.on !== false ? ' checked' : ''}> ظاهر</label>
+        <button type="button" class="btn sm ghost" data-xmv="${i}" data-d="-1" aria-label="تحريك للأعلى"${i ? '' : ' disabled'}>↑</button><button type="button" class="btn sm ghost" data-xmv="${i}" data-d="1" aria-label="تحريك للأسفل"${i < list.length - 1 ? '' : ' disabled'}>↓</button>
+        ${s.custom ? `<button type="button" class="btn sm danger" data-xdel="${i}" aria-label="حذف القسم">✕</button>` : ''}</div>${body ? `<div class="sb">${body}</div>` : ''}</div>`;
+    }).join('') + `<div class="addrow">${Object.entries(TP.CUSTOM_KINDS).map(([k, n]) => `<button type="button" class="btn sm" data-xadd="${k}">+ ${n}</button>`).join('')}<button type="button" class="btn sm ghost" data-xreset>الترتيب الأصلي</button></div>
+      <p class="note">بعض الأقسام تظهر فقط إذا فيها محتوى: الصور الفاصلة تحتاج صوراً، والعدّ التنازلي يختفي بعد الموعد. التصميم الكلاسيكي لا يستعمل الصور الفاصلة والخريطة.</p>`;
+  }
+  // obj.sections is the list; tplFn gives the template whose order is the starting point
+  function bindSections(root, obj, tplFn, changed, redraw) {
+    const W = window.Waad;
+    const L = () => (obj.sections && obj.sections.length) ? obj.sections : (obj.sections = TP.sectionOrder(obj, tplFn()));
+    root.addEventListener('input', e => {
+      const t = e.target;
+      if (t.dataset.xon !== undefined) { L()[+t.dataset.xon].on = t.checked; changed(); redraw(); }
+      else if (t.dataset.xt) { const [i, k] = t.dataset.xt.split('.'); L()[+i][k] = t.value; changed(); }
+    });
+    root.addEventListener('click', e => {
+      const b = e.target.closest('button'); if (!b) return;
+      const l = L();
+      if (b.dataset.xmv !== undefined) { const i = +b.dataset.xmv, j = i + +b.dataset.d; if (j < 0 || j >= l.length) return; [l[i], l[j]] = [l[j], l[i]]; }
+      else if (b.dataset.xdel !== undefined) { if (!confirm('حذف هذا القسم؟')) return; l.splice(+b.dataset.xdel, 1); }
+      else if (b.dataset.xadd) { const at = Math.max(0, l.findIndex(s => s.id === 'closing')); l.splice(at === -1 ? l.length : at, 0, { id: 'x-' + Core.uid(5), custom: b.dataset.xadd, on: true, title: b.dataset.xadd === 'text' ? 'عنوان القسم' : '', text: '', img: '' }); }
+      else if (b.dataset.xclr !== undefined) { l[+b.dataset.xclr].img = ''; }
+      else if (b.hasAttribute('data-xreset')) { if (!confirm('إرجاع الأقسام لترتيب القالب؟ الأقسام المضافة تُحذف.')) return; obj.sections = []; delete obj.sections; }
+      else return;
+      changed(); redraw();
+    });
+    root.addEventListener('change', async e => {
+      const f = e.target; if (f.dataset.xup === undefined || !f.files.length) return;
+      try { L()[+f.dataset.xup].img = await API.upload(f.files[0], {}); changed(); W.toast('تم الرفع'); redraw(); } catch (x) { W.toast(x.message); }
+    });
+  }
+
+  // ---------- generic field form (site editor) ----------
+  function fieldRow(obj, f, base, ctx) {
+    const W = window.Waad; const { esc } = W;
+    const [k, label, kind, sub] = f; const p = base + '.' + k; const v = obj[k]; const id = 'sf_' + p.replace(/\W/g, '_');
+    if (kind === 'text') return `<label class="fl" for="${id}">${label}</label><input class="in" id="${id}" data-sp="${p}" value="${esc(v == null ? '' : v)}"${k === 'href' ? ' dir="ltr" placeholder="#/order"' : ''}>`;
+    if (kind === 'num') return `<label class="fl" for="${id}">${label}</label><input class="in" id="${id}" type="number" min="0" max="40" data-sp="${p}" data-num value="${esc(v == null ? '' : v)}" style="max-width:140px">`;
+    if (kind === 'area') return `<label class="fl" for="${id}">${label}</label><textarea class="in" id="${id}" data-sp="${p}">${esc(v || '')}</textarea>`;
+    if (kind === 'lines') return `<label class="fl" for="${id}">${label}</label><textarea class="in" id="${id}" data-sp="${p}" data-lines>${esc((v || []).join('\n'))}</textarea>`;
+    if (kind === 'bool') return `<label style="display:flex;gap:8px;align-items:center;margin-top:12px"><input type="checkbox" data-sp="${p}"${v ? ' checked' : ''}> ${label}</label>`;
+    if (kind === 'icon') return `<label class="fl" for="${id}">${label}</label><select class="in" id="${id}" data-sp="${p}">${Object.entries(window.WaadSite.ICONS).map(([ik, n]) => `<option value="${ik}"${v === ik ? ' selected' : ''}>${n}</option>`).join('')}</select>`;
+    if (kind === 'img') return `<label class="fl">${label}</label><div class="imgf">${v ? `<img src="${esc(v)}" alt="">` : ''}<input type="file" accept="image/*" class="in" style="max-width:260px" data-sup="${p}" aria-label="${esc(label)}">${v ? `<button type="button" class="btn sm danger" data-sclr="${p}">إزالة</button>` : ''}</div>`;
+    if (kind === 'pkgfeats') return (ctx.packages || []).map((pk, i) => `<label class="fl" for="${id}_${i}">مزايا باقة «${esc(pk.name)}» (كل ميزة في سطر)</label><textarea class="in" id="${id}_${i}" data-sp="${p}.${i}">${esc((v || [])[i] || '')}</textarea>`).join('');
+    if (kind === 'list') return `<label class="fl">${label} (${(v || []).length})</label>${(v || []).map((it, i) => `<div class="litem"><button type="button" class="btn sm danger x" data-lrm="${p}.${i}" aria-label="حذف">✕</button>${i ? `<button type="button" class="btn sm ghost" style="position:absolute;top:8px;left:52px;min-height:28px;padding:0 9px" data-lup="${p}.${i}" aria-label="تحريك للأعلى">↑</button>` : ''}${sub.map(sf => fieldRow(it, sf, p + '.' + i, ctx)).join('')}</div>`).join('')}<button type="button" class="btn sm" style="margin-top:10px" data-ladd="${p}" data-lt="${esc(ctx.type)}">+ إضافة</button>`;
+    return '';
+  }
+
+  // ---------- site content editor ----------
+  async function siteEditor() {
+    const W = window.Waad; const { esc, $, $$ } = W; const WS = window.WaadSite;
+    const s = await API.call('getSettings', {});
+    let site = WS.merge(s.site);
+    const open = new Set(['hero']);
+    let dirty = false;
+    shell('site', `<div class="top"><div><h1 style="margin:0">محتوى الموقع</h1><p class="muted" style="margin:0">كل نص وصورة وقسم في الصفحة الرئيسية. رتّبوا الأقسام، أخفوها، أو أضيفوا أقساماً جديدة. المعاينة تتحدث وأنتم تكتبون.</p></div>
+      <div class="acts"><button class="btn" data-def>المحتوى الأصلي</button><button class="btn pri" data-save>حفظ ونشر</button></div></div>
+      <div class="sited"><div id="siteF"></div><div class="pvw mob"><div class="acts" style="margin-bottom:8px;justify-content:center"><button class="btn sm" data-pv="mob">جوال</button><button class="btn sm" data-pv="desk">كمبيوتر</button><a class="btn sm ghost" href="#/" target="_blank" rel="noopener">فتح الموقع</a></div><iframe title="معاينة الموقع" src="${esc(location.href.split('#')[0])}#/"></iframe></div></div>`);
+    const fr = $('.pvw iframe');
+    const post = () => { try { fr.contentWindow.postMessage({ type: 'waad-site', site: JSON.parse(JSON.stringify(site)) }, location.origin); } catch (e) {} };
+    fr.addEventListener('load', () => setTimeout(post, 700));
+    const later = debounce(post, 300);
+    const changed = () => { dirty = true; later(); };
+    const ctx = { packages: s.packages };
+    const card = (sec, i) => {
+      const sc = WS.SCHEMA[sec.type]; const isOpen = open.has(sec.id);
+      return `<div class="scard${sec.on === false ? ' off' : ''}"><div class="sh"><b>${esc(sc.name)}${sc.custom && sec.title ? ' · ' + esc(sec.title) : ''}</b>
+        <label class="tg"><input type="checkbox" data-sp="sections.${i}.on"${sec.on !== false ? ' checked' : ''} data-redraw> ظاهر</label>
+        <button type="button" class="btn sm ghost" data-smv="${i}" data-d="-1" aria-label="تحريك للأعلى"${i ? '' : ' disabled'}>↑</button><button type="button" class="btn sm ghost" data-smv="${i}" data-d="1" aria-label="تحريك للأسفل"${i < site.sections.length - 1 ? '' : ' disabled'}>↓</button>
+        ${sc.custom ? `<button type="button" class="btn sm danger" data-sdel="${i}" aria-label="حذف القسم">✕</button>` : ''}
+        <button type="button" class="btn sm${isOpen ? ' pri' : ''}" data-sopen="${esc(sec.id)}" aria-expanded="${isOpen}">${isOpen ? 'إغلاق' : 'تعديل'}</button></div>
+        ${isOpen ? `<div class="sb">${sc.note ? `<p class="note">${esc(sc.note)}</p>` : ''}${sc.fields.map(f => fieldRow(sec, f, 'sections.' + i, Object.assign({ type: sec.type }, ctx))).join('')}</div>` : ''}</div>`;
+    };
+    const draw = () => {
+      $('#siteF').innerHTML = `<div class="scard"><div class="sh"><b>عام</b><button type="button" class="btn sm${open.has('_g') ? ' pri' : ''}" data-sopen="_g">${open.has('_g') ? 'إغلاق' : 'تعديل'}</button></div>${open.has('_g') ? `<div class="sb">${fieldRow(site.nav, ['cta', 'زر الطلب في الشريط العلوي', 'text'], 'nav', ctx)}${fieldRow(site.footer, ['text', 'سطر التذييل', 'text'], 'footer', ctx)}<p class="note">اسم العلامة والأسعار وواتساب من صفحة الإعدادات.</p></div>` : ''}</div>`
+        + site.sections.map(card).join('')
+        + `<div class="addrow">${Object.entries(WS.SCHEMA).filter(([, v]) => v.custom).map(([k, v]) => `<button type="button" class="btn sm" data-sadd="${k}">+ ${esc(v.name)}</button>`).join('')}</div>`;
+    };
+    const F = $('#siteF');
+    F.addEventListener('input', e => {
+      const i = e.target; if (!i.dataset.sp) return;
+      let v = i.type === 'checkbox' ? i.checked : i.value;
+      if (i.hasAttribute('data-lines')) v = v.split('\n');
+      if (i.hasAttribute('data-num')) v = parseInt(v) || 0;
+      set(site, i.dataset.sp, v); changed();
+      if (i.hasAttribute('data-redraw')) draw();
+    });
+    F.addEventListener('change', async e => {
+      const f = e.target; if (!f.dataset.sup || !f.files.length) return;
+      try { set(site, f.dataset.sup, await API.upload(f.files[0], {})); changed(); W.toast('تم الرفع'); draw(); } catch (x) { W.toast(x.message); }
+    });
+    F.addEventListener('click', e => {
+      const b = e.target.closest('button'); if (!b) return;
+      if (b.dataset.sopen) { open.has(b.dataset.sopen) ? open.delete(b.dataset.sopen) : open.add(b.dataset.sopen); draw(); return; }
+      if (b.dataset.smv !== undefined) { const i = +b.dataset.smv, j = i + +b.dataset.d; const l = site.sections; if (j < 0 || j >= l.length) return; [l[i], l[j]] = [l[j], l[i]]; }
+      else if (b.dataset.sdel !== undefined) { if (!confirm('حذف هذا القسم من الموقع؟')) return; site.sections.splice(+b.dataset.sdel, 1); }
+      else if (b.dataset.sadd) { const t = b.dataset.sadd; const id = 's-' + Core.uid(5); const at = site.sections.findIndex(x => x.id === 'band'); site.sections.splice(at === -1 ? site.sections.length : at, 0, Object.assign({ id, type: t, on: true }, JSON.parse(JSON.stringify(WS.NEW[t])))); open.add(id); }
+      else if (b.dataset.sclr) { set(site, b.dataset.sclr, ''); }
+      else if (b.dataset.lrm) { const ks = b.dataset.lrm.split('.'); const idx = +ks.pop(); get(site, ks.join('.')).splice(idx, 1); }
+      else if (b.dataset.lup) { const ks = b.dataset.lup.split('.'); const idx = +ks.pop(); const arr = get(site, ks.join('.')); [arr[idx - 1], arr[idx]] = [arr[idx], arr[idx - 1]]; }
+      else if (b.dataset.ladd) { const arr = get(site, b.dataset.ladd) || (set(site, b.dataset.ladd, []), get(site, b.dataset.ladd)); arr.push(JSON.parse(JSON.stringify(WS.BLANK_ITEM[b.dataset.lt] || {}))); }
+      else return;
+      changed(); draw();
+    });
+    $('[data-save]').addEventListener('click', async () => {
+      try { await API.call('saveSettings', { brand: s.brand, whatsapp: s.whatsapp, currency: s.currency, packages: s.packages, site }); await W.reloadPublic(); dirty = false; W.toast('تم الحفظ. الموقع محدّث'); }
+      catch (x) { W.toast(/quota/i.test(x.message) ? 'مساحة المتصفح امتلأت: استعملوا صوراً أصغر أو شغّلوا الخادم' : x.message); }
+    });
+    $('[data-def]').addEventListener('click', () => { if (!confirm('إرجاع كل نصوص وأقسام الموقع للمحتوى الأصلي؟ (لا يُحفظ قبل «حفظ ونشر»)')) return; site = WS.merge(null); changed(); draw(); });
+    $$('[data-pv]').forEach(b => b.addEventListener('click', () => $('.pvw').classList.toggle('mob', b.dataset.pv === 'mob')));
+    addEventListener('beforeunload', e => { if (dirty) { e.preventDefault(); e.returnValue = ''; } }, { once: true });
+    draw();
   }
 
   // ---------- settings ----------
@@ -4474,7 +4845,7 @@ var qrcode = function() {
       <div class="panel"><h2>النسخ الاحتياطي</h2><p class="muted">ملف فيه كل الدعوات والضيوف والطلبات. ${API.mode === 'server' ? 'الخادم يحفظ نسخة تلقائية كل 6 ساعات في مجلد data.' : ''}</p><div class="acts"><button class="btn" data-exp>تنزيل نسخة احتياطية</button>${API.mode === 'local' ? '<button class="btn danger" data-reset>إعادة البيانات التجريبية</button>' : ''}</div></div>`);
     $('#stF').addEventListener('submit', async e => {
       e.preventDefault();
-      const pk = s.packages.map((p, i) => ({ id: p.id, name: $(`[data-pn="${i}"]`).value, price: +$(`[data-pp="${i}"]`).value }));
+      const pk = s.packages.map((p, i) => ({ id: p.id, name: $(`[data-pn="${i}"]`).value, price: +$(`[data-pp="${i}"]`).value, feats: p.feats }));
       await API.call('saveSettings', { brand: $('#sB').value, whatsapp: $('#sW').value, currency: $('#sC').value, packages: pk });
       await W.reloadPublic(); W.toast('تم الحفظ');
     });
@@ -4550,6 +4921,7 @@ var qrcode = function() {
       data.dress.men = 'بدلة رسمية بألوان هادئة: بيج، رمادي أو كحلي.';
       data.dress.women = 'فساتين سهرة بألوان ناعمة: شمبانيا، وردي بودرة أو أخضر زيتي.';
     }
+    TP.applyDefaults(data, tplOf(tplId));
     data.events.unshift({ id: 'e0', name: 'كتب الكتاب', date: '2027-05-07', time: '18:00', venue: 'بيت العائلة', address: 'عمّان، عبدون', map: 'https://www.google.com/maps/search/?api=1&query=Abdoun+Amman', rsvp: true });
     return { slug: 'demo', data, guest: { name: 'عائلة أبو خالد', seats: 4, table: '3', token: 'demo' }, myRsvp: null,
       wishes: [{ name: 'خالة سعاد', text: 'الله يتمم عليكم بخير ويجعل أيامكم كلها فرح' }, { name: 'سامر', text: 'ألف مبروك يا كريم، تستاهلون كل الخير' }] };
@@ -4595,8 +4967,9 @@ var qrcode = function() {
     items.forEach(n => { n.style.transitionDelay = (+n.dataset.r || 0) * 80 + 'ms'; io.observe(n); });
   }
 
-  const NAV = () => `<header class="nav"><div class="wrap"><a class="logo" href="#/">${LOGO('#1E1C1A')}<span>وعد</span></a><nav aria-label="الأقسام"><a href="#/templates">القوالب</a><a href="#/#features">المزايا</a><a href="#/#pricing">الأسعار</a><a href="#/#faq">الأسئلة</a></nav><a class="btn pri sm" href="#/order">اطلبوا دعوتكم</a></div></header>`;
-  const FOOT = () => `<footer class="site"><div class="wrap"><a class="logo" href="#/" style="font-size:20px">${LOGO('#1E1C1A')}<span>وعد</span></a><span>دعوات أعراس رقمية بالعربي · نسخة أولية ${new Date().getFullYear()}</span><span><a href="#/admin">دخول الفريق</a></span></div></footer>`;
+  const safeHref = u => /^(https?:|#|\/|mailto:|tel:)/i.test(String(u || '').trim()) ? String(u).trim() : '#/order';
+  const NAV = (S) => `<header class="nav"><div class="wrap"><a class="logo" href="#/">${LOGO('#1E1C1A')}<span>${esc(settings.brand || 'وعد')}</span></a><nav aria-label="الأقسام"><a href="#/templates">القوالب</a><a href="#/#features">المزايا</a><a href="#/#pricing">الأسعار</a><a href="#/#faq">الأسئلة</a></nav><a class="btn pri sm" href="#/order">${esc(((S || window.WaadSite.merge(settings.site)).nav || {}).cta || 'اطلبوا دعوتكم')}</a></div></header>`;
+  const FOOT = (S) => `<footer class="site"><div class="wrap"><a class="logo" href="#/" style="font-size:20px">${LOGO('#1E1C1A')}<span>${esc(settings.brand || 'وعد')}</span></a><span>${esc(((S || window.WaadSite.merge(settings.site)).footer || {}).text || '')} · ${new Date().getFullYear()}</span><span><a href="#/admin">دخول الفريق</a></span></div></footer>`;
   const IC = {
     rsvp: '<path d="M4 12l5 5L20 6" fill="none" stroke="currentColor" stroke-width="2"/>', users: '<circle cx="9" cy="8" r="3.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M2 20c1-4 4-6 7-6s6 2 7 6M16 4a3.5 3.5 0 0 1 0 7M18 14c2 1 3.5 3 4 6" fill="none" stroke="currentColor" stroke-width="2"/>',
     cal: '<rect x="3" y="5" width="18" height="16" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 10h18M8 3v4M16 3v4" stroke="currentColor" stroke-width="2"/>', moon: '<path d="M20 15A8 8 0 1 1 9 4a6.5 6.5 0 0 0 11 11z" fill="none" stroke="currentColor" stroke-width="2"/>',
@@ -4614,80 +4987,51 @@ var qrcode = function() {
   function pageHome(anchor) {
     const pk = settings.packages || [];
     const cur = settings.currency || '$';
-    const feats = [
-      ['bird', 'افتتاح وحركة', '6 أنواع افتتاح (ظرف، ختم، ستارة، قوس…) وعصافير وورود ونجوم تتحرك فوق الدعوة.'],
-      ['users', 'رابط باسم كل ضيف', 'كل عائلة يوصلها رابط باسمها وبعدد المقاعد المحجوزة لها.'],
-      ['rsvp', 'تأكيد حضور ذكي', 'لكل مناسبة على حدة: كتب الكتاب، الحنّة، والزفاف. وأسئلة تختارونها.'],
-      ['eye', 'مين فتح الدعوة', 'تعرفون مين شاف الدعوة ومين لسا، وتذكّرون غير المؤكدين برسالة جاهزة.'],
-      ['moon', 'هجري وميلادي', 'التاريخ بالتقويمين، وعدّاد تنازلي للفرح، وإضافة للتقويم بضغطة.'],
-      ['seat', 'الطاولات', 'رقم طاولة لكل ضيف يظهر له بعد تأكيد حضوره.'],
-      ['qr', 'QR للطباعة', 'رمز للدعوة العامة ولكل ضيف، للطباعة على كرت أو على باب القاعة.'],
-      ['heart', 'حائط التهاني', 'الضيوف يكتبون تهانيهم، وتظهر بعد موافقتكم.'],
-      ['music', 'موسيقى وصور', 'أغنيتكم تشتغل مع فتح الدعوة، ومعرض صور من قصتكم.'],
-      ['lock', 'دعوة خاصة', 'قفل برمز للدعوات العائلية، ونسخة منفصلة للنساء أو الرجال.'],
-      ['wa', 'إرسال واتساب', 'رسالة الدعوة جاهزة لكل ضيف، تُرسل من رقمكم بضغطة.'],
-      ['cal', 'لوحة للعروسين', 'كل الردود والأعداد في مكان واحد، مع تصدير لملف Excel.']
-    ];
+    const SITE = window.WaadSite.merge(settings.site);
     const T = allTemplates();
-    app.innerHTML = NAV() + `
-    <section class="hero"><span class="blob b1"></span><span class="blob b2"></span><div class="wrap">
-      <div>
-        <span class="eyebrow" data-r>دعوات أعراس رقمية · عربي من الأساس</span>
-        <h1 data-r="1">دعوة عرسكم<br>تُفتح على الجوال<br><em>مثل ظرف حقيقي</em></h1>
-        <p class="lead" data-r="2">قوالب متحركة مصممة بذوق عربي: عصافير تطير، وورد يتساقط، وافتتاح يفاجئ ضيوفكم. ومعها تأكيد حضور ولوحة تعرفون منها كل شيء.</p>
-        <div class="ctas" data-r="3"><a class="btn pri" href="#/templates">شوفوا القوالب</a><a class="btn" href="#/demo/garden">جرّبوا دعوة حيّة</a></div>
-        <div class="ticks" data-r="4"><span>جاهزة خلال 48 ساعة</span><span>ضيوف بلا حد</span><span>تعديلات مجانية</span></div>
-      </div>
-      <div class="stage" data-r="2"><div id="heroPhone" class="float"></div>
-        <div class="badge a"><i></i><div><b>+3</b> أكّدوا الحضور الآن</div></div>
-        <div class="badge b"><div><b>${TP.list.length}+</b> قالب متحرك</div></div>
-        <div class="tplname" aria-live="polite"></div>
-      </div>
-    </div></section>
-    <div class="marq" aria-hidden="true"><div>${[...T, ...T].map(t => `<span>${esc(t.name)}</span>`).join('')}</div></div>
-
-    <section class="sec" id="templates"><div class="wrap">
-      <div class="head"><span class="eyebrow" data-r>القوالب</span><h2 data-r="1">اختاروا الإحساس، ونحن نكمّل الباقي</h2><p class="muted" data-r="2">كل قالب فيه افتتاح خاص وحركة خاصة. اضغطوا «معاينة حيّة» وشوفوه كما سيراه ضيوفكم.</p></div>
-      <div class="grid g4">${T.slice(0, 8).map((t, i) => `<div data-r="${i % 4}">${tcard(t)}</div>`).join('')}</div>
-      <p style="text-align:center;margin-top:30px" data-r><a class="btn" href="#/templates">كل القوالب (${T.length})</a></p>
-    </div></section>
-
-    <section class="sec alt"><div class="wrap">
-      <div class="head c"><span class="eyebrow" data-r>كيف تشتغل</span><h2 data-r="1">ثلاث خطوات، وتوصل الدعوة لكل الضيوف</h2></div>
-      <div class="grid g3 steps">
-        <div class="step" data-r><h3>اختاروا القالب</h3><p class="muted">وابعتولنا الأسماء والموعد والمكان، ولو حابين صوركم وأغنيتكم.</p></div>
-        <div class="step" data-r="1"><h3>نصمّم ونرسل لكم</h3><p class="muted">خلال 48 ساعة توصلكم الدعوة مع رابط للوحة العروسين. التعديلات علينا.</p></div>
-        <div class="step" data-r="2"><h3>أرسلوها وتابعوا</h3><p class="muted">كل ضيف برابطه. الردود والأعداد توصل للوحتكم أولاً بأول.</p></div>
-      </div>
-    </div></section>
-
-    <section class="sec" id="features"><div class="wrap">
-      <div class="head"><span class="eyebrow" data-r>المزايا</span><h2 data-r="1">كل ما تحتاجونه في دعوة واحدة</h2></div>
-      <div class="grid g4">${feats.map((f, i) => `<div class="feat" data-r="${i % 4}">${ic(f[0])}<h3>${f[1]}</h3><p>${f[2]}</p></div>`).join('')}</div>
-    </div></section>
-
-    <section class="sec alt"><div class="wrap">
-      <div class="head c"><span class="eyebrow" data-r>المقارنة</span><h2 data-r="1">ليش وعد؟</h2></div>
-      <div class="tblw" data-r="1"><table class="cmp"><thead><tr><th>الميزة</th><th>وعد</th><th>دعوة PDF أو صورة</th><th>كرت ورقي</th></tr></thead><tbody>
-        ${[['افتتاح متحرك وموسيقى', 1, 0, 0], ['تأكيد حضور وأعداد', 1, 0, 0], ['رابط باسم كل ضيف', 1, 0, 1], ['معرفة من فتح الدعوة', 1, 0, 0], ['تعديل بعد الإرسال', 1, 0, 0], ['هجري وميلادي', 1, 1, 1], ['خريطة وتقويم بضغطة', 1, 0, 0], ['بدون طباعة وتوزيع', 1, 1, 0]].map(r => `<tr><td>${r[0]}</td>${r.slice(1).map(v => `<td class="${v ? 'yes' : 'no'}">${v ? '✓' : '—'}</td>`).join('')}</tr>`).join('')}
-      </tbody></table></div>
-    </div></section>
-
-    <section class="sec" id="pricing"><div class="wrap">
-      <div class="head c"><span class="eyebrow" data-r>الأسعار</span><h2 data-r="1">سعر واحد، وضيوف بلا حد</h2><p class="muted" data-r="2">الأسعار مبدئية للنسخة الأولى.</p></div>
-      <div class="grid g3">${pk.map((x, i) => `<div class="price${i === 1 ? ' hot' : ''}" data-r="${i}"><h3>${esc(x.name)}</h3><div class="amt">${esc(cur)}${esc(x.price)} <small>مرة واحدة</small></div><ul>${(i === 0 ? ['صفحة «احجزوا التاريخ»', 'افتتاح متحرك', 'عدّاد تنازلي', 'مشاركة واتساب'] : i === 1 ? ['كل شيء في الباقة الأولى', 'تأكيد حضور لكل مناسبة', 'روابط بأسماء الضيوف', 'لوحة العروسين + Excel', 'QR للطباعة', 'موسيقى وصور'] : ['كل شيء في «الدعوة»', 'ألوان وخطوط على ذوقكم', 'حركة أو افتتاح خاص', 'طاولات وتذكيرات', 'نسخة نساء/رجال']).map(l => `<li>${l}</li>`).join('')}</ul><a class="btn ${i === 1 ? 'pri' : ''}" href="#/order?p=${esc(x.id)}">اطلبوا ${esc(x.name)}</a></div>`).join('')}</div>
-    </div></section>
-
-    <section class="sec alt faq" id="faq"><div class="wrap" style="max-width:820px">
-      <div class="head c"><span class="eyebrow" data-r>أسئلة</span><h2 data-r="1">أسئلة تتكرر</h2></div>
-      ${[['كم ضيف أقدر أدعو؟', 'بلا حد. الرابط واحد أو لكل ضيف رابطه، والسعر نفسه.'], ['هل يحتاج الضيف تطبيق؟', 'لا. الدعوة صفحة تُفتح من أي جوال بالمتصفح.'], ['أقدر أعدّل بعد ما أرسل؟', 'نعم. أي تعديل يظهر فوراً على نفس الرابط.'], ['كيف أعرف مين أكّد؟', 'من لوحة العروسين: كل الردود والأعداد، ومين فتح الدعوة ومين لسا.'], ['هل في دعوة منفصلة للنساء؟', 'نعم. نعمل نسختين من الدعوة وتتابعونهم من نفس الحساب.'], ['وين تنحفظ بيانات ضيوفنا؟', 'ما نشاركها مع أحد، ونحذفها بعد المناسبة بفترة تتفقون عليها معنا.']].map(q => `<details data-r><summary>${q[0]}</summary><p>${q[1]}</p></details>`).join('')}
-    </div></section>
-
-    <section class="sec"><div class="wrap"><div class="band" data-r><h2>جاهزين نبدأ دعوتكم؟</h2><p>اختاروا قالب، وخلال 48 ساعة تكون الدعوة جاهزة.</p><div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:18px"><a class="btn gold" href="#/order">اطلبوا الآن</a><a class="btn" style="border-color:#fff;color:#fff" href="#/templates">القوالب</a></div></div></div></section>
-    ` + FOOT();
+    const br = s => esc(s || '').replace(/\n/g, '<br>');
+    const head = (s, c) => `<div class="head${c ? ' c' : ''}">${s.eyebrow ? `<span class="eyebrow" data-r>${esc(s.eyebrow)}</span>` : ''}${s.title ? `<h2 data-r="1">${br(s.title)}</h2>` : ''}${s.text ? `<p class="muted" data-r="2">${br(s.text)}</p>` : ''}</div>`;
+    let alt = true;
+    // bg: undefined alternates plain/tinted, 'alt' tinted, '' plain
+    const sec = (s, inner, id, bg, extra) => { const a = bg === undefined ? (alt = !alt) : bg === 'alt'; return `<section class="sec${a ? ' alt' : ''}${extra ? ' ' + extra : ''}"${id ? ` id="${id}"` : ''}><div class="wrap">${inner}</div></section>`; };
+    const R = {
+      hero: s => `<section class="hero"><span class="blob b1"></span><span class="blob b2"></span><div class="wrap">
+        <div>
+          ${s.eyebrow ? `<span class="eyebrow" data-r>${esc(s.eyebrow)}</span>` : ''}
+          <h1 data-r="1">${br(s.title)}${s.em ? `<br><em>${esc(s.em)}</em>` : ''}</h1>
+          ${s.lead ? `<p class="lead" data-r="2">${br(s.lead)}</p>` : ''}
+          <div class="ctas" data-r="3">${s.cta1 ? `<a class="btn pri" href="#/templates">${esc(s.cta1)}</a>` : ''}${s.cta2 ? `<a class="btn" href="#/demo/olive">${esc(s.cta2)}</a>` : ''}</div>
+          ${(s.ticks || []).filter(Boolean).length ? `<div class="ticks" data-r="4">${s.ticks.filter(Boolean).map(t => `<span>${esc(t)}</span>`).join('')}</div>` : ''}
+        </div>
+        ${s.img ? `<div class="stage" data-r="2"><img class="hero-img" src="${esc(s.img)}" alt=""></div>` : `<div class="stage" data-r="2"><div id="heroPhone" class="float"></div>
+          ${s.badge ? `<div class="badge a"><i></i><div><b>+3</b> ${esc(s.badge)}</div></div>` : ''}
+          <div class="badge b"><div><b>${T.length}+</b> قالب متحرك</div></div>
+          <div class="tplname" aria-live="polite"></div>
+        </div>`}
+      </div></section>
+      <div class="marq" aria-hidden="true"><div>${[...T, ...T].map(t => `<span>${esc(t.name)}</span>`).join('')}</div></div>`,
+      templates: s => sec(s, head(s) + `<div class="grid g4">${T.slice(0, Math.max(1, +s.count || 8)).map((t, i) => `<div data-r="${i % 4}">${tcard(t)}</div>`).join('')}</div>
+        <p style="text-align:center;margin-top:30px" data-r><a class="btn" href="#/templates">كل القوالب (${T.length})</a></p>`, 'templates'),
+      steps: s => sec(s, head(s, 1) + `<div class="grid g3 steps">${(s.items || []).map((x, i) => `<div class="step" data-r="${i % 3}"><h3>${esc(x.t)}</h3><p class="muted">${br(x.x)}</p></div>`).join('')}</div>`),
+      features: s => sec(s, head(s) + `<div class="grid g4">${(s.items || []).map((f, i) => `<div class="feat" data-r="${i % 4}">${ic(IC[f.ic] ? f.ic : 'heart')}<h3>${esc(f.t)}</h3><p>${br(f.x)}</p></div>`).join('')}</div>`, 'features'),
+      compare: s => sec(s, head(s, 1) + `<div class="tblw" data-r="1"><table class="cmp"><thead><tr><th>الميزة</th><th>${esc(s.c1)}</th><th>${esc(s.c2)}</th><th>${esc(s.c3)}</th></tr></thead><tbody>
+        ${(s.rows || []).map(r => `<tr><td>${esc(r.t)}</td>${[r.a, r.b, r.c].map(v => `<td class="${v ? 'yes' : 'no'}">${v ? '✓' : '—'}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`),
+      pricing: s => sec(s, head(s, 1) + `<div class="grid g3">${pk.map((x, i) => `<div class="price${i === (+s.hot || 0) - 1 ? ' hot' : ''}" data-r="${i}"><h3>${esc(x.name)}</h3><div class="amt">${esc(cur)}${esc(x.price)} <small>${esc(s.per || '')}</small></div><ul>${String((s.feats || [])[i] || '').split('\n').filter(Boolean).map(l => `<li>${esc(l)}</li>`).join('')}</ul><a class="btn ${i === (+s.hot || 0) - 1 ? 'pri' : ''}" href="#/order?p=${esc(x.id)}">اطلبوا ${esc(x.name)}</a></div>`).join('')}</div>`, 'pricing'),
+      faq: s => sec(s, `<div style="max-width:820px;margin:auto">${head(s, 1)}${(s.items || []).map(q => `<details data-r><summary>${esc(q.q)}</summary><p>${br(q.a)}</p></details>`).join('')}</div>`, 'faq', undefined, 'faq'),
+      band: s => `<section class="sec"><div class="wrap"><div class="band${s.img ? ' has-img' : ''}" data-r${s.img ? ` style="background-image:linear-gradient(rgba(30,28,26,.62),rgba(30,28,26,.62)),url('${esc(s.img).replace(/'/g, '%27')}')"` : ''}><h2>${br(s.title)}</h2>${s.text ? `<p>${br(s.text)}</p>` : ''}<div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:18px">${s.cta1 ? `<a class="btn gold" href="#/order">${esc(s.cta1)}</a>` : ''}${s.cta2 ? `<a class="btn" style="border-color:#fff;color:#fff" href="#/templates">${esc(s.cta2)}</a>` : ''}</div></div></div></section>`,
+      // sections the team adds
+      text: s => sec(s, `<div class="csec${s.img ? ' has-img' : ''}${s.side ? ' side' : ''}"><div>${head(s)}${s.btn ? `<a class="btn pri" data-r="3" href="${esc(safeHref(s.href))}">${esc(s.btn)}</a>` : ''}</div>${s.img ? `<img data-r="1" src="${esc(s.img)}" alt="" loading="lazy">` : ''}</div>`, s.id, s.alt ? 'alt' : ''),
+      gallery: s => sec(s, head(s, 1) + `<div class="cgal">${(s.imgs || []).filter(x => x.img).map((x, i) => `<figure data-r="${i % 4}"><img src="${esc(x.img)}" alt="${esc(x.cap || '')}" loading="lazy">${x.cap ? `<figcaption>${esc(x.cap)}</figcaption>` : ''}</figure>`).join('')}</div>`, s.id, ''),
+      image: s => s.img ? `<section class="cwide" id="${esc(s.id)}"><img src="${esc(s.img)}" alt="${esc(s.title || '')}" loading="lazy">${s.title || s.text ? `<div class="cap"><h2>${esc(s.title)}</h2>${s.text ? `<p>${esc(s.text)}</p>` : ''}</div>` : ''}</section>` : '',
+      quotes: s => (s.items || []).length ? sec(s, head(s, 1) + `<div class="grid g3">${s.items.map((q, i) => `<blockquote class="cq" data-r="${i % 3}"><p>${br(q.x)}</p><cite>${esc(q.n)}</cite></blockquote>`).join('')}</div>`, s.id, '') : ''
+    };
+    app.innerHTML = NAV(SITE) + SITE.sections.filter(s => s.on !== false && R[s.type]).map(s => R[s.type](s)).join('\n') + FOOT(SITE);
     revealSite(app);
     // hero phone: cycle through templates, each opening by itself
-    const box = $('#heroPhone'); const P = phone(box);
+    const box = $('#heroPhone');
+    if (anchor) setTimeout(() => { const a = document.getElementById(anchor); if (a) a.scrollIntoView(); }, 60);
+    if (!box) return;
+    const P = phone(box);
     const ids = TP.list.map(t => t.id); let i = 0;
     const cycle = () => {
       const t = tplOf(ids[i % ids.length]); $('.tplname').textContent = 'قالب «' + t.name + '»';
@@ -4695,7 +5039,6 @@ var qrcode = function() {
     };
     cycle();
     if (!matchMedia('(prefers-reduced-motion: reduce)').matches) heroTimer = setInterval(() => { if (!document.hidden) cycle(); }, 8000);
-    if (anchor) setTimeout(() => { const a = document.getElementById(anchor); if (a) a.scrollIntoView(); }, 60);
   }
 
   function pageTemplates() {
@@ -4737,6 +5080,17 @@ var qrcode = function() {
       const o = { names: $('#oN').value, phone: $('#oP').value, date: $('#oD').value, package: $('#oK').value, template: $('#oT').value, city: $('#oC').value, notes: $('#oX').value };
       if (!o.names.trim() || !o.phone.trim()) { er.textContent = 'اكتبوا الأسماء ورقم التواصل'; return; }
       if (o.phone.replace(/\D/g, '').length < 8) { er.textContent = 'رقم الهاتف قصير، اكتبوه مع رمز الدولة'; return; }
+      if (API.isStatic && settings.whatsapp) {
+        // No server on the published site: the order goes straight to the team on WhatsApp.
+        const pkg = pk.find(x => x.id === o.package), tpl = T.find(t => t.id === o.template);
+        const msg = ['مرحبا وعد، بدي أطلب دعوة:', 'العروسين: ' + o.names.trim(), 'واتساب: ' + o.phone.trim(),
+          o.date && 'تاريخ العرس: ' + o.date, 'الباقة: ' + (pkg ? pkg.name + ' (' + settings.currency + pkg.price + ')' : o.package),
+          'القالب: ' + (tpl ? tpl.name : o.template), o.city.trim() && 'المدينة: ' + o.city.trim(), o.notes.trim() && 'ملاحظات: ' + o.notes.trim()].filter(Boolean).join('\n');
+        const url = waLink(settings.whatsapp, msg);
+        window.open(url, '_blank', 'noopener');
+        $('form').innerHTML = `<h1 style="font-size:32px">خطوة أخيرة 🤍</h1><p>فتحنا لكم واتساب ورسالة الطلب جاهزة فيه. اضغطوا «إرسال» هناك ليوصلنا طلبكم.</p><p class="muted">ما انفتح واتساب؟ اضغطوا الزر:</p><a class="btn pri" href="${esc(url)}" target="_blank" rel="noopener">أرسلوا الطلب على واتساب</a> <a class="btn" href="#/templates">رجوع للقوالب</a>`;
+        return;
+      }
       try {
         const r = await API.call('createOrder', o);
         const msg = `مرحبا وعد، أرسلت طلب دعوة رقم ${r.id} باسم ${o.names}.`;
@@ -4787,13 +5141,20 @@ var qrcode = function() {
     return pageHome(a && a.startsWith('#') ? a.slice(1) : '');
   }
 
-  window.Waad = { $, $$, esc, toast, copy, download, qrSvg, showQr, modal, inviteLink, hostLink, waLink, fmtDate, LOGO, phone, thumb, samplePayload, tplOf, allTemplates,
+  window.Waad = { ICONS: IC, $, $$, esc, toast, copy, download, qrSvg, showQr, modal, inviteLink, hostLink, waLink, fmtDate, LOGO, phone, thumb, samplePayload, tplOf, allTemplates,
     get customTpls() { return customTpls; }, set customTpls(v) { customTpls = v; }, get settings() { return settings; }, set settings(v) { settings = v; }, reloadPublic, route };
 
   async function reloadPublic() {
     try { customTpls = await API.call('listTemplatesPublic', {}); } catch (e) { customTpls = []; }
     try { settings = await API.call('publicSettings', {}); } catch (e) {}
+    if (API.isStatic && API.staticConfig.whatsapp) settings = Object.assign({}, settings, { whatsapp: API.staticConfig.whatsapp });
   }
+  addEventListener('message', e => {
+    if (e.origin !== location.origin || !e.data || e.data.type !== 'waad-site') return;
+    settings = Object.assign({}, settings, { site: e.data.site }, e.data.packages ? { packages: e.data.packages } : {});
+    const h = location.hash.replace(/^#\/?/, '');
+    if (!h || h.startsWith('#')) { const y = scrollY; stopPage(); pageHome(); scrollTo(0, y); }
+  });
   async function boot() {
     await API.init();
     await reloadPublic();
