@@ -326,6 +326,27 @@ body.still .htext .brush path{animation:none;stroke-dashoffset:0}
 @media(max-width:900px){.shero{min-height:0;padding-top:20px}.stage{min-height:calc(640px * var(--ps,1))}.scrollhint{display:none}.stage .orbit{width:112%}}
 @media(prefers-reduced-motion:reduce){.htext h1 .ln>span,.stage .enter,.stage .badge,.scrollhint{animation:none!important;opacity:1;transform:none}.htext .brush path{animation:none;stroke-dashoffset:0}.stage .glow,.stage .orbit,.eyebrow.pill i,.scrollhint i{animation:none}[data-r]{filter:none}}
 
+/* ---------- motion across the site (v0.5) ---------- */
+/* headings are written in from the right, like ink */
+.wipe[data-r]{filter:none;transform:none;opacity:.0001;clip-path:inset(-40% -10% -40% 86%);transition:clip-path 1.5s cubic-bezier(.65,0,.35,1),opacity .3s}
+.wipe[data-r].on{clip-path:inset(-40% -10% -40% -10%);opacity:1}
+.tc.pop{animation:tcPop .6s cubic-bezier(.16,1,.3,1) both}
+@keyframes tcPop{from{opacity:0;transform:translateY(18px) scale(.97)}}
+.filters button{transition:background .3s,color .3s,border-color .3s,transform .3s cubic-bezier(.34,1.56,.64,1)}
+.filters button:hover{transform:translateY(-2px);border-color:var(--gold)}
+.filters button[aria-pressed=true]{box-shadow:0 10px 22px -14px rgba(30,28,26,.6)}
+.pbar{animation:pbarIn .9s cubic-bezier(.16,1,.3,1) 1.2s both}
+@keyframes pbarIn{from{transform:translate(-50%,160%);opacity:0}}
+.steps .step{transition:transform .4s cubic-bezier(.16,1,.3,1)}
+.steps .step:hover{transform:translateY(-5px)}
+.faq details{transition:background .3s}
+.faq details[open] summary{color:var(--goldt)}
+.band{position:relative;overflow:hidden;isolation:isolate}
+.band:before{content:"";position:absolute;width:420px;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(201,165,106,.35),transparent 65%);top:-40%;inset-inline-start:-10%;z-index:-1;animation:glow 9s ease-in-out infinite}
+.cmp tbody tr{transition:background .25s}
+.cmp tbody tr:hover{background:color-mix(in srgb,var(--gold) 10%,transparent)}
+@media(prefers-reduced-motion:reduce){.wipe[data-r]{clip-path:none}.tc.pop,.pbar,.band:before{animation:none}}
+
 </style>
 </head>
 <body>
@@ -3597,6 +3618,10 @@ var qrcode = function() {
   .wi.lx .mus.on{animation:none}
   .wi.lx .mus .pz{display:none}.wi.lx .mus.on .pz{display:block}.wi.lx .mus.on .pl{display:none}
   .wi.lx footer{padding:10px 0 100px}
+  .wi .lx-photo.band.rv{opacity:1;filter:none;transform:none;clip-path:inset(9% 7% 9% 7% round 28px);transition:clip-path 1.6s cubic-bezier(.65,0,.35,1)}
+  .wi .lx-photo.band.rv-in{clip-path:inset(0 0 0 0 round 0)}
+  .wi .lx-photo.band.rv img{scale:1.18;transition:scale 2.2s cubic-bezier(.16,1,.3,1)}
+  .wi .lx-photo.band.rv-in img{scale:1}
   .rv-r{opacity:0;transform:translateX(-90px);transition:opacity 1s ease,transform 1.1s cubic-bezier(.2,.7,.2,1)}
   .rv-l{opacity:0;transform:translateX(90px);transition:opacity 1s ease,transform 1.1s cubic-bezier(.2,.7,.2,1)}
   .rv-r.rv-in,.rv-l.rv-in{opacity:1;transform:none}
@@ -3729,7 +3754,7 @@ var qrcode = function() {
     }
 
     // a photo band between sections
-    if (photos[1]) S.band1 = `<div class="lx-photo band" data-par><img src="${esc(photos[1])}" alt="صورة للعروسين" loading="lazy"></div>`;
+    if (photos[1]) S.band1 = `<div class="lx-photo band" data-par data-rv><img src="${esc(photos[1])}" alt="صورة للعروسين" loading="lazy"></div>`;
     else if (d.showVerse && d.verse) S.band1 = quoteBand(tpl, '﴿ ' + esc(d.verse) + ' ﴾');
 
     // events: one card each with map + calendar
@@ -3782,7 +3807,7 @@ var qrcode = function() {
     }
 
     // photo band 2
-    if (photos[4]) S.band2 = `<div class="lx-photo band" data-par><img src="${esc(photos[4])}" alt="صورة للعروسين" loading="lazy"></div>`;
+    if (photos[4]) S.band2 = `<div class="lx-photo band" data-par data-rv><img src="${esc(photos[4])}" alt="صورة للعروسين" loading="lazy"></div>`;
 
     // gallery (remaining photos as polaroids)
     const rest = photos.slice(5);
@@ -3800,7 +3825,7 @@ var qrcode = function() {
     // custom sections added by the team
     const custom = s => {
       const ti = s.title ? `<h2 class="sc" data-rv>${esc(s.title)}</h2>` : '';
-      if (s.custom === 'photo') return s.img ? `${s.title ? `<section style="padding-bottom:18px"><div class="wrap">${ti}</div></section>` : ''}<div class="lx-photo band" data-par><img src="${esc(s.img)}" alt="${esc(s.title || '')}" loading="lazy"></div>${s.text ? `<section style="padding-top:18px"><div class="wrap"><p class="lead" data-rv>${nl(s.text)}</p></div></section>` : ''}` : '';
+      if (s.custom === 'photo') return s.img ? `${s.title ? `<section style="padding-bottom:18px"><div class="wrap">${ti}</div></section>` : ''}<div class="lx-photo band" data-par data-rv><img src="${esc(s.img)}" alt="${esc(s.title || '')}" loading="lazy"></div>${s.text ? `<section style="padding-top:18px"><div class="wrap"><p class="lead" data-rv>${nl(s.text)}</p></div></section>` : ''}` : '';
       if (s.custom === 'quote') return s.text ? (s.title ? `<section style="padding-bottom:0"><div class="wrap">${ti}</div></section>` : '') + quoteBand(tpl, nl(s.text)) : '';
       return (ti || s.text || s.img) ? `<section><div class="wrap">${ti}${s.text ? `<p class="lead" data-rv="1">${nl(s.text)}</p>` : ''}${s.img ? `<div class="lx-pol rv-r" data-rv style="width:86%;margin:22px auto 0"><img src="${esc(s.img)}" alt="" loading="lazy"></div>` : ''}</div></section>` : '';
     };
@@ -3951,7 +3976,29 @@ var qrcode = function() {
   .rv{opacity:0;transform:translateY(26px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
   .rv-in{opacity:1;transform:none}
   .wi .hero .rv{transition-duration:1.1s}
-  @media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.wi .mus.on{animation:none}.wi .b:hover{transform:none}}
+  /* v0.5 motion: rise + unblur, script headings written in from the right, cards tip up in 3D, staggered timeline, ticking countdown, gold shine */
+  .rv{opacity:0;transform:translateY(30px) scale(.98);filter:blur(5px);transition:opacity 1s ease,transform 1.15s cubic-bezier(.16,1,.3,1),filter 1s ease,clip-path 1.6s cubic-bezier(.65,0,.35,1)}
+  .rv-in{opacity:1;transform:none;filter:none}
+  .wi h2.rv,.wi .sc.rv,.wi .names.rv,.wi .closing.rv{transform:none;filter:none;opacity:1;clip-path:inset(-45% -12% -45% 86%);opacity:.0001}
+  .wi h2.rv-in,.wi .sc.rv-in,.wi .names.rv-in,.wi .closing.rv-in{clip-path:inset(-45% -12% -45% -12%);opacity:1}
+  .wi .card.rv,.wi .lx-card.rv,.wi form.rv{transform:perspective(900px) rotateX(14deg) translateY(46px);transform-origin:50% 100%}
+  .wi .card.rv-in,.wi .lx-card.rv-in,.wi form.rv-in{transform:none}
+  .wi .tl li,.wi .lx-tl li{opacity:0;translate:-26px 0;transition:opacity .7s ease,translate .9s cubic-bezier(.16,1,.3,1)}
+  .wi .tl.rv-in li,.wi .rv-in .lx-tl li{opacity:1;translate:0 0}
+  .wi .tl li:nth-child(2),.wi .lx-tl li:nth-child(2){transition-delay:.12s}.wi .tl li:nth-child(3),.wi .lx-tl li:nth-child(3){transition-delay:.24s}.wi .tl li:nth-child(4),.wi .lx-tl li:nth-child(4){transition-delay:.36s}.wi .tl li:nth-child(5),.wi .lx-tl li:nth-child(5){transition-delay:.48s}.wi .tl li:nth-child(n+6),.wi .lx-tl li:nth-child(n+6){transition-delay:.6s}
+  .wi .cd b.tk{animation:wiTk .55s cubic-bezier(.16,1,.3,1)}
+  @keyframes wiTk{from{transform:translateY(-48%);opacity:0;filter:blur(2px)}}
+  .wi .cd div{transition:transform .4s cubic-bezier(.34,1.56,.64,1)}
+  .wi .cd div:hover{transform:translateY(-4px)}
+  .wi:not(.lx) .names.rv-in{background:linear-gradient(105deg,var(--ink) 40%,color-mix(in srgb,var(--ac) 75%,#fff) 50%,var(--ink) 60%) 100% 0/300% 100% no-repeat;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:wiShine 2.4s 1.5s ease-in-out forwards}
+  .wi:not(.lx) .names.rv-in .amp{-webkit-text-fill-color:var(--ac)}
+  @keyframes wiShine{to{background-position:0 0}}
+  .wi .b{position:relative;overflow:hidden;isolation:isolate}
+  .wi .b:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(100deg,transparent 25%,rgba(255,255,255,.3) 50%,transparent 75%);transform:translateX(-130%);transition:transform .9s cubic-bezier(.2,.8,.2,1);pointer-events:none}
+  .wi .b:hover:after{transform:translateX(130%)}
+  .wi .wish.rv-in{animation:wiPop .7s cubic-bezier(.34,1.56,.64,1) both}
+  @keyframes wiPop{from{scale:.9}}
+  @media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none;filter:none;clip-path:none!important}.wi .tl li,.wi .lx-tl li{opacity:1;translate:0 0}.wi .cd b.tk,.wi .names.rv-in,.wi .wish.rv-in{animation:none}.wi .mus.on{animation:none}.wi .b:hover{transform:none}}
   `;
   let cssDone = false;
   function ensureCss() { if (cssDone) return; cssDone = true; const s = document.createElement('style'); s.textContent = CSS; document.head.appendChild(s); }
@@ -4089,7 +4136,7 @@ var qrcode = function() {
       const tick = () => {
         let s = Math.max(0, Math.floor((f0.date - new Date()) / 1000));
         const v = { d: Math.floor(s / 86400), h: Math.floor(s % 86400 / 3600), m: Math.floor(s % 3600 / 60), s: s % 60 };
-        cd.querySelectorAll('b').forEach(b => { b.textContent = v[b.dataset.k]; });
+        cd.querySelectorAll('b').forEach(b => { const x = String(v[b.dataset.k]); if (b.textContent === x) return; const first = b.textContent === '0' && !b._ran; b.textContent = x; b._ran = true; if (first) return; b.classList.remove('tk'); void b.offsetWidth; b.classList.add('tk'); });
         if (!wi.isConnected) clearInterval(root._wiTimer);
       };
       tick(); root._wiTimer = setInterval(tick, 1000);
@@ -5094,7 +5141,7 @@ var qrcode = function() {
     const SITE = window.WaadSite.merge(settings.site);
     const T = allTemplates();
     const br = s => esc(s || '').replace(/\n/g, '<br>');
-    const head = (s, c) => `<div class="head${c ? ' c' : ''}">${s.eyebrow ? `<span class="eyebrow" data-r>${esc(s.eyebrow)}</span>` : ''}${s.title ? `<h2 data-r="1">${br(s.title)}</h2>` : ''}${s.text ? `<p class="muted" data-r="2">${br(s.text)}</p>` : ''}</div>`;
+    const head = (s, c) => `<div class="head${c ? ' c' : ''}">${s.eyebrow ? `<span class="eyebrow" data-r>${esc(s.eyebrow)}</span>` : ''}${s.title ? `<h2 class="wipe" data-r="1">${br(s.title)}</h2>` : ''}${s.text ? `<p class="muted" data-r="2">${br(s.text)}</p>` : ''}</div>`;
     let alt = true;
     // bg: undefined alternates plain/tinted, 'alt' tinted, '' plain
     const sec = (s, inner, id, bg, extra) => { const a = bg === undefined ? (alt = !alt) : bg === 'alt'; return `<section class="sec${a ? ' alt' : ''}${extra ? ' ' + extra : ''}"${id ? ` id="${id}"` : ''}><div class="wrap">${inner}</div></section>`; };
@@ -5155,12 +5202,14 @@ var qrcode = function() {
 
   function pageTemplates() {
     const T = allTemplates(); const tags = [...new Set(T.map(t => t.tag))];
-    app.innerHTML = NAV() + `<section class="sec" style="padding-top:50px"><div class="wrap"><div class="head"><span class="eyebrow">القوالب</span><h1 style="font-size:clamp(32px,5vw,52px)">${T.length} قالب متحرك</h1><p class="muted">كل قالب يتغير لونه وخطه حسب ذوقكم. اضغطوا «معاينة حيّة» لتشوفوا الافتتاح والحركة.</p></div>
-      <div class="filters" role="group" aria-label="تصفية"><button aria-pressed="true" data-f="">الكل</button>${tags.map(t => `<button aria-pressed="false" data-f="${esc(t)}">${esc(t)}</button>`).join('')}</div>
-      <div class="grid g4" id="tgrid">${T.map(tcard).join('')}</div></div></section>` + FOOT();
+    app.innerHTML = NAV() + `<section class="sec" style="padding-top:50px"><div class="wrap"><div class="head"><span class="eyebrow pill" data-r><i aria-hidden="true"></i>القوالب</span><h1 class="wipe" data-r="1" style="font-size:clamp(32px,5vw,52px)">${T.length} قالب متحرك</h1><p class="muted" data-r="2">كل قالب يتغير لونه وخطه حسب ذوقكم. اضغطوا «معاينة حيّة» لتشوفوا الافتتاح والحركة.</p></div>
+      <div class="filters" data-r="3" role="group" aria-label="تصفية"><button aria-pressed="true" data-f="">الكل</button>${tags.map(t => `<button aria-pressed="false" data-f="${esc(t)}">${esc(t)}</button>`).join('')}</div>
+      <div class="grid g4" id="tgrid">${T.map((t, i) => `<div class="tc" data-r="${i % 4}" data-tag="${esc(t.tag)}">${tcard(t)}</div>`).join('')}</div></div></section>` + FOOT();
+    revealSite(app);
     $$('.filters button').forEach(b => b.addEventListener('click', () => {
       $$('.filters button').forEach(x => x.setAttribute('aria-pressed', x === b));
-      $$('#tgrid .tcard').forEach(c => { c.style.display = !b.dataset.f || c.dataset.tag === b.dataset.f ? '' : 'none'; });
+      let k = 0;
+      $$('#tgrid .tc').forEach(c => { const show = !b.dataset.f || c.dataset.tag === b.dataset.f; c.style.display = show ? '' : 'none'; if (show) { c.classList.remove('pop'); void c.offsetWidth; c.style.animationDelay = (k++ % 8) * 45 + 'ms'; c.classList.add('pop'); } });
     }));
   }
 
@@ -5174,7 +5223,7 @@ var qrcode = function() {
   function pageOrder(q) {
     const T = allTemplates(); const pk = settings.packages || [];
     app.innerHTML = NAV() + `<section class="sec" style="padding-top:50px"><div class="wrap" style="display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:40px;align-items:start" id="ordWrap">
-      <form class="form" novalidate><h1 style="font-size:34px">اطلبوا دعوتكم</h1><p class="muted">املؤوا التفاصيل ونتواصل معكم خلال يوم عمل. ما في دفع الآن.</p>
+      <form class="form" data-r novalidate><h1 class="wipe" style="font-size:34px">اطلبوا دعوتكم</h1><p class="muted">املؤوا التفاصيل ونتواصل معكم خلال يوم عمل. ما في دفع الآن.</p>
         <label class="fl" for="oN">اسم العروسين</label><input class="in" id="oN" placeholder="مثلاً: لين و كريم" required>
         <div class="row"><div><label class="fl" for="oP">رقم واتساب للتواصل</label><input class="in" id="oP" type="tel" inputmode="tel" dir="ltr" placeholder="+962 7…" required></div><div><label class="fl" for="oD">تاريخ العرس</label><input class="in" id="oD" type="date"></div></div>
         <div class="row"><div><label class="fl" for="oK">الباقة</label><select class="in" id="oK">${pk.map(x => `<option value="${esc(x.id)}"${(q.get('p') || 'invite') === x.id ? ' selected' : ''}>${esc(x.name)} · ${esc(settings.currency)}${esc(x.price)}</option>`).join('')}</select></div>
@@ -5183,7 +5232,8 @@ var qrcode = function() {
         <label class="fl" for="oX">ملاحظات (مناسبات، دعوة نساء، ألوان…)</label><textarea class="in" id="oX"></textarea>
         <p class="note">بإرسال الطلب توافقون على أن نتواصل معكم على هذا الرقم بخصوص الدعوة فقط.</p>
         <div class="err" role="alert"></div><button class="btn pri" style="width:100%">إرسال الطلب</button></form>
-      <div><div id="oThumb"></div></div></div></section>` + FOOT();
+      <div data-r="2"><div id="oThumb"></div></div></div></section>` + FOOT();
+    revealSite(app);
     if (innerWidth < 860) $('#ordWrap').style.gridTemplateColumns = '1fr';
     const upd = () => { $('#oThumb').innerHTML = `<div class="tcard">${thumb($('#oT').value, ($('#oN').value || 'لين و كريم').split(/\s*(?:&|و|\+)\s*/).concat(['', '']).slice(0, 2).map((x, i) => x || ['لين', 'كريم'][i]))}<div class="meta"><a class="btn sm ghost" href="#/demo/${esc($('#oT').value)}">معاينة حيّة</a></div></div>`; };
     $('#oT').addEventListener('change', upd); $('#oN').addEventListener('input', upd); upd();
