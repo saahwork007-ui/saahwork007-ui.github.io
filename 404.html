@@ -7503,11 +7503,17 @@ const fl = d.showFlora === false ? null : window.WaadTemplates.flora(tpl);
   const OCC_FIT = { henna: ['red', 'gold', 'green', 'pink', 'purple'], graduation: ['blue', 'dark', 'gold', 'neutral', 'green', 'purple'], baby: ['pink', 'blue', 'neutral', 'purple', 'green'] };
   const fitsOcc = (id, occ) => !OCC_FIT[occ] || OCC_FIT[occ].includes(colorFam(tplOf(id)));
   const occNames = occ => { const o = Core.OCC[occ]; return o && !o.pair ? [o.name, ''] : ['لين', 'كريم']; };
+  // sample photos per template (Unsplash License, see img/demo/CREDITS.txt): the cover comes first,
+  // so colour versions of one design do not all show the same couple
+  const DEMO = { olive: [1, 2, 3, 4, 5, 6], champagne: [7, 12, 3, 2, 5, 13], blush: [8, 13, 2, 12, 5, 3], sage: [9, 12, 3, 4, 2, 13], midnight: [10, 13, 2, 12, 5, 3],
+    bustan: [11, 12, 3, 9, 5, 13], qamaria: [1, 8, 3, 12, 7, 13], lilac: [7, 12, 3, 9, 5, 13], ghusn: [9, 3, 12, 1, 5, 13] };
+  const demoSet = id => (DEMO[id] || [1, 2, 3, 4, 5, 6]).map(n => 'img/demo/' + n + '.jpg');
+  const demoCover = (id, k) => 'img/demo/' + (DEMO[id] || [1, 2, 3])[k || 0] + '-t.jpg';
   function samplePayload(tplId, occ) {
     const data = Core.blankInvite(tplId);
     // sample photos (Unsplash License, see img/demo/CREDITS.txt) so the photo-led designs show as intended
     if (tplOf(tplId).layout === 'luxe') {
-      data.photos = [1, 2, 3, 4, 5, 6].map(n => 'img/demo/' + n + '.jpg');
+      data.photos = demoSet(tplId);
       data.dress.men = 'بدلة رسمية بألوان هادئة: بيج، رمادي أو كحلي.';
       data.dress.women = 'فساتين سهرة بألوان ناعمة: شمبانيا، وردي بودرة أو أخضر زيتي.';
     }
@@ -7543,7 +7549,7 @@ const fl = d.showFlora === false ? null : window.WaadTemplates.flora(tpl);
       return `<div class="thumb artt" style="background:${p.bg}"><img class="artt-bg" src="img/art/${esc(a.bg)}-t.webp" style="object-position:${esc(a.pos || '50% 50%')}${a.dim ? ';filter:brightness(.42) saturate(.75) sepia(.15) hue-rotate(185deg) saturate(1.4)' : ''}" alt="" loading="lazy" decoding="async"><i class="artt-wash" style="--tb:${p.bg}"></i>${a.top ? `<img class="artt-r1" src="img/art/${esc(a.top)}.webp" alt="" loading="lazy">` : ''}${a.bottom ? `<img class="artt-r2" src="img/art/${esc(a.bottom)}.webp" alt="" loading="lazy">` : ''}<div class="artt-tx" style="color:${p.ink}"><small>بسم الله الرحمن الرحيم</small><div class="nm" style="font-family:'${t.f.s || t.f.d}',serif">${esc(nm[0])}${nm[1] ? `<b style="color:${p.accent}">&amp;</b>${esc(nm[1])}` : ''}</div><span class="artt-dt" style="background:${p.accent}">14 . 05 . 2027</span></div></div>`;
     }
     if (t.st) {
-      const A = `<span class="amp" style="color:${p.accent}">&amp;</span>`, N = `${esc(nm[0])}${nm[1] ? A + esc(nm[1]) : ''}`, ph = n => `img/demo/${n}-t.jpg`;
+      const A = `<span class="amp" style="color:${p.accent}">&amp;</span>`, N = `${esc(nm[0])}${nm[1] ? A + esc(nm[1]) : ''}`, ph = n => n === 3 ? 'img/demo/3-t.jpg' : demoCover(t.id);
       const fd = `font-family:'${t.f.s || t.f.d}',serif`;
       if (t.st === 'bustan') return `<div class="thumb stt stb" style="background:${p.bg};color:${p.ink}"><div class="tx"><div class="nm" style="${fd}">${N}</div><div class="dt">14 أيار 2027</div><i class="bt" style="border-color:${p.ink}">أكّدوا حضوركم</i></div><img src="${ph(1)}" alt="" loading="lazy"><i class="bar" style="background:${p.ink}"></i></div>`;
       if (t.st === 'qamaria') return `<div class="thumb stt stq" style="color:${p.ink}"><img src="${ph(1)}" alt="" loading="lazy"><div class="disc"><div class="nm" style="${fd}">${N}</div><div class="dt" style="color:${p.accent}">♥</div></div></div>`;
@@ -7553,7 +7559,7 @@ const fl = d.showFlora === false ? null : window.WaadTemplates.flora(tpl);
     if (t.layout === 'luxe' && !t.art && TP.familyOf(t.id).id === 'seal') {
       // photo design: date bar, names, headline, then the couple's photo with a round seal
       const pair = nm[1], mono = esc(String(nm[0]).charAt(0)) + (pair ? ' ' + esc(String(nm[1]).charAt(0)) : '');
-      return `<div class="thumb sts" style="background:${p.bg};color:${p.ink}"><div class="sbar" style="border-color:${p.ink}22"><span dir="ltr">14 . 05 . 2027</span><span>عمّان</span></div><div class="nm" style="font-family:'${t.f.s || t.f.d}',serif">${esc(nm[0])}${pair ? `<span class="amp" style="color:${p.accent}">&amp;</span>${esc(nm[1])}` : ''}</div><div class="hl" style="font-family:'${t.f.d}',serif">ندعوكم لحضور حفل ${pair ? 'زفافنا' : 'الفرح'}</div><div class="ph${pair ? '' : ' nop'}" style="background:${p.soft}">${pair ? '<img src="img/demo/1-t.jpg" alt="" loading="lazy">' : ''}<i class="seal" style="background:${p.bg};color:${p.ink};border-color:${p.accent}">${mono}</i></div></div>`;
+      return `<div class="thumb sts" style="background:${p.bg};color:${p.ink}"><div class="sbar" style="border-color:${p.ink}22"><span dir="ltr">14 . 05 . 2027</span><span>عمّان</span></div><div class="nm" style="font-family:'${t.f.s || t.f.d}',serif">${esc(nm[0])}${pair ? `<span class="amp" style="color:${p.accent}">&amp;</span>${esc(nm[1])}` : ''}</div><div class="hl" style="font-family:'${t.f.d}',serif">ندعوكم لحضور حفل ${pair ? 'زفافنا' : 'الفرح'}</div><div class="ph${pair ? '' : ' nop'}" style="background:${p.soft}">${pair ? `<img src="${demoCover(t.id)}" alt="" loading="lazy">` : ''}<i class="seal" style="background:${p.bg};color:${p.ink};border-color:${p.accent}">${mono}</i></div></div>`;
     }
     if (t.layout === 'luxe' && window.WaadLuxe) {
       const fl = TP.flora(t);
