@@ -4780,7 +4780,18 @@ var qrcode = function() {
   .wi .gal.mgal{padding-bottom:26px}
   .wi .gal>.mseal{top:-34px;inset-inline-start:-10px}
   @keyframes mSeal{to{rotate:-360deg}}
-  @media(prefers-reduced-motion:reduce){.wi .mw{opacity:1;filter:none;translate:0 0;transition:none}.wi .mrd .mr{opacity:1}.wi .mseal svg{animation:none}.wi .mexp{clip-path:none!important}}
+  /* living details, for every design */
+  .wi .b::after{content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.5) 50%,transparent 65%);translate:-120% 0;animation:mShine 5.5s ease-in-out infinite 2s}
+  .wi .malive{animation:mSway 7s ease-in-out infinite;transform-origin:50% 50%}
+  .wi .mbeat{animation:mBeat 2.4s ease-in-out infinite;transform-origin:50% 55%}
+  .wi .mfloat{animation:mFloat 6s ease-in-out infinite}
+  .wi .cd div:nth-child(1){--fd:0s}.wi .cd div:nth-child(2){--fd:.4s}.wi .cd div:nth-child(3){--fd:.8s}.wi .cd div:nth-child(4){--fd:1.2s}
+  .wi .cd.malive2 div{animation:mFloat 5s ease-in-out infinite;animation-delay:var(--fd,0s)}
+  @keyframes mShine{0%,62%{translate:-120% 0}100%{translate:120% 0}}
+  @keyframes mSway{0%,100%{rotate:0deg;scale:1}50%{rotate:1.5deg;scale:1.03}}
+  @keyframes mBeat{0%,70%,100%{scale:1}10%{scale:1.16}20%{scale:.97}32%{scale:1.1}}
+  @keyframes mFloat{0%,100%{translate:0 0}50%{translate:0 -5px}}
+  @media(prefers-reduced-motion:reduce){.wi .b::after,.wi .malive,.wi .mbeat,.wi .mfloat,.wi .cd.malive2 div{animation:none}.wi .mw{opacity:1;filter:none;translate:0 0;transition:none}.wi .mrd .mr{opacity:1}.wi .mseal svg{animation:none}.wi .mexp{clip-path:none!important}}
   `;
   function ensureCss() {
     if (document.getElementById('waad-motion-css')) return;
@@ -4848,6 +4859,10 @@ var qrcode = function() {
       s.classList.add('mdraw');
       s.querySelectorAll('path, circle, line, ellipse, rect, polyline').forEach(p => { p.setAttribute('pathLength', '1'); p.classList.add('mdl'); });
     });
+    // 1d) small living details: ornaments breathe, hearts beat, the countdown boxes float
+    wi.querySelectorAll('svg.orn, .sw, .lx-notch, .l-heart').forEach(s => s.classList.add('malive'));
+    wi.querySelectorAll('svg.lx-heart, .b svg, .ev .ic, .lx-ev .ic').forEach(s => { if (!s.closest('.q-nm')) s.classList.add('mbeat'); });
+    wi.querySelectorAll('.cd').forEach(c => c.classList.add('malive2'));
     // 2) long text that lights up word by word while it scrolls through the screen
     const reads = [...wi.querySelectorAll('.wi-story .story, .lx-letter .lead, [data-read]')].map(el => {
       const ws = words(el, 'mr'); el.classList.add('mrd'); return { el, ws };
@@ -5633,6 +5648,12 @@ var qrcode = function() {
   .st-qamaria .q-nm .a{top:4%;right:4%}.st-qamaria .q-nm .c{bottom:4%;left:4%}
   .st-qamaria .q-nm .amp{position:absolute;top:2%;left:30%;color:var(--ac);font-size:clamp(34px,11cqi,52px);font-family:Georgia,serif}
   .st-qamaria .q-nm .ln{position:absolute;left:16%;right:16%;top:50%;height:1.4px;background:var(--ac);rotate:-32deg;transform-origin:center}
+  .st-qamaria .q-disc::after{content:'';position:absolute;inset:3.5%;border-radius:50%;pointer-events:none;opacity:.5;background:repeating-conic-gradient(from -1deg,var(--ac) 0 2deg,transparent 2deg 30deg);-webkit-mask:radial-gradient(circle closest-side,transparent calc(100% - 9px),#000 calc(100% - 8px));mask:radial-gradient(circle closest-side,transparent calc(100% - 9px),#000 calc(100% - 8px))}
+  .st-qamaria .q-nm .ln{animation:qHand 60s steps(60) infinite 1.6s}
+  .st-qamaria .q-nm .hrt{animation:qTick 1s ease-out infinite 1.6s}
+  @keyframes qHand{from{rotate:-32deg}to{rotate:328deg}}
+  @keyframes qTick{0%{scale:1.18}35%,100%{scale:1}}
+  @media (prefers-reduced-motion:reduce){.st-qamaria .q-nm .ln,.st-qamaria .q-nm .hrt{animation:none}}
   .st-qamaria .q-nm .hrt{position:absolute;left:50%;top:50%;translate:-50% -50%;width:22px;height:20px;color:var(--ac);background:var(--bg);border-radius:50%;padding:3px}
   .st-qamaria .q-nm small{position:absolute;font-size:10px;letter-spacing:1.5px;color:var(--mu);font-family:var(--fb)}
   .st-qamaria .q-nm small.l{top:48%;right:6%}.st-qamaria .q-nm small.r{top:48%;left:6%}
