@@ -405,6 +405,34 @@ body.still .henv,body.still .henv .ecard,body.still .henv .wax{animation-delay:0
 @keyframes hroseIn{from{opacity:0;transform:translateY(30px) rotate(20deg) scale(.8)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.henv .hrose{animation:none}}
 
+/* home: the invitation in the guest's name */
+.gn{max-width:1000px;margin:0 auto}
+.gn-in{display:flex;align-items:center;gap:12px;max-width:440px;margin:0 auto 30px;padding:6px 6px 6px 16px;border:1.5px solid var(--line);border-radius:99px;background:var(--paper)}
+.gn-in span{font-size:13px;color:var(--mu);white-space:nowrap;padding-inline-start:10px}
+.gn-in .in{border:0;background:none;box-shadow:none;margin:0;min-height:42px;font-size:16px}
+.gn-in:focus-within{border-color:var(--gold)}
+.gn-c{position:relative;background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:26px 20px 24px;text-align:center;min-height:240px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;overflow:hidden}
+.gn-k{position:absolute;top:12px;inset-inline-start:14px;font-size:12px;color:var(--goldt);letter-spacing:.02em}
+.gn-n{font-family:"Changa",sans-serif;font-weight:600;color:var(--ink);border-inline-end:2px solid var(--gold);padding-inline-end:2px;animation:gnCaret 1s steps(1) infinite}
+@keyframes gnCaret{50%{border-color:transparent}}
+.gn-big{font-size:clamp(24px,3vw,32px);line-height:1.3;margin:0}
+.gn-hi{margin:0;color:var(--mu)}
+.gn-sm{font-size:13px;margin:4px 0 0}
+.gn-envb{position:relative;width:170px;height:108px;border-radius:6px;background:linear-gradient(160deg,#f6eddc,#ead9b8);box-shadow:0 14px 24px -14px rgba(0,0,0,.35);margin-bottom:8px}
+.gn-flap{position:absolute;inset:0 0 auto;height:60%;background:linear-gradient(#efe1c4,#e2cda4);clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:50% 0;border-radius:6px 6px 0 0}
+.gn-seal{position:absolute;left:50%;top:46%;width:26px;height:26px;margin:-13px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#d9a0a8,#8c2433 60%,#5a1420);box-shadow:0 2px 4px rgba(0,0,0,.3)}
+.gn-to{margin:0;font-size:15px}
+.gn-to .gn-n{font-size:22px}
+.gn-ok{margin:0;color:var(--ok);font-weight:600}
+.gn-ok i{display:inline-grid;place-content:center;width:24px;height:24px;border-radius:50%;background:var(--ok);color:#fff;font-style:normal;font-size:13px;margin-inline-end:4px}
+.gn-go .gn-env .gn-flap{animation:gnFlap 1.2s ease both}
+.gn-go .gn-card{animation:gnRise .8s .25s cubic-bezier(.2,.8,.2,1) both}
+.gn-go .gn-rsvp .gn-ok i{animation:gnPop .6s .6s cubic-bezier(.34,1.56,.64,1) both}
+@keyframes gnFlap{0%{transform:rotateX(0)}45%{transform:rotateX(-160deg)}100%{transform:rotateX(0)}}
+@keyframes gnRise{from{transform:translateY(14px);opacity:.4}}
+@keyframes gnPop{from{transform:scale(0)}}
+@media (prefers-reduced-motion:reduce){.gn-go *{animation:none!important}.gn-n{animation:none}}
+
 </style>
 </head>
 <body>
@@ -2761,6 +2789,7 @@ var qrcode = function() {
   function blankInvite(template) {
     return {
       template: template || 'garden',
+      occasion: 'wedding',
       lang: 'ar',
       bride: 'لين', groom: 'كريم',
       hosts: 'تتشرف عائلتا الحسيني والخطيب',
@@ -2792,6 +2821,41 @@ var qrcode = function() {
       closing: 'بانتظاركم لنصنع معاً ذكرى لا تُنسى',
       overrides: {}      // colours / fonts / effects chosen in the builder
     };
+  }
+
+  // ---------- occasions: each one has its own wording, programme and (for graduation / newborn) a single name ----------
+  const OCC = {
+    wedding: { label: 'زفاف', word: 'حفل زفاف', pair: true },
+    engagement: { label: 'خطوبة', word: 'حفل خطوبة', pair: true, intro: 'بدعوتكم لمشاركتنا فرحتنا بحفل خطوبة', headline: 'ندعوكم لحضور حفل خطوبتنا', event: 'حفل الخطوبة',
+      schedule: [['19:00', 'استقبال الضيوف'], ['19:45', 'دخول الخطيبين'], ['20:15', 'لبس الخواتم'], ['21:00', 'العشاء والحلوى']], closing: 'بحضوركم تكتمل فرحتنا' },
+    katb: { label: 'كتب كتاب', word: 'عقد قران', pair: true, intro: 'بدعوتكم لحضور عقد قران', headline: 'ندعوكم لحضور عقد قراننا', event: 'كتب الكتاب',
+      schedule: [['17:30', 'استقبال الضيوف'], ['18:00', 'عقد القران'], ['18:30', 'التهاني والضيافة']], closing: 'على بركة الله، وبانتظار دعواتكم' },
+    henna: { label: 'حنّة', word: 'ليلة حنّة', pair: true, intro: 'بدعوتكم لمشاركتنا فرحتنا بليلة الحنّة', headline: 'ندعوكم لليلة حنّتنا', event: 'ليلة الحنّة',
+      schedule: [['19:00', 'الاستقبال'], ['19:30', 'الزفّة والأهازيج'], ['20:30', 'نقش الحنّة'], ['21:30', 'العشاء']], dress: 'لباس تراثي أو سهرة بألوان الحنّة.', closing: 'ليلة حنّة تحلى بوجودكم' },
+    graduation: { label: 'تخرّج', word: 'حفل تخرّج', pair: false, name: 'سارة', hosts: 'تتشرف عائلة الخطيب', intro: 'بدعوتكم لمشاركتنا فرحة تخرّج ابنتنا', headline: 'ندعوكم لحفل تخرّجي', event: 'حفل التخرّج', welcome: 'لا تكتمل فرحتي إلا بوجودكم، فأنتم جزء من هذا النجاح.',
+      verse: 'وَقُل رَّبِّ زِدْنِي عِلْمًا', schedule: [['18:00', 'الاستقبال'], ['18:30', 'كلمة الخرّيجة'], ['19:00', 'قصّ الكيك'], ['19:30', 'العشاء']], dress: 'لباس أنيق مريح.', closing: 'شكراً لأنكم كنتم جزءاً من الطريق' },
+    baby: { label: 'مولود', word: 'استقبال مولود', pair: false, name: 'جود', hosts: 'يتشرف كريم ولين', intro: 'بدعوتكم لمشاركتنا فرحتنا بقدوم مولودتنا', headline: 'أهلاً بالصغيرة', event: 'حفل استقبال المولودة', welcome: 'وصلت فرحتنا الصغيرة، ولا تكتمل إلا بوجودكم ودعواتكم.',
+      verse: 'الْمَالُ وَالْبَنُونَ زِينَةُ الْحَيَاةِ الدُّنْيَا', schedule: [['17:00', 'الاستقبال'], ['17:30', 'توزيع السّبوع والحلوى'], ['18:30', 'العشاء']], dress: 'لباس مريح بألوان ناعمة.', closing: 'دعواتكم لجود بالصحة والسعادة' }
+  };
+  const occOf = d => OCC[(d && d.occasion) || 'wedding'] ? (d && d.occasion) || 'wedding' : 'wedding';
+  // the names as one string: "لين & كريم", or just "سارة" for single-name occasions
+  const namesOf = (d, sep) => { const a = (d && d.bride) || '', b = (d && d.groom) || ''; return OCC[occOf(d)].pair && b ? a + (sep == null ? ' & ' : sep) + b : a; };
+  // switch a (sample or fresh) invite to an occasion: fills its wording, keeps anything the couple already changed
+  function applyOccasion(d, occ) {
+    const o = OCC[occ]; if (!o) return d; const w = OCC[occOf(d)]; const base = blankInvite(d.template);
+    const was = (k, v) => d[k] === undefined || d[k] === '' || d[k] === v || d[k] === base[k];
+    d.occasion = occ;
+    if (was('intro', w.intro)) d.intro = o.intro || base.intro;
+    if (was('headline', w.headline)) d.headline = o.headline || '';
+    if (was('verse', w.verse)) d.verse = o.verse || base.verse;
+    if (was('welcome', w.welcome)) d.welcome = o.welcome || base.welcome;
+    if (was('closing', w.closing)) d.closing = o.closing || base.closing;
+    if (was('hosts', w.hosts)) d.hosts = o.hosts || base.hosts;
+    if (!o.pair) { if (was('bride', w.name)) d.bride = o.name; d.groom = ''; } else if (!d.groom) { d.bride = base.bride; d.groom = base.groom; }
+    const ev = (d.events || [])[0]; if (ev && (!ev.name || ev.name === base.events[0].name || ev.name === w.event)) ev.name = o.event || base.events[0].name;
+    if (o.schedule) d.schedule = o.schedule.map(([time, text]) => ({ time, text })); else if (w.schedule) d.schedule = clone(base.schedule);
+    if (d.dress && (o.dress || w.dress)) d.dress.text = o.dress || base.dress.text;
+    return d;
   }
 
   function emptyDb() {
@@ -2834,7 +2898,7 @@ var qrcode = function() {
     if (inv.status !== 'live' && !preview) err(403, 'الدعوة غير منشورة بعد');
     const guest = token ? inv.guests.find(g => g.token === token) : null;
     const tpl = db.templates.find(t => t.id === inv.data.template) || null;
-    if (inv.data.pin && pin !== inv.data.pin && !preview) return { locked: true, slug, names: inv.data.bride + ' & ' + inv.data.groom, template: inv.data.template, overrides: inv.data.overrides, tpl: clone(tpl) };
+    if (inv.data.pin && pin !== inv.data.pin && !preview) return { locked: true, slug, names: namesOf(inv.data), template: inv.data.template, overrides: inv.data.overrides, tpl: clone(tpl) };
     if (!preview) {
       inv.views = (inv.views || 0) + 1;
       if (guest) { guest.views = (guest.views || 0) + 1; guest.lastView = now(); }
@@ -2883,7 +2947,7 @@ var qrcode = function() {
     const names = clip(o.names, 100).trim(), phone = clip(o.phone, 40).trim();
     if (!names || !phone) err(400, 'الأسماء ورقم التواصل مطلوبة');
     const order = { id: uid(8), at: now(), status: 'new', names, phone, date: clip(o.date, 20), package: clip(o.package, 20),
-      template: clip(o.template, 40), city: clip(o.city, 60), notes: clip(o.notes, 1000), inviteId: null };
+      template: clip(o.template, 40), city: clip(o.city, 60), notes: clip(o.notes, 1000), occasion: OCC[o.occasion] ? o.occasion : 'wedding', inviteId: null };
     db.orders.push(order);
     return { ok: true, id: order.id };
   }
@@ -2939,7 +3003,7 @@ var qrcode = function() {
     };
   }
   function listInvites(db) {
-    return db.invites.map(i => ({ id: i.id, slug: i.slug, hostKey: i.hostKey, status: i.status, template: i.data.template, names: i.data.bride + ' & ' + i.data.groom,
+    return db.invites.map(i => ({ id: i.id, slug: i.slug, hostKey: i.hostKey, status: i.status, template: i.data.template, names: namesOf(i.data),
       date: (i.data.events[0] || {}).date || '', updatedAt: i.updatedAt, stats: stats(i) })).sort((a, b) => b.updatedAt.localeCompare(a.updatedAt));
   }
   function getInvite(db, { id }) {
@@ -2954,7 +3018,7 @@ var qrcode = function() {
     }
     if (data) inv.data = Object.assign(blankInvite(), clone(data));
     if (status) inv.status = status === 'live' ? 'live' : 'draft';
-    const want = slug ? slugify(slug) : (inv.slug || slugify(inv.data.bride + '-' + inv.data.groom));
+    const want = slug ? slugify(slug) : (inv.slug || slugify(namesOf(inv.data, '-')));
     inv.slug = uniqueSlug(db, want, inv.id);
     inv.updatedAt = now();
     return { ok: true, id: inv.id, slug: inv.slug, hostKey: inv.hostKey };
@@ -2980,7 +3044,8 @@ var qrcode = function() {
     const o = db.orders.find(x => x.id === id); if (!o) err(404, 'غير موجود');
     if (o.inviteId && db.invites.some(i => i.id === o.inviteId)) return { ok: true, id: o.inviteId };
     const d = applyTemplateDefaults(db, blankInvite(o.template || 'garden'));
-    const parts = o.names.split(/\s*(?:&|و|and|\+|،|,)\s*/).filter(Boolean);
+    if (o.occasion && o.occasion !== 'wedding') applyOccasion(d, o.occasion);
+    const parts = OCC[d.occasion] && !OCC[d.occasion].pair ? [o.names.trim()] : o.names.split(/\s*(?:&|\+|،|,)\s*|\s+(?:و|and)\s*/).filter(Boolean);
     if (parts[0]) d.bride = parts[0]; if (parts[1]) d.groom = parts[1];
     if (o.date) d.events[0].date = o.date;
     if (o.city) d.events[0].address = o.city;
@@ -3054,7 +3119,7 @@ var qrcode = function() {
   const PUBLIC_OPS = ['publicInvite', 'rsvp', 'addWish', 'createOrder', 'listTemplatesPublic', 'publicSettings', 'hostView', 'hostSaveGuests', 'hostWish'];
   const WRITE_OPS = ['publicInvite', 'rsvp', 'addWish', 'createOrder', 'hostSaveGuests', 'hostWish', 'saveInvite', 'deleteInvite', 'duplicateInvite', 'adminGuests', 'adminWish', 'updateOrder', 'orderToInvite', 'saveTemplate', 'deleteTemplate', 'saveSettings'];
 
-  return { ops, PUBLIC_OPS, WRITE_OPS, emptyDb, seed, blankInvite, slugify, uid };
+  return { ops, PUBLIC_OPS, WRITE_OPS, emptyDb, seed, blankInvite, slugify, uid, OCC, occOf, namesOf, applyOccasion };
 }));
 
 </script>
@@ -4378,10 +4443,11 @@ var qrcode = function() {
   function arrow(c, flip) { return `<svg class="lx-arrow${flip ? ' flip' : ''}" viewBox="0 0 80 50" aria-hidden="true"><path d="M6 6c4 22 22 34 60 32" fill="none" stroke="${c}" stroke-width="1.4" stroke-linecap="round"/><path d="M58 31l9 7-10 5" fill="none" stroke="${c}" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>`; }
 
   // illustrated scene used when the couple has no photos: arch window, hanging greenery, monogram, doves
+  const NM = (d, mid, e) => { const f = e || (x => x); const C = window.WaadCore; return C ? (C.OCC[C.occOf(d)].pair && d.groom ? f(d.bride) + mid + f(d.groom) : f(d.bride)) : f(d.bride) + mid + f(d.groom || ''); };
   function scene(tpl, d, seed) {
     const p = tpl.p, L = leafSet(tpl), r = rng(seed || 11);
     L.size = 24; L.flower = 8;
-    const ini = (d.bride || ' ')[0] + ' ' + (d.groom || ' ')[0];
+    const ini = NM(d, ' ', x => (x || ' ')[0]);
     return `<div class="lx-scene" aria-hidden="true"><svg viewBox="0 0 400 520" preserveAspectRatio="xMidYMid slice">
       <defs><linearGradient id="lxSky${seed}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${p.soft}"/><stop offset="1" stop-color="${p.bg}"/></linearGradient>
       <radialGradient id="lxGlow${seed}" cx=".5" cy=".42" r=".55"><stop offset="0" stop-color="${p.light || '#fff'}" stop-opacity=".95"/><stop offset="1" stop-color="${p.light || '#fff'}" stop-opacity="0"/></radialGradient></defs>
@@ -4411,8 +4477,8 @@ var qrcode = function() {
   }
   // used instead of the cover photo: a quiet tinted field with the wreath, initials and date
   function crest(tpl, d, date) {
-    const ini = [(d.bride || ' ')[0], (d.groom || ' ')[0]];
-    return `<div class="lx-crest" aria-hidden="true"><div class="cw">${wreath(tpl, 340, 33)}<div class="cf"><span class="ci">${ini[0].replace(/[<&>]/g, '')}<i>&amp;</i>${ini[1].replace(/[<&>]/g, '')}</span><span class="cd2">${date}</span></div></div></div>`;
+    const ini = NM(d, '<i>&amp;</i>', x => (x || ' ')[0].replace(/[<&>]/g, ''));
+    return `<div class="lx-crest" aria-hidden="true"><div class="cw">${wreath(tpl, 340, 33)}<div class="cf"><span class="ci">${ini}</span><span class="cd2">${date}</span></div></div></div>`;
   }
   // used instead of a photo band: a script line between two sprigs
   function quoteBand(tpl, text) {
@@ -4669,7 +4735,7 @@ var qrcode = function() {
       <div class="wrap">
         ${g ? `<div class="lx-to" data-rv="1">إلى ${esc(g.name)}</div>` : ''}
         ${d.showVerse !== false ? `<p class="lx-basm" data-rv>بسم الله الرحمن الرحيم</p>` : ''}
-        <div class="names" data-rv="1">${esc(d.bride)}<i>&amp;</i>${esc(d.groom)}</div>
+        <div class="names" data-rv="1">${NM(d, '<i>&amp;</i>', esc)}</div>
         <div class="lx-date" data-rv="2">${esc(main ? dmy(main.date) : '')}</div>
         <p class="sub" data-rv="3">${esc(d.headline || 'ندعوكم لحضور حفل زفافنا')}</p>
       </div>
@@ -4678,7 +4744,7 @@ var qrcode = function() {
       <div class="lx-top" data-rv><div><b>${esc(main ? dmy(main.date) : '')}</b><span>التاريخ</span></div><div><b>${esc(place(d))}</b><span>المكان</span></div></div>
       <div class="wrap">
         ${g ? `<div class="lx-to" data-rv="1">إلى ${esc(g.name)}</div>` : ''}
-        <div class="names" data-rv="1">${esc(d.bride)}<i>&amp;</i>${esc(d.groom)}</div>
+        <div class="names" data-rv="1">${NM(d, '<i>&amp;</i>', esc)}</div>
         <h1 data-rv="2">${esc(d.headline || 'ندعوكم لحضور حفل زفافنا')}</h1>
         <p class="sub" data-rv="3">${esc(d.intro)}</p>
       </div>
@@ -4777,7 +4843,7 @@ var qrcode = function() {
 
     // closing
     if (d.story) S.story = `<section class="lx-story">${flimg('top', 'lx-story-rose')}<div class="wrap"><h2 class="sc" data-rv>${T('story', 'ومن هنا تبدأ حكايتنا')}</h2><p class="lead" data-rv="1">${esc(d.story).replace(/\n/g, '<br>')}</p><div class="lx-story-dt" data-rv="2">${esc(main ? dmy(main.date) : '')}</div></div></section>`;
-    S.closing = `<footer class="lx-close"><div class="wrap">${sprig(tpl, 200, 0, 9).replace('class="lx-sprig"', 'class="lx-sprig" data-rv')}<p class="sc" data-rv="1">${esc(d.closing || 'نتمنى أن نراكم')}</p><p class="nm" data-rv="2">${esc(d.bride)} و${esc(d.groom)}</p><div data-rv="3">${heartLine(lineC)}</div><p class="muted" style="margin-top:34px;font-size:13px">صُنعت بحب مع <b>وعد</b></p></div></footer>`;
+    S.closing = `<footer class="lx-close"><div class="wrap">${sprig(tpl, 200, 0, 9).replace('class="lx-sprig"', 'class="lx-sprig" data-rv')}<p class="sc" data-rv="1">${esc(d.closing || 'نتمنى أن نراكم')}</p><p class="nm" data-rv="2">${NM(d, ' و', esc)}</p><div data-rv="3">${heartLine(lineC)}</div><p class="muted" style="margin-top:34px;font-size:13px">صُنعت بحب مع <b>وعد</b></p></div></footer>`;
     // custom sections added by the team
     const custom = s => {
       const ti = s.title ? `<h2 class="sc" data-rv>${esc(s.title)}</h2>` : '';
@@ -4819,6 +4885,82 @@ var qrcode = function() {
 
 </script>
 <script>
+/* Waad invitation in English. The couple's own words come from data.en (filled in the editor);
+   the invitation's fixed wording is translated here from a dictionary, also for text that changes later
+   (countdown end, RSVP answers, toasts), through a MutationObserver on the invitation. */
+(function () {
+  'use strict';
+  const D = {
+    'بسم الله الرحمن الرحيم': 'In the name of God, the Most Gracious, the Most Merciful',
+    'أنتم مدعوون!': 'You are invited!', 'أنتم مدعوون': 'You are invited', 'أحبّاءنا الأعزاء': 'Dear loved ones',
+    'شاركونا لنجعل هذا اليوم': 'Join us to make this day', 'لا يُنسى': 'unforgettable',
+    'اكتشفوا التفاصيل': 'Discover the details', 'فتح الدعوة': 'Open the invitation', 'اضغطوا لفتح الدعوة': 'Tap to open the invitation',
+    'التاريخ': 'Date', 'المكان': 'Place', 'يوم': 'Days', 'ساعة': 'Hours', 'دقيقة': 'Minutes', 'ثانية': 'Seconds',
+    'العدّ التنازلي': 'Countdown', 'باقي على الفرح': 'Counting down to the big day', 'تمّ الفرح': 'The big day has come',
+    'مبروك! اليوم يومنا، وننتظركم بكل حب.': 'Today is the day! We are waiting for you with love.',
+    'شكراً لكل من شاركنا فرحتنا، ودعواتكم كانت أجمل هدية.': 'Thank you for sharing our joy. Your prayers were the most beautiful gift.',
+    'برنامج الحفل': 'Programme', 'برنامج اليوم': 'The day\'s programme', 'المناسبات': 'Events', 'موعدنا': 'Save the date',
+    'أضف للتقويم': 'Add to calendar', 'الخريطة': 'Map', 'الموقع على الخريطة': 'Open in maps', 'افتح الخريطة': 'Open the map', 'الموقع': 'Location',
+    'اللباس': 'Dress code', 'الرجال:': 'Men:', 'السيدات:': 'Women:', 'من قصتنا': 'Our moments', 'ومن هنا تبدأ حكايتنا': 'Our story',
+    'تأكيد الحضور': 'RSVP', 'نرجو تأكيد الحضور': 'Kindly confirm your attendance', 'هل ستحضرون؟': 'Will you attend?',
+    'نعم، بكل سرور': 'Joyfully accept', 'بكل سرور': 'Joyfully accept', 'للأسف، لن أستطيع': 'Regretfully decline', 'نعتذر': 'Regretfully decline', 'نعم': 'Yes', 'لا': 'No',
+    'أي المناسبات ستحضرون؟': 'Which events will you attend?', 'اسمكم': 'Your name', 'الاسم': 'Name', 'عدد الحضور': 'Number of guests',
+    'رسالة للعروسين (اختياري)': 'A note for the couple (optional)', 'رسالة للعروسين': 'A note for the couple', 'إرسال الرد': 'Send reply', 'إرسال': 'Send',
+    'وصلنا ردكم، شكراً!': 'Thank you, we got your reply!', 'وصلنا اعتذاركم.': 'We received your apology.', 'نشكركم ونتمنى نشوفكم قريباً.': 'Thank you, we hope to see you soon.',
+    'تقدرون تعدّلون ردكم في أي وقت من نفس الرابط.': 'You can change your reply any time from the same link.',
+    'اكتبوا الاسم لو سمحتم': 'Please write your name', 'ما وصل الرد، جربوا مرة ثانية': 'Your reply did not go through, please try again',
+    'تهاني الأحباب': 'Wishes', 'كونوا أول من يكتب تهنئة': 'Be the first to leave a wish', 'التهنئة': 'Your wish', 'أرسلوا التهنئة': 'Send your wish',
+    'اكتبوا الاسم والتهنئة': 'Please write your name and wish', 'ما وصلت التهنئة': 'Your wish did not go through',
+    'شكراً! ستظهر تهنئتكم بعد أن يراها العروسان.': 'Thank you! Your wish will appear once the couple sees it.',
+    'للتنسيق والاستفسار': 'Questions & coordination', 'إذا كان عندكم أي سؤال، تواصلوا مع': 'For any questions, contact', 'للاستفسار': 'Questions', 'اتصال': 'Call', 'واتساب': 'WhatsApp',
+    'نتمنى أن نراكم': 'We hope to see you', 'صُنعت بحب مع': 'Made with love by', 'وعد': 'Waad',
+    'الرمز': 'Code', 'هذه الدعوة خاصة. أدخلوا الرمز المكتوب في رسالة الدعوة.': 'This invitation is private. Enter the code from your invitation message.',
+    'تشغيل الموسيقى': 'Play music', 'إيقاف الموسيقى': 'Pause music', 'صورة العروسين': 'The couple', 'صورة للعروسين': 'A photo of the couple',
+    'هذه معاينة: الرد لا يُحفظ': 'Preview: the reply is not saved', 'هذه معاينة': 'This is a preview'
+  };
+  // patterns for text with a value inside
+  const P = [
+    [/^إلى (.+)$/, 'To $1'], [/^الساعة (.+)$/, 'at $1'], [/^الفصل (.+)$/, 'Chapter $1'], [/^خريطة (.+)$/, 'Map of $1'], [/^صورة (\d+) للعروسين$/, 'Photo $1 of the couple'],
+    [/^نرجو تأكيد الحضور قبل (.+)$/, 'Kindly reply before $1'], [/^نرجو الرد قبل (.+)$/, 'Kindly reply before $1'], [/^(\d+) مقاعد?$/, '$1 seats'], [/^طاولة (.+)$/, 'Table $1'], [/^عدد الحضور \(محجوز لكم (\d+)\)$/, 'Number of guests ($1 seats reserved for you)'], [/^إذا كان عندكم أي سؤال، تواصلوا مع (.+)$/, 'For any questions, contact $1'], [/^قبل (.+)$/, 'Before $1']
+  ];
+  const tr = s => {
+    let t = s.trim(); if (!t || !/[؀-ۿ]/.test(t)) return null;
+    if (/[A-Za-z]/.test(t)) { const u = t.replace(/،\s*/g, ', ').replace(/ و(?=[A-Za-z])/g, ' & '); if (u !== t) { s = s.replace(t, u); t = u; if (!/[؀-ۿ]/.test(t)) return s; } }
+    if (D[t]) return s.replace(t, D[t]);
+    for (const [re, to] of P) if (re.test(t)) return s.replace(t, t.replace(re, to));
+    return null;
+  };
+  function walk(root) {
+    const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, { acceptNode: n => n.parentNode && /^(SCRIPT|STYLE|TEXTAREA)$/.test(n.parentNode.nodeName) || n.parentNode.closest('[data-own]') ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT });
+    const todo = []; while (w.nextNode()) todo.push(w.currentNode);
+    todo.forEach(n => { const v = tr(n.nodeValue); if (v != null) n.nodeValue = v; });
+    (root.querySelectorAll ? [root, ...root.querySelectorAll('[placeholder],[aria-label],[alt],[title]')] : []).forEach(el => ['placeholder', 'aria-label', 'alt', 'title'].forEach(a => { if (el.getAttribute && el.getAttribute(a)) { const v = tr(el.getAttribute(a)); if (v != null) el.setAttribute(a, v); } }));
+  }
+  function apply(wi) {
+    walk(wi);
+    if (wi._i18n) wi._i18n.disconnect();
+    const mo = new MutationObserver(ms => { mo.disconnect(); ms.forEach(m => { if (m.type === 'characterData') { const v = tr(m.target.nodeValue); if (v != null) m.target.nodeValue = v; } else m.addedNodes.forEach(n => n.nodeType === 1 ? walk(n) : n.nodeType === 3 && (v => v != null && (n.nodeValue = v))(tr(n.nodeValue))); }); mo.observe(wi, { childList: true, subtree: true, characterData: true }); });
+    mo.observe(wi, { childList: true, subtree: true, characterData: true }); wi._i18n = mo;
+  }
+  // the invitation data in English: English fields override, the rest stays (names, verse…)
+  function enData(d) {
+    const e = d.en || {}, o = JSON.parse(JSON.stringify(d));
+    ['bride', 'groom', 'hosts', 'intro', 'welcome', 'headline', 'greeting', 'closing', 'story', 'city'].forEach(k => { if (e[k]) o[k] = e[k]; });
+    (o.events || []).forEach((ev, i) => { const x = (e.events || [])[i] || {}; ['name', 'venue', 'address'].forEach(k => { if (x[k]) ev[k] = x[k]; }); });
+    (o.schedule || []).forEach((s, i) => { const x = (e.schedule || [])[i]; if (x) s.text = x; });
+    if (o.dress && e.dress) o.dress.text = e.dress;
+    if (o.dress && e.dressMen) o.dress.men = e.dressMen;
+    if (o.dress && e.dressWomen) o.dress.women = e.dressWomen;
+    if (e.contact && o.contact) o.contact.name = e.contact;
+    (o.questions || []).forEach((q, i) => { const x = (e.questions || [])[i]; if (x) q.label = x; });
+    o.months = 'en'; o.showVerse = e.verse === false ? false : o.showVerse;
+    return o;
+  }
+  window.WaadI18n = { apply, enData, tr, D };
+})();
+
+</script>
+<script>
 /* Waad invitation renderer. render(root, payload, tpl, opts) draws a full invitation.
    payload: {slug, data, guest, myRsvp, wishes} from Core.publicInvite.
    opts: {frame, preview, skipOpening, onRsvp(args)->Promise, onWish(args)->Promise, onPin(pin)} */
@@ -4832,6 +4974,15 @@ var qrcode = function() {
   function fmt(d, t, months) {
     const x = toDate(d, t); const loc = months === 'gulf' ? 'ar-EG-u-nu-latn' : 'ar-JO-u-nu-latn';
     let greg = '', hijri = '', time = '', day = '';
+    if (months === 'en') {
+      try {
+        day = new Intl.DateTimeFormat('en-GB', { weekday: 'long' }).format(x);
+        greg = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }).format(x);
+        hijri = new Intl.DateTimeFormat('en-GB-u-ca-islamic-umalqura', { day: 'numeric', month: 'long', year: 'numeric' }).format(x).replace(/\s*AH$/, '') + ' AH';
+        time = new Intl.DateTimeFormat('en-US', { hour: 'numeric', minute: '2-digit' }).format(x);
+      } catch (e) { greg = d; time = t; }
+      return { day, greg, hijri, time, date: x };
+    }
     try {
       day = new Intl.DateTimeFormat(loc, { weekday: 'long' }).format(x);
       greg = new Intl.DateTimeFormat(loc, { day: 'numeric', month: 'long', year: 'numeric' }).format(x);
@@ -4841,10 +4992,11 @@ var qrcode = function() {
     } catch (e) { greg = d; time = t; }
     return { day, greg, hijri, time, date: x };
   }
+const NM = (d, mid, e) => { const f = e || (x => x); const C = window.WaadCore; return C ? (C.OCC[C.occOf(d)].pair && d.groom ? f(d.bride) + mid + f(d.groom) : f(d.bride)) : f(d.bride) + mid + f(d.groom || ''); };
   function gcal(ev, data) {
     const s = toDate(ev.date, ev.time), e = new Date(s.getTime() + 4 * 3600e3);
     const f = x => x.getFullYear() + String(x.getMonth() + 1).padStart(2, '0') + String(x.getDate()).padStart(2, '0') + 'T' + String(x.getHours()).padStart(2, '0') + String(x.getMinutes()).padStart(2, '0') + '00';
-    return 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent(ev.name + ': ' + data.bride + ' و' + data.groom) +
+    return 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent(ev.name + ': ' + NM(data, ' و')) +
       '&dates=' + f(s) + '/' + f(e) + '&location=' + encodeURIComponent((ev.venue || '') + '، ' + (ev.address || ''));
   }
 
@@ -4925,6 +5077,9 @@ var qrcode = function() {
   .wi .closing{font-family:var(--fd);font-size:26px;line-height:1.5;margin:10px 0 18px}
   .wi .mus{position:fixed;bottom:18px;left:18px;z-index:6;width:48px;height:48px;border-radius:50%;border:0;background:var(--ac);color:var(--on);cursor:pointer;box-shadow:0 8px 20px -8px rgba(0,0,0,.5);display:grid;place-items:center}
   .wi .mus svg{width:22px;height:22px}
+  .wi .wlang{position:fixed;top:14px;left:14px;z-index:6;min-width:46px;height:36px;padding:0 12px;border-radius:99px;border:1px solid color-mix(in srgb,var(--ac) 60%,transparent);background:color-mix(in srgb,var(--card) 88%,transparent);color:var(--ink);font:600 14px/1 var(--fb);cursor:pointer;box-shadow:0 6px 16px -8px rgba(0,0,0,.4);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+  .wi[lang=en] .cd,.wi[lang=en] .lx-cd{direction:ltr}
+  .wi[lang=en]{letter-spacing:0}
   .wi .mus.on{animation:wiSpin 4s linear infinite}
   @keyframes wiSpin{to{transform:rotate(360deg)}}
   .wi .lock{min-height:100vh;display:grid;place-items:center;padding:24px}
@@ -4995,6 +5150,10 @@ var qrcode = function() {
 
   function render(root, pl, tpl, opts) {
     opts = opts || {};
+    const pl0 = pl, I18 = window.WaadI18n;
+    const hasEn = !!(I18 && !pl.locked && pl.data && pl.data.en && pl.data.en.on);
+    const EN = hasEn && opts.lang === 'en';
+    if (EN) pl = Object.assign({}, pl, { data: I18.enData(pl.data) });
     ensureCss();
     if (root._wiTimer) clearInterval(root._wiTimer);
     if (root._wiAudio) { try { root._wiAudio.pause(); } catch (e) {} root._wiAudio = null; }
@@ -5003,7 +5162,7 @@ var qrcode = function() {
     const p = tpl.p;
     const luxe = tpl.layout === 'luxe' && window.WaadLuxe;
     const wi = document.createElement('div'); wi.className = 'wi' + (luxe ? ' lx' : '') + (frame ? ' in-frame' : '') + (tpl.dark ? ' is-dark' : '');
-    if (window.WaadThemes) window.WaadThemes.apply(wi, tpl); wi.dir = 'rtl'; wi.lang = 'ar';
+    if (window.WaadThemes) window.WaadThemes.apply(wi, tpl); wi.dir = EN ? 'ltr' : 'rtl'; wi.lang = EN ? 'en' : 'ar';
     applyVars(wi, tpl);
     root.innerHTML = ''; root.appendChild(wi);
 
@@ -5038,7 +5197,7 @@ const fl = d.showFlora === false ? null : window.WaadTemplates.flora(tpl);
       <div data-rv="1">${O()}</div>
       <p class="hosts" data-rv="2">${esc(d.hosts)}</p>
       <p class="muted" data-rv="2">${esc(d.intro)}</p>
-      <div class="names" data-rv="3">${esc(d.bride)}<span class="amp">&amp;</span>${esc(d.groom)}</div>
+      <div class="names" data-rv="3">${NM(d, '<span class="amp">&amp;</span>', esc)}</div>
       ${f0 ? `<div class="hdate" data-rv="4"><b>${esc(f0.day)}</b>${esc(f0.greg)}<div class="muted" style="font-size:15px">${esc(f0.hijri)}</div></div>` : ''}
       <div data-rv="5" style="margin-top:18px">${O(160)}</div>
       ${d.showVerse && d.verse ? `<p class="verse" data-rv="5">﴿ ${esc(d.verse)} ﴾</p>` : ''}
@@ -5107,11 +5266,15 @@ const fl = d.showFlora === false ? null : window.WaadTemplates.flora(tpl);
       return (ti || s.text || s.img) ? `<section><div class="wrap">${ti}${s.text ? `<p data-rv="1" style="font-size:18px;max-width:440px;margin:0 auto">${nl(s.text)}</p>` : ''}${s.img ? `<img data-rv="2" src="${esc(s.img)}" alt="" loading="lazy" style="width:100%;border-radius:18px;margin-top:18px;display:block">` : ''}</div></section>` : '';
     };
     if (d.story) S.story = `<section class="wi-story">${flimg('top', 'wfl wfl3')}<div class="wrap"><div data-rv>${O()}</div><h2 data-rv="1">${T('story', 'ومن هنا تبدأ حكايتنا')}</h2><p class="story" data-rv="2">${esc(d.story).replace(/\n/g, '<br>')}</p></div></section>`;
-    S.closing = `<footer><div class="wrap"><div data-rv>${O()}</div><p class="closing" data-rv="1">${esc(d.closing)}</p><p class="names" data-rv="2" style="font-size:34px">${esc(d.bride)} &amp; ${esc(d.groom)}</p><p class="muted" style="margin-top:30px">صُنعت بحب مع <b>وعد</b></p></div></footer>`;
+    S.closing = `<footer><div class="wrap"><div data-rv>${O()}</div><p class="closing" data-rv="1">${esc(d.closing)}</p><p class="names" data-rv="2" style="font-size:34px">${NM(d, ' &amp; ', esc)}</p><p class="muted" style="margin-top:30px">صُنعت بحب مع <b>وعد</b></p></div></footer>`;
     h = order.filter(s => s.on !== false).map(s => s.custom ? custom(s) : (S[s.id] || '')).join('\n');
     if (d.music) h += `<button class="mus" type="button" aria-label="تشغيل الموسيقى" aria-pressed="false"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9 17.5a2.5 2.5 0 1 1-2.5-2.5c.3 0 .6 0 .9.1V5l11-2v12.5a2.5 2.5 0 1 1-2.5-2.5c.3 0 .6 0 .9.1V7.2L9 8.4z"/></svg></button>`;
     }
+    if (hasEn) h += `<button class="wlang" type="button" data-own lang="${EN ? 'ar' : 'en'}" aria-label="${EN ? 'عرض الدعوة بالعربية' : 'View in English'}">${EN ? 'عربي' : 'EN'}</button>`;
     wi.innerHTML = h;
+    const wl = wi.querySelector('.wlang');
+    if (wl) wl.addEventListener('click', () => { render(root, pl0, tpl, Object.assign({}, opts, { lang: EN ? 'ar' : 'en', skipOpening: true })); const w2 = root.querySelector('.wi'); if (w2 && !opts.frame) w2.scrollIntoView(); });
+    if (EN) I18.apply(wi);
 
     // countdown
     const cd = wi.querySelector('.cd');
@@ -5203,7 +5366,7 @@ const fl = d.showFlora === false ? null : window.WaadTemplates.flora(tpl);
     if (luxe) window.WaadLuxe.parallax(wi, frame ? root : null);
     if (opts.skipOpening || tpl.opening === 'none') start();
     else {
-      const op = window.WaadFX.opening(tpl.opening, p, { to: g ? 'إلى ' + esc(g.name) : '', names: esc(d.bride) + ' &amp; ' + esc(d.groom), mono: esc((d.bride || ' ')[0] + ' ' + (d.groom || ' ')[0]), date: esc(((d.events || [])[0] || {}).date ? ((d.events || [])[0].date).split('-').reverse().join(' . ') : ''), tpl, cover: d.cover || (d.photos || [])[0] }, start, frame || undefined);
+      const op = window.WaadFX.opening(tpl.opening, p, { to: g ? 'إلى ' + esc(g.name) : '', names: NM(d, ' &amp; ', esc), mono: esc(NM(d, ' ', x => (x || ' ')[0])), date: esc(((d.events || [])[0] || {}).date ? ((d.events || [])[0].date).split('-').reverse().join(' . ') : ''), tpl, cover: d.cover || (d.photos || [])[0] }, start, frame || undefined);
       if (op) { ['--fs', '--dk', '--btn'].forEach(k => op.style.setProperty(k, wi.style.getPropertyValue(k))); op.style.setProperty('--fd', `'${tpl.f.d}', 'Amiri', serif`); op.style.fontFamily = `'${tpl.f.b}', 'Tajawal', sans-serif`; }
     }
   }
@@ -5300,6 +5463,105 @@ const fl = d.showFlora === false ? null : window.WaadTemplates.flora(tpl);
 
 </script>
 <script>
+/* Waad guest import: reads a guest list from Excel (.xlsx) or CSV and turns it into guests.
+   .xlsx is a zip of XML files; it is unpacked with the browser's own DecompressionStream, so no library is needed.
+   toGuests() finds the columns by their header (الاسم، المقاعد، الجوال، الجهة، الطاولة) or, without a header, by order. */
+(function (root, factory) {
+  if (typeof module === 'object' && module.exports) module.exports = factory();
+  else root.WaadImport = factory();
+}(typeof self !== 'undefined' ? self : this, function () {
+  'use strict';
+
+  // ---------- CSV ----------
+  function parseCsv(text) {
+    text = String(text || '').replace(/^﻿/, '');
+    const first = text.split(/\r?\n/)[0] || '';
+    const sep = (first.match(/\t/g) || []).length > (first.match(/[,،;]/g) || []).length ? '\t' : (first.match(/;/g) || []).length > (first.match(/,/g) || []).length ? ';' : /,/.test(first) ? ',' : '،';
+    const rows = []; let row = [], cell = '', q = false;
+    for (let i = 0; i < text.length; i++) {
+      const c = text[i];
+      if (q) { if (c === '"') { if (text[i + 1] === '"') { cell += '"'; i++; } else q = false; } else cell += c; continue; }
+      if (c === '"' && cell === '') q = true;
+      else if (c === sep) { row.push(cell); cell = ''; }
+      else if (c === '\n' || c === '\r') { if (c === '\r' && text[i + 1] === '\n') i++; row.push(cell); rows.push(row); row = []; cell = ''; }
+      else cell += c;
+    }
+    if (cell !== '' || row.length) { row.push(cell); rows.push(row); }
+    return rows.map(r => r.map(x => x.trim())).filter(r => r.some(Boolean));
+  }
+
+  // ---------- XLSX (first sheet) ----------
+  async function unzip(buf) {
+    const u8 = new Uint8Array(buf), dv = new DataView(buf), files = {};
+    let eocd = -1;
+    for (let i = u8.length - 22; i >= Math.max(0, u8.length - 65557); i--) if (dv.getUint32(i, true) === 0x06054b50) { eocd = i; break; }
+    if (eocd < 0) throw new Error('الملف ليس ملف Excel صالحاً');
+    let p = dv.getUint32(eocd + 16, true); const n = dv.getUint16(eocd + 10, true);
+    const dec = new TextDecoder();
+    for (let k = 0; k < n; k++) {
+      const method = dv.getUint16(p + 10, true), size = dv.getUint32(p + 20, true), nl = dv.getUint16(p + 28, true), xl = dv.getUint16(p + 30, true), cl = dv.getUint16(p + 32, true), off = dv.getUint32(p + 42, true);
+      const name = dec.decode(u8.subarray(p + 46, p + 46 + nl));
+      files[name] = { method, size, off };
+      p += 46 + nl + xl + cl;
+    }
+    const read = async name => {
+      const f = files[name]; if (!f) return '';
+      const start = f.off + 30 + dv.getUint16(f.off + 26, true) + dv.getUint16(f.off + 28, true);
+      const data = u8.subarray(start, start + f.size);
+      if (f.method === 0) return dec.decode(data);
+      const ds = new Blob([data]).stream().pipeThrough(new DecompressionStream('deflate-raw'));
+      return await new Response(ds).text();
+    };
+    return { files, read };
+  }
+  const colNum = ref => { let n = 0; for (const ch of ref.replace(/\d+/g, '')) n = n * 26 + ch.charCodeAt(0) - 64; return n - 1; };
+  async function parseXlsx(buf) {
+    const z = await unzip(buf); const P = new DOMParser();
+    const ss = await z.read('xl/sharedStrings.xml');
+    const strings = ss ? [...P.parseFromString(ss, 'application/xml').getElementsByTagName('si')].map(si => [...si.getElementsByTagName('t')].map(t => t.textContent).join('')) : [];
+    const sheet = Object.keys(z.files).filter(f => /^xl\/worksheets\/sheet\d+\.xml$/.test(f)).sort((a, b) => parseInt(a.match(/\d+/)) - parseInt(b.match(/\d+/)))[0];
+    if (!sheet) throw new Error('لم نجد ورقة داخل ملف Excel');
+    const doc = P.parseFromString(await z.read(sheet), 'application/xml');
+    return [...doc.getElementsByTagName('row')].map(r => {
+      const out = [];
+      [...r.getElementsByTagName('c')].forEach(c => {
+        const t = c.getAttribute('t'), v = c.getElementsByTagName('v')[0], is = c.getElementsByTagName('is')[0];
+        const val = t === 's' ? strings[+(v && v.textContent)] || '' : t === 'inlineStr' ? (is ? is.textContent : '') : v ? v.textContent : '';
+        out[colNum(c.getAttribute('r') || 'A')] = String(val).trim();
+      });
+      return Array.from(out, x => x || '');
+    }).filter(r => r.some(Boolean));
+  }
+
+  async function read(file) {
+    if (/\.xlsx$/i.test(file.name)) return parseXlsx(await file.arrayBuffer());
+    if (/\.xls$/i.test(file.name)) throw new Error('صيغة xls القديمة غير مدعومة. احفظوا الملف من Excel بصيغة xlsx أو CSV.');
+    return parseCsv(await file.text());
+  }
+
+  // ---------- rows -> guests ----------
+  const KEYS = { name: /اسم|الضيف|name|guest/i, seats: /مقاعد|عدد|أشخاص|اشخاص|seats|count|pax/i, phone: /جوال|هاتف|موبايل|رقم|واتس|phone|mobile|whats/i, side: /جهة|طرف|side|family/i, table: /طاولة|table/i };
+  function toGuests(rows) {
+    rows = (rows || []).filter(r => r && r.some(x => String(x || '').trim()));
+    if (!rows.length) return [];
+    const head = rows[0].map(x => String(x || '').trim());
+    const map = {}; let hasHead = false;
+    head.forEach((h, i) => { for (const k in KEYS) if (map[k] === undefined && KEYS[k].test(h) && !(k === 'name' && /رقم|phone/i.test(h))) { map[k] = i; hasHead = true; break; } });
+    if (!hasHead) Object.assign(map, { name: 0, seats: 1, phone: 2, side: 3, table: 4 });
+    if (map.name === undefined) map.name = 0;
+    const seen = new Set();
+    return rows.slice(hasHead ? 1 : 0).map(r => {
+      const g = k => map[k] === undefined ? '' : String(r[map[k]] || '').trim();
+      return { name: g('name').slice(0, 80), seats: Math.min(20, Math.max(1, parseInt(g('seats').replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d))) || 2)), phone: g('phone').slice(0, 30), side: g('side').slice(0, 40), table: g('table').slice(0, 20) };
+    }).filter(x => { if (!x.name || seen.has(x.name)) return false; seen.add(x.name); return true; });
+  }
+
+  const SAMPLE = '﻿الاسم,المقاعد,الجوال,الجهة,الطاولة\nعائلة أبو سمير,5,0790000000,أهل العريس,1\nخالة سعاد,2,,أهل العروس,3\n';
+  return { read, parseCsv, toGuests, SAMPLE };
+}));
+
+</script>
+<script>
 /* Waad couple dashboard: #/h/<slug>/<key>. Guests, personal links, WhatsApp, QR, replies, wishes. */
 (function () {
   'use strict';
@@ -5307,10 +5569,10 @@ const fl = d.showFlora === false ? null : window.WaadTemplates.flora(tpl);
   let st = null, tab = 'sum', ctx = null;
 
   function msgFor(d, g, link) {
-    return `السلام عليكم${g ? ' ' + g.name : ''}،\nيسعدنا دعوتكم لحفل زفاف ${d.bride} و${d.groom}.\nتفاصيل الدعوة وتأكيد الحضور من هنا:\n${link}`;
+    return `السلام عليكم${g ? ' ' + g.name : ''}،\nيسعدنا دعوتكم إلى ${WaadCore.OCC[WaadCore.occOf(d)].word} ${WaadCore.namesOf(d, ' و')}.\nتفاصيل الدعوة وتأكيد الحضور من هنا:\n${link}`;
   }
   function remindFor(d, g, link) {
-    return `السلام عليكم ${g.name}، نتمنى تكونوا بخير.\nحابين نتأكد إذا رح تشرفونا بحفل زفاف ${d.bride} و${d.groom}. تأكيد الحضور من هنا:\n${link}`;
+    return `السلام عليكم ${g.name}، نتمنى تكونوا بخير.\nحابين نتأكد إذا رح تشرفونا في ${WaadCore.OCC[WaadCore.occOf(d)].word} ${WaadCore.namesOf(d, ' و')}. تأكيد الحضور من هنا:\n${link}`;
   }
   function csv(s) {
     const evs = (s.data.events || []).filter(e => e.rsvp), qs = s.data.questions || [];
@@ -5348,6 +5610,7 @@ const fl = d.showFlora === false ? null : window.WaadTemplates.flora(tpl);
         <div class="tblw"><table class="tbl" id="gt"><thead><tr><th>الاسم</th><th>المقاعد</th><th>الجهة</th><th>الطاولة</th><th>الجوال</th><th>فتح؟</th><th></th></tr></thead><tbody>
         ${s.guests.map(g => row(g)).join('')}</tbody></table></div>
         <div class="acts" style="margin-top:12px"><button class="btn sm" data-add>+ ضيف</button><button class="btn sm pri" data-save>حفظ القائمة</button></div></div>
+        <div class="panel"><h2>استيراد من Excel</h2><p class="muted">ارفعوا ملف Excel (xlsx) أو CSV فيه أعمدة: الاسم، المقاعد، الجوال، الجهة، الطاولة. نتعرّف على الأعمدة من عناوينها، والأسماء المكررة تُتجاهل.</p><div class="acts"><label class="btn sm pri" style="cursor:pointer">اختيار ملف<input type="file" id="gFile" accept=".xlsx,.csv,.txt,text/csv" hidden></label><button class="btn sm ghost" data-gsample>تنزيل نموذج جاهز</button></div><p class="muted" id="gFileMsg" aria-live="polite" style="margin-top:10px"></p></div>
         <div class="panel"><h2>إضافة مجموعة دفعة واحدة</h2><p class="muted">سطر لكل ضيف: الاسم، عدد المقاعد، الجوال (الجوال اختياري). مثال: <code>عائلة أبو سمير، 5، 0790000000</code></p><textarea class="in" id="bulk" rows="5"></textarea><div style="margin-top:10px"><button class="btn sm" data-bulk>أضف للقائمة</button></div></div>`;
     } else if (tab === 'links') {
       const gen = W.inviteLink(slug);
@@ -5365,7 +5628,7 @@ const fl = d.showFlora === false ? null : window.WaadTemplates.flora(tpl);
     app.innerHTML = `${embedded ? '' : `<header class="nav"><div class="wrap"><a class="logo" href="#/">${W.LOGO('#1E1C1A')}<span>وعد</span></a><span class="muted" style="margin-inline-start:auto">لوحة العروسين</span></div></header>`}
       <div class="${embedded ? '' : 'wrap'}" style="padding-block:24px 60px">
       ${API.mode === 'local' && !embedded ? '<div class="demo">نسخة تجريبية: البيانات محفوظة على هذا الجهاز فقط.</div>' : ''}
-      <div class="top"><div><h1 style="margin:0">${esc(d.bride)} &amp; ${esc(d.groom)}</h1><span class="muted">${s.status === 'live' ? '<span class="chip live">منشورة</span>' : '<span class="chip">مسودة</span>'} · ${esc(W.fmtDate((d.events[0] || {}).date))}</span></div>
+      <div class="top"><div><h1 style="margin:0">${esc(WaadCore.namesOf(d))}</h1><span class="muted">${s.status === 'live' ? '<span class="chip live">منشورة</span>' : '<span class="chip">مسودة</span>'} · ${esc(W.fmtDate((d.events[0] || {}).date))}</span></div>
       <div class="acts"><a class="btn sm" href="${esc(W.inviteLink(slug))}" target="_blank" rel="noopener">فتح الدعوة</a></div></div>
       <div class="tabs" role="tablist">${tabs.map(t => `<button role="tab" aria-selected="${tab === t[0]}" data-tab="${t[0]}">${t[1]}</button>`).join('')}</div>
       <div role="tabpanel">${body}</div></div>`;
@@ -5397,6 +5660,19 @@ const fl = d.showFlora === false ? null : window.WaadTemplates.flora(tpl);
       gt.addEventListener('click', e => { const b = e.target.closest('[data-del]'); if (b) b.closest('tr').remove(); });
       $('[data-add]', app).addEventListener('click', () => { gt.querySelector('tbody').insertAdjacentHTML('beforeend', row()); gt.querySelector('tbody tr:last-child input').focus(); });
       $('[data-save]', app).addEventListener('click', () => saveGuests(readGuests()));
+      const gf = $('#gFile', app), gm = $('#gFileMsg', app);
+      if (gf) gf.addEventListener('change', async () => {
+        const f = gf.files[0]; if (!f) return; gm.textContent = 'جاري قراءة الملف…';
+        try {
+          const have = new Set(readGuests().map(g => g.name.trim()));
+          const add = window.WaadImport.toGuests(await window.WaadImport.read(f)).filter(g => !have.has(g.name));
+          if (!add.length) { gm.textContent = 'ما وجدنا أسماء جديدة في الملف.'; return; }
+          const tb = gt.querySelector('tbody'); add.forEach(g => tb.insertAdjacentHTML('beforeend', row(Object.assign({ id: '', views: 0 }, g))));
+          gm.textContent = 'أضفنا ' + add.length + (add.length > 2 && add.length < 11 ? ' ضيوف' : ' ضيفاً') + ' إلى القائمة. راجعوها ثم اضغطوا «حفظ القائمة».';
+        } catch (e) { gm.textContent = e.message || 'تعذّرت قراءة الملف'; }
+        gf.value = '';
+      });
+      const gs = $('[data-gsample]', app); if (gs) gs.addEventListener('click', () => W.download('waad-guests-template.csv', window.WaadImport.SAMPLE, 'text/csv'));
       $('[data-bulk]', app).addEventListener('click', () => {
         const lines = $('#bulk', app).value.split(/\n+/).map(l => l.trim()).filter(Boolean);
         if (!lines.length) { W.toast('اكتبوا سطراً واحداً على الأقل'); return; }
@@ -5441,6 +5717,7 @@ const fl = d.showFlora === false ? null : window.WaadTemplates.flora(tpl);
         { t: 'اختاروا القالب', x: 'وابعتولنا الأسماء والموعد والمكان، ولو حابين صوركم وأغنيتكم.' },
         { t: 'نصمّم ونرسل لكم', x: 'خلال 48 ساعة توصلكم الدعوة مع رابط للوحة العروسين. التعديلات علينا.' },
         { t: 'أرسلوها وتابعوا', x: 'كل ضيف برابطه. الردود والأعداد توصل للوحتكم أولاً بأول.' }] },
+      { id: 'guestname', type: 'guestname', on: true, eyebrow: 'مجاناً مع كل دعوة', title: 'كل ضيف يشوف اسمه', text: 'اسم الضيف يُكتب على الظرف، ويرحّب به داخل الدعوة، ويظهر في تأكيد حضوره مع عدد مقاعده. جرّبوا اكتبوا اسماً:', names: 'عائلة أبو خالد\nخالة سعاد\nآل الحسيني\nسامر ورنا' },
       { id: 'features', type: 'features', on: true, eyebrow: 'المزايا', title: 'كل ما تحتاجونه في دعوة واحدة', items: [
         { ic: 'bird', t: 'افتتاح وحركة', x: 'أنواع افتتاح (ظرف، ختم، ستارة، قوس، إكليل…) وعصافير وورود ونجوم تتحرك فوق الدعوة.' },
         { ic: 'users', t: 'رابط باسم كل ضيف', x: 'كل عائلة يوصلها رابط باسمها وبعدد المقاعد المحجوزة لها.' },
@@ -5482,6 +5759,7 @@ const fl = d.showFlora === false ? null : window.WaadTemplates.flora(tpl);
     templates: { name: 'معرض القوالب', fields: [['eyebrow', 'السطر الصغير', 'text'], ['title', 'العنوان', 'text'], ['text', 'الوصف', 'area'], ['count', 'عدد القوالب المعروضة', 'num']] },
     steps: { name: 'كيف تشتغل', fields: [['eyebrow', 'السطر الصغير', 'text'], ['title', 'العنوان', 'text'], ['items', 'الخطوات', 'list', [['t', 'العنوان', 'text'], ['x', 'الشرح', 'area']]]] },
     features: { name: 'المزايا', fields: [['eyebrow', 'السطر الصغير', 'text'], ['title', 'العنوان', 'text'], ['items', 'المزايا', 'list', [['ic', 'الأيقونة', 'icon'], ['t', 'العنوان', 'text'], ['x', 'الشرح', 'area']]]] },
+    guestname: { name: 'الدعوة باسم الضيف', fields: [['eyebrow', 'السطر الصغير', 'text'], ['title', 'العنوان', 'text'], ['text', 'الشرح', 'area'], ['names', 'أسماء الأمثلة (كل اسم في سطر)', 'area']] },
     compare: { name: 'جدول المقارنة', fields: [['eyebrow', 'السطر الصغير', 'text'], ['title', 'العنوان', 'text'], ['c1', 'العمود 1', 'text'], ['c2', 'العمود 2', 'text'], ['c3', 'العمود 3', 'text'], ['rows', 'الصفوف', 'list', [['t', 'الميزة', 'text'], ['a', 'العمود 1', 'bool'], ['b', 'العمود 2', 'bool'], ['c', 'العمود 3', 'bool']]]] },
     pricing: { name: 'الأسعار', fields: [['eyebrow', 'السطر الصغير', 'text'], ['title', 'العنوان', 'text'], ['text', 'ملاحظة', 'text'], ['per', 'بجانب السعر', 'text'], ['hot', 'رقم الباقة المميزة (1، 2، 3)', 'num'], ['feats', 'مزايا كل باقة', 'pkgfeats']], note: 'أسماء الباقات وأسعارها من صفحة الإعدادات.' },
     faq: { name: 'الأسئلة', fields: [['eyebrow', 'السطر الصغير', 'text'], ['title', 'العنوان', 'text'], ['items', 'الأسئلة', 'list', [['q', 'السؤال', 'text'], ['a', 'الجواب', 'area']]]] },
@@ -5653,10 +5931,12 @@ const fl = d.showFlora === false ? null : window.WaadTemplates.flora(tpl);
     }
     function form() {
       const R = reps(); const t = W.tplOf(cur.template);
-      return `<details open><summary>الأساسيات</summary><div><div class="row"><div>${txt('bride', 'اسم العروس')}</div><div>${txt('groom', 'اسم العريس')}</div></div>${txt('hosts', 'الداعون')}${txt('intro', 'جملة الدعوة')}${area('welcome', 'كلمة الترحيب')}${txt('verse', 'الآية أو العبارة')}${chk('showVerse', 'إظهار الآية')}<label style="display:flex;gap:8px;align-items:center;margin-top:12px"><input type="checkbox" data-p="showFlora"${get(cur, 'showFlora') !== false ? ' checked' : ''}> إظهار الزهور المرسومة</label>${area('story', 'حكايتنا: كيف تعارفتما (اختياري)')}${txt('closing', 'جملة الختام')}
+      const occ = Core.occOf(cur), pair = Core.OCC[occ].pair;
+      return `<details open><summary>الأساسيات</summary><div><label class="fl">نوع المناسبة</label><select class="in" data-p="occasion">${Object.entries(Core.OCC).map(([k, o]) => `<option value="${k}"${occ === k ? ' selected' : ''}>${esc(o.label)}</option>`).join('')}</select><p class="note">تغيير النوع يبدّل النصوص والبرنامج الجاهزة، ويبقي ما كتبتموه بأنفسكم.</p>${pair ? `<div class="row"><div>${txt('bride', occ === 'wedding' ? 'اسم العروس' : 'الاسم الأول')}</div><div>${txt('groom', occ === 'wedding' ? 'اسم العريس' : 'الاسم الثاني')}</div></div>` : txt('bride', occ === 'baby' ? 'اسم المولود' : 'اسم الخرّيج/ة')}${txt('hosts', 'الداعون')}${txt('intro', 'جملة الدعوة')}${area('welcome', 'كلمة الترحيب')}${txt('verse', 'الآية أو العبارة')}${chk('showVerse', 'إظهار الآية')}<label style="display:flex;gap:8px;align-items:center;margin-top:12px"><input type="checkbox" data-p="showFlora"${get(cur, 'showFlora') !== false ? ' checked' : ''}> إظهار الزهور المرسومة</label>${area('story', 'حكايتنا: كيف تعارفتما (اختياري)')}${txt('closing', 'جملة الختام')}
           <p class="note" style="margin-top:14px">للتصميم الفاخر التحريري:</p><div class="row"><div>${txt('headline', 'العنوان الكبير', ' placeholder="ندعوكم لحضور حفل زفافنا"')}</div><div>${txt('greeting', 'التحية', ' placeholder="أحبّاءنا الأعزاء"')}</div></div>${txt('city', 'المدينة (أعلى الدعوة)', ' placeholder="عمّان"')}
           <div class="row"><div><label class="fl">رابط الدعوة</label><input class="in" id="slugIn" dir="ltr" value="${esc(inv.slug)}"></div><div><label class="fl">أسماء الأشهر</label><select class="in" data-p="months"><option value="levant"${cur.months !== 'gulf' ? ' selected' : ''}>أيار، حزيران (شامي)</option><option value="gulf"${cur.months === 'gulf' ? ' selected' : ''}>مايو، يونيو</option></select></div></div></div></details>
         <details open><summary>التصميم</summary><div><label class="fl">القالب</label><select class="in" data-p="template">${tplList.map(([v, n]) => `<option value="${esc(v)}"${cur.template === v ? ' selected' : ''}>${esc(n)}</option>`).join('')}</select><p class="note">التخصيص تحت يغيّر هذه الدعوة فقط.</p>${designControls('overrides', t, cur.overrides)}</div></details>
+        <details><summary>النسخة الإنجليزية</summary><div><p class="note">عند التفعيل يظهر للضيف زر «EN» داخل الدعوة. النصوص الثابتة تُترجم تلقائياً، واكتبوا هنا نصوصكم بالإنجليزي (الحقل الفارغ يبقى كما هو).</p>${chk('en.on', 'تفعيل زر الإنجليزية')}<div class="row"><div>${txt('en.bride', 'الاسم الأول بالإنجليزي', ' dir="ltr" placeholder="Leen"')}</div><div>${txt('en.groom', 'الاسم الثاني بالإنجليزي', ' dir="ltr" placeholder="Karim"')}</div></div>${txt('en.hosts', 'الداعون', ' dir="ltr" placeholder="The Husseini and Khatib families"')}${txt('en.intro', 'جملة الدعوة', ' dir="ltr" placeholder="invite you to celebrate our wedding"')}${area('en.welcome', 'كلمة الترحيب')}${txt('en.headline', 'العنوان الكبير (التصميم الفاخر)', ' dir="ltr"')}${area('en.story', 'حكايتنا')}${txt('en.closing', 'الختام', ' dir="ltr"')}${(cur.events || []).map((e, i) => `<div class="row"><div>${txt('en.events.' + i + '.name', esc(e.name || 'مناسبة') + ': الاسم', ' dir="ltr"')}</div><div>${txt('en.events.' + i + '.venue', 'المكان', ' dir="ltr"')}</div></div>${txt('en.events.' + i + '.address', 'العنوان', ' dir="ltr"')}`).join('')}${(cur.schedule || []).map((s, i) => txt('en.schedule.' + i, esc(s.time) + ' · ' + esc(s.text), ' dir="ltr"')).join('')}${txt('en.dress', 'ملاحظة اللباس', ' dir="ltr"')}<div class="row"><div>${txt('en.dressMen', 'لباس الرجال', ' dir="ltr"')}</div><div>${txt('en.dressWomen', 'لباس السيدات', ' dir="ltr"')}</div></div>${txt('en.contact', 'اسم المنسّق', ' dir="ltr"')}${(cur.questions || []).map((q, i) => txt('en.questions.' + i, 'سؤال: ' + esc(q.label), ' dir="ltr"')).join('')}</div></details>
         <details><summary>الأقسام وترتيبها</summary><div><p class="note">رتّبوا أقسام الدعوة، أخفوا ما لا تحتاجونه، غيّروا العناوين، أو أضيفوا أقساماً بنص وصور.</p>${sectionsHtml(TP.sectionOrder(cur, W.tplOf(cur.template)))}</div></details>
         <details><summary>المناسبات (${(cur.events || []).length})</summary><div>${R.events}<button type="button" class="btn sm" data-addr="events" style="margin-top:10px">+ مناسبة</button></div></details>
         <details><summary>برنامج الحفل</summary><div>${R.schedule}<button type="button" class="btn sm" data-addr="schedule" style="margin-top:10px">+ فقرة</button></div></details>
@@ -5666,7 +5946,7 @@ const fl = d.showFlora === false ? null : window.WaadTemplates.flora(tpl);
         <details><summary>التواصل والخصوصية</summary><div><div class="row"><div>${txt('contact.name', 'اسم للتواصل')}</div><div>${txt('contact.phone', 'رقم للتواصل', ' dir="ltr"')}</div></div>${txt('pin', 'رمز لفتح الدعوة (اختياري)', ' inputmode="numeric" autocomplete="off"')}${chk('wishesOn', 'تفعيل حائط التهاني')}${chk('mapEmbed', 'عرض خريطة Google داخل الدعوة (تأكدوا أن العنوان دقيق)')}</div></details>`;
     }
 
-    shell('invites', `<div class="top"><div><a href="#/admin/invites">← الدعوات</a><h1 style="margin:4px 0 0">${esc(cur.bride)} &amp; ${esc(cur.groom)}</h1></div>
+    shell('invites', `<div class="top"><div><a href="#/admin/invites">← الدعوات</a><h1 style="margin:4px 0 0">${esc(WaadCore.namesOf(cur))}</h1></div>
       <div class="acts"><span class="chip ${inv.status === 'live' ? 'live' : ''}" id="stChip">${inv.status === 'live' ? 'منشورة' : 'مسودة'}</span><button class="btn sm" data-save>حفظ</button><button class="btn sm pri" data-pub>${inv.status === 'live' ? 'إخفاء' : 'حفظ ونشر'}</button><a class="btn sm ghost" href="#/admin/guests/${esc(inv.id)}">الضيوف</a><button class="btn sm ghost" data-links>الروابط</button></div></div>
       <div class="ed"><div id="edForm">${form()}</div><div class="pv"><div id="pvPhone"></div><div class="acts"><button class="btn sm" data-replay>إعادة الافتتاح</button></div><p class="note">المعاينة تتحدث وأنتم تكتبون.</p></div></div>`);
 
@@ -5679,6 +5959,7 @@ const fl = d.showFlora === false ? null : window.WaadTemplates.flora(tpl);
     bindSections(ed, cur, () => W.tplOf(cur.template), () => { dirty = true; later(); }, redraw);
     ed.addEventListener('input', e => {
       const i = e.target; if (!i.dataset.p) return;
+      if (i.dataset.p === 'occasion') { Core.applyOccasion(cur, i.value); dirty = true; redraw(); return; }
       let v = i.type === 'checkbox' ? i.checked : i.value;
       if (i.dataset.p === 'maxSeats') v = parseInt(v) || 6;
       set(cur, i.dataset.p, v); dirty = true;
@@ -6014,7 +6295,11 @@ const fl = d.showFlora === false ? null : window.WaadTemplates.flora(tpl);
   const allTemplates = () => TP.list.map(t => ({ id: t.id, name: t.name, tag: t.tag, desc: t.desc })).concat(customTpls.map(c => { const b = TP.byId(c.base) || TP.list[0]; return { id: c.id, name: c.name, tag: 'جديد', desc: 'قالب من استوديو وعد مبني على «' + b.name + '».' }; }));
   const tplOf = (id, ov) => TP.resolve(id, customTpls, ov);
 
-  function samplePayload(tplId) {
+  // which colour families suit each occasion (all designs suit weddings, engagements and katb kitab)
+  const OCC_FIT = { henna: ['red', 'gold', 'green', 'pink', 'purple'], graduation: ['blue', 'dark', 'gold', 'neutral', 'green', 'purple'], baby: ['pink', 'blue', 'neutral', 'purple', 'green'] };
+  const fitsOcc = (id, occ) => !OCC_FIT[occ] || OCC_FIT[occ].includes(colorFam(tplOf(id)));
+  const occNames = occ => { const o = Core.OCC[occ]; return o && !o.pair ? [o.name, ''] : ['لين', 'كريم']; };
+  function samplePayload(tplId, occ) {
     const data = Core.blankInvite(tplId);
     // sample photos (Unsplash License, see img/demo/CREDITS.txt) so the photo-led designs show as intended
     if (tplOf(tplId).layout === 'luxe') {
@@ -6024,6 +6309,10 @@ const fl = d.showFlora === false ? null : window.WaadTemplates.flora(tpl);
     }
     data.story = data.story || 'من بين كل الطرق التي كان يمكن أن تأخذنا إليها الحياة،\nاختارت أن تجمع طريقينا معاً.';
     TP.applyDefaults(data, tplOf(tplId));
+    if (occ && occ !== 'wedding' && Core.OCC[occ]) { Core.applyOccasion(data, occ); if (!Core.OCC[occ].pair) { data.story = ''; data.photos = []; data.cover = ''; } return { slug: 'demo', data, guest: { name: 'عائلة أبو خالد', seats: 4, table: '3', token: 'demo' }, myRsvp: null, wishes: [{ name: 'خالة سعاد', text: 'ألف مبروك، الله يتمم فرحتكم ويديمها' }, { name: 'سامر', text: 'مبروك من القلب، تستاهلوا كل الخير' }] }; }
+    const SCH = { 'استقبال الضيوف': 'Guests arrive', 'زفّة العروسين': 'The couple\u2019s entrance', 'العشاء': 'Dinner', 'قالب الحلوى والختام': 'Cake and farewell' };
+    data.en = { on: true, bride: 'Leen', groom: 'Karim', hosts: 'The Husseini and Khatib families', intro: 'invite you to share our joy at our wedding', welcome: 'Our joy is only complete with you. We would love you to share the most beautiful day of our lives.', headline: 'Join us as we say I do', greeting: 'Dear loved ones', closing: 'We look forward to making memories with you', story: 'Of all the roads life could have taken us on,\nit chose to bring ours together.', city: 'Amman',
+      events: [{ name: 'Katb al-Kitab', venue: 'The family home', address: 'Abdoun, Amman' }, { name: 'Wedding reception', venue: 'Al Zayzafoon Hall', address: 'Queen Rania St, Amman' }], schedule: (data.schedule || []).map(x => SCH[x.text] || ''), dress: 'Formal. We would love it if you wear the colours of the day.', dressMen: 'A formal suit in calm tones: beige, grey or navy.', dressWomen: 'Evening dresses in soft tones: champagne, powder pink or olive.', contact: 'Our coordinator: Salma', questions: ['Do you have any food allergies?'] };
     data.events.unshift({ id: 'e0', name: 'كتب الكتاب', date: '2027-05-07', time: '18:00', venue: 'بيت العائلة', address: 'عمّان، عبدون', map: 'https://www.google.com/maps/search/?api=1&query=Abdoun+Amman', rsvp: true });
     return { slug: 'demo', data, guest: { name: 'عائلة أبو خالد', seats: 4, table: '3', token: 'demo' }, myRsvp: null,
       wishes: [{ name: 'خالة سعاد', text: 'الله يتمم عليكم بخير ويجعل أيامكم كلها فرح' }, { name: 'سامر', text: 'ألف مبروك يا كريم، تستاهلون كل الخير' }] };
@@ -6047,18 +6336,18 @@ const fl = d.showFlora === false ? null : window.WaadTemplates.flora(tpl);
     const nm = names || ['لين', 'كريم'];
     if (t.art) {
       const a = t.art;
-      return `<div class="thumb artt" style="background:${p.bg}"><img class="artt-bg" src="img/art/${esc(a.bg)}.webp" style="object-position:${esc(a.pos || '50% 50%')}${a.dim ? ';filter:brightness(.42) saturate(.75) sepia(.15) hue-rotate(185deg) saturate(1.4)' : ''}" alt="" loading="lazy" decoding="async"><i class="artt-wash" style="--tb:${p.bg}"></i>${a.top ? `<img class="artt-r1" src="img/art/${esc(a.top)}.webp" alt="" loading="lazy">` : ''}${a.bottom ? `<img class="artt-r2" src="img/art/${esc(a.bottom)}.webp" alt="" loading="lazy">` : ''}<div class="artt-tx" style="color:${p.ink}"><small>بسم الله الرحمن الرحيم</small><div class="nm" style="font-family:'${t.f.s || t.f.d}',serif">${esc(nm[0])}<b style="color:${p.accent}">&amp;</b>${esc(nm[1])}</div><span class="artt-dt" style="background:${p.accent}">14 . 05 . 2027</span></div></div>`;
+      return `<div class="thumb artt" style="background:${p.bg}"><img class="artt-bg" src="img/art/${esc(a.bg)}.webp" style="object-position:${esc(a.pos || '50% 50%')}${a.dim ? ';filter:brightness(.42) saturate(.75) sepia(.15) hue-rotate(185deg) saturate(1.4)' : ''}" alt="" loading="lazy" decoding="async"><i class="artt-wash" style="--tb:${p.bg}"></i>${a.top ? `<img class="artt-r1" src="img/art/${esc(a.top)}.webp" alt="" loading="lazy">` : ''}${a.bottom ? `<img class="artt-r2" src="img/art/${esc(a.bottom)}.webp" alt="" loading="lazy">` : ''}<div class="artt-tx" style="color:${p.ink}"><small>بسم الله الرحمن الرحيم</small><div class="nm" style="font-family:'${t.f.s || t.f.d}',serif">${esc(nm[0])}${nm[1] ? `<b style="color:${p.accent}">&amp;</b>${esc(nm[1])}` : ''}</div><span class="artt-dt" style="background:${p.accent}">14 . 05 . 2027</span></div></div>`;
     }
     if (t.layout === 'luxe' && window.WaadLuxe) {
       const fl = TP.flora(t);
-      return `<div class="thumb lxt" style="background:${p.bg};color:${p.ink}">${fl ? `<img class="thf f1" src="img/art/${fl.top}.webp" alt="" loading="lazy"><img class="thf f2" src="img/art/${fl.bottom}.webp" alt="" loading="lazy">` : ''}<div class="lxt-top" style="border-color:${p.ink}33"><span>14.05.27</span><span>عمّان</span></div><div class="lxt-nm" style="font-family:'${t.f.s || t.f.d}',serif">${esc(nm[0])} <b style="color:${p.accent}">&amp;</b> ${esc(nm[1])}</div><div class="lxt-w"><i style="background:${p.card};font-family:'${t.f.s || t.f.d}',serif">أنتم مدعوون</i>${window.WaadLuxe.wreath(t, 150, 21)}</div></div>`;
+      return `<div class="thumb lxt" style="background:${p.bg};color:${p.ink}">${fl ? `<img class="thf f1" src="img/art/${fl.top}.webp" alt="" loading="lazy"><img class="thf f2" src="img/art/${fl.bottom}.webp" alt="" loading="lazy">` : ''}<div class="lxt-top" style="border-color:${p.ink}33"><span>14.05.27</span><span>عمّان</span></div><div class="lxt-nm" style="font-family:'${t.f.s || t.f.d}',serif">${esc(nm[0])}${nm[1] ? ` <b style="color:${p.accent}">&amp;</b> ${esc(nm[1])}` : ''}</div><div class="lxt-w"><i style="background:${p.card};font-family:'${t.f.s || t.f.d}',serif">أنتم مدعوون</i>${window.WaadLuxe.wreath(t, 150, 21)}</div></div>`;
     }
     const fl = TP.flora(t), flw = fl ? `<img class="thf f1" src="img/art/${fl.top}.webp" alt="" loading="lazy"><img class="thf f2" src="img/art/${fl.bottom}.webp" alt="" loading="lazy">` : '';
     const sh = AMB_SHAPE[t.ambient];
     const spots = [[12, 14, 30], [78, 10, 22], [86, 62, 26], [8, 72, 20], [60, 86, 18]];
     const mini = sh ? spots.map(([x, y, s], i) => `<i class="float" style="left:${x}%;top:${y}%;width:${s}px;height:${s}px;animation-delay:-${i * 1.3}s;opacity:.85">${FX.SHAPES[sh](sh === 'bird' ? p.ink : sh === 'dove' ? '#fff' : i % 2 ? p.soft : p.accent)}</i>`).join('') : '';
     const card = t.hero === 'arch' ? `border-radius:200px 200px 8px 8px;border:1.5px solid ${p.accent};background:${p.card};padding-top:46px` : t.hero === 'frame' ? `background:${p.card};outline:1.5px solid ${p.accent};outline-offset:-7px` : t.hero === 'circle' ? `background:${p.soft};border-radius:50%;aspect-ratio:1;display:grid;place-content:center` : '';
-    return `<div class="thumb" style="background:${p.bg};color:${p.ink}">${flw}<div class="mini" aria-hidden="true">${mini}</div><div class="in" style="${card}">${INV.orn(t.orn, p.accent, 120)}<div class="nm" style="font-family:'${t.f.d}',serif">${esc((names || ['لين', 'كريم'])[0])}<span class="amp" style="color:${p.accent}">&amp;</span>${esc((names || ['لين', 'كريم'])[1])}</div><div class="dt" style="color:${p.muted}">14 . 05 . 2027</div></div></div>`;
+    return `<div class="thumb" style="background:${p.bg};color:${p.ink}">${flw}<div class="mini" aria-hidden="true">${mini}</div><div class="in" style="${card}">${INV.orn(t.orn, p.accent, 120)}<div class="nm" style="font-family:'${t.f.d}',serif">${esc(nm[0])}${nm[1] ? `<span class="amp" style="color:${p.accent}">&amp;</span>${esc(nm[1])}` : ''}</div><div class="dt" style="color:${p.muted}">14 . 05 . 2027</div></div></div>`;
   }
   // colour family for the gallery filter, from the template's accent and background
   const FAMS = { red: ['أحمر وخمري', '#8C2433'], pink: ['وردي', '#D98FA0'], gold: ['ذهبي وبني', '#A07A2C'], green: ['أخضر', '#5C6B4A'], blue: ['أزرق وسماوي', '#4A7BA8'], purple: ['بنفسجي وموف', '#7A5A8C'], dark: ['ليلي داكن', '#16213A'], neutral: ['محايد', '#9A938A'] };
@@ -6097,6 +6386,24 @@ const fl = d.showFlora === false ? null : window.WaadTemplates.flora(tpl);
 
   // hero motion: everything is cleaned up when the page changes (stopPage)
   let heroOff = null;
+  // home: the guest's name typed on the envelope, inside the invitation and on the RSVP, in a loop until the visitor types their own
+  function guestNameDemo() {
+    const g = $('.gn'); if (!g) return;
+    const names = (g.dataset.names || 'عائلة أبو خالد').split('|'), inp = g.querySelector('input'), outs = g.querySelectorAll('.gn-n');
+    const show = v => outs.forEach(o => { o.textContent = v; });
+    const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let k = 0, own = false, tm = 0;
+    const play = () => {
+      if (own || !document.body.contains(g)) return;
+      const nm = names[k++ % names.length]; let i = 0;
+      g.classList.remove('gn-go'); void g.offsetWidth; g.classList.add('gn-go');
+      if (still) { show(nm); tm = setTimeout(play, 4000); return; }
+      const step = () => { if (own) return; show(nm.slice(0, ++i)); if (i < nm.length) tm = setTimeout(step, 90); else tm = setTimeout(play, 2600); };
+      step();
+    };
+    inp.addEventListener('input', () => { own = true; clearTimeout(tm); show(inp.value.trim() || names[0]); g.classList.remove('gn-go'); void g.offsetWidth; g.classList.add('gn-go'); });
+    const io2 = new IntersectionObserver(es => { if (es[0].isIntersecting) { io2.disconnect(); play(); } }); io2.observe(g);
+  }
   function heroMotion() {
     const hero = $('.shero'); if (!hero) return;
     const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -6184,6 +6491,13 @@ const fl = d.showFlora === false ? null : window.WaadTemplates.flora(tpl);
       templates: s => sec(s, head(s) + `<div class="grid g4">${T.slice().sort((a, b) => (tplOf(b.id).art ? 1 : 0) - (tplOf(a.id).art ? 1 : 0)).slice(0, Math.max(1, +s.count || 8)).map((t, i) => `<div data-r="${i % 4}">${tcard(t)}</div>`).join('')}</div>
         <p style="text-align:center;margin-top:30px" data-r><a class="btn" href="#/templates">كل القوالب (${T.length})</a></p>`, 'templates'),
       steps: s => sec(s, head(s, 1) + `<div class="grid g3 steps">${(s.items || []).map((x, i) => `<div class="step" data-r="${i % 3}"><h3>${esc(x.t)}</h3><p class="muted">${br(x.x)}</p></div>`).join('')}</div>`),
+      guestname: s => sec(s, head(s, 1) + `<div class="gn" data-names="${esc((s.names || '').split('\n').map(x => x.trim()).filter(Boolean).join('|'))}">
+        <label class="gn-in" data-r="1"><span>اسم الضيف</span><input class="in" maxlength="28" placeholder="اكتبوا اسماً…" aria-label="جرّبوا اسم ضيف"></label>
+        <div class="grid g3 gn-steps">
+          <div class="gn-c gn-env" data-r="0"><small class="gn-k">١ · على الظرف</small><div class="gn-envb" aria-hidden="true"><i class="gn-flap"></i><i class="gn-seal"></i></div><p class="gn-to">إلى <b class="gn-n"></b></p></div>
+          <div class="gn-c gn-card" data-r="1"><small class="gn-k">٢ · داخل الدعوة</small><p class="gn-hi">أهلاً وسهلاً</p><p class="gn-big"><b class="gn-n"></b></p><p class="muted gn-sm">يسعدنا حضوركم حفل زفاف لين وكريم</p></div>
+          <div class="gn-c gn-rsvp" data-r="2"><small class="gn-k">٣ · تأكيد الحضور</small><p class="gn-ok"><i aria-hidden="true">✓</i> تم تأكيد حضور</p><p class="gn-big"><b class="gn-n"></b></p><p class="muted gn-sm">٤ مقاعد محجوزة · طاولة ٣</p></div>
+        </div></div>`, 'guestname'),
       features: s => sec(s, head(s) + `<div class="grid g4">${(s.items || []).map((f, i) => `<div class="feat" data-r="${i % 4}">${ic(IC[f.ic] ? f.ic : 'heart')}<h3>${esc(f.t)}</h3><p>${br(f.x)}</p></div>`).join('')}</div>`, 'features'),
       compare: s => sec(s, head(s, 1) + `<div class="tblw" data-r="1"><table class="cmp"><thead><tr><th>الميزة</th><th>${esc(s.c1)}</th><th>${esc(s.c2)}</th><th>${esc(s.c3)}</th></tr></thead><tbody>
         ${(s.rows || []).map(r => `<tr><td>${esc(r.t)}</td>${[r.a, r.b, r.c].map(v => `<td class="${v ? 'yes' : 'no'}">${v ? '✓' : '—'}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`),
@@ -6199,6 +6513,7 @@ const fl = d.showFlora === false ? null : window.WaadTemplates.flora(tpl);
     app.innerHTML = NAV(SITE) + SITE.sections.filter(s => s.on !== false && R[s.type]).map(s => R[s.type](s)).join('\n') + FOOT(SITE);
     revealSite(app);
     heroMotion();
+    guestNameDemo();
     // hero phone: cycle through templates, each opening by itself
     const box = $('#heroPhone');
     if (anchor) setTimeout(() => { const a = document.getElementById(anchor); if (a) a.scrollIntoView(); }, 60);
@@ -6216,36 +6531,39 @@ const fl = d.showFlora === false ? null : window.WaadTemplates.flora(tpl);
   function pageTemplates() {
     const T = allTemplates().slice().sort((a, b) => (tplOf(b.id).art ? 1 : 0) - (tplOf(a.id).art ? 1 : 0)); const tags = [...new Set(T.map(t => t.tag))];
     app.innerHTML = NAV() + `<section class="sec" style="padding-top:50px"><div class="wrap"><div class="head"><span class="eyebrow pill" data-r><i aria-hidden="true"></i>القوالب</span><h1 class="wipe" data-r="1" style="font-size:clamp(32px,5vw,52px)">${T.length} قالب متحرك</h1><p class="muted" data-r="2">كل قالب يتغير لونه وخطه حسب ذوقكم. اضغطوا «معاينة حيّة» لتشوفوا الافتتاح والحركة.</p></div>
+      <div class="filters ofil" data-r="3" role="group" aria-label="تصفية حسب المناسبة"><span class="fl-l">المناسبة</span>${Object.entries(Core.OCC).map(([k, o]) => `<button aria-pressed="${k === 'wedding'}" data-o="${k}">${esc(o.label)}</button>`).join('')}</div>
       <div class="filters" data-r="3" role="group" aria-label="تصفية حسب الطابع"><span class="fl-l">الطابع</span><button aria-pressed="true" data-f="">الكل</button>${tags.map(t => `<button aria-pressed="false" data-f="${esc(t)}">${esc(t)}</button>`).join('')}</div>
       <div class="filters cfil" data-r="3" role="group" aria-label="تصفية حسب اللون"><span class="fl-l">اللون</span><button aria-pressed="true" data-c="">كل الألوان</button>${Object.entries(FAMS).filter(([k]) => T.some(t => colorFam(tplOf(t.id)) === k)).map(([k, [n, c]]) => `<button aria-pressed="false" data-c="${k}"><i style="background:${c}"></i>${n}</button>`).join('')}</div>
       <p class="muted fcount" aria-live="polite"></p>
-      <div class="grid g4" id="tgrid">${T.map((t, i) => `<div class="tc" data-r="${i % 4}" data-tag="${esc(t.tag)}" data-c="${colorFam(tplOf(t.id))}">${tcard(t)}</div>`).join('')}</div></div></section>` + FOOT();
+      <div class="grid g4" id="tgrid">${T.map((t, i) => `<div class="tc" data-r="${i % 4}" data-tag="${esc(t.tag)}" data-c="${colorFam(tplOf(t.id))}" data-id="${esc(t.id)}">${tcard(t)}</div>`).join('')}</div></div></section>` + FOOT();
     revealSite(app);
-    const st = { f: '', c: '' };
+    const st = { f: '', c: '', o: 'wedding' };
+    const setOcc = () => { const sfx = st.o === 'wedding' ? '' : st.o; $$('#tgrid .tc').forEach(c => { const id = c.dataset.id; const th = c.querySelector('.thumb'); if (th) th.outerHTML = thumb(id, occNames(st.o)); const [dm, om] = c.querySelectorAll('.acts a'); if (dm) dm.setAttribute('href', '#/demo/' + id + (sfx ? '?o=' + sfx : '')); if (om) om.setAttribute('href', '#/order?t=' + id + (sfx ? '&o=' + sfx : '')); }); };
     const apply = () => {
       let k = 0;
-      $$('#tgrid .tc').forEach(c => { const show = (!st.f || c.dataset.tag === st.f) && (!st.c || c.dataset.c === st.c); c.style.display = show ? '' : 'none'; if (show) { c.classList.remove('pop'); void c.offsetWidth; c.style.animationDelay = (k++ % 8) * 45 + 'ms'; c.classList.add('pop'); } });
+      $$('#tgrid .tc').forEach(c => { const show = (!st.f || c.dataset.tag === st.f) && (!st.c || c.dataset.c === st.c) && fitsOcc(c.dataset.id, st.o); c.style.display = show ? '' : 'none'; if (show) { c.classList.remove('pop'); void c.offsetWidth; c.style.animationDelay = (k++ % 8) * 45 + 'ms'; c.classList.add('pop'); } });
       $('.fcount').textContent = k ? k + ' قالب' : 'لا يوجد قالب بهذا الطابع وهذا اللون معاً. جرّبوا لوناً آخر.';
     };
     $$('.filters button').forEach(b => b.addEventListener('click', () => {
-      const key = 'f' in b.dataset ? 'f' : 'c';
+      const key = 'o' in b.dataset ? 'o' : 'f' in b.dataset ? 'f' : 'c';
       b.parentNode.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b));
-      st[key] = b.dataset[key]; apply();
+      st[key] = b.dataset[key]; if (key === 'o') setOcc(); apply();
     }));
   }
 
-  function pageDemo(id) {
-    const t = tplOf(id);
+  function pageDemo(id, occ) {
+    const t = tplOf(id); occ = Core.OCC[occ] ? occ : '';
     document.title = 'معاينة قالب ' + t.name + ' — وعد';
-    app.innerHTML = `<div class="inv-root"></div><div class="pbar"><span>معاينة «${esc(t.name)}»</span><a class="btn" href="#/templates">رجوع</a><a class="btn gold" href="#/order?t=${esc(id)}">اختيار</a></div>`;
-    INV.render($('.inv-root'), samplePayload(id), t, { preview: true, onRsvp: async a => { toast('هذه معاينة: الرد لا يُحفظ'); return { rsvp: a }; }, onWish: async () => { toast('هذه معاينة'); } });
+    app.innerHTML = `<div class="inv-root"></div><div class="pbar"><span>معاينة «${esc(t.name)}»</span><a class="btn" href="#/templates">رجوع</a><a class="btn gold" href="#/order?t=${esc(id)}${occ ? '&o=' + occ : ''}">اختيار</a></div>`;
+    INV.render($('.inv-root'), samplePayload(id, occ), t, { preview: true, onRsvp: async a => { toast('هذه معاينة: الرد لا يُحفظ'); return { rsvp: a }; }, onWish: async () => { toast('هذه معاينة'); } });
   }
 
   function pageOrder(q) {
     const T = allTemplates(); const pk = settings.packages || [];
     app.innerHTML = NAV() + `<section class="sec" style="padding-top:50px"><div class="wrap" style="display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:40px;align-items:start" id="ordWrap">
       <form class="form" data-r novalidate><h1 class="wipe" style="font-size:34px">اطلبوا دعوتكم</h1><p class="muted">املؤوا التفاصيل ونتواصل معكم خلال يوم عمل. ما في دفع الآن.</p>
-        <label class="fl" for="oN">اسم العروسين</label><input class="in" id="oN" placeholder="مثلاً: لين و كريم" required>
+        <label class="fl" for="oO">المناسبة</label><select class="in" id="oO">${Object.entries(Core.OCC).map(([k, o]) => `<option value="${k}"${(q.get('o') || 'wedding') === k ? ' selected' : ''}>${esc(o.label)}</option>`).join('')}</select>
+        <label class="fl" for="oN">الأسماء</label><input class="in" id="oN" placeholder="مثلاً: لين و كريم" required>
         <div class="row"><div><label class="fl" for="oP">رقم واتساب للتواصل</label><input class="in" id="oP" type="tel" inputmode="tel" dir="ltr" placeholder="+962 7…" required></div><div><label class="fl" for="oD">تاريخ العرس</label><input class="in" id="oD" type="date"></div></div>
         <div class="row"><div><label class="fl" for="oK">الباقة</label><select class="in" id="oK">${pk.map(x => `<option value="${esc(x.id)}"${(q.get('p') || 'invite') === x.id ? ' selected' : ''}>${esc(x.name)} · ${esc(settings.currency)}${esc(x.price)}</option>`).join('')}</select></div>
         <div><label class="fl" for="oT">القالب</label><select class="in" id="oT">${T.map(t => `<option value="${esc(t.id)}"${q.get('t') === t.id ? ' selected' : ''}>${esc(t.name)}</option>`).join('')}</select></div></div>
@@ -6256,18 +6574,18 @@ const fl = d.showFlora === false ? null : window.WaadTemplates.flora(tpl);
       <div data-r="2"><div id="oThumb"></div></div></div></section>` + FOOT();
     revealSite(app);
     if (innerWidth < 860) $('#ordWrap').style.gridTemplateColumns = '1fr';
-    const upd = () => { $('#oThumb').innerHTML = `<div class="tcard">${thumb($('#oT').value, ($('#oN').value || 'لين و كريم').split(/\s*(?:&|و|\+)\s*/).concat(['', '']).slice(0, 2).map((x, i) => x || ['لين', 'كريم'][i]))}<div class="meta"><a class="btn sm ghost" href="#/demo/${esc($('#oT').value)}">معاينة حيّة</a></div></div>`; };
-    $('#oT').addEventListener('change', upd); $('#oN').addEventListener('input', upd); upd();
+    const upd = () => { const oc = $('#oO').value, pair = Core.OCC[oc].pair, dn = occNames(oc); $('#oN').placeholder = pair ? 'مثلاً: لين و كريم' : 'مثلاً: ' + dn[0]; $('#oThumb').innerHTML = `<div class="tcard">${thumb($('#oT').value, pair ? ($('#oN').value || 'لين و كريم').split(/\s*(?:&|\+)\s*|\s+و\s*/).concat(['', '']).slice(0, 2).map((x, i) => x || dn[i]) : [$('#oN').value.trim() || dn[0], ''])}<div class="meta"><a class="btn sm ghost" href="#/demo/${esc($('#oT').value)}">معاينة حيّة</a></div></div>`; };
+    $('#oT').addEventListener('change', upd); $('#oO').addEventListener('change', upd); $('#oN').addEventListener('input', upd); upd();
     $('form').addEventListener('submit', async e => {
       e.preventDefault(); const er = $('.err'); er.textContent = '';
-      const o = { names: $('#oN').value, phone: $('#oP').value, date: $('#oD').value, package: $('#oK').value, template: $('#oT').value, city: $('#oC').value, notes: $('#oX').value };
+      const o = { names: $('#oN').value, phone: $('#oP').value, date: $('#oD').value, package: $('#oK').value, template: $('#oT').value, city: $('#oC').value, notes: $('#oX').value, occasion: $('#oO').value };
       if (!o.names.trim() || !o.phone.trim()) { er.textContent = 'اكتبوا الأسماء ورقم التواصل'; return; }
       if (o.phone.replace(/\D/g, '').length < 8) { er.textContent = 'رقم الهاتف قصير، اكتبوه مع رمز الدولة'; return; }
       if (API.isStatic && settings.whatsapp) {
         // No server on the published site: the order goes straight to the team on WhatsApp.
         const pkg = pk.find(x => x.id === o.package), tpl = T.find(t => t.id === o.template);
-        const msg = ['مرحبا وعد، بدي أطلب دعوة:', 'العروسين: ' + o.names.trim(), 'واتساب: ' + o.phone.trim(),
-          o.date && 'تاريخ العرس: ' + o.date, 'الباقة: ' + (pkg ? pkg.name + ' (' + settings.currency + pkg.price + ')' : o.package),
+        const msg = ['مرحبا وعد، بدي أطلب دعوة:', 'المناسبة: ' + Core.OCC[o.occasion].label, 'الأسماء: ' + o.names.trim(), 'واتساب: ' + o.phone.trim(),
+          o.date && 'تاريخ المناسبة: ' + o.date, 'الباقة: ' + (pkg ? pkg.name + ' (' + settings.currency + pkg.price + ')' : o.package),
           'القالب: ' + (tpl ? tpl.name : o.template), o.city.trim() && 'المدينة: ' + o.city.trim(), o.notes.trim() && 'ملاحظات: ' + o.notes.trim()].filter(Boolean).join('\n');
         const url = waLink(settings.whatsapp, msg);
         window.open(url, '_blank', 'noopener');
@@ -6288,7 +6606,7 @@ const fl = d.showFlora === false ? null : window.WaadTemplates.flora(tpl);
     const load = async pin => {
       try {
         const pl = await API.call('publicInvite', { slug, token, pin });
-        if (!pl.locked) document.title = 'دعوة زفاف ' + pl.data.bride + ' و' + pl.data.groom;
+        if (!pl.locked) document.title = 'دعوة ' + Core.OCC[Core.occOf(pl.data)].word + ' ' + Core.namesOf(pl.data, ' و');
         const t = TP.resolve(pl.template || (pl.data && pl.data.template), pl.tpl ? [pl.tpl] : customTpls, pl.overrides || (pl.data && pl.data.overrides));
         INV.render(root, pl, t, {
           skipOpening: !!pin,
@@ -6316,7 +6634,7 @@ const fl = d.showFlora === false ? null : window.WaadTemplates.flora(tpl);
     if (raw === 'invite' || raw === 'dashboard') { location.replace('#/demo/waad'); return; }
     const [a, b, c] = parts;
     if (a === 'templates') return pageTemplates();
-    if (a === 'demo') return pageDemo(b || 'garden');
+    if (a === 'demo') return pageDemo(b || 'garden', q.get('o'));
     if (a === 'order') return pageOrder(q);
     if (a === 'i' && b) return pageInvite(b, c || '');
     if (a === 'h' && b) return window.WaadHost.page(app, b, c || '');
