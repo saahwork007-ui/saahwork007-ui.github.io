@@ -7505,8 +7505,8 @@ const fl = d.showFlora === false ? null : window.WaadTemplates.flora(tpl);
   const occNames = occ => { const o = Core.OCC[occ]; return o && !o.pair ? [o.name, ''] : ['لين', 'كريم']; };
   // sample photos per template (Unsplash License, see img/demo/CREDITS.txt): the cover comes first,
   // so colour versions of one design do not all show the same couple
-  const DEMO = { olive: [1, 2, 3, 4, 5, 6], champagne: [7, 12, 3, 2, 5, 13], blush: [8, 13, 2, 12, 5, 3], sage: [9, 12, 3, 4, 2, 13], midnight: [10, 13, 2, 12, 5, 3],
-    bustan: [11, 12, 3, 9, 5, 13], qamaria: [1, 8, 3, 12, 7, 13], lilac: [7, 12, 3, 9, 5, 13], ghusn: [9, 3, 12, 1, 5, 13] };
+  const DEMO = { olive: [1, 2, 3, 4, 5, 6], champagne: [7, 12, 3, 2, 5, 13], blush: [11, 13, 2, 12, 5, 3], sage: [9, 12, 3, 4, 2, 13], midnight: [10, 13, 2, 12, 5, 3],
+    bustan: [11, 12, 3, 9, 5, 13], qamaria: [1, 8, 3, 12, 7, 13], lilac: [8, 2, 12, 3, 9, 13], ghusn: [9, 3, 12, 1, 5, 13] };
   const demoSet = id => (DEMO[id] || [1, 2, 3, 4, 5, 6]).map(n => 'img/demo/' + n + '.jpg');
   const demoCover = (id, k) => 'img/demo/' + (DEMO[id] || [1, 2, 3])[k || 0] + '-t.jpg';
   function samplePayload(tplId, occ) {
