@@ -4373,6 +4373,139 @@ var qrcode = function() {
 })();
 
 </script>
+  <script>
+/* Waad — scroll-driven motion for invitations.
+   Word-by-word heading reveal, text that "reads itself" while scrolling,
+   photos that open from a framed card to full width, a slowly turning name seal,
+   and depth (parallax) on the hero flowers. No libraries; all off under reduced motion. */
+(function () {
+  'use strict';
+  const RM = () => window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  const CSS = `
+  .wi .mw{display:inline-block;opacity:0;filter:blur(8px);translate:0 .35em;transition:opacity .8s ease,filter .9s ease,translate 1s cubic-bezier(.16,1,.3,1);transition-delay:calc(var(--i,0) * 75ms + var(--d0,0ms))}
+  .wi .mws.rv-in .mw,.wi .mws:not(.rv) .mw{opacity:1;filter:none;translate:0 0}
+  .wi h2.mws.rv,.wi .closing.mws.rv,.wi .mws.rv{clip-path:none!important;opacity:1!important;transform:none;filter:none}
+  .wi .mrd .mr{opacity:.16;transition:opacity .45s ease,color .45s ease}
+  .wi .mrd .mr.on{opacity:1}
+  .wi .mexp{clip-path:inset(calc(var(--xp,0) * 10%) calc(var(--xp,0) * 9%) calc(var(--xp,0) * 10%) calc(var(--xp,0) * 9%) round calc(var(--xp,0) * 34px + 2px))!important;transition:opacity 1s ease!important}
+  .wi .mexp img,.wi img.mexp{scale:calc(1 + var(--xp,0) * .16)}
+  .wi .lx-photo.band.mexp img{transition:none!important}
+  .wi .mseal{position:absolute;z-index:5;width:clamp(96px,30cqi,128px);aspect-ratio:1;pointer-events:none;color:var(--ac,#b08d57);filter:drop-shadow(0 6px 14px rgba(0,0,0,.18))}
+  .wi .mseal svg{width:100%;height:100%;display:block;animation:mSeal 28s linear infinite}
+  .wi .mseal .core{position:absolute;inset:31%;border-radius:50%;background:var(--card,#fff);display:grid;place-items:center;font-family:var(--fd,serif);font-size:clamp(17px,5.4cqi,22px);color:var(--ink,#333);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--ac,#b08d57) 55%,transparent)}
+  .wi .mseal text{font-size:12.5px;letter-spacing:1.5px;fill:currentColor;font-family:var(--fb,sans-serif)}
+  .wi .mseal circle.bg{fill:var(--card,#fff);opacity:.92}
+  .wi .lx-photo>.mseal{bottom:24%;inset-inline-end:6%}
+  .wi .gal{position:relative}
+  .wi .gal.mgal{padding-bottom:26px}
+  .wi .gal>.mseal{top:-34px;inset-inline-start:-10px}
+  @keyframes mSeal{to{rotate:-360deg}}
+  @media(prefers-reduced-motion:reduce){.wi .mw{opacity:1;filter:none;translate:0 0;transition:none}.wi .mrd .mr{opacity:1}.wi .mseal svg{animation:none}.wi .mexp{clip-path:none!important}}
+  `;
+  function ensureCss() {
+    if (document.getElementById('waad-motion-css')) return;
+    const s = document.createElement('style'); s.id = 'waad-motion-css'; s.textContent = CSS; document.head.appendChild(s);
+  }
+
+  // wrap every word of an element's text nodes, keeping <br>, <span class=amp>, etc. in place
+  function words(el, cls) {
+    const out = [];
+    const walk = n => {
+      [...n.childNodes].forEach(c => {
+        if (c.nodeType === 3) {
+          if (!c.nodeValue.trim()) return;
+          const f = document.createDocumentFragment();
+          c.nodeValue.split(/(\s+)/).forEach(p => {
+            if (!p) return;
+            if (/^\s+$/.test(p)) { f.appendChild(document.createTextNode(p)); return; }
+            const s = document.createElement('span'); s.className = cls; s.textContent = p; f.appendChild(s); out.push(s);
+          });
+          c.replaceWith(f);
+        } else if (c.nodeType === 1 && !/^(BR|SVG|IMG|BUTTON|INPUT)$/i.test(c.nodeName) && !c.classList.contains('amp')) walk(c);
+      });
+    };
+    walk(el);
+    return out;
+  }
+
+  const ring = (text, id) => {
+    // repeat the phrase until it fills the circle, then draw it on a path
+    let t = text; while (t.length < 46) t += ' · ' + text;
+    return `<svg viewBox="0 0 120 120" aria-hidden="true"><circle class="bg" cx="60" cy="60" r="58"/><circle cx="60" cy="60" r="56" fill="none" stroke="currentColor" stroke-width=".8" opacity=".5"/><defs><path id="${id}" d="M60 60 m-45 0 a45 45 0 1 1 90 0 a45 45 0 1 1 -90 0"/></defs><text direction="ltr"><textPath href="#${id}" textLength="281" lengthAdjust="spacingAndGlyphs">${t} ·</textPath></text></svg>`;
+  };
+  let sealN = 0;
+  function seal(host, text, mono) {
+    if (!host || host.querySelector(':scope > .mseal')) return;
+    const d = document.createElement('div'); d.className = 'mseal'; d.setAttribute('aria-hidden', 'true');
+    d.innerHTML = ring(text, 'msp' + (++sealN)) + `<span class="core">${mono}</span>`;
+    host.appendChild(d);
+  }
+
+  /* wi: the invitation root, frame: the scrolling preview frame (or null for the page),
+     o: { names, mono } plain text for the seal */
+  function init(wi, frame, o) {
+    ensureCss();
+    if (RM()) return;
+    o = o || {};
+    // 1) headings, closing line and hero hosts: word-by-word blur-in
+    wi.querySelectorAll('h2, .closing, .hero .hosts, .lx-hero .hosts').forEach(el => {
+      if (el.classList.contains('mws')) return;
+      const ws = words(el, 'mw'); if (!ws.length) return;
+      ws.forEach((w, i) => w.style.setProperty('--i', i));
+      el.classList.add('mws');
+    });
+    // 2) long text that lights up word by word while it scrolls through the screen
+    const reads = [...wi.querySelectorAll('.wi-story .story, .lx-letter .lead, [data-read]')].map(el => {
+      const ws = words(el, 'mr'); el.classList.add('mrd'); return { el, ws };
+    }).filter(r => r.ws.length > 3);
+    // 3) photos that open from a framed card to full width
+    const exps = [...wi.querySelectorAll('.lx-photo.band, img.cimg')];
+    exps.forEach(e => e.classList.add('mexp'));
+    // 4) a turning seal with the names on the cover photo (or the gallery)
+    if (o.names) {
+      const host = wi.querySelector('.lx-photo:not(.band)') || wi.querySelector('.gal');
+      seal(host, o.names, o.mono || '');
+    }
+    // 5) hero flowers drift at different speeds
+    const fl = [...wi.querySelectorAll('.wfl1, .wfl2, .wfl3')].map(e => ({ e, k: e.classList.contains('wfl2') ? 34 : -48 }));
+
+    // 6) gallery columns slide at two speeds, like a scrapbook
+    const gal = [...wi.querySelectorAll('.gal > img')].map((e, i) => ({ e, k: i % 2 ? -26 : 10 }));
+    if (gal.length > 2) wi.querySelector('.gal').classList.add('mgal');
+
+    if (!reads.length && !exps.length && !fl.length && !gal.length) return;
+    let q = 0;
+    const upd = () => {
+      if (!wi.isConnected) { document.removeEventListener('scroll', on, true); removeEventListener('resize', on); return; }
+      const ref = frame ? frame.getBoundingClientRect() : { top: 0, height: innerHeight };
+      const vh = ref.height;
+      reads.forEach(r => {
+        const b = r.el.getBoundingClientRect(), top = b.top - ref.top;
+        if (top > vh * 1.2 || top + b.height < -vh * .2) return;
+        const p = Math.min(1, Math.max(0, (vh * .88 - top) / (b.height + vh * .38)));
+        const n = Math.round(p * 1.12 * r.ws.length);
+        r.ws.forEach((w, i) => w.classList.toggle('on', i < n));
+      });
+      exps.forEach(e => {
+        const b = e.getBoundingClientRect(), top = b.top - ref.top;
+        const p = Math.min(1, Math.max(0, (vh - top) / (vh * .7)));
+        e.style.setProperty('--xp', (1 - p).toFixed(3));
+      });
+      if (gal.length > 2) gal.forEach(g => { const b = g.e.getBoundingClientRect(), c = (b.top - ref.top + b.height / 2 - vh / 2) / vh; if (c > -1.5 && c < 1.5) g.e.style.translate = `0 ${(c * g.k).toFixed(1)}px`; });
+      fl.forEach(f => {
+        const b = f.e.parentNode.getBoundingClientRect(), c = (b.top - ref.top) / vh;
+        if (c > -1.5 && c < 1.5) f.e.style.translate = `0 ${(c * f.k).toFixed(1)}px`;
+      });
+    };
+    const on = () => { if (!q) q = requestAnimationFrame(() => { q = 0; upd(); }); };
+    document.addEventListener('scroll', on, { capture: true, passive: true }); addEventListener('resize', on); upd();
+  }
+
+  window.WaadMotion = { init, words, ensureCss };
+})();
+
+</script>
 <script>
 /* Waad «luxe» layout: an editorial, photo-led invitation in the spirit of premium wedding sites.
    Script names, date | place bar, photos that melt into the page, outlined cards with notched ornaments,
@@ -5229,7 +5362,7 @@ const fl = d.showFlora === false ? null : window.WaadTemplates.flora(tpl);
     if (f0 && f0.date > new Date()) S.countdown = `<section><div class="wrap"><h2 data-rv>${T('countdown', 'باقي على الفرح')}</h2><div class="cd" data-rv="1" aria-live="off"><div><b data-k="d">0</b><span>يوم</span></div><div><b data-k="h">0</b><span>ساعة</span></div><div><b data-k="m">0</b><span>دقيقة</span></div><div><b data-k="s">0</b><span>ثانية</span></div></div></div></section>`;
     else if (f0) S.countdown = `<section><div class="wrap"><h2 data-rv>${T('countdown_done', 'تمّ الفرح')}</h2><p class="cd-done" data-rv="1">شكراً لكل من شاركنا فرحتنا، ودعواتكم كانت أجمل هدية.</p></div></section>`;
 
-    if (d.welcome) S.letter = `<section><div class="wrap">${titles.letter ? `<h2 data-rv>${T('letter', '')}</h2>` : `<div data-rv>${O(140)}</div>`}<p data-rv="1" style="font-size:18px;max-width:440px;margin:16px auto 0">${nl(d.welcome)}</p></div></section>`;
+    if (d.welcome) S.letter = `<section><div class="wrap">${titles.letter ? `<h2 data-rv>${T('letter', '')}</h2>` : `<div data-rv>${O(140)}</div>`}<p data-rv="1" data-read style="font-size:18px;max-width:440px;margin:16px auto 0">${nl(d.welcome)}</p></div></section>`;
 
     if (events.length) {
       let eh = `<section><div class="wrap"><h2 data-rv>${T('events', events.length > 1 ? 'المناسبات' : 'موعدنا')}</h2>`;
@@ -5368,6 +5501,7 @@ const fl = d.showFlora === false ? null : window.WaadTemplates.flora(tpl);
     // opening + motion
     const start = () => { window.WaadFX.ambient(tpl.ambient, p, tpl.density, frame || undefined); if (audio) audio.play().then(() => audio._set(true)).catch(() => {}); };
     window.WaadFX.reveal(wi);
+    if (window.WaadMotion) { const e0 = (d.events || [])[0]; window.WaadMotion.init(wi, frame || null, { names: esc(NM(d, ' و ', x => x)) + (e0 && e0.date ? ' · ' + e0.date.split('-').reverse().join('.') : ''), mono: esc(NM(d, ' ', x => (x || ' ')[0])) }); }
     // programme line: fills and lights each item as it passes 60% of the screen
     const tls = [...wi.querySelectorAll('.tl, .lx-tl')];
     if (tls.length && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
