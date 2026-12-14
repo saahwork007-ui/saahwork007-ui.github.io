@@ -6,6 +6,14 @@
 <title>وعد — دعوات أعراس رقمية</title>
 <meta name="description" content="دعوات أعراس رقمية بالعربي: قوالب متحركة، تأكيد حضور، روابط بأسماء الضيوف، ولوحة للعروسين.">
 <meta name="theme-color" content="#F4EFE6">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="وعد">
+<meta property="og:title" content="وعد — دعوات أعراس رقمية">
+<meta property="og:description" content="قوالب متحركة بذوق عربي، تأكيد حضور، وروابط بأسماء الضيوف.">
+<meta property="og:image" content="https://saahwork007-ui.github.io/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNTYgMjU2IiB3aWR0aD0iMjU2IiBoZWlnaHQ9IjI1NiI+PHRpdGxlPldhYWQgbG9nbzwvdGl0bGU+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoLTI5LjMxIC0yNi44NSkgc2NhbGUoMS4yMjkpIj48cGF0aCBmaWxsPSIjMUUxQzFBIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiIGQ9Ik0yOCAxMjZhNjYgNjYgMCAxIDAgMTMyIDBhNjYgNjYgMCAxIDAgLTEzMiAwWk0xMjggNjkuNDNBNjYgNjYgMCAwIDEgMTI4IDE4Mi41N0E2NiA2NiAwIDAgMSAxMjggNjkuNDNaIi8+PHBhdGggZmlsbD0iI0M5QTU2QSIgZmlsbC1ydWxlPSJldmVub2RkIiBkPSJNOTYgMTI2YTY2IDY2IDAgMSAwIDEzMiAwYTY2IDY2IDAgMSAwIC0xMzIgMFpNMTI4IDY5LjQzQTY2IDY2IDAgMCAxIDEyOCAxODIuNTdBNjYgNjYgMCAwIDEgMTI4IDY5LjQzWiIvPjwvZz48L3N2Zz4=" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -434,6 +442,10 @@ body.still .henv,body.still .henv .ecard,body.still .henv .wax{animation-delay:0
 @media (prefers-reduced-motion:reduce){.gn-go *{animation:none!important}.gn-n{animation:none}}
 
 footer.site a[href="#/admin"]{display:inline-block;padding:12px 4px}
+
+.shp-img{aspect-ratio:1200/630;max-width:560px;border-radius:12px;overflow:hidden;background:var(--ivory);display:grid;place-items:center;border:1px solid var(--line)}
+.shp-img img{width:100%;height:100%;object-fit:cover;display:block}
+.panel.hot{border-color:var(--gold);box-shadow:0 0 0 3px color-mix(in srgb,var(--gold) 25%,transparent)}
 
 </style>
 </head>
@@ -2970,6 +2982,12 @@ var qrcode = function() {
     return { id: old ? old.id : uid(), token: old ? old.token : uid(8), name: clip(g.name, 80).trim(), seats: Math.min(Math.max(parseInt(g.seats) || 1, 1), 20),
       side: clip(g.side, 20), table: clip(g.table, 20), phone: clip(g.phone, 30), views: old ? old.views || 0 : 0, lastView: old ? old.lastView || null : null };
   }
+  // the couple's share picture for link previews (an uploaded file on this server only)
+  function hostSetShare(db, { slug, key, url }) {
+    const inv = hostCheck(db, slug, key);
+    if (!/^\/uploads\/[a-f0-9]{16}\.(jpg|png|webp)$/.test(String(url || ''))) err(400, 'صورة غير صالحة');
+    inv.data.shareImg = url; return { ok: true };
+  }
   function hostSaveGuests(db, { slug, key, guests }) {
     const inv = hostCheck(db, slug, key);
     return saveGuests(inv, guests);
@@ -3113,13 +3131,13 @@ var qrcode = function() {
     // public
     publicInvite, rsvp, addWish, createOrder, listTemplatesPublic, publicSettings,
     // host (key checked inside)
-    hostView, hostSaveGuests, hostWish,
+    hostView, hostSaveGuests, hostWish, hostSetShare,
     // admin (server checks the session first)
     summary, listInvites, getInvite, saveInvite, deleteInvite, duplicateInvite, adminGuests, adminWish, adminInviteFull,
     listOrders, updateOrder, orderToInvite, listTemplates, saveTemplate, deleteTemplate, getSettings, saveSettings, exportDb
   };
-  const PUBLIC_OPS = ['publicInvite', 'rsvp', 'addWish', 'createOrder', 'listTemplatesPublic', 'publicSettings', 'hostView', 'hostSaveGuests', 'hostWish'];
-  const WRITE_OPS = ['publicInvite', 'rsvp', 'addWish', 'createOrder', 'hostSaveGuests', 'hostWish', 'saveInvite', 'deleteInvite', 'duplicateInvite', 'adminGuests', 'adminWish', 'updateOrder', 'orderToInvite', 'saveTemplate', 'deleteTemplate', 'saveSettings'];
+  const PUBLIC_OPS = ['publicInvite', 'rsvp', 'addWish', 'createOrder', 'listTemplatesPublic', 'publicSettings', 'hostView', 'hostSaveGuests', 'hostWish', 'hostSetShare'];
+  const WRITE_OPS = ['hostSetShare', 'publicInvite', 'rsvp', 'addWish', 'createOrder', 'hostSaveGuests', 'hostWish', 'saveInvite', 'deleteInvite', 'duplicateInvite', 'adminGuests', 'adminWish', 'updateOrder', 'orderToInvite', 'saveTemplate', 'deleteTemplate', 'saveSettings'];
 
   return { ops, PUBLIC_OPS, WRITE_OPS, emptyDb, seed, blankInvite, slugify, uid, OCC, occOf, namesOf, applyOccasion };
 }));
@@ -5567,6 +5585,75 @@ const fl = d.showFlora === false ? null : window.WaadTemplates.flora(tpl);
 
 </script>
 <script>
+/* Waad share card: a 1200×630 picture of the invitation (names, occasion, date, place) in the template's colours,
+   drawn on a canvas in the browser. Used as the link preview (server mode) and as a picture the couple can send. */
+(function () {
+  'use strict';
+  const W = 1200, H = 630;
+  const loadImg = src => new Promise(res => { if (!src) return res(null); const i = new Image(); i.decoding = 'async'; i.onload = () => res(i); i.onerror = () => res(null); i.src = src; });
+  function cover(ctx, img, x, y, w, h, pos) {
+    const [px, py] = String(pos || '50% 50%').split(/\s+/).map(v => parseFloat(v) / 100 || .5);
+    const s = Math.max(w / img.width, h / img.height), iw = img.width * s, ih = img.height * s;
+    ctx.drawImage(img, x + (w - iw) * px, y + (h - ih) * py, iw, ih);
+  }
+  const dmy = s => { const [y, m, d] = String(s || '').split('-'); return y ? `${d} . ${m} . ${y}` : ''; };
+  function fit(ctx, text, font, size, max) { let s = size; do { ctx.font = font.replace('{s}', s); if (ctx.measureText(text).width <= max) break; s -= 4; } while (s > 28); return s; }
+
+  async function card(pl, tpl) {
+    const d = pl.data || {}, p = tpl.p, C = window.WaadCore, TP = window.WaadTemplates;
+    const occ = C ? C.OCC[C.occOf(d)] : { word: 'حفل زفاف', pair: true };
+    const names = C ? C.namesOf(d, ' & ') : d.bride + ' & ' + d.groom;
+    const ev = (d.events || []).find(e => e.rsvp) || (d.events || [])[0] || {};
+    const fd = tpl.f.s || tpl.f.d, fb = tpl.f.b || 'Tajawal';
+    try { await Promise.all([document.fonts.load(`96px "${fd}"`, names), document.fonts.load(`30px "${fb}"`, 'دعوة')]); } catch (e) {}
+    const cv = document.createElement('canvas'); cv.width = W; cv.height = H;
+    const ctx = cv.getContext('2d');
+    ctx.fillStyle = p.bg; ctx.fillRect(0, 0, W, H);
+    const art = tpl.art, fl = TP && TP.flora ? TP.flora(tpl) : null;
+    const photo = d.cover || (d.photos || [])[0];
+    // left half: painting or photo; right half: the card text
+    const bgSrc = art ? `img/art/${art.bg}.webp` : photo || '';
+    const bg = await loadImg(bgSrc);
+    if (bg) {
+      ctx.save(); ctx.beginPath(); ctx.rect(0, 0, 520, H); ctx.clip(); cover(ctx, bg, 0, 0, 520, H, art && art.pos);
+      if (art && art.dim) { ctx.fillStyle = 'rgba(10,16,40,.45)'; ctx.fillRect(0, 0, 520, H); }
+      ctx.restore();
+      const g = ctx.createLinearGradient(380, 0, 560, 0); g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, p.bg); ctx.fillStyle = g; ctx.fillRect(380, 0, 180, H);
+    } else {
+      const g = ctx.createRadialGradient(270, 315, 20, 270, 315, 420); g.addColorStop(0, p.soft || p.card); g.addColorStop(1, p.bg); ctx.fillStyle = g; ctx.fillRect(0, 0, 560, H);
+      // a seal with the initials
+      const ini = C ? C.namesOf(d, ' ').split(' ').filter(Boolean).map(w => w[0]).slice(0, 2).join(' & ') : '';
+      ctx.beginPath(); ctx.arc(270, 300, 150, 0, Math.PI * 2); ctx.fillStyle = p.card || p.bg; ctx.fill(); ctx.lineWidth = 3; ctx.strokeStyle = p.accent; ctx.stroke();
+      ctx.beginPath(); ctx.arc(270, 300, 136, 0, Math.PI * 2); ctx.lineWidth = 1; ctx.stroke();
+      try { await document.fonts.load('110px "' + fd + '"', ini); } catch (e) {}
+      ctx.direction = 'rtl'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = p.accent; ctx.font = '92px "' + fd + '", serif'; ctx.fillText(ini, 270, 300);
+    }
+    if (fl) {
+      const [a, b] = await Promise.all([loadImg(`img/art/${fl.top}.webp`), loadImg(`img/art/${fl.bottom}.webp`)]);
+      if (a) ctx.drawImage(a, W - 200, -70, 230, 230 * a.height / a.width);
+      if (b) { const h = 230 * b.height / b.width; ctx.drawImage(b, bg ? 470 : 20, H - h + 40, 230, h); }
+    }
+    // frame
+    ctx.strokeStyle = p.accent; ctx.lineWidth = 2; ctx.strokeRect(560, 34, W - 600, H - 68);
+    ctx.globalAlpha = .5; ctx.strokeRect(570, 44, W - 620, H - 88); ctx.globalAlpha = 1;
+    const cx = 560 + (W - 600) / 2, max = W - 680;
+    ctx.direction = 'rtl'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillStyle = p.accent; ctx.font = `600 30px "${fb}", sans-serif`; ctx.fillText('دعوة ' + occ.word, cx, 150);
+    const s = fit(ctx, names, `{s}px "${fd}", serif`, 104, max);
+    ctx.fillStyle = p.ink; ctx.font = `${s}px "${fd}", serif`; ctx.fillText(names, cx, 300);
+    ctx.fillStyle = p.accent; ctx.fillRect(cx - 60, 392, 120, 2);
+    ctx.fillStyle = p.ink; ctx.font = `600 36px "${fb}", sans-serif`; ctx.direction = 'ltr'; ctx.fillText(dmy(ev.date), cx, 450); ctx.direction = 'rtl';
+    const place = [ev.venue, (ev.address || '').split(/[،,]/)[0]].filter(Boolean).join(' · ');
+    if (place) { ctx.fillStyle = p.muted || p.ink; ctx.font = `28px "${fb}", sans-serif`; fit(ctx, place, `{s}px "${fb}", sans-serif`, 28, max); ctx.fillText(place, cx, 510); }
+    ctx.globalAlpha = .55; ctx.fillStyle = p.ink; ctx.font = `20px "${fb}", sans-serif`; ctx.fillText('وعد', cx, 566); ctx.globalAlpha = 1;
+    return cv;
+  }
+  const blob = cv => new Promise(r => cv.toBlob(r, 'image/jpeg', .88));
+  window.WaadShare = { card, blob };
+})();
+
+</script>
+<script>
 /* Waad couple dashboard: #/h/<slug>/<key>. Guests, personal links, WhatsApp, QR, replies, wishes. */
 (function () {
   'use strict';
@@ -5618,11 +5705,13 @@ const fl = d.showFlora === false ? null : window.WaadTemplates.flora(tpl);
         <div class="panel"><h2>استيراد من Excel</h2><p class="muted">ارفعوا ملف Excel (xlsx) أو CSV فيه أعمدة: الاسم، المقاعد، الجوال، الجهة، الطاولة. نتعرّف على الأعمدة من عناوينها، والأسماء المكررة تُتجاهل.</p><div class="acts"><label class="btn sm pri" style="cursor:pointer">اختيار ملف<input type="file" id="gFile" accept=".xlsx,.csv,.txt,text/csv" hidden></label><button class="btn sm ghost" data-gsample>تنزيل نموذج جاهز</button></div><p class="muted" id="gFileMsg" aria-live="polite" style="margin-top:10px"></p></div>
         <div class="panel"><h2>إضافة مجموعة دفعة واحدة</h2><p class="muted">سطر لكل ضيف: الاسم، عدد المقاعد، الجوال (الجوال اختياري). مثال: <code>عائلة أبو سمير، 5، 0790000000</code></p><textarea class="in" id="bulk" rows="5"></textarea><div style="margin-top:10px"><button class="btn sm" data-bulk>أضف للقائمة</button></div></div>`;
     } else if (tab === 'links') {
-      const gen = W.inviteLink(slug);
-      body = `<div class="panel"><h2>الرابط العام</h2><p class="muted">لأي شخص بدون اسم محدد. الحد ${esc(d.maxSeats || 6)} أشخاص للرد.</p><p dir="ltr" style="word-break:break-all"><a href="${esc(gen)}" target="_blank" rel="noopener">${esc(gen)}</a></p>
+      const gen = W.shareLink(slug);
+      body = `<div class="panel shp"><h2>صورة الدعوة للمشاركة</h2><p class="muted">صورة بأسمائكم وتاريخ ${esc(WaadCore.OCC[WaadCore.occOf(d)].word)} بألوان قالبكم. أرسلوها مع الرابط، أو انشروها في الحالة.${API.mode === 'server' ? ' وتظهر تلقائياً عند إرسال الرابط على واتساب.' : ''}</p><div class="shp-img" aria-live="polite"><span class="muted">جاري تجهيز الصورة…</span></div><div class="acts" style="margin-top:12px"><button class="btn sm pri" data-shdl disabled>تنزيل الصورة</button><button class="btn sm" data-shsend hidden>مشاركة</button>${API.mode === 'server' ? '<button class="btn sm ghost" data-shset disabled>تحديث صورة الرابط</button>' : ''}</div></div>
+        ${reminders(s, slug)}
+        <div class="panel"><h2>الرابط العام</h2><p class="muted">لأي شخص بدون اسم محدد. الحد ${esc(d.maxSeats || 6)} أشخاص للرد.</p><p dir="ltr" style="word-break:break-all"><a href="${esc(gen)}" target="_blank" rel="noopener">${esc(gen)}</a></p>
         <div class="acts"><button class="btn sm" data-copy="${esc(gen)}">نسخ</button><button class="btn sm" data-qr="${esc(gen)}" data-t="الدعوة العامة">QR</button><a class="btn sm" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(msgFor(d, null, gen))}">مشاركة واتساب</a></div></div>
-        ${pend.length ? `<div class="panel"><h2>تذكير من لم يرد (${pend.length})</h2><div class="tblw"><table class="tbl"><tbody>${pend.map(g => { const l = W.inviteLink(slug, g.token); return `<tr><td>${esc(g.name)}</td><td class="muted">${g.views ? 'فتح الدعوة' : 'لم يفتحها'}</td><td><a class="btn sm" target="_blank" rel="noopener" href="${esc(g.phone ? W.waLink(g.phone, remindFor(d, g, l)) : 'https://wa.me/?text=' + encodeURIComponent(remindFor(d, g, l)))}">تذكير واتساب</a></td></tr>`; }).join('')}</tbody></table></div></div>` : ''}
-        <div class="panel"><h2>روابط الضيوف</h2>${s.guests.length ? `<div class="tblw"><table class="tbl"><thead><tr><th>الضيف</th><th>المقاعد</th><th>الحالة</th><th></th></tr></thead><tbody>${s.guests.map(g => { const l = W.inviteLink(slug, g.token); const r = s.rsvps.find(x => x.guestId === g.id); return `<tr><td>${esc(g.name)}</td><td>${g.seats}</td><td>${r ? (r.att === 'yes' ? `<span class="chip done">حاضر ${r.seats}</span>` : '<span class="chip cancelled">معتذر</span>') : g.views ? '<span class="chip in_progress">فتح الدعوة</span>' : '<span class="chip">لم يفتح</span>'}</td><td class="acts"><button class="btn sm ghost" data-copy="${esc(l)}">نسخ</button><button class="btn sm ghost" data-qr="${esc(l)}" data-t="${esc(g.name)}">QR</button><a class="btn sm" target="_blank" rel="noopener" href="${esc(g.phone ? W.waLink(g.phone, msgFor(d, g, l)) : 'https://wa.me/?text=' + encodeURIComponent(msgFor(d, g, l)))}">واتساب</a><a class="btn sm ghost" href="${esc(l)}" target="_blank" rel="noopener">فتح</a></td></tr>`; }).join('')}</tbody></table></div>` : '<p class="muted">أضيفوا الضيوف أولاً من تبويب «الضيوف».</p>'}</div>`;
+        ${pend.length ? `<div class="panel"><h2>تذكير من لم يرد (${pend.length})</h2><div class="tblw"><table class="tbl"><tbody>${pend.map(g => { const l = W.shareLink(slug, g.token); return `<tr><td>${esc(g.name)}</td><td class="muted">${g.views ? 'فتح الدعوة' : 'لم يفتحها'}</td><td><a class="btn sm" target="_blank" rel="noopener" href="${esc(g.phone ? W.waLink(g.phone, remindFor(d, g, l)) : 'https://wa.me/?text=' + encodeURIComponent(remindFor(d, g, l)))}">تذكير واتساب</a></td></tr>`; }).join('')}</tbody></table></div></div>` : ''}
+        <div class="panel"><h2>روابط الضيوف</h2>${s.guests.length ? `<div class="tblw"><table class="tbl"><thead><tr><th>الضيف</th><th>المقاعد</th><th>الحالة</th><th></th></tr></thead><tbody>${s.guests.map(g => { const l = W.shareLink(slug, g.token); const r = s.rsvps.find(x => x.guestId === g.id); return `<tr><td>${esc(g.name)}</td><td>${g.seats}</td><td>${r ? (r.att === 'yes' ? `<span class="chip done">حاضر ${r.seats}</span>` : '<span class="chip cancelled">معتذر</span>') : g.views ? '<span class="chip in_progress">فتح الدعوة</span>' : '<span class="chip">لم يفتح</span>'}</td><td class="acts"><button class="btn sm ghost" data-copy="${esc(l)}">نسخ</button><button class="btn sm ghost" data-qr="${esc(l)}" data-t="${esc(g.name)}">QR</button><a class="btn sm" target="_blank" rel="noopener" href="${esc(g.phone ? W.waLink(g.phone, msgFor(d, g, l)) : 'https://wa.me/?text=' + encodeURIComponent(msgFor(d, g, l)))}">واتساب</a><a class="btn sm ghost" href="${esc(l)}" target="_blank" rel="noopener">فتح</a></td></tr>`; }).join('')}</tbody></table></div>` : '<p class="muted">أضيفوا الضيوف أولاً من تبويب «الضيوف».</p>'}</div>`;
     } else if (tab === 'replies') {
       const evs = (d.events || []).filter(e => e.rsvp), qs = d.questions || [];
       body = `<div class="panel"><div class="top"><h2 style="margin:0">الردود</h2><div class="acts"><button class="btn sm" data-csv>تنزيل Excel (CSV)</button><button class="btn sm ghost" data-csvcopy>نسخ</button></div></div>
@@ -5638,8 +5727,37 @@ const fl = d.showFlora === false ? null : window.WaadTemplates.flora(tpl);
       <div class="tabs" role="tablist">${tabs.map(t => `<button role="tab" aria-selected="${tab === t[0]}" data-tab="${t[0]}">${t[1]}</button>`).join('')}</div>
       <div role="tabpanel">${body}</div></div>`;
     bind();
+    if (tab === 'links') sharePanel();
   }
 
+  // reminder before the day: a ready message for each guest who said yes, with date, time, place and map
+  function reminders(s, slug) {
+    const W = window.Waad, { esc } = W, d = s.data;
+    const ev = (d.events || []).filter(e => e.date).sort((a, b) => (a.date + a.time).localeCompare(b.date + b.time)).find(e => new Date(e.date + 'T23:59') >= new Date()) || null;
+    const yes = s.rsvps.filter(r => r.att === 'yes');
+    if (!ev || !yes.length) return '';
+    const days = Math.ceil((new Date(ev.date + 'T' + (ev.time || '19:00')) - new Date()) / 864e5);
+    const when = days <= 0 ? 'اليوم' : days === 1 ? 'بكرا' : 'بعد ' + days + (days < 11 ? ' أيام' : ' يوماً');
+    const x = window.WaadInvite.fmt(ev.date, ev.time, d.months);
+    const msg = (name, link) => `السلام عليكم${name ? ' ' + name : ''}، نذكّركم بموعد ${ev.name} ${when} 🤍\n${x.day}، ${x.greg} · الساعة ${x.time}\n${[ev.venue, ev.address].filter(Boolean).join('، ')}${ev.map ? '\nالموقع: ' + ev.map : ''}\n${link ? 'تفاصيل الدعوة: ' + link + '\n' : ''}بانتظاركم!`;
+    const rows = yes.map(r => { const g = s.guests.find(x => x.id === r.guestId); const t = msg(g ? g.name : r.name, W.shareLink(slug, g && g.token)); return `<tr><td>${esc(g ? g.name : r.name)}</td><td>${esc(r.seats)}</td><td class="acts">${g && g.phone ? `<a class="btn sm" target="_blank" rel="noopener" href="${esc(W.waLink(g.phone, t))}">تذكير واتساب</a>` : `<a class="btn sm ghost" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(t)}">واتساب</a>`}</td></tr>`; }).join('');
+    return `<div class="panel${days <= 3 ? ' hot' : ''}"><h2>تذكير المؤكدين بالموعد</h2><p class="muted">${esc(ev.name)} ${when}. رسالة جاهزة فيها التاريخ والساعة والمكان والخريطة، لكل من أكّد حضوره (${yes.length}). ${days > 3 ? 'أفضل وقت للإرسال قبل الموعد بيوم أو يومين.' : 'الآن وقت مناسب للإرسال.'}</p><div class="acts" style="margin-bottom:10px"><button class="btn sm" data-copy="${esc(msg('', W.shareLink(slug)))}">نسخ رسالة عامة (للمجموعات)</button></div><div class="tblw"><table class="tbl"><thead><tr><th>الضيف</th><th>العدد</th><th></th></tr></thead><tbody>${rows}</tbody></table></div></div>`;
+  }
+  async function sharePanel() {
+    const W = window.Waad, box = document.querySelector('.shp-img'); if (!box || !window.WaadShare) return;
+    try {
+      const d = st.data, tpl = W.tplOf(d.template, d.overrides);
+      const cv = await window.WaadShare.card({ data: d }, tpl), blob = await window.WaadShare.blob(cv);
+      if (!document.body.contains(box)) return;
+      box.innerHTML = ''; const im = new Image(); im.src = URL.createObjectURL(blob); im.alt = 'صورة الدعوة'; box.appendChild(im);
+      const name = 'waad-' + ctx.slug + '.jpg', file = new File([blob], name, { type: 'image/jpeg' });
+      const dl = document.querySelector('[data-shdl]'); dl.disabled = false; dl.onclick = () => W.download(name, blob, 'image/jpeg');
+      const sh = document.querySelector('[data-shsend]'); if (navigator.canShare && navigator.canShare({ files: [file] })) { sh.hidden = false; sh.onclick = () => navigator.share({ files: [file], text: W.shareLink(ctx.slug) }).catch(() => {}); }
+      const set = document.querySelector('[data-shset]');
+      const upload = async quiet => { const rd = new FileReader(); const url = await new Promise(r => { rd.onload = () => r(rd.result); rd.readAsDataURL(blob); }); const up = await fetch('api/upload', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ name, dataUrl: url, slug: ctx.slug, key: ctx.key }) }).then(r => r.json()); if (!up.url) throw new Error(up.error || 'تعذّر الرفع'); await API.call('hostSetShare', { slug: ctx.slug, key: ctx.key, url: up.url }); st.data.shareImg = up.url; if (!quiet) W.toast('صارت هذه الصورة تظهر مع رابط الدعوة'); };
+      if (set) { set.disabled = false; set.onclick = () => upload(false).catch(e => W.toast(e.message)); if (!st.data.shareImg) upload(true).catch(() => {}); }
+    } catch (e) { box.innerHTML = '<span class="muted">تعذّر تجهيز الصورة.</span>'; }
+  }
   function row(g) {
     const { esc } = window.Waad; g = g || { id: '', name: '', seats: 2, side: '', table: '', phone: '', views: 0 };
     return `<tr data-id="${esc(g.id)}"><td><input class="in" data-k="name" value="${esc(g.name)}" aria-label="الاسم" style="min-width:150px"></td><td><input class="in" data-k="seats" type="number" min="1" max="20" value="${esc(g.seats)}" aria-label="المقاعد" style="width:70px"></td><td><input class="in" data-k="side" value="${esc(g.side)}" aria-label="الجهة" style="width:100px"></td><td><input class="in" data-k="table" value="${esc(g.table)}" aria-label="الطاولة" style="width:70px"></td><td><input class="in" data-k="phone" value="${esc(g.phone)}" dir="ltr" aria-label="الجوال" style="width:140px"></td><td>${g.views ? '✓' : '—'}</td><td><button class="btn sm danger" data-del aria-label="حذف">✕</button></td></tr>`;
@@ -6290,6 +6408,7 @@ const fl = d.showFlora === false ? null : window.WaadTemplates.flora(tpl);
   }
   const base = () => location.href.split('#')[0];
   const inviteLink = (slug, token) => base() + '#/i/' + slug + (token ? '/' + token : '');
+  const shareLink = (slug, token) => API.mode === 'server' ? base().replace(/[?].*$/, '').replace(/\/?$/, '/') + 's/' + encodeURIComponent(slug) + (token ? '/' + encodeURIComponent(token) : '') : inviteLink(slug, token);
   const hostLink = (slug, key) => base() + '#/h/' + slug + '/' + key;
   const waLink = (phone, text) => 'https://wa.me/' + String(phone || '').replace(/[^\d]/g, '') + '?text=' + encodeURIComponent(text);
   const fmtDate = s => { if (!s) return ''; try { return new Intl.DateTimeFormat('ar-JO-u-nu-latn', { day: 'numeric', month: 'short', year: 'numeric' }).format(new Date(s.length <= 10 ? s + 'T12:00' : s)); } catch (e) { return s; } };
@@ -6341,7 +6460,7 @@ const fl = d.showFlora === false ? null : window.WaadTemplates.flora(tpl);
     const nm = names || ['لين', 'كريم'];
     if (t.art) {
       const a = t.art;
-      return `<div class="thumb artt" style="background:${p.bg}"><img class="artt-bg" src="img/art/${esc(a.bg)}.webp" style="object-position:${esc(a.pos || '50% 50%')}${a.dim ? ';filter:brightness(.42) saturate(.75) sepia(.15) hue-rotate(185deg) saturate(1.4)' : ''}" alt="" loading="lazy" decoding="async"><i class="artt-wash" style="--tb:${p.bg}"></i>${a.top ? `<img class="artt-r1" src="img/art/${esc(a.top)}.webp" alt="" loading="lazy">` : ''}${a.bottom ? `<img class="artt-r2" src="img/art/${esc(a.bottom)}.webp" alt="" loading="lazy">` : ''}<div class="artt-tx" style="color:${p.ink}"><small>بسم الله الرحمن الرحيم</small><div class="nm" style="font-family:'${t.f.s || t.f.d}',serif">${esc(nm[0])}${nm[1] ? `<b style="color:${p.accent}">&amp;</b>${esc(nm[1])}` : ''}</div><span class="artt-dt" style="background:${p.accent}">14 . 05 . 2027</span></div></div>`;
+      return `<div class="thumb artt" style="background:${p.bg}"><img class="artt-bg" src="img/art/${esc(a.bg)}-t.webp" style="object-position:${esc(a.pos || '50% 50%')}${a.dim ? ';filter:brightness(.42) saturate(.75) sepia(.15) hue-rotate(185deg) saturate(1.4)' : ''}" alt="" loading="lazy" decoding="async"><i class="artt-wash" style="--tb:${p.bg}"></i>${a.top ? `<img class="artt-r1" src="img/art/${esc(a.top)}.webp" alt="" loading="lazy">` : ''}${a.bottom ? `<img class="artt-r2" src="img/art/${esc(a.bottom)}.webp" alt="" loading="lazy">` : ''}<div class="artt-tx" style="color:${p.ink}"><small>بسم الله الرحمن الرحيم</small><div class="nm" style="font-family:'${t.f.s || t.f.d}',serif">${esc(nm[0])}${nm[1] ? `<b style="color:${p.accent}">&amp;</b>${esc(nm[1])}` : ''}</div><span class="artt-dt" style="background:${p.accent}">14 . 05 . 2027</span></div></div>`;
     }
     if (t.layout === 'luxe' && window.WaadLuxe) {
       const fl = TP.flora(t);
@@ -6647,7 +6766,7 @@ const fl = d.showFlora === false ? null : window.WaadTemplates.flora(tpl);
     return pageHome(a && a.startsWith('#') ? a.slice(1) : '');
   }
 
-  window.Waad = { ICONS: IC, $, $$, esc, toast, copy, download, qrSvg, showQr, modal, inviteLink, hostLink, waLink, fmtDate, LOGO, phone, thumb, samplePayload, tplOf, allTemplates,
+  window.Waad = { ICONS: IC, $, $$, esc, toast, copy, download, qrSvg, showQr, modal, inviteLink, shareLink, hostLink, waLink, fmtDate, LOGO, phone, thumb, samplePayload, tplOf, allTemplates,
     get customTpls() { return customTpls; }, set customTpls(v) { customTpls = v; }, get settings() { return settings; }, set settings(v) { settings = v; }, reloadPublic, route };
 
   async function reloadPublic() {
