@@ -393,6 +393,18 @@ body.still .henv,body.still .henv .ecard,body.still .henv .wax{animation-delay:0
 .cfil button i{width:12px;height:12px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(0,0,0,.15)}
 .fcount{margin:-10px 0 18px;font-size:14px;min-height:1.2em}
 
+/* painted flowers on every template card (v0.6) */
+.thumb .thf{position:absolute;width:44%;z-index:0;pointer-events:none;filter:drop-shadow(0 6px 8px rgba(40,20,20,.25));transition:transform 1.2s cubic-bezier(.16,1,.3,1)}
+.thumb .thf.f1{top:-7%;left:-12%;rotate:165deg}
+.thumb .thf.f2{bottom:-6%;right:-13%;rotate:28deg}
+.tcard:hover .thumb .thf.f1{transform:rotate(-6deg)}.tcard:hover .thumb .thf.f2{transform:rotate(6deg)}
+.thumb.lxt>*:not(.thf){position:relative;z-index:1}
+
+/* a Redouté rose resting on the hero envelope (v0.6) */
+.henv .hrose{position:absolute;z-index:3;width:46%;right:-14%;bottom:-24%;rotate:-30deg;filter:drop-shadow(0 12px 14px rgba(60,20,20,.3));animation:hroseIn 1.6s cubic-bezier(.16,1,.3,1) .9s both}
+@keyframes hroseIn{from{opacity:0;transform:translateY(30px) rotate(20deg) scale(.8)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.henv .hrose{animation:none}}
+
 </style>
 </head>
 <body>
@@ -2776,6 +2788,7 @@ var qrcode = function() {
       photos: [],
       pin: '',
       wishesOn: true,
+      showFlora: true,
       closing: 'بانتظاركم لنصنع معاً ذكرى لا تُنسى',
       overrides: {}      // colours / fonts / effects chosen in the builder
     };
@@ -3252,7 +3265,24 @@ var qrcode = function() {
   }
   function contrast(a, b) { const x = lum(a), y = lum(b); return (Math.max(x, y) + .05) / (Math.min(x, y) + .05); }
 
-  window.WaadTemplates = { applyDefaults, SECTIONS, CUSTOM_KINDS, sectionOrder, list: T, byId, resolve, contrast, OPENINGS, AMBIENTS, ORNS, HEROS, LAYOUTS, FONTS_D, FONTS_B, FONTS_S, FONT_URL };
+  // colour family of a template, from its accent (dark templates are their own family)
+  function colorFam(t) {
+    if (t.dark) return 'dark';
+    const m = /^#?([\da-f]{2})([\da-f]{2})([\da-f]{2})/i.exec((t.p && t.p.accent) || ''); if (!m) return 'neutral';
+    const [r, g, b] = [m[1], m[2], m[3]].map(x => parseInt(x, 16) / 255), mx = Math.max(r, g, b), mn = Math.min(r, g, b), l = (mx + mn) / 2, d = mx - mn;
+    if (d < .08) return 'neutral';
+    let h = mx === r ? ((g - b) / d) % 6 : mx === g ? (b - r) / d + 2 : (r - g) / d + 4; h = (h * 60 + 360) % 360;
+    if (h >= 330 || h < 15) return l > .45 ? 'pink' : 'red';
+    if (h < 70) return 'gold'; if (h < 170) return 'green'; if (h < 250) return 'blue'; if (h < 300) return 'purple'; return 'pink';
+  }
+  // two hand-painted flowers (img/art) for a template: its painting's own, else chosen by colour family
+  const FLORA = { red: ['rose-red', 'rose-crimson'], pink: ['rose-cluster', 'rose-blush'], gold: ['rose-yellow', 'lily-orange'], green: ['rose-cluster', 'agapanthus'], blue: ['rose-blush', 'agapanthus'], purple: ['rose-cluster', 'agapanthus'], dark: ['rose-yellow', 'rose-red'], neutral: ['rose-coral', 'rose-blush'] };
+  function flora(t) {
+    if (!t || t.flora === false) return null;
+    if (t.art && t.art.top) return { top: t.art.top, bottom: t.art.bottom || t.art.top };
+    const [top, bottom] = FLORA[colorFam(t)] || FLORA.neutral; return { top, bottom };
+  }
+  window.WaadTemplates = { applyDefaults, colorFam, flora, SECTIONS, CUSTOM_KINDS, sectionOrder, list: T, byId, resolve, contrast, OPENINGS, AMBIENTS, ORNS, HEROS, LAYOUTS, FONTS_D, FONTS_B, FONTS_S, FONT_URL };
 })();
 
 </script>
@@ -3759,6 +3789,12 @@ var qrcode = function() {
   .wi .lx-photo.band.rv-in{clip-path:inset(0 0 0 0 round 0)}
   .wi .lx-photo.band.rv img{scale:1.18;transition:scale 2.2s cubic-bezier(.16,1,.3,1)}
   .wi .lx-photo.band.rv-in img{scale:1}
+  /* painted flowers on non-painted luxe heroes (v0.6) */
+  .lx-hero>.lx-fl{position:absolute;z-index:2;pointer-events:none;width:min(36%,200px);filter:drop-shadow(0 10px 14px rgba(40,20,20,.3));animation:lxRose 9s ease-in-out infinite alternate}
+  .lx-hero>.lx-fl1{top:96px;inset-inline-start:-62px;rotate:150deg;width:min(30%,170px)}
+  .lx-hero>.lx-fl2{bottom:-20px;inset-inline-end:-60px;rotate:24deg;animation-delay:-4s}
+  .lx-hero>.lx-top,.lx-hero>.wrap{position:relative;z-index:1}
+  @media (prefers-reduced-motion:reduce){.lx-hero>.lx-fl{animation:none}}
   /* story band (v0.6) */
   .lx-story{position:relative;overflow:hidden;background:radial-gradient(ellipse at 50% 0,color-mix(in srgb,var(--ac) 55%,var(--dk,#2a1418)),var(--dk,#2a1418) 75%);color:#fff;text-align:center;padding:clamp(80px,24cqi,120px) 0}
   .wi.lx .lx-story .sc{color:color-mix(in srgb,var(--ac) 35%,#f6e7c8);font-size:clamp(30px,9cqi,42px)}
@@ -3886,6 +3922,9 @@ var qrcode = function() {
 
     // hero: a painted scene with Redouté roses when the template has artwork (v0.6)
     const art = tpl.art;
+    const fl = d.showFlora === false ? null : window.WaadTemplates.flora(tpl);
+    const flimg = (k, c) => fl ? `<img class="${c}" src="img/art/${fl[k]}.webp" alt="" aria-hidden="true" loading="lazy" decoding="async">` : '';
+
     const rose = (src, cls, i) => src ? `<div class="lx-rose ${cls}" data-rv="${i}" aria-hidden="true"><img src="img/art/${src}.webp" alt="" decoding="async"></div>` : '';
     if (art) S.hero = `<header class="lx-hero lx-art${art.dim ? ' dim' : ''}">
       <div class="lx-scene" data-par><img src="img/art/${art.bg}.webp" alt="" fetchpriority="high" style="object-position:${art.pos || '50% 50%'}"></div>
@@ -3898,7 +3937,7 @@ var qrcode = function() {
         <p class="sub" data-rv="3">${esc(d.headline || 'ندعوكم لحضور حفل زفافنا')}</p>
       </div>
     </header>`;
-    else S.hero = `<header class="lx-hero">
+    else S.hero = `<header class="lx-hero">${flimg('top', 'lx-fl lx-fl1')}${flimg('bottom', 'lx-fl lx-fl2')}
       <div class="lx-top" data-rv><div><b>${esc(main ? dmy(main.date) : '')}</b><span>التاريخ</span></div><div><b>${esc(place(d))}</b><span>المكان</span></div></div>
       <div class="wrap">
         ${g ? `<div class="lx-to" data-rv="1">إلى ${esc(g.name)}</div>` : ''}
@@ -4000,7 +4039,7 @@ var qrcode = function() {
     }
 
     // closing
-    if (d.story) S.story = `<section class="lx-story">${art && art.top ? `<img class="lx-story-rose" src="img/art/${art.top}.webp" alt="" aria-hidden="true" loading="lazy">` : ''}<div class="wrap"><h2 class="sc" data-rv>${T('story', 'ومن هنا تبدأ حكايتنا')}</h2><p class="lead" data-rv="1">${esc(d.story).replace(/\n/g, '<br>')}</p><div class="lx-story-dt" data-rv="2">${esc(main ? dmy(main.date) : '')}</div></div></section>`;
+    if (d.story) S.story = `<section class="lx-story">${flimg('top', 'lx-story-rose')}<div class="wrap"><h2 class="sc" data-rv>${T('story', 'ومن هنا تبدأ حكايتنا')}</h2><p class="lead" data-rv="1">${esc(d.story).replace(/\n/g, '<br>')}</p><div class="lx-story-dt" data-rv="2">${esc(main ? dmy(main.date) : '')}</div></div></section>`;
     S.closing = `<footer class="lx-close"><div class="wrap">${sprig(tpl, 200, 0, 9).replace('class="lx-sprig"', 'class="lx-sprig" data-rv')}<p class="sc" data-rv="1">${esc(d.closing || 'نتمنى أن نراكم')}</p><p class="nm" data-rv="2">${esc(d.bride)} و${esc(d.groom)}</p><div data-rv="3">${heartLine(lineC)}</div><p class="muted" style="margin-top:34px;font-size:13px">صُنعت بحب مع <b>وعد</b></p></div></footer>`;
     // custom sections added by the team
     const custom = s => {
@@ -4178,6 +4217,16 @@ var qrcode = function() {
   .wi .tlx>li:before{content:"";position:absolute;inset-inline-start:calc(var(--tlx) - 4px - var(--tlpad));top:calc(50% - 5px);width:10px;height:10px;border-radius:50%;border:2px solid color-mix(in srgb,var(--ac) 45%,transparent);background:var(--bg);box-sizing:border-box;transition:background .4s,border-color .4s,scale .4s cubic-bezier(.34,1.56,.64,1)}
   .wi .tlx>li.past:before{background:var(--ac);border-color:var(--ac);scale:1.2}
   .wi .tlx .tlm{position:absolute;inset-inline-start:calc(var(--tlx) - 5px);top:calc(8px + var(--tp,0) * (100% - 16px));width:12px;height:12px;margin-top:-6px;border-radius:50%;background:var(--ac);box-shadow:0 0 0 5px color-mix(in srgb,var(--ac) 22%,transparent),0 0 14px var(--ac);z-index:1;pointer-events:none}
+  /* hand-painted flowers on every template (v0.6) */
+  .wi .hero,.wi .wi-story{position:relative;overflow:hidden}
+  .wi .hero>.wrap,.wi .wi-story>.wrap{position:relative;z-index:1}
+  .wi .wfl{position:absolute;z-index:2;pointer-events:none;width:min(34%,190px);filter:drop-shadow(0 10px 14px rgba(40,20,20,.28));animation:wfIn 1.6s cubic-bezier(.16,1,.3,1) both,wfSway 9s ease-in-out 1.6s infinite alternate}
+  .wi .wfl1{top:-40px;inset-inline-start:-44px;rotate:165deg}
+  .wi .wfl2{bottom:-24px;inset-inline-end:-48px;rotate:28deg;transform-origin:50% 100%;animation-delay:.25s,1.85s}
+  .wi .wfl3{top:-60px;inset-inline-end:-50px;rotate:200deg;width:min(30%,170px);opacity:.95}
+  @keyframes wfIn{from{opacity:0;transform:scale(.85) rotate(-8deg)}to{opacity:1;transform:none}}
+  @keyframes wfSway{to{transform:rotate(4deg)}}
+  @media (prefers-reduced-motion:reduce){.wi .wfl{animation:none}}
   .wi .wi-story{background:color-mix(in srgb,var(--ac) 14%,var(--bg));text-align:center}
   .wi .wi-story .story{font-family:var(--fd);font-size:clamp(19px,5.6cqi,24px);line-height:1.9;max-width:30ch;margin:0 auto}
   .wi .cd div{transition:transform .4s cubic-bezier(.34,1.56,.64,1)}
@@ -4244,7 +4293,9 @@ var qrcode = function() {
     const titles = {}; order.forEach(s => { if (s.title) titles[s.id] = s.title; });
     const T = (id, def) => esc(titles[id] || def);
     const S = {};
-    S.hero = `<section class="hero h-${tpl.hero}"><div class="wrap"><div class="hcard">
+const fl = d.showFlora === false ? null : window.WaadTemplates.flora(tpl);
+    const flimg = (k, c) => fl ? `<img class="${c}" src="img/art/${fl[k]}.webp" alt="" aria-hidden="true" loading="lazy" decoding="async">` : '';
+    S.hero = `<section class="hero h-${tpl.hero}">${flimg('top', 'wfl wfl1')}${flimg('bottom', 'wfl wfl2')}<div class="wrap"><div class="hcard">
       ${g ? `<div class="to" data-rv>إلى ${esc(g.name)}</div>` : ''}
       <div data-rv="1">${O()}</div>
       <p class="hosts" data-rv="2">${esc(d.hosts)}</p>
@@ -4317,7 +4368,7 @@ var qrcode = function() {
       if (s.custom === 'quote') return s.text ? `<section><div class="wrap">${ti}<div data-rv>${O(140)}</div><p class="verse" data-rv="1">${nl(s.text)}</p></div></section>` : '';
       return (ti || s.text || s.img) ? `<section><div class="wrap">${ti}${s.text ? `<p data-rv="1" style="font-size:18px;max-width:440px;margin:0 auto">${nl(s.text)}</p>` : ''}${s.img ? `<img data-rv="2" src="${esc(s.img)}" alt="" loading="lazy" style="width:100%;border-radius:18px;margin-top:18px;display:block">` : ''}</div></section>` : '';
     };
-    if (d.story) S.story = `<section class="wi-story"><div class="wrap"><div data-rv>${O()}</div><h2 data-rv="1">${T('story', 'ومن هنا تبدأ حكايتنا')}</h2><p class="story" data-rv="2">${esc(d.story).replace(/\n/g, '<br>')}</p></div></section>`;
+    if (d.story) S.story = `<section class="wi-story">${flimg('top', 'wfl wfl3')}<div class="wrap"><div data-rv>${O()}</div><h2 data-rv="1">${T('story', 'ومن هنا تبدأ حكايتنا')}</h2><p class="story" data-rv="2">${esc(d.story).replace(/\n/g, '<br>')}</p></div></section>`;
     S.closing = `<footer><div class="wrap"><div data-rv>${O()}</div><p class="closing" data-rv="1">${esc(d.closing)}</p><p class="names" data-rv="2" style="font-size:34px">${esc(d.bride)} &amp; ${esc(d.groom)}</p><p class="muted" style="margin-top:30px">صُنعت بحب مع <b>وعد</b></p></div></footer>`;
     h = order.filter(s => s.on !== false).map(s => s.custom ? custom(s) : (S[s.id] || '')).join('\n');
     if (d.music) h += `<button class="mus" type="button" aria-label="تشغيل الموسيقى" aria-pressed="false"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9 17.5a2.5 2.5 0 1 1-2.5-2.5c.3 0 .6 0 .9.1V5l11-2v12.5a2.5 2.5 0 1 1-2.5-2.5c.3 0 .6 0 .9.1V7.2L9 8.4z"/></svg></button>`;
@@ -4864,7 +4915,7 @@ var qrcode = function() {
     }
     function form() {
       const R = reps(); const t = W.tplOf(cur.template);
-      return `<details open><summary>الأساسيات</summary><div><div class="row"><div>${txt('bride', 'اسم العروس')}</div><div>${txt('groom', 'اسم العريس')}</div></div>${txt('hosts', 'الداعون')}${txt('intro', 'جملة الدعوة')}${area('welcome', 'كلمة الترحيب')}${txt('verse', 'الآية أو العبارة')}${chk('showVerse', 'إظهار الآية')}${area('story', 'حكايتنا: كيف تعارفتما (اختياري)')}${txt('closing', 'جملة الختام')}
+      return `<details open><summary>الأساسيات</summary><div><div class="row"><div>${txt('bride', 'اسم العروس')}</div><div>${txt('groom', 'اسم العريس')}</div></div>${txt('hosts', 'الداعون')}${txt('intro', 'جملة الدعوة')}${area('welcome', 'كلمة الترحيب')}${txt('verse', 'الآية أو العبارة')}${chk('showVerse', 'إظهار الآية')}<label style="display:flex;gap:8px;align-items:center;margin-top:12px"><input type="checkbox" data-p="showFlora"${get(cur, 'showFlora') !== false ? ' checked' : ''}> إظهار الزهور المرسومة</label>${area('story', 'حكايتنا: كيف تعارفتما (اختياري)')}${txt('closing', 'جملة الختام')}
           <p class="note" style="margin-top:14px">للتصميم الفاخر التحريري:</p><div class="row"><div>${txt('headline', 'العنوان الكبير', ' placeholder="ندعوكم لحضور حفل زفافنا"')}</div><div>${txt('greeting', 'التحية', ' placeholder="أحبّاءنا الأعزاء"')}</div></div>${txt('city', 'المدينة (أعلى الدعوة)', ' placeholder="عمّان"')}
           <div class="row"><div><label class="fl">رابط الدعوة</label><input class="in" id="slugIn" dir="ltr" value="${esc(inv.slug)}"></div><div><label class="fl">أسماء الأشهر</label><select class="in" data-p="months"><option value="levant"${cur.months !== 'gulf' ? ' selected' : ''}>أيار، حزيران (شامي)</option><option value="gulf"${cur.months === 'gulf' ? ' selected' : ''}>مايو، يونيو</option></select></div></div></div></details>
         <details open><summary>التصميم</summary><div><label class="fl">القالب</label><select class="in" data-p="template">${tplList.map(([v, n]) => `<option value="${esc(v)}"${cur.template === v ? ' selected' : ''}>${esc(n)}</option>`).join('')}</select><p class="note">التخصيص تحت يغيّر هذه الدعوة فقط.</p>${designControls('overrides', t, cur.overrides)}</div></details>
@@ -5261,25 +5312,19 @@ var qrcode = function() {
       return `<div class="thumb artt" style="background:${p.bg}"><img class="artt-bg" src="img/art/${esc(a.bg)}.webp" style="object-position:${esc(a.pos || '50% 50%')}${a.dim ? ';filter:brightness(.42) saturate(.75) sepia(.15) hue-rotate(185deg) saturate(1.4)' : ''}" alt="" loading="lazy" decoding="async"><i class="artt-wash" style="--tb:${p.bg}"></i>${a.top ? `<img class="artt-r1" src="img/art/${esc(a.top)}.webp" alt="" loading="lazy">` : ''}${a.bottom ? `<img class="artt-r2" src="img/art/${esc(a.bottom)}.webp" alt="" loading="lazy">` : ''}<div class="artt-tx" style="color:${p.ink}"><small>بسم الله الرحمن الرحيم</small><div class="nm" style="font-family:'${t.f.s || t.f.d}',serif">${esc(nm[0])}<b style="color:${p.accent}">&amp;</b>${esc(nm[1])}</div><span class="artt-dt" style="background:${p.accent}">14 . 05 . 2027</span></div></div>`;
     }
     if (t.layout === 'luxe' && window.WaadLuxe) {
-      return `<div class="thumb lxt" style="background:${p.bg};color:${p.ink}"><div class="lxt-top" style="border-color:${p.ink}33"><span>14.05.27</span><span>عمّان</span></div><div class="lxt-nm" style="font-family:'${t.f.s || t.f.d}',serif">${esc(nm[0])} <b style="color:${p.accent}">&amp;</b> ${esc(nm[1])}</div><div class="lxt-w"><i style="background:${p.card};font-family:'${t.f.s || t.f.d}',serif">أنتم مدعوون</i>${window.WaadLuxe.wreath(t, 150, 21)}</div></div>`;
+      const fl = TP.flora(t);
+      return `<div class="thumb lxt" style="background:${p.bg};color:${p.ink}">${fl ? `<img class="thf f1" src="img/art/${fl.top}.webp" alt="" loading="lazy"><img class="thf f2" src="img/art/${fl.bottom}.webp" alt="" loading="lazy">` : ''}<div class="lxt-top" style="border-color:${p.ink}33"><span>14.05.27</span><span>عمّان</span></div><div class="lxt-nm" style="font-family:'${t.f.s || t.f.d}',serif">${esc(nm[0])} <b style="color:${p.accent}">&amp;</b> ${esc(nm[1])}</div><div class="lxt-w"><i style="background:${p.card};font-family:'${t.f.s || t.f.d}',serif">أنتم مدعوون</i>${window.WaadLuxe.wreath(t, 150, 21)}</div></div>`;
     }
+    const fl = TP.flora(t), flw = fl ? `<img class="thf f1" src="img/art/${fl.top}.webp" alt="" loading="lazy"><img class="thf f2" src="img/art/${fl.bottom}.webp" alt="" loading="lazy">` : '';
     const sh = AMB_SHAPE[t.ambient];
     const spots = [[12, 14, 30], [78, 10, 22], [86, 62, 26], [8, 72, 20], [60, 86, 18]];
     const mini = sh ? spots.map(([x, y, s], i) => `<i class="float" style="left:${x}%;top:${y}%;width:${s}px;height:${s}px;animation-delay:-${i * 1.3}s;opacity:.85">${FX.SHAPES[sh](sh === 'bird' ? p.ink : sh === 'dove' ? '#fff' : i % 2 ? p.soft : p.accent)}</i>`).join('') : '';
     const card = t.hero === 'arch' ? `border-radius:200px 200px 8px 8px;border:1.5px solid ${p.accent};background:${p.card};padding-top:46px` : t.hero === 'frame' ? `background:${p.card};outline:1.5px solid ${p.accent};outline-offset:-7px` : t.hero === 'circle' ? `background:${p.soft};border-radius:50%;aspect-ratio:1;display:grid;place-content:center` : '';
-    return `<div class="thumb" style="background:${p.bg};color:${p.ink}"><div class="mini" aria-hidden="true">${mini}</div><div class="in" style="${card}">${INV.orn(t.orn, p.accent, 120)}<div class="nm" style="font-family:'${t.f.d}',serif">${esc((names || ['لين', 'كريم'])[0])}<span class="amp" style="color:${p.accent}">&amp;</span>${esc((names || ['لين', 'كريم'])[1])}</div><div class="dt" style="color:${p.muted}">14 . 05 . 2027</div></div></div>`;
+    return `<div class="thumb" style="background:${p.bg};color:${p.ink}">${flw}<div class="mini" aria-hidden="true">${mini}</div><div class="in" style="${card}">${INV.orn(t.orn, p.accent, 120)}<div class="nm" style="font-family:'${t.f.d}',serif">${esc((names || ['لين', 'كريم'])[0])}<span class="amp" style="color:${p.accent}">&amp;</span>${esc((names || ['لين', 'كريم'])[1])}</div><div class="dt" style="color:${p.muted}">14 . 05 . 2027</div></div></div>`;
   }
   // colour family for the gallery filter, from the template's accent and background
   const FAMS = { red: ['أحمر وخمري', '#8C2433'], pink: ['وردي', '#D98FA0'], gold: ['ذهبي وبني', '#A07A2C'], green: ['أخضر', '#5C6B4A'], blue: ['أزرق وسماوي', '#4A7BA8'], purple: ['بنفسجي وموف', '#7A5A8C'], dark: ['ليلي داكن', '#16213A'], neutral: ['محايد', '#9A938A'] };
-  function colorFam(t) {
-    if (t.dark) return 'dark';
-    const m = /^#?([\da-f]{2})([\da-f]{2})([\da-f]{2})/i.exec(t.p.accent || ''); if (!m) return 'neutral';
-    const [r, g, b] = [m[1], m[2], m[3]].map(x => parseInt(x, 16) / 255), mx = Math.max(r, g, b), mn = Math.min(r, g, b), l = (mx + mn) / 2, d = mx - mn;
-    if (d < .08) return 'neutral';
-    let h = mx === r ? ((g - b) / d) % 6 : mx === g ? (b - r) / d + 2 : (r - g) / d + 4; h = (h * 60 + 360) % 360;
-    if (h >= 330 || h < 15) return l > .45 ? 'pink' : 'red';
-    if (h < 70) return 'gold'; if (h < 170) return 'green'; if (h < 250) return 'blue'; if (h < 300) return 'purple'; return 'pink';
-  }
+  const colorFam = t => TP.colorFam(t);
   function tcard(t) {
     const x = tplOf(t.id);
     return `<article class="tcard" data-tag="${esc(t.tag)}">${thumb(t.id)}<div class="meta"><h3>${esc(t.name)} <span class="chip">${esc(t.tag)}</span></h3><div class="sws" aria-label="ألوان القالب">${[x.p.bg, x.p.accent, x.p.soft, x.p.ink].map(c => `<i style="background:${esc(c)}"></i>`).join('')}</div><p>${esc(t.desc)}</p><p style="font-size:13px">الافتتاح: ${esc(TP.OPENINGS[x.opening] || '')} · الحركة: ${esc(TP.AMBIENTS[x.ambient] || '')}</p><div class="acts"><a class="btn sm ghost" href="#/demo/${esc(t.id)}">معاينة حيّة</a><a class="btn sm pri" href="#/order?t=${esc(t.id)}">اختيار</a></div></div></article>`;
@@ -5389,7 +5434,7 @@ var qrcode = function() {
         ${s.img ? `<div class="stage"><div class="glow" aria-hidden="true"></div><div class="enter"><img class="hero-img" src="${esc(s.img)}" alt=""></div></div>` : `<div class="stage">
           <div class="glow" aria-hidden="true"></div>
           <svg class="orbit" viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="96" fill="none" stroke="#C9A56A" stroke-width=".6" stroke-dasharray="1 5" stroke-linecap="round"/><circle cx="100" cy="4" r="2.4" fill="#C9A56A"/></svg>
-          <div class="henv" aria-hidden="true"><i class="eb"></i><i class="efl"></i><div class="ecard"><small>دعوة زفاف</small><b>لين &amp; كريم</b><span>٧ · ٥ · ٢٠٢٧</span></div><i class="ef"></i><svg class="wax" viewBox="0 0 100 100"><defs><radialGradient id="hwx" cx="36%" cy="30%" r="78%"><stop offset="0" stop-color="#c0566a"/><stop offset=".45" stop-color="#7d2633"/><stop offset="1" stop-color="#3d0f17"/></radialGradient></defs><path fill="url(#hwx)" d="M94 50Q94 58 90 64Q88 72 82 77Q76 84 68 86Q60 92 50 94Q41 92 33 88Q24 85 19 79Q12 72 9 63Q6 56 7 49Q7 40 10 33Q14 24 21 19Q28 13 36 9Q43 6 51 7Q60 7 67 11Q75 15 81 21Q87 28 90 36Q94 43 94 50Z"/><circle cx="50" cy="50" r="29" fill="none" stroke="#4a131c" stroke-width="2.2"/><circle cx="49.2" cy="49.2" r="29" fill="none" stroke="#d98b99" stroke-width=".7" opacity=".6"/><text x="50" y="52" text-anchor="middle" dominant-baseline="central" font-size="30" font-family="Aref Ruqaa, Amiri, serif" fill="#f1d9a6" stroke="#3d0f17" stroke-width=".6" paint-order="stroke">و</text></svg></div>
+          <div class="henv" aria-hidden="true"><img class="hrose" src="img/art/rose-red.webp" alt="" decoding="async"><i class="eb"></i><i class="efl"></i><div class="ecard"><small>دعوة زفاف</small><b>لين &amp; كريم</b><span>٧ · ٥ · ٢٠٢٧</span></div><i class="ef"></i><svg class="wax" viewBox="0 0 100 100"><defs><radialGradient id="hwx" cx="36%" cy="30%" r="78%"><stop offset="0" stop-color="#c0566a"/><stop offset=".45" stop-color="#7d2633"/><stop offset="1" stop-color="#3d0f17"/></radialGradient></defs><path fill="url(#hwx)" d="M94 50Q94 58 90 64Q88 72 82 77Q76 84 68 86Q60 92 50 94Q41 92 33 88Q24 85 19 79Q12 72 9 63Q6 56 7 49Q7 40 10 33Q14 24 21 19Q28 13 36 9Q43 6 51 7Q60 7 67 11Q75 15 81 21Q87 28 90 36Q94 43 94 50Z"/><circle cx="50" cy="50" r="29" fill="none" stroke="#4a131c" stroke-width="2.2"/><circle cx="49.2" cy="49.2" r="29" fill="none" stroke="#d98b99" stroke-width=".7" opacity=".6"/><text x="50" y="52" text-anchor="middle" dominant-baseline="central" font-size="30" font-family="Aref Ruqaa, Amiri, serif" fill="#f1d9a6" stroke="#3d0f17" stroke-width=".6" paint-order="stroke">و</text></svg></div>
           <div class="fit"><div class="enter"><div class="tilt"><div id="heroPhone" class="float"></div></div></div></div>
           ${s.badge ? `<div class="badge a" data-depth="1.4"><i></i><div><b data-count="3">+0</b> ${esc(s.badge)}</div></div>` : ''}
           <div class="badge b" data-depth="-1"><div><b data-count="${T.length}">0</b><b>+</b> قالب متحرك</div></div>
@@ -5398,7 +5443,7 @@ var qrcode = function() {
       </div><div class="scrollhint" aria-hidden="true"><i></i></div></section>
       <div class="marq" aria-hidden="true"><div>${[...T, ...T].map(t => `<span>${esc(t.name)}</span>`).join('')}</div></div>`;
       },
-      templates: s => sec(s, head(s) + `<div class="grid g4">${T.slice(0, Math.max(1, +s.count || 8)).map((t, i) => `<div data-r="${i % 4}">${tcard(t)}</div>`).join('')}</div>
+      templates: s => sec(s, head(s) + `<div class="grid g4">${T.slice().sort((a, b) => (tplOf(b.id).art ? 1 : 0) - (tplOf(a.id).art ? 1 : 0)).slice(0, Math.max(1, +s.count || 8)).map((t, i) => `<div data-r="${i % 4}">${tcard(t)}</div>`).join('')}</div>
         <p style="text-align:center;margin-top:30px" data-r><a class="btn" href="#/templates">كل القوالب (${T.length})</a></p>`, 'templates'),
       steps: s => sec(s, head(s, 1) + `<div class="grid g3 steps">${(s.items || []).map((x, i) => `<div class="step" data-r="${i % 3}"><h3>${esc(x.t)}</h3><p class="muted">${br(x.x)}</p></div>`).join('')}</div>`),
       features: s => sec(s, head(s) + `<div class="grid g4">${(s.items || []).map((f, i) => `<div class="feat" data-r="${i % 4}">${ic(IC[f.ic] ? f.ic : 'heart')}<h3>${esc(f.t)}</h3><p>${br(f.x)}</p></div>`).join('')}</div>`, 'features'),
