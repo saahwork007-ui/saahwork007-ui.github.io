@@ -482,7 +482,7 @@ footer.site a[href="#/admin"]{display:inline-block;padding:12px 4px}
 .cz-chip:focus-visible,.cz-sw:focus-visible,.cz-font:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 .cz-card{border:1px solid var(--line);border-radius:14px;padding:4px 16px 16px;margin:14px 0;background:#fff}
 .cz-ch{display:flex;justify-content:space-between;align-items:center;padding-top:10px}
-.cz-photos{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:10px;margin:14px 0}
+.cz-photos{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin:14px 0}
 .cz-photos figure{position:relative;margin:0;aspect-ratio:3/4;border-radius:12px;overflow:hidden;background:#eee}
 .cz-photos img{width:100%;height:100%;object-fit:cover;display:block}
 .cz-photos figcaption{position:absolute;inset:auto 6px 6px;background:var(--ink);color:var(--ivory);font-size:12px;border-radius:99px;text-align:center;padding:1px 0}
@@ -549,6 +549,19 @@ body.cz-lock{overflow:hidden}
 .sts .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .sts .seal{position:absolute;left:14px;bottom:14px;width:62px;height:62px;border-radius:50%;border:1.5px solid;display:grid;place-items:center;font-style:normal;font-size:15px;box-shadow:0 0 0 5px rgba(255,255,255,.35)}
 .sts .ph.nop{display:grid;place-items:center}.sts .nop .seal{position:static;width:92px;height:92px;font-size:22px}
+
+/* photo places */
+.cz-slot{position:relative}
+.cz-slot .no{position:absolute;top:6px;right:6px;z-index:2;width:22px;height:22px;border-radius:50%;background:var(--ink);color:var(--ivory);font-size:12px;display:grid;place-items:center}
+.cz-photos figure.cz-slot figcaption{inset:auto 6px 40px}
+.cz-pacts{position:absolute;inset:auto 4px 6px;display:flex;flex-wrap:wrap;gap:4px;justify-content:center}
+.cz-pacts{flex-wrap:nowrap;gap:3px}.cz-pacts .cz-pbtn{position:static;padding:2px 6px;font-size:11px}
+.cz-add.off{cursor:default;opacity:.55;border-style:dotted}
+.cz-add small{padding:0 6px}
+img.cz-img{cursor:pointer;transition:outline-color .2s}
+img.cz-img:hover{outline:3px solid var(--gold);outline-offset:-3px}
+img.cz-flash{animation:czFlash 1.4s ease 2}
+@keyframes czFlash{50%{outline:4px solid var(--gold);outline-offset:-4px;filter:brightness(1.12)}}
 
 </style>
 </head>
@@ -3070,7 +3083,7 @@ var qrcode = function() {
     out.story = s(x.story, 1500);
     out.events = arr(x.events).slice(0, 5).map(e => ({ id: 'e' + uid(4), name: s(g(e, 'name'), 60), date: s(g(e, 'date'), 20), time: s(g(e, 'time'), 10), venue: s(g(e, 'venue'), 100), address: s(g(e, 'address'), 160), map: /^https:\/\//.test(g(e, 'map') || '') ? s(g(e, 'map'), 400) : '', rsvp: true }));
     out.schedule = arr(x.schedule).slice(0, 12).map(v => ({ time: s(g(v, 'time'), 10), text: s(g(v, 'text'), 80) })).filter(v => v.text);
-    out.dress = { text: s(g(x.dress, 'text'), 300), colors: arr(g(x.dress, 'colors')).filter(c => HEX.test(c)).slice(0, 6) };
+    out.dress = { text: s(g(x.dress, 'text'), 300), men: s(g(x.dress, 'men'), 200), women: s(g(x.dress, 'women'), 200), colors: arr(g(x.dress, 'colors')).filter(c => HEX.test(c)).slice(0, 6) };
     out.contact = { name: s(g(x.contact, 'name'), 60), phone: s(g(x.contact, 'phone'), 40) };
     out.photos = arr(x.photos).filter(u => typeof u === 'string' && /^(\/uploads\/[a-f0-9]{16}\.(jpg|png|webp)|data:image\/(jpeg|png|webp);base64,[\w+/=]+)$/.test(u)).slice(0, 6);
     const ov = x.overrides || {}, oo = {};
@@ -3198,7 +3211,7 @@ var qrcode = function() {
       d.showVerse = g.showVerse;
       if (g.events.length) d.events = clone(g.events);
       if (g.schedule.length) d.schedule = clone(g.schedule);
-      d.dress = Object.assign({}, d.dress, g.dress.text ? { text: g.dress.text } : {}, g.dress.colors.length ? { colors: g.dress.colors.slice() } : {});
+      d.dress = Object.assign({}, d.dress, g.dress.text ? { text: g.dress.text } : {}, g.dress.men ? { men: g.dress.men } : {}, g.dress.women ? { women: g.dress.women } : {}, g.dress.colors.length ? { colors: g.dress.colors.slice() } : {});
       if (g.contact.name || g.contact.phone) d.contact = clone(g.contact);
       if (g.photos.length) d.photos = g.photos.slice();
       d.overrides = clone(g.overrides || {});
@@ -7240,14 +7253,56 @@ const fl = d.showFlora === false ? null : window.WaadTemplates.flora(tpl);
     const tpl = () => W.tplOf(id, cur.overrides);
     const preview = withOpening => {
       if (innerWidth < 980) return; // phones: the preview opens on demand
-      P.show(payload(), tpl(), { skipOpening: !withOpening });
+      lastPl = payload(); P.show(lastPl, tpl(), { skipOpening: !withOpening }); markPhotos(P.scr);
     };
     const later = debounce(() => { preview(false); save(); }, 450);
     function full() {
       const box = $('.cz-full'); box.hidden = false; document.body.classList.add('cz-lock');
-      INV.render(box.querySelector('.inv-root'), payload(), tpl(), { preview: true, onRsvp: async a => { W.toast('هذه معاينة: الرد لا يُحفظ'); return { rsvp: a }; }, onWish: async () => { W.toast('هذه معاينة'); } });
+      lastPl = payload(); markPhotos(box);
+      INV.render(box.querySelector('.inv-root'), lastPl, tpl(), { preview: true, onRsvp: async a => { W.toast('هذه معاينة: الرد لا يُحفظ'); return { rsvp: a }; }, onWish: async () => { W.toast('هذه معاينة'); } });
     }
     function closeFull() { const box = $('.cz-full'); box.hidden = true; box.querySelector('.inv-root').innerHTML = ''; document.body.classList.remove('cz-lock'); }
+
+    function roleOf(i) {
+      const t0 = W.tplOf(id);
+      if (t0.layout !== 'luxe') return 'معرض الصور';
+      if (t0.st) return i === 0 ? 'الغلاف' : 'داخل الدعوة';
+      const dr = cur.dress || {};
+      if (i === 2) return dr.men ? 'بجانب لباس الرجال' : 'بجانب لباس الرجال (اكتبوه في «الكلمات» لتظهر)';
+      if (i === 3) return dr.women ? 'بجانب لباس السيدات' : 'بجانب لباس السيدات (اكتبوه في «الكلمات» لتظهر)';
+      return ['الغلاف', 'بين الأقسام', '', '', 'بين الأقسام', 'معرض الصور'][i] || 'معرض الصور';
+    }
+    // which photo of the payload an image in the preview shows
+    function photoAt(img, pl) { const src = img.getAttribute('src'); return (pl.data.photos || []).indexOf(src); }
+    let lastPl = null, repIdx = null;
+    const picker = document.createElement('input'); picker.type = 'file'; picker.accept = 'image/*'; picker.hidden = true; app.appendChild(picker);
+    picker.addEventListener('change', async () => {
+      if (!picker.files.length) return;
+      try {
+        const u = await shrink(picker.files[0], 1400);
+        if (repIdx != null && cur.photos[repIdx]) cur.photos[repIdx] = u; else if (cur.photos.length < MAX_PHOTOS) cur.photos.push(u); else W.toast('أقصى عدد ' + MAX_PHOTOS + ' صور');
+        W.toast('تم تبديل الصورة');
+      } catch (x) { W.toast(x.message); }
+      picker.value = ''; draw(); preview(false); if (!$('.cz-full').hidden) full();
+    });
+    // a click on a photo inside the preview replaces it
+    function photoClicks(root) {
+      root.addEventListener('click', e => {
+        const img = e.target.closest('img'); if (!img || !lastPl || img.closest('.op')) return;
+        const k = photoAt(img, lastPl); if (k < 0) return;
+        e.preventDefault(); e.stopPropagation();
+        repIdx = cur.photos.length ? k : null; picker.click();
+      }, true);
+    }
+    function markPhotos(root) {
+      setTimeout(() => { if (!lastPl) return; root.querySelectorAll('img').forEach(img => { const k = photoAt(img, lastPl); if (k >= 0) { img.classList.add('cz-img'); img.title = 'اضغطوا لتبديل هذه الصورة'; } }); }, 60);
+    }
+    function where(i) {
+      if (innerWidth < 980) full(); else if (!lastPl) lastPl = payload();
+      const u = (lastPl.data.photos || [])[i]; if (!u) return;
+      const go = root => { const img = [...root.querySelectorAll('img')].find(x => x.getAttribute('src') === u); if (!img) { W.toast('هذه الصورة لا تظهر في هذا القالب'); return; } img.scrollIntoView({ block: 'center', behavior: 'smooth' }); img.classList.remove('cz-flash'); void img.offsetWidth; img.classList.add('cz-flash'); };
+      if (innerWidth < 980) setTimeout(() => go($('.cz-full')), 400); else go(P.scr);
+    }
 
     // ---------- fields ----------
     const txt = (p, l, o) => `<label class="fl" for="z_${p}">${l}</label><input class="in" id="z_${p}" data-p="${p}" value="${esc(get(cur, p) || '')}"${o || ''}>`;
@@ -7277,12 +7332,19 @@ const fl = d.showFlora === false ? null : window.WaadTemplates.flora(tpl);
           <div class="cz-card">${txt('rsvpDeadline', 'آخر موعد لتأكيد الحضور', ' type="date"')}<p class="note">بعد هذا التاريخ يظهر للضيوف أن الردود أُغلقت.</p></div>`;
       },
       photos() {
-        const ph = cur.photos || [];
+        const ph = cur.photos || [], t0 = W.tplOf(id);
+        const n = Math.max(ph.length + (ph.length < MAX_PHOTOS ? 1 : 0), Math.min(MAX_PHOTOS, 4));
+        const slot = i => {
+          const u = ph[i], role = roleOf(i);
+          if (u) return `<figure class="cz-slot"><b class="no">${i + 1}</b><img src="${esc(u)}" alt="صورة ${i + 1}: ${esc(role)}"><figcaption>${esc(role)}</figcaption>
+            <div class="cz-pacts"><label class="cz-pbtn" title="بدّلوا هذه الصورة"><input type="file" accept="image/*" data-rep="${i}" hidden>بدّل</label>${i > 0 ? `<button type="button" class="cz-pbtn" data-mv="${i}:-1" aria-label="قدّموا الصورة ${i + 1}">→</button>` : ''}${i < ph.length - 1 ? `<button type="button" class="cz-pbtn" data-mv="${i}:1" aria-label="أخّروا الصورة ${i + 1}">←</button>` : ''}<button type="button" class="cz-pbtn" data-where="${i}">وين؟</button><button type="button" class="cz-pbtn x" data-rm="photos.${i}" aria-label="حذف الصورة ${i + 1}">✕</button></div></figure>`;
+          if (i === ph.length) return `<label class="cz-add cz-slot"><b class="no">${i + 1}</b><input type="file" accept="image/*" multiple data-up hidden><span>+</span><small>${esc(role)}</small></label>`;
+          return `<div class="cz-add cz-slot off"><b class="no">${i + 1}</b><small>${esc(role)}</small></div>`;
+        };
         return `<h2 class="cz-t">صوركم</h2>
-          <p class="muted">حتى ${MAX_PHOTOS} صور. الصورة الأولى هي غلاف الدعوة، والباقي يتوزع بين الأقسام والمعرض.${isPair() ? '' : ' هذه المناسبة تبدو أجمل بلا صور، والصور اختيارية.'}</p>
-          <div class="cz-photos">${ph.map((u, i) => `<figure><img src="${esc(u)}" alt="صورة ${i + 1}">${i === 0 ? '<figcaption>الغلاف</figcaption>' : `<button type="button" class="cz-pbtn cov" data-cover="${i}" aria-label="اجعلها الغلاف">غلاف</button>`}<button type="button" class="cz-pbtn x" data-rm="photos.${i}" aria-label="حذف الصورة ${i + 1}">✕</button></figure>`).join('')}
-            ${ph.length < MAX_PHOTOS ? `<label class="cz-add"><input type="file" accept="image/*" multiple data-up hidden><span>+</span><small>أضيفوا صوراً</small></label>` : ''}</div>
-          <p class="note">نصغّر الصور على جهازكم قبل الإرسال حتى تفتح الدعوة بسرعة عند الضيوف. الأجمل صور عمودية واضحة.</p>`;
+          <p class="muted">حتى ${MAX_PHOTOS} صور، وكل خانة لها مكان في القالب${t0.layout === 'luxe' ? '' : ' (هذا القالب يعرض الصور في معرض الصور)'}. رتّبوها بالأسهم، أو بدّلوا أي صورة.${isPair() ? '' : ' هذه المناسبة تبدو أجمل بلا صور، والصور اختيارية.'}</p>
+          <div class="cz-photos">${Array.from({ length: n }, (_, i) => slot(i)).join('')}</div>
+          <p class="note">وتقدرون تضغطوا على أي صورة داخل المعاينة لتبدّلوها مباشرة. نصغّر الصور على جهازكم قبل الإرسال حتى تفتح الدعوة بسرعة عند الضيوف.</p>`;
       },
       look() {
         const t0 = W.tplOf(id), ov = cur.overrides, acc = (ov.p && ov.p.accent) || t0.p.accent, bg = (ov.p && ov.p.bg) || t0.p.bg, fs = (ov.f && ov.f.s) || t0.f.s || t0.f.d, op = ov.opening || t0.opening;
@@ -7305,6 +7367,7 @@ const fl = d.showFlora === false ? null : window.WaadTemplates.flora(tpl);
           ${cur.showVerse !== false ? area('verse', 'الآية أو العبارة', ' maxlength="400" rows="2"') : ''}
           ${isPair() ? area('story', 'قصتكم باختصار (اختياري)', ' maxlength="1500" rows="4" placeholder="كيف تعرّفتم، أو جملة تحبونها…"') : ''}
           ${area('dress.text', 'ملاحظة اللباس (اختياري)', ' maxlength="300" rows="2"')}
+          ${W.tplOf(id).layout === 'luxe' && !W.tplOf(id).st ? `<div class="row"><div>${area('dress.men', 'لباس الرجال (اختياري)', ' maxlength="200" rows="2"')}</div><div>${area('dress.women', 'لباس السيدات (اختياري)', ' maxlength="200" rows="2"')}</div></div><p class="note">بجانب كل واحدة تظهر صورة من صوركم (الصورة 3 و4).</p>` : ''}
           <label class="fl">برنامج الحفل</label>${sc.map((s, i) => `<div class="cz-sch"><input class="in" type="time" data-p="schedule.${i}.time" value="${esc(s.time || '')}" aria-label="وقت الفقرة ${i + 1}"><input class="in" data-p="schedule.${i}.text" value="${esc(s.text || '')}" maxlength="80" aria-label="الفقرة ${i + 1}"><button type="button" class="btn sm ghost" data-rm="schedule.${i}" aria-label="حذف الفقرة">✕</button></div>`).join('')}
           ${sc.length < 10 ? '<button type="button" class="btn sm" data-add="schedule">+ فقرة</button>' : ''}
           ${area('closing', 'جملة الختام', ' maxlength="300" rows="2"')}
@@ -7360,6 +7423,7 @@ const fl = d.showFlora === false ? null : window.WaadTemplates.flora(tpl);
       const f = e.target;
       if (f.dataset.open !== undefined) { cur.overrides.opening = f.value === W.tplOf(id).opening ? undefined : f.value; save(); preview(true); setTimeout(() => P.open(), 1700); return; }
       if (f.dataset.o) { order[f.dataset.o] = f.value; save(); return; }
+      if (f.dataset.rep !== undefined && f.files.length) { try { cur.photos[+f.dataset.rep] = await shrink(f.files[0], 1400); } catch (x) { W.toast(x.message); } draw(); preview(false); return; }
       if (f.dataset.up === undefined || !f.files.length) return;
       const room = MAX_PHOTOS - cur.photos.length, files = [...f.files].slice(0, room);
       if (f.files.length > room) W.toast('أقصى عدد ' + MAX_PHOTOS + ' صور');
@@ -7374,6 +7438,8 @@ const fl = d.showFlora === false ? null : window.WaadTemplates.flora(tpl);
       if (b.dataset.rm) { const ks = b.dataset.rm.split('.'), idx = +ks.pop(); get(cur, ks.join('.')).splice(idx, 1); draw(); preview(false); return; }
       if (b.dataset.add === 'events') { const last = cur.events[cur.events.length - 1] || {}; cur.events.push({ id: 'e' + Core.uid(4), name: '', date: last.date || '', time: '19:00', venue: '', address: '', map: '', rsvp: true }); draw(); preview(false); return; }
       if (b.dataset.add === 'schedule') { (cur.schedule = cur.schedule || []).push({ time: '', text: '' }); draw(); const ins = $$('.cz-sch input[type=time]'); if (ins.length) ins[ins.length - 1].focus(); return; }
+      if (b.dataset.mv) { const [i, dz] = b.dataset.mv.split(':').map(Number), j = i + dz; if (cur.photos[j] !== undefined) { const t = cur.photos[i]; cur.photos[i] = cur.photos[j]; cur.photos[j] = t; } draw(); preview(false); return; }
+      if (b.dataset.where) { where(+b.dataset.where); return; }
       if (b.dataset.cover) { const i = +b.dataset.cover; cur.photos.unshift(cur.photos.splice(i, 1)[0]); draw(); preview(false); return; }
       if (b.dataset.acc) { cur.overrides.p = Object.assign({}, cur.overrides.p, { accent: b.dataset.acc }); if (b.dataset.acc === W.tplOf(id).p.accent) delete cur.overrides.p.accent; draw(); preview(false); return; }
       if (b.dataset.bg) { cur.overrides.p = Object.assign({}, cur.overrides.p, { bg: b.dataset.bg }); if (b.dataset.bg === W.tplOf(id).p.bg) delete cur.overrides.p.bg; draw(); preview(false); return; }
@@ -7426,6 +7492,7 @@ const fl = d.showFlora === false ? null : window.WaadTemplates.flora(tpl);
       } catch (x) { er.textContent = x.status === 429 ? 'محاولات كثيرة، جرّبوا بعد دقيقة' : (x.message || 'تعذّر الإرسال'); btn.disabled = false; btn.textContent = 'إرسال الطلب'; }
     }
 
+    photoClicks(P.scr); photoClicks($('.cz-full'));
     $$('.cz-steps button').forEach(b => b.addEventListener('click', () => go(+b.dataset.go)));
     $('[data-prev]').addEventListener('click', () => go(step - 1));
     $('[data-next]').addEventListener('click', () => go(step + 1));
