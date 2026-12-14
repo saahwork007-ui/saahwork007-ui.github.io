@@ -593,6 +593,64 @@ img.cz-flash{animation:czFlash 1.4s ease 2}
 /* the floating preview button never covers the last controls */
 @media(max-width:979px){.cz{padding-bottom:84px}}
 
+/* ---- phones: the product shows on the first screen ---- */
+@media(max-width:900px){
+  .shero{padding:14px 0 36px}
+  .shero>.wrap{display:flex;flex-direction:column;gap:0}
+  .shero .htext{display:contents}
+  .shero .eyebrow{order:1;align-self:center;margin-bottom:10px}
+  .shero .htext h1{order:2;text-align:center;margin-bottom:0}
+  .shero .ctas{order:3;justify-content:center;margin-top:18px}
+  .shero .ctas .btn{padding-inline:22px}
+  .shero .stage{order:4;min-height:calc(640px * var(--ps,1));margin:-10px 0 -14px}
+  .shero .lead{order:5;text-align:center;margin:18px auto 0}
+  .shero .ticks{order:6;justify-content:center}
+  .shero .henv{display:block;width:calc(250px * var(--ps,1));left:calc(50% - 300px * var(--ps,1));bottom:calc(8% + 10px)}
+}
+@media(max-width:400px){.shero .htext h1{font-size:clamp(28px,9vw,36px)}}
+@media(max-width:400px){.shero .ctas{gap:8px}.shero .ctas .btn{padding-inline:16px;font-size:14px}}
+@media(max-width:900px){.shero>.wrap>*,.shero .htext>*{min-width:0;max-width:100%}.shero .stage{width:100%}.shero>.wrap{width:100%;box-sizing:border-box}}
+@media(max-width:900px){.shero{grid-template-columns:minmax(0,1fr)}.shero>.wrap{min-width:0}.shero .stage .fit{max-width:100%}}
+
+/* ---- template cards on phones: a big picture, less text ---- */
+.tcard .tlink{display:block;color:inherit;text-decoration:none;overflow:hidden}
+@media(max-width:620px){
+  .tcard{border-radius:24px}
+  .tcard .thumb,#tgrid .thumb,#hgrid .thumb{aspect-ratio:9/14}
+  .tcard .meta{padding:14px 16px 16px;gap:6px}
+  .tcard .meta h3{font-size:22px}
+  .tcard .topen{display:none}
+  .tcard .tdesc{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;flex:none}
+  .tcard .vname{margin:0}
+  .tcard .acts .btn{padding-block:12px}
+  /* filters: one sliding row each instead of a wall of chips */
+  .filters{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:-20px;padding:4px 20px 6px;margin-bottom:10px;scroll-snap-type:x proximity}
+  .filters::-webkit-scrollbar{display:none}
+  .filters button,.filters .fl-l{flex:none;white-space:nowrap}
+  .filters .fl-l{min-width:0}
+}
+
+/* ---- phones: shorter home page ---- */
+@media(max-width:620px){
+  /* designs and prices slide sideways instead of stacking */
+  .grid.mswipe{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin-inline:-20px;padding:6px 20px 18px;scroll-padding-inline:20px}
+  .grid.mswipe::-webkit-scrollbar{display:none}
+  .grid.mswipe>*{flex:0 0 80%;scroll-snap-align:center;min-width:0}
+  #hgrid>*{flex-basis:78%}
+  #hgrid .thumb{aspect-ratio:10/14}
+  .mprice>*{flex-basis:84%}
+  .mprice>.hot{order:-1}
+  /* features: a compact two-column grid */
+  .grid.mfeat{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .mfeat .feat{padding:16px 14px}
+  .mfeat .feat h3{font-size:16px;margin:8px 0 4px}
+  .mfeat .feat p{font-size:13px;line-height:1.6}
+  .mfeat .feat .ic{width:38px;height:38px;margin-bottom:6px;border-radius:12px}.mfeat .feat .ic svg{width:20px;height:20px}
+  .sec{padding-block:56px}
+}
+.swipe-hint{display:none}
+@media(max-width:620px){.swipe-hint{display:block;text-align:center;font-size:13px;color:var(--mu);margin:-4px 0 0}}
+
 </style>
 </head>
 <body>
@@ -7724,7 +7782,7 @@ const fl = d.showFlora === false ? null : window.WaadTemplates.flora(tpl);
     fam = fam || TP.families([t])[0];
     const many = fam.members.length > 1;
     const vers = many ? `<div class="vers" role="radiogroup" aria-label="نسخ ${esc(fam.name)} اللونية">${fam.members.map(m => { const p = tplOf(m.id).p; return `<button type="button" role="radio" aria-checked="${m.id === t.id}" data-v="${esc(m.id)}" title="${esc(m.name)}" aria-label="${esc(m.name)}" style="--a:${esc(p.accent)};--b:${esc(p.bg)}"></button>`; }).join('')}</div>` : '';
-    return `<article class="tcard" data-tag="${esc(t.tag)}">${thumb(t.id, occ ? occNames(occ) : null)}<div class="meta"><h3>${esc(fam.name)} <span class="chip">${esc(t.tag)}</span></h3>${many ? `<p class="vname">النسخة: <b>${esc(t.name)}</b> · ${fam.members.length} نسخ لونية</p>${vers}` : `<div class="sws" aria-label="ألوان القالب">${[x.p.bg, x.p.accent, x.p.soft, x.p.ink].map(c => `<i style="background:${esc(c)}"></i>`).join('')}</div>`}<p>${esc(t.desc)}</p><p style="font-size:13px">الافتتاح: ${esc((x.opv && x.opv.for === x.opening && x.opv.label) || TP.OPENINGS[x.opening] || '')} · الحركة: ${esc(TP.AMBIENTS[x.ambient] || '')}</p><div class="acts"><a class="btn sm ghost" href="#/demo/${esc(t.id)}${sfx ? '?o=' + sfx : ''}">معاينة حيّة</a><a class="btn sm pri" href="#/customize/${esc(t.id)}${sfx ? '?o=' + sfx : ''}">اختيار</a></div></div></article>`;
+    return `<article class="tcard" data-tag="${esc(t.tag)}"><a class="tlink" href="#/demo/${esc(t.id)}${sfx ? '?o=' + sfx : ''}" aria-label="معاينة ${esc(fam.name)}" tabindex="-1">${thumb(t.id, occ ? occNames(occ) : null)}</a><div class="meta"><h3>${esc(fam.name)} <span class="chip">${esc(t.tag)}</span></h3>${many ? `<p class="vname">النسخة: <b>${esc(t.name)}</b> · ${fam.members.length} نسخ لونية</p>${vers}` : `<div class="sws" aria-label="ألوان القالب">${[x.p.bg, x.p.accent, x.p.soft, x.p.ink].map(c => `<i style="background:${esc(c)}"></i>`).join('')}</div>`}<p class="tdesc">${esc(t.desc)}</p><p class="topen" style="font-size:13px">الافتتاح: ${esc((x.opv && x.opv.for === x.opening && x.opv.label) || TP.OPENINGS[x.opening] || '')} · الحركة: ${esc(TP.AMBIENTS[x.ambient] || '')}</p><div class="acts"><a class="btn sm ghost" href="#/demo/${esc(t.id)}${sfx ? '?o=' + sfx : ''}">معاينة حيّة</a><a class="btn sm pri" href="#/customize/${esc(t.id)}${sfx ? '?o=' + sfx : ''}">اختيار</a></div></div></article>`;
   }
   // switching a colour version inside a card
   function bindVersions(root, getOcc) {
@@ -7794,7 +7852,7 @@ const fl = d.showFlora === false ? null : window.WaadTemplates.flora(tpl);
     const fit = () => {
       if (!stage) return;
       const wide = innerWidth > 900;
-      const ps = wide ? Math.max(.62, Math.min(1, (innerHeight - 68 - 90) / 640)) : Math.min(1, (innerWidth - 32) / 330);
+      const ps = wide ? Math.max(.62, Math.min(1, (innerHeight - 68 - 90) / 640)) : Math.min(1, (innerWidth - 32) / 330) * (innerHeight < 700 ? .62 : .7);
       stage.style.setProperty('--ps', ps.toFixed(3));
     };
     fit();
@@ -7865,13 +7923,13 @@ const fl = d.showFlora === false ? null : window.WaadTemplates.flora(tpl);
           <div class="henv" aria-hidden="true"><img class="hrose" src="img/art/rose-red.webp" alt="" decoding="async"><i class="eb"></i><i class="efl"></i><div class="ecard"><small>دعوة زفاف</small><b>لين &amp; كريم</b><span>٧ · ٥ · ٢٠٢٧</span></div><i class="ef"></i><svg class="wax" viewBox="0 0 100 100"><defs><radialGradient id="hwx" cx="36%" cy="30%" r="78%"><stop offset="0" stop-color="#c0566a"/><stop offset=".45" stop-color="#7d2633"/><stop offset="1" stop-color="#3d0f17"/></radialGradient></defs><path fill="url(#hwx)" d="M94 50Q94 58 90 64Q88 72 82 77Q76 84 68 86Q60 92 50 94Q41 92 33 88Q24 85 19 79Q12 72 9 63Q6 56 7 49Q7 40 10 33Q14 24 21 19Q28 13 36 9Q43 6 51 7Q60 7 67 11Q75 15 81 21Q87 28 90 36Q94 43 94 50Z"/><circle cx="50" cy="50" r="29" fill="none" stroke="#4a131c" stroke-width="2.2"/><circle cx="49.2" cy="49.2" r="29" fill="none" stroke="#d98b99" stroke-width=".7" opacity=".6"/><text x="50" y="52" text-anchor="middle" dominant-baseline="central" font-size="30" font-family="Aref Ruqaa, Amiri, serif" fill="#f1d9a6" stroke="#3d0f17" stroke-width=".6" paint-order="stroke">و</text></svg></div>
           <div class="fit"><div class="enter"><div class="tilt"><div id="heroPhone" class="float"></div></div></div></div>
           ${s.badge ? `<div class="badge a" data-depth="1.4"><i></i><div><b data-count="3">+0</b> ${esc(s.badge)}</div></div>` : ''}
-          <div class="badge b" data-depth="-1"><div><b data-count="${T.length}">0</b><b>+</b> قالب متحرك</div></div>
+          <div class="badge b" data-depth="-1"><div><b data-count="${TP.families(T).length}">0</b> تصميماً متحركاً</div></div>
           <div class="tplname" aria-live="polite"></div>
         </div>`}
       </div><div class="scrollhint" aria-hidden="true"><i></i></div></section>
       <div class="marq" aria-hidden="true"><div>${[...T, ...T].map(t => `<span>${esc(t.name)}</span>`).join('')}</div></div>`;
       },
-      templates: s => sec(s, head(s) + `<div class="grid g4" id="hgrid">${TP.families(showcase(T)).slice(0, Math.max(1, +s.count || 8)).map((f, i) => `<div data-r="${i % 4}" data-fam="${esc(f.id)}" data-id="${esc(f.members[0].id)}">${tcard(f.members[0], f)}</div>`).join('')}</div>
+      templates: s => sec(s, head(s) + `<div class="grid g4 mswipe" id="hgrid">${TP.families(showcase(T)).slice(0, Math.max(1, +s.count || 8)).map((f, i) => `<div data-r="${i % 4}" data-fam="${esc(f.id)}" data-id="${esc(f.members[0].id)}">${tcard(f.members[0], f)}</div>`).join('')}</div>
         <p style="text-align:center;margin-top:30px" data-r><a class="btn" href="#/templates">كل التصاميم (${TP.families(T).length}) بـ${T.length} نسخة لونية</a></p>`, 'templates'),
       steps: s => sec(s, head(s, 1) + `<div class="grid g3 steps">${(s.items || []).map((x, i) => `<div class="step" data-r="${i % 3}"><h3>${esc(x.t)}</h3><p class="muted">${br(x.x)}</p></div>`).join('')}</div>`),
       guestname: s => sec(s, head(s, 1) + `<div class="gn" data-names="${esc((s.names || '').split('\n').map(x => x.trim()).filter(Boolean).join('|'))}">
@@ -7881,10 +7939,10 @@ const fl = d.showFlora === false ? null : window.WaadTemplates.flora(tpl);
           <div class="gn-c gn-card" data-r="1"><small class="gn-k">٢ · داخل الدعوة</small><p class="gn-hi">أهلاً وسهلاً</p><p class="gn-big"><b class="gn-n"></b></p><p class="muted gn-sm">يسعدنا حضوركم حفل زفاف لين وكريم</p></div>
           <div class="gn-c gn-rsvp" data-r="2"><small class="gn-k">٣ · تأكيد الحضور</small><p class="gn-ok"><i aria-hidden="true">✓</i> تم تأكيد حضور</p><p class="gn-big"><b class="gn-n"></b></p><p class="muted gn-sm">٤ مقاعد محجوزة · طاولة ٣</p></div>
         </div></div>`, 'guestname'),
-      features: s => sec(s, head(s) + `<div class="grid g4">${(s.items || []).map((f, i) => `<div class="feat" data-r="${i % 4}">${ic(IC[f.ic] ? f.ic : 'heart')}<h3>${esc(f.t)}</h3><p>${br(f.x)}</p></div>`).join('')}</div>`, 'features'),
+      features: s => sec(s, head(s) + `<div class="grid g4 mfeat">${(s.items || []).map((f, i) => `<div class="feat" data-r="${i % 4}">${ic(IC[f.ic] ? f.ic : 'heart')}<h3>${esc(f.t)}</h3><p>${br(f.x)}</p></div>`).join('')}</div>`, 'features'),
       compare: s => sec(s, head(s, 1) + `<div class="tblw" data-r="1"><table class="cmp"><thead><tr><th>الميزة</th><th>${esc(s.c1)}</th><th>${esc(s.c2)}</th><th>${esc(s.c3)}</th></tr></thead><tbody>
         ${(s.rows || []).map(r => `<tr><td>${esc(r.t)}</td>${[r.a, r.b, r.c].map(v => `<td class="${v ? 'yes' : 'no'}">${v ? '✓' : '—'}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`),
-      pricing: s => sec(s, head(s, 1) + `<div class="grid g3">${pk.map((x, i) => `<div class="price${i === (+s.hot || 0) - 1 ? ' hot' : ''}" data-r="${i}"><h3>${esc(x.name)}</h3><div class="amt">${esc(cur)}${esc(x.price)} <small>${esc(s.per || '')}</small></div><ul>${String((s.feats || [])[i] || '').split('\n').filter(Boolean).map(l => `<li>${esc(l)}</li>`).join('')}</ul><a class="btn ${i === (+s.hot || 0) - 1 ? 'pri' : ''}" href="#/order?p=${esc(x.id)}">اطلبوا ${esc(x.name)}</a></div>`).join('')}</div>`, 'pricing'),
+      pricing: s => sec(s, head(s, 1) + `<div class="grid g3 mswipe mprice">${pk.map((x, i) => `<div class="price${i === (+s.hot || 0) - 1 ? ' hot' : ''}" data-r="${i}"><h3>${esc(x.name)}</h3><div class="amt">${esc(cur)}${esc(x.price)} <small>${esc(s.per || '')}</small></div><ul>${String((s.feats || [])[i] || '').split('\n').filter(Boolean).map(l => `<li>${esc(l)}</li>`).join('')}</ul><a class="btn ${i === (+s.hot || 0) - 1 ? 'pri' : ''}" href="#/order?p=${esc(x.id)}">اطلبوا ${esc(x.name)}</a></div>`).join('')}</div>`, 'pricing'),
       faq: s => sec(s, `<div style="max-width:820px;margin:auto">${head(s, 1)}${(s.items || []).map(q => `<details data-r><summary>${esc(q.q)}</summary><p>${br(q.a)}</p></details>`).join('')}</div>`, 'faq', undefined, 'faq'),
       band: s => `<section class="sec"><div class="wrap"><div class="band${s.img ? ' has-img' : ''}" data-r${s.img ? ` style="background-image:linear-gradient(rgba(30,28,26,.62),rgba(30,28,26,.62)),url('${esc(s.img).replace(/'/g, '%27')}')"` : ''}><h2>${br(s.title)}</h2>${s.text ? `<p>${br(s.text)}</p>` : ''}<div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:18px">${s.cta1 ? `<a class="btn gold" href="#/order">${esc(s.cta1)}</a>` : ''}${s.cta2 ? `<a class="btn" style="border-color:#fff;color:#fff" href="#/templates">${esc(s.cta2)}</a>` : ''}</div></div></div></section>`,
       // sections the team adds
