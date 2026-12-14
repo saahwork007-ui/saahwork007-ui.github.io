@@ -3072,6 +3072,21 @@ var qrcode = function() {
       p: { bg: '#F3EEF8', card: '#FFFFFF', ink: '#352A4D', accent: '#8166B0', soft: '#E0D6EE', light: '#FFFFFF', muted: '#6A5E80' },
       f: { d: 'Aref Ruqaa', b: 'Tajawal' }, opening: 'fade', ambient: 'butterflies', orn: 'floral', hero: 'circle' },
     // ---- «luxe» editorial layout (photo-led, script names, outlined cards) ----
+    { id: 'amalfi', name: 'شرفة الورد', tag: 'فاخر', layout: 'luxe', desc: 'لوحة زيتية لعريشة تطل على البحر، وورود ريدوتيه الحمراء تتمايل حول الأسماء.',
+      p: { bg: '#FBF6EF', card: '#FFFFFF', ink: '#4A1F26', accent: '#8C2433', soft: '#F3E4DE', light: '#FFFFFF', muted: '#6E5A55' },
+      f: { d: 'Noto Naskh Arabic', b: 'Noto Naskh Arabic', s: 'Aref Ruqaa' }, opening: 'letter', ambient: 'petals', density: 'low', orn: 'floral', hero: 'plain',
+      art: { bg: 'pergola', pos: '62% 50%', top: 'rose-red', bottom: 'rose-crimson' },
+      lux: { btn: '#8C2433', dark: '#3A1219', leaf: ['#3F5A3A', '#6E8A5A', '#A3B98A'], petal: '#F2C4C8', center: '#C9A55A', ring: '#8C2433' } },
+    { id: 'coastrose', name: 'ساحل وردي', tag: 'رومانسي', layout: 'luxe', desc: 'لوحة لساحل أمالفي بألوان ناعمة، وورود مرجانية ووردية.',
+      p: { bg: '#FBF7F2', card: '#FFFFFF', ink: '#3E3445', accent: '#B4697A', soft: '#F2E6E4', light: '#FFFFFF', muted: '#6C6070' },
+      f: { d: 'Noto Naskh Arabic', b: 'Noto Naskh Arabic', s: 'Aref Ruqaa' }, opening: 'letter', ambient: 'petals', density: 'low', orn: 'floral', hero: 'plain',
+      art: { bg: 'coast', pos: '30% 50%', top: 'rose-coral', bottom: 'rose-blush' },
+      lux: { btn: '#B4697A', dark: '#3E3445', leaf: ['#4F6B55', '#7F9A82', '#B3C6B2'], petal: '#F7D6D6', center: '#E2B98A', ring: '#B4697A' } },
+    { id: 'goldcliff', name: 'منحدر الذهب', tag: 'فاخر', layout: 'luxe', desc: 'منحدرات وبحر صافٍ في لوحة من القرن التاسع عشر، مع ورود صفراء وعنقود وردي.',
+      p: { bg: '#FBF8F0', card: '#FFFDF8', ink: '#3B3324', accent: '#A07A2C', soft: '#F2EAD6', light: '#FFFFFF', muted: '#6B6150' },
+      f: { d: 'Noto Naskh Arabic', b: 'Noto Naskh Arabic', s: 'Aref Ruqaa' }, opening: 'letter', ambient: 'gold', density: 'low', orn: 'floral', hero: 'plain',
+      art: { bg: 'cliffs', pos: '70% 50%', top: 'rose-yellow', bottom: 'rose-cluster' },
+      lux: { btn: '#A07A2C', dark: '#3B3324', leaf: ['#5A6B3A', '#8A9A5A', '#C2CB98'], petal: '#FFF4D6', center: '#C9A55A', ring: '#A07A2C' } },
     { id: 'olive', name: 'زيتون', tag: 'فاخر', layout: 'luxe', desc: 'تصميم تحريري فاخر: إكليل زهور يفتح الدعوة، صور تذوب في الصفحة، وحمامة تطير.',
       p: { bg: '#FFFFFF', card: '#FFFFFF', ink: '#2E2E2E', accent: '#5C6B4A', soft: '#F4EEE7', light: '#FFFFFF', muted: '#616161' },
       f: { d: 'Noto Naskh Arabic', b: 'Noto Naskh Arabic', s: 'Aref Ruqaa' }, opening: 'wreath', ambient: 'none', orn: 'floral', hero: 'plain',
@@ -3681,6 +3696,27 @@ var qrcode = function() {
   .wi .lx-photo.band.rv-in{clip-path:inset(0 0 0 0 round 0)}
   .wi .lx-photo.band.rv img{scale:1.18;transition:scale 2.2s cubic-bezier(.16,1,.3,1)}
   .wi .lx-photo.band.rv-in img{scale:1}
+  /* painted hero (v0.6) */
+  .lx-art{min-height:max(560px,168cqi);display:grid;align-content:center;padding:40px 0 70px;isolation:isolate}
+  .lx-art .lx-scene{position:absolute;inset:0;z-index:-2;overflow:hidden}
+  .lx-art .lx-scene img{width:100%;height:115%;object-fit:cover;display:block;animation:lxKen 30s ease-in-out infinite alternate}
+  .lx-art:before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse 62% 40% at 50% 46%,color-mix(in srgb,var(--bg) 82%,transparent),color-mix(in srgb,var(--bg) 35%,transparent) 70%,transparent),linear-gradient(180deg,color-mix(in srgb,var(--bg) 30%,transparent),transparent 30%,transparent 62%,var(--bg) 97%)}
+  .lx-art .wrap{position:relative;z-index:1}
+  .lx-art .lx-to{display:inline-block;background:color-mix(in srgb,var(--bg) 82%,transparent);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);border:1px solid color-mix(in srgb,var(--ac) 35%,transparent);border-radius:99px;padding:6px 18px;color:var(--ink);margin-bottom:10px}
+  .lx-hero.lx-art .names{color:var(--ink);font-size:clamp(46px,16cqi,80px);line-height:1.15;margin:6px 0;text-shadow:0 2px 18px color-mix(in srgb,var(--bg) 85%,transparent)}
+  .lx-hero.lx-art .names i{display:block;font-size:.45em;color:var(--ac);padding:2px 0}
+  .lx-art .lx-basm{font-family:'Amiri',serif;font-size:clamp(15px,4.6cqi,19px);color:var(--scr);margin:0 0 4px}
+  .lx-art .lx-date{display:inline-block;margin:10px auto 8px;padding:7px 22px;border-radius:99px;background:var(--ac);color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.25);font-family:var(--fd);letter-spacing:.18em;direction:ltr;box-shadow:0 10px 24px -14px rgba(0,0,0,.5)}
+  .lx-art .sub{color:var(--ink);font-weight:500;text-shadow:0 1px 10px var(--bg)}
+  .lx-rose{position:absolute;z-index:0;width:min(46%,250px);pointer-events:none}
+  .lx-rose img{width:100%;display:block;filter:drop-shadow(0 12px 16px rgba(40,20,20,.28));animation:lxRose 7s ease-in-out infinite alternate}
+  .lx-rose.r1{top:-4%;inset-inline-end:-10%}.lx-rose.r1 img{rotate:165deg;transform-origin:50% 50%}
+  .lx-rose.r2{bottom:-4%;inset-inline-start:-14%}.lx-rose.r2 img{rotate:28deg;transform-origin:50% 95%;animation-duration:8.5s;animation-delay:-3s}
+  @keyframes lxRose{from{transform:rotate(-2.5deg)}to{transform:rotate(2.5deg)}}
+  .lx-rose.rv{transform:scale(.85)}
+  .lx-rose.rv.r1{translate:30% -30%}.lx-rose.rv.r2{translate:-30% 30%}
+  .lx-rose.rv-in{transform:none;translate:0 0;transition:opacity 1.2s ease,transform 1.6s cubic-bezier(.16,1,.3,1),translate 1.6s cubic-bezier(.16,1,.3,1),filter 1s}
+  @media(prefers-reduced-motion:reduce){.lx-rose img,.lx-art .lx-scene img{animation:none}}
   .rv-r{opacity:0;transform:translateX(-90px);transition:opacity 1s ease,transform 1.1s cubic-bezier(.2,.7,.2,1)}
   .rv-l{opacity:0;transform:translateX(90px);transition:opacity 1s ease,transform 1.1s cubic-bezier(.2,.7,.2,1)}
   .rv-r.rv-in,.rv-l.rv-in{opacity:1;transform:none}
@@ -3778,8 +3814,21 @@ var qrcode = function() {
     const S = {};
     let h = '';
 
-    // hero
-    S.hero = `<header class="lx-hero">
+    // hero: a painted scene with Redouté roses when the template has artwork (v0.6)
+    const art = tpl.art;
+    const rose = (src, cls, i) => src ? `<div class="lx-rose ${cls}" data-rv="${i}" aria-hidden="true"><img src="img/art/${src}.webp" alt="" decoding="async"></div>` : '';
+    if (art) S.hero = `<header class="lx-hero lx-art">
+      <div class="lx-scene" data-par><img src="img/art/${art.bg}.webp" alt="" fetchpriority="high" style="object-position:${art.pos || '50% 50%'}"></div>
+      ${rose(art.top, 'r1', 2)}${rose(art.bottom, 'r2', 3)}
+      <div class="wrap">
+        ${g ? `<div class="lx-to" data-rv="1">إلى ${esc(g.name)}</div>` : ''}
+        ${d.showVerse !== false ? `<p class="lx-basm" data-rv>بسم الله الرحمن الرحيم</p>` : ''}
+        <div class="names" data-rv="1">${esc(d.bride)}<i>&amp;</i>${esc(d.groom)}</div>
+        <div class="lx-date" data-rv="2">${esc(main ? dmy(main.date) : '')}</div>
+        <p class="sub" data-rv="3">${esc(d.headline || 'ندعوكم لحضور حفل زفافنا')}</p>
+      </div>
+    </header>`;
+    else S.hero = `<header class="lx-hero">
       <div class="lx-top" data-rv><div><b>${esc(main ? dmy(main.date) : '')}</b><span>التاريخ</span></div><div><b>${esc(place(d))}</b><span>المكان</span></div></div>
       <div class="wrap">
         ${g ? `<div class="lx-to" data-rv="1">إلى ${esc(g.name)}</div>` : ''}

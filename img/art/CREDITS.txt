@@ -1,0 +1,18 @@
+Artwork in this folder: public domain (Wikimedia Commons). No permission or attribution required; credited here anyway.
+Roses were cut out of their paper background and resized; landscapes were resized and recompressed.
+
+Roses — Pierre-Joseph Redouté, "Les Roses" (Paris, 1817–1824):
+rose-coral.webp    https://commons.wikimedia.org/wiki/File:Redoute_-_Rosa_gallica_regalis.jpg
+rose-red.webp      https://commons.wikimedia.org/wiki/File:Rosa_Gallica_Pontiana_001.JPG
+rose-crimson.webp  https://commons.wikimedia.org/wiki/File:Rosa_Indica_Cruenta_001.JPG
+rose-blush.webp    https://commons.wikimedia.org/wiki/File:Rosa_alba_Regalis_001.JPG
+rose-cluster.webp  https://commons.wikimedia.org/wiki/File:Rosa_multiflora_carnea_001.JPG
+rose-yellow.webp   https://commons.wikimedia.org/wiki/File:Rosa_sulfurea_001.JPG
+
+Landscapes:
+pergola.webp  Martinus Rørbye, "Pergola ved kapucinerklostret i Amalfi" (1835)
+              https://commons.wikimedia.org/wiki/File:Martinus_R%C3%B8rbye_-_Pergola_ved_kapucinerklostret_i_Amalfi_-_1835.png
+coast.webp    Carl Morgenstern, "Blick auf die Küste von Amalfi" (1867)
+              https://commons.wikimedia.org/wiki/File:Carl_Morgenstern_-_Blick_auf_die_K%C3%BCste_von_Amalfi_(1867).jpg
+cliffs.webp   Carl Morgenstern, "Kapuzinerkloster bei Amalfi" (1843)
+              https://commons.wikimedia.org/wiki/File:Carl_Morgenstern_-_Kapuzinerkloster_bei_Amalfi_(1843).jpg
