@@ -16,3 +16,21 @@ coast.webp    Carl Morgenstern, "Blick auf die Küste von Amalfi" (1867)
               https://commons.wikimedia.org/wiki/File:Carl_Morgenstern_-_Blick_auf_die_K%C3%BCste_von_Amalfi_(1867).jpg
 cliffs.webp   Carl Morgenstern, "Kapuzinerkloster bei Amalfi" (1843)
               https://commons.wikimedia.org/wiki/File:Carl_Morgenstern_-_Kapuzinerkloster_bei_Amalfi_(1843).jpg
+
+Added 2026-12 (all public domain, Wikimedia Commons):
+alhambra.webp     Louis Comfort Tiffany, "The Alhambra" (1874)
+                  https://commons.wikimedia.org/wiki/File:The_Alhambra_by_Louis_Comfort_Tiffany.jpg
+moonlight.webp    Ivan Aivazovsky, "Constantinople in moonlight" (c. 1860)
+                  https://commons.wikimedia.org/wiki/File:Ivan_Aivazovsky_Constantinople_in_moonlight.jpg
+villa.webp        attributed to Emilie Mediz-Pelikan, "Villa Cipressi" (before 1908)
+                  https://commons.wikimedia.org/wiki/File:Emilie_Mediz-Pelikan_(attr)_Villa_Cipressi.jpg
+venice.webp       Félix Ziem, "Venice, La Salute et la Douane" (before 1911)
+                  https://commons.wikimedia.org/wiki/File:F%C3%A9lix_Ziem_Venice_La_Salute_et_la_Douane.jpg
+como.webp         Henrik Jespersen, "Udsigt over Comosøen fra en villa" (1914)
+                  https://commons.wikimedia.org/wiki/File:Henrik_Jespersen_-_Udsigt_over_Comos%C3%B8en_fra_en_villa_-_1914.png
+lily-orange.webp  Pierre-Joseph Redouté, Hemerocallis fulva, "Les Liliacées" vol. 1 pl. 16 (1805)
+                  https://commons.wikimedia.org/wiki/File:Hemerocallis_fulva_Les_liliacees_vol._1_t._16.jpg
+lily-red.webp     Pierre-Joseph Redouté, Lilium pomponium, "Les Liliacées" pl. 7 (Cleveland Museum of Art)
+                  https://commons.wikimedia.org/wiki/File:Pierre-Joseph_Redout%C3%A9_(French,_1759-1840)_-_Red_Lily,_plate_7_from_Les_Liliac%C3%A9es_-_2020.164_-_Cleveland_Museum_of_Art.jpg
+agapanthus.webp   Augustine Dufour, "Agapanthus ombellifère" (1837)
+                  https://commons.wikimedia.org/wiki/File:Agapanthus_ombellif%C3%A8res.jpg

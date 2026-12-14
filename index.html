@@ -3112,7 +3112,7 @@ var qrcode = function() {
     { id: 'amalfinight', name: 'ليلة أمالفي', tag: 'ليلي', layout: 'luxe', desc: 'العريشة نفسها في ليلة كحلية، ورود حمراء ونجوم ذهبية تلمع فوق البحر.',
       p: { bg: '#141A2E', card: '#1B2238', ink: '#F4EADB', accent: '#D7B46A', soft: '#232B46', light: '#F4EADB', muted: '#BDB3A2' },
       f: { d: 'Noto Naskh Arabic', b: 'Noto Naskh Arabic', s: 'Aref Ruqaa' }, opening: 'letter', ambient: 'stars', density: 'low', orn: 'floral', hero: 'plain', dark: true,
-      art: { bg: 'pergola', pos: '70% 50%', top: 'rose-crimson', bottom: 'rose-red' },
+      art: { bg: 'pergola', pos: '70% 50%', top: 'rose-crimson', bottom: 'rose-red', dim: true },
       lux: { btn: '#D7B46A', dark: '#0B0F1E', leaf: ['#B8954F', '#D7B46A', '#EAD39A'], petal: '#F4EADB', center: '#D7B46A', line: 'rgba(0,0,0,.25)', ring: '#D7B46A' } },
     { id: 'sunsetcoast', name: 'غروب الساحل', tag: 'رومانسي', layout: 'luxe', desc: 'ساحل أمالفي بدفء الغروب، وردة قرمزية ووردة مرجانية.',
       p: { bg: '#FCF4EC', card: '#FFFFFF', ink: '#4A2A22', accent: '#C0623F', soft: '#F6E2D4', light: '#FFFFFF', muted: '#7A5A4E' },
@@ -3124,6 +3124,31 @@ var qrcode = function() {
       f: { d: 'Noto Naskh Arabic', b: 'Noto Naskh Arabic', s: 'Aref Ruqaa' }, opening: 'letter', ambient: 'leaves', density: 'low', orn: 'floral', hero: 'plain',
       art: { bg: 'cliffs', pos: '40% 50%', top: 'rose-cluster', bottom: 'rose-yellow' },
       lux: { btn: '#6E7F4A', dark: '#2F3A2C', leaf: ['#3F5A35', '#6E8A5A', '#A3B98A'], petal: '#F7D6DA', center: '#E2C97A', ring: '#6E7F4A' } },
+    { id: 'alhambra', name: 'أقواس الحمراء', tag: 'تراث', layout: 'luxe', desc: 'أقواس أندلسية منقوشة بألوان الطين الوردي، ورود مرجانية وزنبق برتقالي.',
+      p: { bg: '#FBF3EC', card: '#FFFFFF', ink: '#4A2C24', accent: '#A8574A', soft: '#F3E1D6', light: '#FFFFFF', muted: '#7A5B50' },
+      f: { d: 'Noto Naskh Arabic', b: 'Noto Naskh Arabic', s: 'Aref Ruqaa' }, opening: 'letter', ambient: 'jasmine', density: 'low', orn: 'floral', hero: 'plain',
+      art: { bg: 'alhambra', pos: '50% 40%', top: 'rose-coral', bottom: 'lily-orange' },
+      lux: { btn: '#A8574A', dark: '#3A1F18', leaf: ['#4F6B45', '#7F9A70', '#B3C6A2'], petal: '#F3C9B8', center: '#E2B98A', ring: '#A8574A' } },
+    { id: 'moonbosphorus', name: 'قمر البوسفور', tag: 'ليلي', layout: 'luxe', desc: 'بدر فوق البحر وقباب المدينة، كحلي عميق وذهب وورود صفراء.',
+      p: { bg: '#101828', card: '#172236', ink: '#F4EADB', accent: '#D9B36C', soft: '#1F2B42', light: '#F4EADB', muted: '#BDB3A2' },
+      f: { d: 'Noto Naskh Arabic', b: 'Noto Naskh Arabic', s: 'Aref Ruqaa' }, opening: 'letter', ambient: 'stars', density: 'low', orn: 'floral', hero: 'plain', dark: true,
+      art: { bg: 'moonlight', pos: '30% 50%', top: 'rose-yellow', bottom: 'lily-red' },
+      lux: { btn: '#D9B36C', dark: '#0A1020', leaf: ['#B8954F', '#D9B36C', '#EAD39A'], petal: '#F4EADB', center: '#D9B36C', line: 'rgba(0,0,0,.25)', ring: '#D9B36C' } },
+    { id: 'lakevilla', name: 'فيلا البحيرة', tag: 'صيفي', layout: 'luxe', desc: 'فيلا بين أشجار السرو على بحيرة هادئة، أزرق مخضرّ وزهر الأغابانثوس.',
+      p: { bg: '#F3F7F6', card: '#FFFFFF', ink: '#22383A', accent: '#3F7C85', soft: '#DDEBEA', light: '#FFFFFF', muted: '#55696A' },
+      f: { d: 'Noto Naskh Arabic', b: 'Noto Naskh Arabic', s: 'Aref Ruqaa' }, opening: 'letter', ambient: 'butterflies', density: 'low', orn: 'floral', hero: 'plain',
+      art: { bg: 'villa', pos: '55% 50%', top: 'rose-blush', bottom: 'agapanthus' },
+      lux: { btn: '#3F7C85', dark: '#18292B', leaf: ['#3F5A45', '#6E8A70', '#A3B9A2'], petal: '#C9D8EE', center: '#E2C97A', ring: '#3F7C85' } },
+    { id: 'venicesunset', name: 'غروب البندقية', tag: 'رومانسي', layout: 'luxe', desc: 'سماء عسلية فوق القباب والقوارب، ذهب دافئ وزنبق برتقالي.',
+      p: { bg: '#FCF6EA', card: '#FFFFFF', ink: '#4A3519', accent: '#B7862F', soft: '#F4E6C8', light: '#FFFFFF', muted: '#7A6648' },
+      f: { d: 'Noto Naskh Arabic', b: 'Noto Naskh Arabic', s: 'Aref Ruqaa' }, opening: 'letter', ambient: 'gold', density: 'low', orn: 'floral', hero: 'plain',
+      art: { bg: 'venice', pos: '64% 50%', top: 'rose-yellow', bottom: 'lily-orange' },
+      lux: { btn: '#B7862F', dark: '#3A2A12', leaf: ['#4F6B45', '#7F9A70', '#B3C6A2'], petal: '#F6DCA8', center: '#E2B98A', ring: '#B7862F' } },
+    { id: 'comoterrace', name: 'شرفة كومو', tag: 'ربيعي', layout: 'luxe', desc: 'شرفة حجرية وتمثال فوق البحيرة والجبال، أخضر وحجري وعنقود ورد.',
+      p: { bg: '#F4F5EE', card: '#FFFFFF', ink: '#2D3A2A', accent: '#5E7A4C', soft: '#E3E8D8', light: '#FFFFFF', muted: '#5F6A58' },
+      f: { d: 'Noto Naskh Arabic', b: 'Noto Naskh Arabic', s: 'Aref Ruqaa' }, opening: 'letter', ambient: 'petals', density: 'low', orn: 'floral', hero: 'plain',
+      art: { bg: 'como', pos: '22% 50%', top: 'rose-cluster', bottom: 'agapanthus' },
+      lux: { btn: '#5E7A4C', dark: '#2D3A2A', leaf: ['#3F5A35', '#6E8A5A', '#A3B98A'], petal: '#F7D6DA', center: '#E2C97A', ring: '#5E7A4C' } },
     { id: 'olive', name: 'زيتون', tag: 'فاخر', layout: 'luxe', desc: 'تصميم تحريري فاخر: إكليل زهور يفتح الدعوة، صور تذوب في الصفحة، وحمامة تطير.',
       p: { bg: '#FFFFFF', card: '#FFFFFF', ink: '#2E2E2E', accent: '#5C6B4A', soft: '#F4EEE7', light: '#FFFFFF', muted: '#616161' },
       f: { d: 'Noto Naskh Arabic', b: 'Noto Naskh Arabic', s: 'Aref Ruqaa' }, opening: 'wreath', ambient: 'none', orn: 'floral', hero: 'plain',
@@ -3745,7 +3770,7 @@ var qrcode = function() {
   .lx-art .lx-scene{position:absolute;inset:0;z-index:-2;overflow:hidden}
   .lx-art .lx-scene img{width:100%;height:115%;object-fit:cover;display:block;animation:lxKen 30s ease-in-out infinite alternate}
   .lx-art:before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse 62% 40% at 50% 46%,color-mix(in srgb,var(--bg) 82%,transparent),color-mix(in srgb,var(--bg) 35%,transparent) 70%,transparent),linear-gradient(180deg,color-mix(in srgb,var(--bg) 30%,transparent),transparent 30%,transparent 62%,var(--bg) 97%)}
-  .wi.is-dark .lx-art .lx-scene img{filter:brightness(.42) saturate(.75) sepia(.15) hue-rotate(185deg) saturate(1.4)}
+  .wi.is-dark .lx-art.dim .lx-scene img{filter:brightness(.42) saturate(.75) sepia(.15) hue-rotate(185deg) saturate(1.4)}
   .lx-art .wrap{position:relative;z-index:1}
   .lx-art .lx-to{display:inline-block;background:color-mix(in srgb,var(--bg) 82%,transparent);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);border:1px solid color-mix(in srgb,var(--ac) 35%,transparent);border-radius:99px;padding:6px 18px;color:var(--ink);margin-bottom:10px}
   .lx-hero.lx-art .names{color:var(--ink);font-size:clamp(46px,16cqi,80px);line-height:1.15;margin:6px 0;text-shadow:0 2px 18px color-mix(in srgb,var(--bg) 85%,transparent)}
@@ -3862,7 +3887,7 @@ var qrcode = function() {
     // hero: a painted scene with Redouté roses when the template has artwork (v0.6)
     const art = tpl.art;
     const rose = (src, cls, i) => src ? `<div class="lx-rose ${cls}" data-rv="${i}" aria-hidden="true"><img src="img/art/${src}.webp" alt="" decoding="async"></div>` : '';
-    if (art) S.hero = `<header class="lx-hero lx-art">
+    if (art) S.hero = `<header class="lx-hero lx-art${art.dim ? ' dim' : ''}">
       <div class="lx-scene" data-par><img src="img/art/${art.bg}.webp" alt="" fetchpriority="high" style="object-position:${art.pos || '50% 50%'}"></div>
       ${rose(art.top, 'r1', 2)}${rose(art.bottom, 'r2', 3)}
       <div class="wrap">
@@ -5233,7 +5258,7 @@ var qrcode = function() {
     const nm = names || ['لين', 'كريم'];
     if (t.art) {
       const a = t.art;
-      return `<div class="thumb artt" style="background:${p.bg}"><img class="artt-bg" src="img/art/${esc(a.bg)}.webp" style="object-position:${esc(a.pos || '50% 50%')}" alt="" loading="lazy" decoding="async"><i class="artt-wash" style="--tb:${p.bg}"></i>${a.top ? `<img class="artt-r1" src="img/art/${esc(a.top)}.webp" alt="" loading="lazy">` : ''}${a.bottom ? `<img class="artt-r2" src="img/art/${esc(a.bottom)}.webp" alt="" loading="lazy">` : ''}<div class="artt-tx" style="color:${p.ink}"><small>بسم الله الرحمن الرحيم</small><div class="nm" style="font-family:'${t.f.s || t.f.d}',serif">${esc(nm[0])}<b style="color:${p.accent}">&amp;</b>${esc(nm[1])}</div><span class="artt-dt" style="background:${p.accent}">14 . 05 . 2027</span></div></div>`;
+      return `<div class="thumb artt" style="background:${p.bg}"><img class="artt-bg" src="img/art/${esc(a.bg)}.webp" style="object-position:${esc(a.pos || '50% 50%')}${a.dim ? ';filter:brightness(.42) saturate(.75) sepia(.15) hue-rotate(185deg) saturate(1.4)' : ''}" alt="" loading="lazy" decoding="async"><i class="artt-wash" style="--tb:${p.bg}"></i>${a.top ? `<img class="artt-r1" src="img/art/${esc(a.top)}.webp" alt="" loading="lazy">` : ''}${a.bottom ? `<img class="artt-r2" src="img/art/${esc(a.bottom)}.webp" alt="" loading="lazy">` : ''}<div class="artt-tx" style="color:${p.ink}"><small>بسم الله الرحمن الرحيم</small><div class="nm" style="font-family:'${t.f.s || t.f.d}',serif">${esc(nm[0])}<b style="color:${p.accent}">&amp;</b>${esc(nm[1])}</div><span class="artt-dt" style="background:${p.accent}">14 . 05 . 2027</span></div></div>`;
     }
     if (t.layout === 'luxe' && window.WaadLuxe) {
       return `<div class="thumb lxt" style="background:${p.bg};color:${p.ink}"><div class="lxt-top" style="border-color:${p.ink}33"><span>14.05.27</span><span>عمّان</span></div><div class="lxt-nm" style="font-family:'${t.f.s || t.f.d}',serif">${esc(nm[0])} <b style="color:${p.accent}">&amp;</b> ${esc(nm[1])}</div><div class="lxt-w"><i style="background:${p.card};font-family:'${t.f.s || t.f.d}',serif">أنتم مدعوون</i>${window.WaadLuxe.wreath(t, 150, 21)}</div></div>`;
