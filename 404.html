@@ -562,6 +562,7 @@ img.cz-img{cursor:pointer;transition:outline-color .2s}
 img.cz-img:hover{outline:3px solid var(--gold);outline-offset:-3px}
 img.cz-flash{animation:czFlash 1.4s ease 2}
 @keyframes czFlash{50%{outline:4px solid var(--gold);outline-offset:-4px;filter:brightness(1.12)}}
+@media (max-width:560px){.cz-photos{grid-template-columns:repeat(2,minmax(0,1fr))}.cz-photos .cz-slot{aspect-ratio:3/4;height:auto}.cz-photos .cz-slot img{height:100%}}
 
 </style>
 </head>
@@ -3126,6 +3127,16 @@ var qrcode = function() {
     if (!/^\/uploads\/[a-f0-9]{16}\.(jpg|png|webp)$/.test(String(url || ''))) err(400, 'صورة غير صالحة');
     inv.data.shareImg = url; return { ok: true };
   }
+  // the couple's photos: new ones are uploaded files (or inline pictures in the local demo); ones already there may stay
+  function hostSetPhotos(db, { slug, key, photos }) {
+    const inv = hostCheck(db, slug, key);
+    const had = new Set(inv.data.photos || []);
+    const list = (Array.isArray(photos) ? photos : []).filter(u => typeof u === 'string' && (had.has(u) || /^(\/uploads\/[a-f0-9]{16}\.(jpg|png|webp)|data:image\/(jpeg|png|webp);base64,[\w+/=]+)$/.test(u))).slice(0, 7);
+    inv.data.photos = list;
+    if (inv.data.cover && !list.includes(inv.data.cover)) inv.data.cover = '';
+    inv.updatedAt = now();
+    return { ok: true, photos: list.slice() };
+  }
   function hostSaveGuests(db, { slug, key, guests }) {
     const inv = hostCheck(db, slug, key);
     return saveGuests(inv, guests);
@@ -3283,13 +3294,13 @@ var qrcode = function() {
     // public
     publicInvite, rsvp, addWish, createOrder, listTemplatesPublic, publicSettings,
     // host (key checked inside)
-    hostView, hostSaveGuests, hostWish, hostSetShare,
+    hostView, hostSaveGuests, hostWish, hostSetShare, hostSetPhotos,
     // admin (server checks the session first)
     summary, listInvites, getInvite, saveInvite, deleteInvite, duplicateInvite, adminGuests, adminWish, adminInviteFull,
     listOrders, updateOrder, orderToInvite, listTemplates, saveTemplate, deleteTemplate, getSettings, saveSettings, exportDb
   };
-  const PUBLIC_OPS = ['publicInvite', 'rsvp', 'addWish', 'createOrder', 'listTemplatesPublic', 'publicSettings', 'hostView', 'hostSaveGuests', 'hostWish', 'hostSetShare'];
-  const WRITE_OPS = ['hostSetShare', 'publicInvite', 'rsvp', 'addWish', 'createOrder', 'hostSaveGuests', 'hostWish', 'saveInvite', 'deleteInvite', 'duplicateInvite', 'adminGuests', 'adminWish', 'updateOrder', 'orderToInvite', 'saveTemplate', 'deleteTemplate', 'saveSettings'];
+  const PUBLIC_OPS = ['publicInvite', 'rsvp', 'addWish', 'createOrder', 'listTemplatesPublic', 'publicSettings', 'hostView', 'hostSaveGuests', 'hostWish', 'hostSetShare', 'hostSetPhotos'];
+  const WRITE_OPS = ['hostSetShare', 'hostSetPhotos', 'publicInvite', 'rsvp', 'addWish', 'createOrder', 'hostSaveGuests', 'hostWish', 'saveInvite', 'deleteInvite', 'duplicateInvite', 'adminGuests', 'adminWish', 'updateOrder', 'orderToInvite', 'saveTemplate', 'deleteTemplate', 'saveSettings'];
 
   return { ops, PUBLIC_OPS, WRITE_OPS, emptyDb, seed, blankInvite, slugify, uid, OCC, occOf, namesOf, applyOccasion };
 }));
@@ -3568,7 +3579,15 @@ var qrcode = function() {
     return out;
   }
 
-  window.WaadTemplates = { applyDefaults, FAMILIES, familyOf, families, colorFam, flora, SECTIONS, CUSTOM_KINDS, sectionOrder, list: T, byId, resolve, contrast, OPENINGS, AMBIENTS, ORNS, HEROS, LAYOUTS, FONTS_D, FONTS_B, FONTS_S, FONT_URL };
+  function photoRole(t, i, d) {
+    if (t.layout !== 'luxe') return 'معرض الصور';
+    if (t.st) return i === 0 ? 'الغلاف' : 'داخل الدعوة';
+    const dr = (d && d.dress) || {};
+    if (i === 2) return dr.men ? 'بجانب لباس الرجال' : 'بجانب لباس الرجال (تظهر مع ملاحظة لباس الرجال)';
+    if (i === 3) return dr.women ? 'بجانب لباس السيدات' : 'بجانب لباس السيدات (تظهر مع ملاحظة لباس السيدات)';
+    return ['الغلاف', 'بين الأقسام', '', '', 'بين الأقسام'][i] || 'معرض الصور';
+  }
+  window.WaadTemplates = { applyDefaults, photoRole, FAMILIES, familyOf, families, colorFam, flora, SECTIONS, CUSTOM_KINDS, sectionOrder, list: T, byId, resolve, contrast, OPENINGS, AMBIENTS, ORNS, HEROS, LAYOUTS, FONTS_D, FONTS_B, FONTS_S, FONT_URL };
 })();
 
 </script>
@@ -6277,7 +6296,7 @@ const fl = d.showFlora === false ? null : window.WaadTemplates.flora(tpl);
   function resetLocal() { if (mode !== 'local') return; db = Core.seed(Core.emptyDb()); saveLocal(); }
   function exportLocal() { return JSON.stringify(db, null, 1); }
 
-  window.WaadAPI = { init, call, login, logout, upload, resetLocal, exportLocal, get mode() { return mode; }, get admin() { return admin; }, get isStatic() { return !!STATIC; }, get staticConfig() { return STATIC; } };
+  window.WaadAPI = { init, call, login, logout, upload, shrinkImage, resetLocal, exportLocal, get mode() { return mode; }, get admin() { return admin; }, get isStatic() { return !!STATIC; }, get staticConfig() { return STATIC; } };
 })();
 
 </script>
@@ -6455,6 +6474,7 @@ const fl = d.showFlora === false ? null : window.WaadTemplates.flora(tpl);
   'use strict';
   const API = window.WaadAPI;
   let st = null, tab = 'sum', ctx = null;
+  const MAXP = 7;
 
   function msgFor(d, g, link) {
     return `السلام عليكم${g ? ' ' + g.name : ''}،\nيسعدنا دعوتكم إلى ${WaadCore.OCC[WaadCore.occOf(d)].word} ${WaadCore.namesOf(d, ' و')}.\nتفاصيل الدعوة وتأكيد الحضور من هنا:\n${link}`;
@@ -6485,7 +6505,7 @@ const fl = d.showFlora === false ? null : window.WaadTemplates.flora(tpl);
     const s = st, d = s.data, S = s.stats;
     const pend = s.guests.filter(g => !s.rsvps.some(r => r.guestId === g.id));
     const embedded = ctx.opts.embedded;
-    const tabs = [['sum', 'الملخص'], ['guests', 'الضيوف (' + s.guests.length + ')'], ['links', 'الروابط والإرسال'], ['replies', 'الردود (' + s.rsvps.length + ')'], ['wishes', 'التهاني (' + s.wishes.length + ')']];
+    const tabs = [['sum', 'الملخص'], ['guests', 'الضيوف (' + s.guests.length + ')'], ['links', 'الروابط والإرسال'], ['replies', 'الردود (' + s.rsvps.length + ')'], ['wishes', 'التهاني (' + s.wishes.length + ')'], ['photos', 'الصور (' + (d.photos || []).length + ')']];
     let body = '';
     if (tab === 'sum') {
       const pct = S.invitedSeats ? Math.round(S.seats / S.invitedSeats * 100) : 0;
@@ -6512,6 +6532,20 @@ const fl = d.showFlora === false ? null : window.WaadTemplates.flora(tpl);
       const evs = (d.events || []).filter(e => e.rsvp), qs = d.questions || [];
       body = `<div class="panel"><div class="top"><h2 style="margin:0">الردود</h2><div class="acts"><button class="btn sm" data-csv>تنزيل Excel (CSV)</button><button class="btn sm ghost" data-csvcopy>نسخ</button></div></div>
         ${s.rsvps.length ? `<div class="tblw"><table class="tbl"><thead><tr><th>الاسم</th><th>الرد</th><th>العدد</th>${evs.length > 1 ? evs.map(e => `<th>${esc(e.name)}</th>`).join('') : ''}${qs.map(q => `<th>${esc(q.label)}</th>`).join('')}<th>الرسالة</th></tr></thead><tbody>${s.rsvps.slice().reverse().map(r => `<tr><td>${esc(r.name)}${r.guestId ? '' : ' <span class="chip">عام</span>'}</td><td>${r.att === 'yes' ? '<span class="chip done">حاضر</span>' : '<span class="chip cancelled">معتذر</span>'}</td><td>${r.seats}</td>${evs.length > 1 ? evs.map(e => `<td>${r.events[e.id] === 'yes' ? '✓' : '—'}</td>`).join('') : ''}${qs.map(q => `<td>${esc(r.answers[q.id] || '')}</td>`).join('')}<td>${esc(r.msg)}</td></tr>`).join('')}</tbody></table></div>` : '<p class="empty">ما في ردود بعد. أرسلوا الروابط من تبويب «الروابط».</p>'}</div>`;
+    } else if (tab === 'photos') {
+      const ph = d.photos || [], t0 = W.tplOf(d.template, d.overrides), TP = window.WaadTemplates;
+      const n = Math.max(ph.length + (ph.length < MAXP ? 1 : 0), Math.min(MAXP, 4));
+      const slot = i => {
+        const u = ph[i], role = TP.photoRole(t0, i, d);
+        if (u) return `<figure class="cz-slot"><b class="no">${i + 1}</b><img src="${esc(u)}" alt="صورة ${i + 1}: ${esc(role)}"><figcaption>${esc(role)}</figcaption>
+          <div class="cz-pacts"><label class="cz-pbtn" title="بدّلوا هذه الصورة"><input type="file" accept="image/*" data-hrep="${i}" hidden>بدّل</label>${i > 0 ? `<button type="button" class="cz-pbtn" data-hmv="${i}:-1" aria-label="قدّموا الصورة ${i + 1}">→</button>` : ''}${i < ph.length - 1 ? `<button type="button" class="cz-pbtn" data-hmv="${i}:1" aria-label="أخّروا الصورة ${i + 1}">←</button>` : ''}<button type="button" class="cz-pbtn x" data-hrm="${i}" aria-label="حذف الصورة ${i + 1}">✕</button></div></figure>`;
+        if (i === ph.length) return `<label class="cz-add cz-slot"><b class="no">${i + 1}</b><input type="file" accept="image/*" multiple data-hup hidden><span>+</span><small>${esc(role)}</small></label>`;
+        return `<div class="cz-add cz-slot off"><b class="no">${i + 1}</b><small>${esc(role)}</small></div>`;
+      };
+      body = `<div class="panel"><h2>صور الدعوة</h2><p class="muted">حتى ${MAXP} صور، وكل خانة لها مكان في قالبكم. بدّلوا أي صورة أو رتّبوها بالأسهم، والتغيير يظهر للضيوف فوراً.</p>
+        <div class="cz-photos" aria-live="polite">${Array.from({ length: n }, (_, i) => slot(i)).join('')}</div>
+        <p class="note">نصغّر الصور على جهازكم قبل الرفع حتى تفتح الدعوة بسرعة. الأجمل صور عمودية واضحة.</p>
+        <div class="acts" style="margin-top:12px"><a class="btn sm" href="${esc(W.inviteLink(slug))}" target="_blank" rel="noopener">شوفوا الدعوة بعد التعديل</a></div></div>`;
     } else if (tab === 'wishes') {
       body = `<div class="panel"><h2>التهاني</h2><p class="muted">التهنئة لا تظهر في الدعوة إلا بعد ما توافقون عليها.</p>${s.wishes.length ? s.wishes.slice().reverse().map(w => `<div class="rep"><b>${esc(w.name)}</b> ${w.approved ? '<span class="chip done">ظاهرة</span>' : '<span class="chip new">بانتظار موافقتكم</span>'}<p style="margin:6px 0">${esc(w.text)}</p><div class="acts"><button class="btn sm" data-wish="${esc(w.id)}" data-ap="${w.approved ? 0 : 1}">${w.approved ? 'إخفاء' : 'إظهار في الدعوة'}</button><button class="btn sm danger" data-wdel="${esc(w.id)}">حذف</button></div></div>`).join('') : '<p class="empty">ما في تهاني بعد.</p>'}</div>`;
     }
@@ -6602,8 +6636,27 @@ const fl = d.showFlora === false ? null : window.WaadTemplates.flora(tpl);
     const getCsv = () => csv(st);
     const c1 = $('[data-csv]', app); if (c1) c1.addEventListener('click', () => W.download('waad-' + ctx.slug + '-rsvps.csv', getCsv(), 'text/csv'));
     const c2 = $('[data-csvcopy]', app); if (c2) c2.addEventListener('click', () => W.copy(getCsv().replace('﻿', '')));
+    // photos: every change is saved right away
+    $$('[data-hmv]', app).forEach(b => b.addEventListener('click', () => { const ph = (st.data.photos || []).slice(), [i, dz] = b.dataset.hmv.split(':').map(Number), j = i + dz; if (ph[j] === undefined) return; [ph[i], ph[j]] = [ph[j], ph[i]]; savePhotos(ph, 'تم ترتيب الصور'); }));
+    $$('[data-hrm]', app).forEach(b => b.addEventListener('click', () => { if (!confirm('حذف هذه الصورة من الدعوة؟')) return; const ph = (st.data.photos || []).slice(); ph.splice(+b.dataset.hrm, 1); savePhotos(ph, 'تم حذف الصورة'); }));
+    $$('[data-hrep], [data-hup]', app).forEach(f => f.addEventListener('change', async () => {
+      if (!f.files.length) return; const ph = (st.data.photos || []).slice();
+      W.toast('جاري تجهيز الصورة…');
+      try {
+        if (f.dataset.hrep !== undefined) ph[+f.dataset.hrep] = await API.shrinkImage(f.files[0], 1400);
+        else { const room = MAXP - ph.length; if (f.files.length > room) W.toast('أقصى عدد ' + MAXP + ' صور'); for (const x of [...f.files].slice(0, room)) ph.push(await API.shrinkImage(x, 1400)); }
+      } catch (e) { W.toast(e.message); return; }
+      savePhotos(ph, f.dataset.hrep !== undefined ? 'تم تبديل الصورة' : 'تمت إضافة الصور');
+    }));
     $$('[data-wish]', app).forEach(b => b.addEventListener('click', () => wish(b.dataset.wish, b.dataset.ap === '1', false)));
     $$('[data-wdel]', app).forEach(b => b.addEventListener('click', () => { if (confirm('حذف هذه التهنئة؟')) wish(b.dataset.wdel, false, true); }));
+  }
+  async function savePhotos(ph, done) {
+    const W = window.Waad;
+    try {
+      const r = await API.call('hostSetPhotos', { slug: ctx.slug, key: ctx.key, photos: ph });
+      st.data.photos = r.photos; W.toast(done); draw();
+    } catch (e) { W.toast(e.message || 'تعذّر حفظ الصور'); }
   }
   async function wish(id, approved, remove) {
     try {
@@ -7263,15 +7316,8 @@ const fl = d.showFlora === false ? null : window.WaadTemplates.flora(tpl);
     }
     function closeFull() { const box = $('.cz-full'); box.hidden = true; box.querySelector('.inv-root').innerHTML = ''; document.body.classList.remove('cz-lock'); }
 
-    function roleOf(i) {
-      const t0 = W.tplOf(id);
-      if (t0.layout !== 'luxe') return 'معرض الصور';
-      if (t0.st) return i === 0 ? 'الغلاف' : 'داخل الدعوة';
-      const dr = cur.dress || {};
-      if (i === 2) return dr.men ? 'بجانب لباس الرجال' : 'بجانب لباس الرجال (اكتبوه في «الكلمات» لتظهر)';
-      if (i === 3) return dr.women ? 'بجانب لباس السيدات' : 'بجانب لباس السيدات (اكتبوه في «الكلمات» لتظهر)';
-      return ['الغلاف', 'بين الأقسام', '', '', 'بين الأقسام', 'معرض الصور'][i] || 'معرض الصور';
-    }
+    function roleOf(i) { return TP.photoRole(W.tplOf(id), i, cur).replace('(تظهر مع ملاحظة لباس الرجال)', '(اكتبوه في «الكلمات» لتظهر)').replace('(تظهر مع ملاحظة لباس السيدات)', '(اكتبوه في «الكلمات» لتظهر)'); }
+
     // which photo of the payload an image in the preview shows
     function photoAt(img, pl) { const src = img.getAttribute('src'); return (pl.data.photos || []).indexOf(src); }
     let lastPl = null, repIdx = null;
