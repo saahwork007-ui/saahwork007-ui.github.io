@@ -526,6 +526,20 @@ body.cz-lock{overflow:hidden}
   .cz-sch{grid-template-columns:96px 1fr auto}
 }
 
+/* design cards: colour versions */
+.tcard .vname{font-size:13px;margin:2px 0 6px;color:var(--mu)}.tcard .vname b{color:var(--ink);font-weight:600}
+.vers{display:flex;flex-wrap:wrap;gap:7px;margin:0 0 8px}
+.vers button{all:unset;cursor:pointer;position:relative;width:24px;height:24px;border-radius:50%;background:linear-gradient(135deg,var(--b) 50%,var(--a) 50%);box-shadow:inset 0 0 0 1px rgba(0,0,0,.18);transition:transform .2s}
+.vers button:hover{transform:scale(1.12)}
+.vers button[aria-checked="true"]:after{content:"";position:absolute;inset:-4px;border-radius:50%;border:2px solid var(--ink)}
+.vers button:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+
+.cz-vers{display:flex;flex-wrap:wrap;gap:8px}
+.cz-ver{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:8px;padding:6px 14px 6px 10px;border:1.5px solid var(--line);border-radius:99px;background:#fff;font-size:14px}
+.cz-ver i{width:20px;height:20px;border-radius:50%;background:linear-gradient(135deg,var(--b) 50%,var(--a) 50%);box-shadow:inset 0 0 0 1px rgba(0,0,0,.18)}
+.cz-ver.on{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink);font-weight:600}
+.cz-ver:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+
 </style>
 </head>
 <body>
@@ -3499,7 +3513,39 @@ var qrcode = function() {
     if (t.art && t.art.top) return { top: t.art.top, bottom: t.art.bottom || t.art.top };
     const [top, bottom] = FLORA[colorFam(t)] || FLORA.neutral; return { top, bottom };
   }
-  window.WaadTemplates = { applyDefaults, colorFam, flora, SECTIONS, CUSTOM_KINDS, sectionOrder, list: T, byId, resolve, contrast, OPENINGS, AMBIENTS, ORNS, HEROS, LAYOUTS, FONTS_D, FONTS_B, FONTS_S, FONT_URL };
+  // designs: templates that share one composition are shown as one design with colour versions
+  const FAMILIES = [
+    { id: 'bustan', name: 'بستان', members: ['bustan'] },
+    { id: 'qamaria', name: 'قمرية', members: ['qamaria'] },
+    { id: 'ghusn', name: 'غصن', members: ['ghusn'] },
+    { id: 'lilac', name: 'ليلك', members: ['lilac'] },
+    { id: 'coast', name: 'الساحل الإيطالي', members: ['amalfi', 'coastrose', 'goldcliff', 'sunsetcoast', 'springcliff', 'amalfinight'] },
+    { id: 'palaces', name: 'قصور وبحيرات', members: ['alhambra', 'venicesunset', 'comoterrace', 'lakevilla', 'moonbosphorus'] },
+    { id: 'seal', name: 'صورة وختم', members: ['olive', 'champagne', 'blush', 'sage', 'midnight'] },
+    { id: 'arch', name: 'القوس', members: ['royal', 'jasmine', 'andalus', 'lanterns'] },
+    { id: 'circle', name: 'الدائرة', members: ['night', 'doves', 'hearts', 'butterfly'] },
+    { id: 'frame', name: 'إطار الورد', members: ['garden', 'rose', 'autumn'] },
+    { id: 'plain', name: 'البسيط', members: ['waad', 'sea', 'desert'] }
+  ];
+  // the design a template belongs to (a factory template or an unknown id is a design of its own)
+  function familyOf(id, name) {
+    const f = FAMILIES.find(x => x.members.includes(id));
+    return f || { id, name: name || (byId(id) || {}).name || id, members: [id] };
+  }
+  // group a template list into designs, keeping the list's order of first appearance
+  function families(list) {
+    const out = [], seen = {};
+    list.forEach(t => {
+      const f = familyOf(t.id, t.name);
+      if (!seen[f.id]) { seen[f.id] = { id: f.id, name: f.name, members: [] }; out.push(seen[f.id]); }
+      seen[f.id].members.push(t);
+    });
+    // members follow the design's own order
+    out.forEach(f => { const ord = (FAMILIES.find(x => x.id === f.id) || { members: [] }).members; f.members.sort((a, b) => (ord.indexOf(a.id) + 1 || 99) - (ord.indexOf(b.id) + 1 || 99)); });
+    return out;
+  }
+
+  window.WaadTemplates = { applyDefaults, FAMILIES, familyOf, families, colorFam, flora, SECTIONS, CUSTOM_KINDS, sectionOrder, list: T, byId, resolve, contrast, OPENINGS, AMBIENTS, ORNS, HEROS, LAYOUTS, FONTS_D, FONTS_B, FONTS_S, FONT_URL };
 })();
 
 </script>
@@ -7232,7 +7278,9 @@ const fl = d.showFlora === false ? null : window.WaadTemplates.flora(tpl);
         const t0 = W.tplOf(id), ov = cur.overrides, acc = (ov.p && ov.p.accent) || t0.p.accent, bg = (ov.p && ov.p.bg) || t0.p.bg, fs = (ov.f && ov.f.s) || t0.f.s || t0.f.d, op = ov.opening || t0.opening;
         const nm = isPair() ? `${cur.bride || 'لين'} & ${cur.groom || 'كريم'}` : (cur.bride || 'جود');
         const sw = (list, kind, curV, first) => [[first, 'ألوان القالب']].concat(list.filter(([c]) => c.toLowerCase() !== first.toLowerCase())).map(([c, l]) => `<button type="button" class="cz-sw${c.toLowerCase() === curV.toLowerCase() ? ' on' : ''}" data-${kind}="${c}" style="--c:${c}" aria-label="${l}" title="${l}"></button>`).join('');
-        return `<h2 class="cz-t">الألوان والخط</h2>
+        const fam = TP.familyOf(id), vs = fam.members.filter(m => W.allTemplates().some(t => t.id === m));
+        const verHtml = vs.length > 1 ? `<label class="fl">نسخ «${esc(fam.name)}» اللونية</label><div class="cz-vers">${vs.map(m => { const t = W.tplOf(m); return `<button type="button" class="cz-ver${m === id ? ' on' : ''}" data-ver="${esc(m)}" aria-pressed="${m === id}"><i style="--a:${esc(t.p.accent)};--b:${esc(t.p.bg)}"></i>${esc(t.name)}</button>`; }).join('')}</div><p class="note">تنتقل كتاباتكم وصوركم معكم للنسخة الجديدة.</p>` : '';
+        return `<h2 class="cz-t">الألوان والخط</h2>${verHtml}
           <label class="fl">اللون المميز (الأزرار والزخارف)</label><div class="cz-sws">${sw(ACCENTS, 'acc', acc, t0.p.accent)}<label class="cz-sw cz-pick" title="لون آخر"><input type="color" value="${esc(acc)}" data-accpick aria-label="اختاروا لوناً آخر"></label></div>
           ${t0.dark ? '' : `<label class="fl">لون الخلفية</label><div class="cz-sws">${sw(BGS, 'bg', bg, t0.p.bg)}</div>`}
           <label class="fl">خط الأسماء</label><div class="cz-fonts">${TP.FONTS_S.concat(TP.FONTS_S.includes(t0.f.s || t0.f.d) ? [] : [t0.f.s || t0.f.d]).map(f => `<button type="button" class="cz-font${f === fs ? ' on' : ''}" data-font="${esc(f)}" style="font-family:'${esc(f)}',serif">${esc(nm)}</button>`).join('')}</div>
@@ -7320,6 +7368,13 @@ const fl = d.showFlora === false ? null : window.WaadTemplates.flora(tpl);
       if (b.dataset.acc) { cur.overrides.p = Object.assign({}, cur.overrides.p, { accent: b.dataset.acc }); if (b.dataset.acc === W.tplOf(id).p.accent) delete cur.overrides.p.accent; draw(); preview(false); return; }
       if (b.dataset.bg) { cur.overrides.p = Object.assign({}, cur.overrides.p, { bg: b.dataset.bg }); if (b.dataset.bg === W.tplOf(id).p.bg) delete cur.overrides.p.bg; draw(); preview(false); return; }
       if (b.dataset.font) { const t0 = W.tplOf(id); if (b.dataset.font === (t0.f.s || t0.f.d)) delete cur.overrides.f; else cur.overrides.f = { s: b.dataset.font }; draw(); preview(false); return; }
+      if (b.dataset.ver && b.dataset.ver !== id) {
+        // same design, another colour version: carry the draft over and reopen the page on it
+        const nid = b.dataset.ver, d = clone(cur); d.template = nid; d.overrides = {};
+        try { localStorage.setItem('waad-design-' + nid, JSON.stringify({ d, step, order, at: Date.now() })); } catch (x) { try { localStorage.setItem('waad-design-' + nid, JSON.stringify({ d: Object.assign({}, d, { photos: [] }), step, order, at: Date.now() })); } catch (y) {} }
+        location.hash = '#/customize/' + nid + (Core.occOf(cur) !== 'wedding' ? '?o=' + Core.occOf(cur) : '');
+        return;
+      }
       if (b.hasAttribute('data-resetlook')) { cur.overrides = {}; draw(); preview(false); return; }
       if (b.hasAttribute('data-replay')) { replay(); return; }
       if (b.hasAttribute('data-submit')) submit(b);
@@ -7499,10 +7554,27 @@ const fl = d.showFlora === false ? null : window.WaadTemplates.flora(tpl);
   // colour family for the gallery filter, from the template's accent and background
   const FAMS = { red: ['أحمر وخمري', '#8C2433'], pink: ['وردي', '#D98FA0'], gold: ['ذهبي وبني', '#A07A2C'], green: ['أخضر', '#5C6B4A'], blue: ['أزرق وسماوي', '#4A7BA8'], purple: ['بنفسجي وموف', '#7A5A8C'], dark: ['ليلي داكن', '#16213A'], neutral: ['محايد', '#9A938A'] };
   const colorFam = t => TP.colorFam(t);
-  function tcard(t) {
-    const x = tplOf(t.id);
-    return `<article class="tcard" data-tag="${esc(t.tag)}">${thumb(t.id)}<div class="meta"><h3>${esc(t.name)} <span class="chip">${esc(t.tag)}</span></h3><div class="sws" aria-label="ألوان القالب">${[x.p.bg, x.p.accent, x.p.soft, x.p.ink].map(c => `<i style="background:${esc(c)}"></i>`).join('')}</div><p>${esc(t.desc)}</p><p style="font-size:13px">الافتتاح: ${esc((x.opv && x.opv.for === x.opening && x.opv.label) || TP.OPENINGS[x.opening] || '')} · الحركة: ${esc(TP.AMBIENTS[x.ambient] || '')}</p><div class="acts"><a class="btn sm ghost" href="#/demo/${esc(t.id)}">معاينة حيّة</a><a class="btn sm pri" href="#/customize/${esc(t.id)}">اختيار</a></div></div></article>`;
+  // a design card: one composition, with its colour versions as dots under the picture
+  function tcard(t, fam, occ) {
+    const x = tplOf(t.id), sfx = occ && occ !== 'wedding' ? occ : '';
+    fam = fam || TP.families([t])[0];
+    const many = fam.members.length > 1;
+    const vers = many ? `<div class="vers" role="radiogroup" aria-label="نسخ ${esc(fam.name)} اللونية">${fam.members.map(m => { const p = tplOf(m.id).p; return `<button type="button" role="radio" aria-checked="${m.id === t.id}" data-v="${esc(m.id)}" title="${esc(m.name)}" aria-label="${esc(m.name)}" style="--a:${esc(p.accent)};--b:${esc(p.bg)}"></button>`; }).join('')}</div>` : '';
+    return `<article class="tcard" data-tag="${esc(t.tag)}">${thumb(t.id, occ ? occNames(occ) : null)}<div class="meta"><h3>${esc(fam.name)} <span class="chip">${esc(t.tag)}</span></h3>${many ? `<p class="vname">النسخة: <b>${esc(t.name)}</b> · ${fam.members.length} نسخ لونية</p>${vers}` : `<div class="sws" aria-label="ألوان القالب">${[x.p.bg, x.p.accent, x.p.soft, x.p.ink].map(c => `<i style="background:${esc(c)}"></i>`).join('')}</div>`}<p>${esc(t.desc)}</p><p style="font-size:13px">الافتتاح: ${esc((x.opv && x.opv.for === x.opening && x.opv.label) || TP.OPENINGS[x.opening] || '')} · الحركة: ${esc(TP.AMBIENTS[x.ambient] || '')}</p><div class="acts"><a class="btn sm ghost" href="#/demo/${esc(t.id)}${sfx ? '?o=' + sfx : ''}">معاينة حيّة</a><a class="btn sm pri" href="#/customize/${esc(t.id)}${sfx ? '?o=' + sfx : ''}">اختيار</a></div></div></article>`;
   }
+  // switching a colour version inside a card
+  function bindVersions(root, getOcc) {
+    root.addEventListener('click', e => {
+      const b = e.target.closest('.vers button'); if (!b) return;
+      const box = b.closest('[data-fam]'); if (!box) return;
+      const all = allTemplates(), fam = TP.families(all).find(f => f.id === box.dataset.fam), t = all.find(x => x.id === b.dataset.v);
+      if (!fam || !t) return;
+      box.dataset.id = t.id; box.dataset.tag = t.tag;
+      box.innerHTML = tcard(t, fam, getOcc ? getOcc() : '');
+      const nb = box.querySelector(`.vers button[data-v="${CSS.escape(t.id)}"]`); if (nb) nb.focus();
+    });
+  }
+
 
   // reveal for site pages
   let io = null;
@@ -7635,8 +7707,8 @@ const fl = d.showFlora === false ? null : window.WaadTemplates.flora(tpl);
       </div><div class="scrollhint" aria-hidden="true"><i></i></div></section>
       <div class="marq" aria-hidden="true"><div>${[...T, ...T].map(t => `<span>${esc(t.name)}</span>`).join('')}</div></div>`;
       },
-      templates: s => sec(s, head(s) + `<div class="grid g4">${showcase(T).slice(0, Math.max(1, +s.count || 8)).map((t, i) => `<div data-r="${i % 4}">${tcard(t)}</div>`).join('')}</div>
-        <p style="text-align:center;margin-top:30px" data-r><a class="btn" href="#/templates">كل القوالب (${T.length})</a></p>`, 'templates'),
+      templates: s => sec(s, head(s) + `<div class="grid g4" id="hgrid">${TP.families(showcase(T)).slice(0, Math.max(1, +s.count || 8)).map((f, i) => `<div data-r="${i % 4}" data-fam="${esc(f.id)}" data-id="${esc(f.members[0].id)}">${tcard(f.members[0], f)}</div>`).join('')}</div>
+        <p style="text-align:center;margin-top:30px" data-r><a class="btn" href="#/templates">كل التصاميم (${TP.families(T).length}) بـ${T.length} نسخة لونية</a></p>`, 'templates'),
       steps: s => sec(s, head(s, 1) + `<div class="grid g3 steps">${(s.items || []).map((x, i) => `<div class="step" data-r="${i % 3}"><h3>${esc(x.t)}</h3><p class="muted">${br(x.x)}</p></div>`).join('')}</div>`),
       guestname: s => sec(s, head(s, 1) + `<div class="gn" data-names="${esc((s.names || '').split('\n').map(x => x.trim()).filter(Boolean).join('|'))}">
         <label class="gn-in" data-r="1"><span>اسم الضيف</span><input class="in" maxlength="28" placeholder="اكتبوا اسماً…" aria-label="جرّبوا اسم ضيف"></label>
@@ -7662,6 +7734,7 @@ const fl = d.showFlora === false ? null : window.WaadTemplates.flora(tpl);
     heroMotion();
     if (window.WaadMotion) window.WaadMotion.site(app, { seal: esc(settings.brand || 'وعد') + ' · دعوات رقمية متحركة', mono: esc(settings.brand || 'وعد') });
     guestNameDemo();
+    { const hg = $('#hgrid'); if (hg) bindVersions(hg); }
     // hero phone: cycle through templates, each opening by itself
     const box = $('#heroPhone');
     if (anchor) setTimeout(() => { const a = document.getElementById(anchor); if (a) a.scrollIntoView(); }, 60);
@@ -7681,27 +7754,37 @@ const fl = d.showFlora === false ? null : window.WaadTemplates.flora(tpl);
   function showcase(T) { const pick = SHOWCASE.map(id => T.find(t => t.id === id)).filter(Boolean); return pick.concat(T.filter(t => !pick.includes(t))); }
 
   function pageTemplates() {
-    const T = allTemplates().slice().sort((a, b) => (tplOf(b.id).art ? 1 : 0) - (tplOf(a.id).art ? 1 : 0)); const tags = [...new Set(T.map(t => t.tag))];
-    app.innerHTML = NAV() + `<section class="sec" style="padding-top:50px"><div class="wrap"><div class="head"><span class="eyebrow pill" data-r><i aria-hidden="true"></i>القوالب</span><h1 class="wipe" data-r="1" style="font-size:clamp(32px,5vw,52px)">${T.length} قالب متحرك</h1><p class="muted" data-r="2">كل قالب يتغير لونه وخطه حسب ذوقكم. اضغطوا «معاينة حيّة» لتشوفوا الافتتاح والحركة.</p></div>
+    const T = showcase(allTemplates()), FS = TP.families(T), tags = [...new Set(T.map(t => t.tag))];
+    app.innerHTML = NAV() + `<section class="sec" style="padding-top:50px"><div class="wrap"><div class="head"><span class="eyebrow pill" data-r><i aria-hidden="true"></i>القوالب</span><h1 class="wipe" data-r="1" style="font-size:clamp(32px,5vw,52px)">${FS.length} تصميماً متحركاً</h1><p class="muted" data-r="2">لكل تصميم نسخ لونية جاهزة (${T.length} نسخة)، وتقدرون تغيّرون اللون والخط كما تحبون. اضغطوا «معاينة حيّة» لتشوفوا الافتتاح والحركة.</p></div>
       <div class="filters ofil" data-r="3" role="group" aria-label="تصفية حسب المناسبة"><span class="fl-l">المناسبة</span>${Object.entries(Core.OCC).map(([k, o]) => `<button aria-pressed="${k === 'wedding'}" data-o="${k}">${esc(o.label)}</button>`).join('')}</div>
       <div class="filters" data-r="3" role="group" aria-label="تصفية حسب الطابع"><span class="fl-l">الطابع</span><button aria-pressed="true" data-f="">الكل</button>${tags.map(t => `<button aria-pressed="false" data-f="${esc(t)}">${esc(t)}</button>`).join('')}</div>
       <div class="filters cfil" data-r="3" role="group" aria-label="تصفية حسب اللون"><span class="fl-l">اللون</span><button aria-pressed="true" data-c="">كل الألوان</button>${Object.entries(FAMS).filter(([k]) => T.some(t => colorFam(tplOf(t.id)) === k)).map(([k, [n, c]]) => `<button aria-pressed="false" data-c="${k}"><i style="background:${c}"></i>${n}</button>`).join('')}</div>
       <p class="muted fcount" aria-live="polite"></p>
-      <div class="grid g4" id="tgrid">${T.map((t, i) => `<div class="tc" data-r="${i % 4}" data-tag="${esc(t.tag)}" data-c="${colorFam(tplOf(t.id))}" data-id="${esc(t.id)}">${tcard(t)}</div>`).join('')}</div></div></section>` + FOOT();
+      <div class="grid g4" id="tgrid">${FS.map((f, i) => `<div class="tc" data-r="${i % 4}" data-fam="${esc(f.id)}" data-id="${esc(f.members[0].id)}">${tcard(f.members[0], f)}</div>`).join('')}</div></div></section>` + FOOT();
     revealSite(app);
     const st = { f: '', c: '', o: 'wedding' };
-    const setOcc = () => { const sfx = st.o === 'wedding' ? '' : st.o; $$('#tgrid .tc').forEach(c => { const id = c.dataset.id; const th = c.querySelector('.thumb'); if (th) th.outerHTML = thumb(id, occNames(st.o)); const [dm, om] = c.querySelectorAll('.acts a'); if (dm) dm.setAttribute('href', '#/demo/' + id + (sfx ? '?o=' + sfx : '')); if (om) om.setAttribute('href', '#/order?t=' + id + (sfx ? '&o=' + sfx : '')); }); };
+    const fits = t => (!st.f || t.tag === st.f) && (!st.c || colorFam(tplOf(t.id)) === st.c) && fitsOcc(t.id, st.o);
     const apply = () => {
-      let k = 0;
-      $$('#tgrid .tc').forEach(c => { const show = (!st.f || c.dataset.tag === st.f) && (!st.c || c.dataset.c === st.c) && fitsOcc(c.dataset.id, st.o); c.style.display = show ? '' : 'none'; if (show) { c.classList.remove('pop'); void c.offsetWidth; c.style.animationDelay = (k++ % 8) * 45 + 'ms'; c.classList.add('pop'); } });
-      $('.fcount').textContent = k ? k + ' قالب' : 'لا يوجد قالب بهذا الطابع وهذا اللون معاً. جرّبوا لوناً آخر.';
+      let k = 0, n = 0;
+      $$('#tgrid .tc').forEach(c => {
+        const f = FS.find(x => x.id === c.dataset.fam), ok = f.members.filter(fits);
+        const show = ok.length > 0; c.style.display = show ? '' : 'none';
+        if (!show) return;
+        // show a colour version that matches the filters
+        const cur = ok.find(m => m.id === c.dataset.id) || ok[0];
+        c.dataset.id = cur.id; c.innerHTML = tcard(cur, f, st.o);
+        c.classList.remove('pop'); void c.offsetWidth; c.style.animationDelay = (k++ % 8) * 45 + 'ms'; c.classList.add('pop'); n += ok.length;
+      });
+      $('.fcount').textContent = k ? k + ' تصميم · ' + n + ' نسخة لونية' : 'لا يوجد تصميم بهذا الطابع وهذا اللون معاً. جرّبوا لوناً آخر.';
     };
+    bindVersions($('#tgrid'), () => st.o);
     $$('.filters button').forEach(b => b.addEventListener('click', () => {
       const key = 'o' in b.dataset ? 'o' : 'f' in b.dataset ? 'f' : 'c';
       b.parentNode.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b));
-      st[key] = b.dataset[key]; if (key === 'o') setOcc(); apply();
+      st[key] = b.dataset[key]; apply();
     }));
   }
+
 
   function pageDemo(id, occ) {
     const t = tplOf(id); occ = Core.OCC[occ] ? occ : '';
