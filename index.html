@@ -696,6 +696,16 @@ body.still .hsilk,body.still .hrib,body.still .hr1,body.still .hr2,body.still .h
 .hrsvp{right:calc(50% - 262px * var(--ps,1));bottom:calc(12% + 20px)}
 @media(max-width:900px){.hrsvp{right:calc(50% - 190px * var(--ps,1))}}
 @media(min-width:901px){.stage .henv{left:max(calc(50% - 420px * var(--ps,1)),-40px)}}
+/* still life fixes: silk fades on every side, nothing covers the invite, no badge over the card */
+.hsilk{left:-25%;right:auto;width:150%;bottom:calc(-4% - 20px);height:calc(300px * var(--ps,1));filter:none;
+  -webkit-mask-image:radial-gradient(ellipse 46% 48% at 50% 58%,#000 40%,transparent 100%);mask-image:radial-gradient(ellipse 46% 48% at 50% 58%,#000 40%,transparent 100%)}
+.hr3{left:calc(50% - 268px * var(--ps,1));bottom:calc(1% + 2px);width:calc(112px * var(--ps,1))}
+.hrsvp{right:calc(50% - 292px * var(--ps,1));bottom:auto;top:calc(34% + 10px)}
+.shero .stage .badge.b{bottom:6%}
+@media(max-width:900px){.hrsvp{right:calc(50% - 262px * var(--ps,1))}.hr3{left:calc(50% - 250px * var(--ps,1))}}
+@media(min-width:901px){.hrsvp{right:max(calc(50% - 292px * var(--ps,1)),-12px)}}
+@media(min-width:901px){.hrsvp{right:auto;left:max(calc(50% - 300px * var(--ps,1)),4px);top:calc(24% + 6px);rotate:-8deg;z-index:2}}
+@media(min-width:901px){.hrsvp{left:calc(50% - 316px * var(--ps,1))}}@media(min-width:901px) and (max-width:1199px){.hrsvp{display:none}}
 
 </style>
 </head>
