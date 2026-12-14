@@ -459,6 +459,73 @@ footer.site a[href="#/admin"]{display:inline-block;padding:12px 4px}
 .stg .sm{position:absolute;top:44%;left:16%;width:22%;aspect-ratio:1;border-radius:50%;border:3px solid #fff}
 .stg .tg{display:inline-block;border:1px solid currentColor;padding:1px 10px;margin-top:8px;font-size:15px}.stg .sv{font-size:24px;line-height:1.2}
 
+/* customise page: steps + live phone */
+.cz{padding:34px 0 80px}
+.cz-wrap{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:48px;align-items:start}
+.cz-head h1{font-size:clamp(30px,4vw,44px);margin:6px 0 4px;line-height:1.2}
+.cz-head p{margin:0 0 18px;max-width:560px}
+.cz-back{font-size:14px;color:var(--mu);text-decoration:none}
+.cz-steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
+.cz-steps button{all:unset;box-sizing:border-box;cursor:pointer;width:100%;display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 2px;border-radius:12px;font-size:13px;color:var(--mu);text-align:center;line-height:1.3}
+.cz-steps b{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;border:1.5px solid var(--line);background:var(--paper);font-size:14px;transition:.3s}
+.cz-steps .done b{background:var(--gold);border-color:var(--gold);color:var(--ink)}
+.cz-steps .on{color:var(--ink);font-weight:600}.cz-steps .on b{background:var(--ink);border-color:var(--ink);color:var(--ivory)}
+.cz-steps button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.cz-bar{height:3px;background:var(--line);border-radius:3px;margin:10px 0 22px;overflow:hidden}.cz-bar i{display:block;height:100%;background:var(--gold);transition:width .5s cubic-bezier(.16,1,.3,1)}
+.cz-form{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:26px;max-width:none;animation:czIn .45s cubic-bezier(.16,1,.3,1)}
+@keyframes czIn{from{opacity:0;transform:translateY(10px)}}
+.cz-t{font-size:24px;margin:0 0 6px}
+.cz-nav{display:flex;justify-content:space-between;gap:10px;margin-top:16px}
+.cz-chips{display:flex;flex-wrap:wrap;gap:8px}
+.cz-chip{all:unset;cursor:pointer;padding:7px 16px;border-radius:99px;border:1.5px solid var(--line);background:#fff;font-size:15px}
+.cz-chip.on{background:var(--ink);border-color:var(--ink);color:var(--ivory)}
+.cz-chip:focus-visible,.cz-sw:focus-visible,.cz-font:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.cz-card{border:1px solid var(--line);border-radius:14px;padding:4px 16px 16px;margin:14px 0;background:#fff}
+.cz-ch{display:flex;justify-content:space-between;align-items:center;padding-top:10px}
+.cz-photos{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:10px;margin:14px 0}
+.cz-photos figure{position:relative;margin:0;aspect-ratio:3/4;border-radius:12px;overflow:hidden;background:#eee}
+.cz-photos img{width:100%;height:100%;object-fit:cover;display:block}
+.cz-photos figcaption{position:absolute;inset:auto 6px 6px;background:var(--ink);color:var(--ivory);font-size:12px;border-radius:99px;text-align:center;padding:1px 0}
+.cz-pbtn{all:unset;cursor:pointer;position:absolute;background:rgba(255,255,255,.92);color:var(--ink);font-size:12px;border-radius:99px;padding:2px 10px;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+.cz-pbtn.x{top:6px;left:6px;padding:2px 8px}.cz-pbtn.cov{bottom:6px;right:6px}
+.cz-add{aspect-ratio:3/4;border:1.5px dashed #C9BBA2;border-radius:12px;display:grid;place-content:center;text-align:center;cursor:pointer;color:var(--mu);background:#FBF8F2}
+.cz-add span{font-size:34px;line-height:1}.cz-add:hover{border-color:var(--gold)}
+.cz-add:focus-within{outline:2px solid var(--gold)}
+.cz-sws{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.cz-sw{all:unset;cursor:pointer;position:relative;width:38px;height:38px;border-radius:50%;background:var(--c);box-shadow:inset 0 0 0 1px rgba(0,0,0,.14)}
+.cz-sw.on:after{content:"";position:absolute;inset:-5px;border-radius:50%;border:2px solid var(--ink)}
+.cz-sw:first-child:before{content:"✦";position:absolute;inset:0;display:grid;place-items:center;font-size:13px;color:#fff;mix-blend-mode:difference}
+.cz-pick{background:conic-gradient(#e66,#ec6,#6c8,#6ae,#a6e,#e66);overflow:hidden}.cz-pick input{opacity:0;width:100%;height:100%;cursor:pointer}
+.cz-fonts{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px}
+.cz-font{all:unset;cursor:pointer;text-align:center;padding:10px 8px;border:1.5px solid var(--line);border-radius:12px;background:#fff;font-size:22px;line-height:1.5;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cz-font.on{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.cz-check{display:flex;gap:8px;align-items:center;margin-top:14px;cursor:pointer}
+.cz-sch{display:grid;grid-template-columns:120px 1fr auto;gap:8px;margin-bottom:8px;align-items:center}
+.cz-sch .in{margin:0}
+.cz-sum{display:grid;grid-template-columns:150px 1fr;gap:18px;align-items:center;margin:14px 0 6px}
+.cz-sum .thumb{border-radius:12px}
+.cz-sum ul{list-style:none;margin:0;padding:0}.cz-sum li{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid var(--line);padding:6px 0;font-size:15px}.cz-sum li span{color:var(--mu)}
+.cz-submit{width:100%;margin-top:6px}
+.cz-side{position:relative}.cz-sticky{position:sticky;top:90px;display:grid;justify-items:center;gap:10px}
+.cz-sticky .note{text-align:center;max-width:280px;margin:0}
+.cz-fab{display:none}
+.cz-full{position:fixed;inset:0;z-index:200;background:#fff;overflow:auto}
+.cz-full[hidden]{display:none}
+.cz-fbar{position:sticky;top:0;z-index:50;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 14px;background:rgba(255,253,248,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);font-weight:600}
+body.cz-lock{overflow:hidden}
+@media (max-width:979px){
+  .cz-wrap{grid-template-columns:minmax(0,1fr)}.cz-side{display:none}
+  .cz-fab.btn{display:inline-flex;position:fixed;bottom:16px;left:50%;translate:-50% 0;z-index:60;box-shadow:0 14px 30px -12px rgba(0,0,0,.5)}
+  .cz{padding-bottom:110px}
+}
+@media (max-width:600px){
+  .cz-form{padding:18px}
+  .cz-steps{display:flex;overflow-x:auto;scrollbar-width:none;gap:4px;margin:0 -4px}.cz-steps li{flex:none}
+  .cz-steps button{flex-direction:row;padding:6px 10px;gap:6px;white-space:nowrap}.cz-steps button:not(.on) span{display:none}
+  .cz-sum{grid-template-columns:1fr}.cz-sum>div:first-child{max-width:170px;margin:0 auto}
+  .cz-sch{grid-template-columns:96px 1fr auto}
+}
+
 </style>
 </head>
 <body>
@@ -2969,11 +3036,33 @@ var qrcode = function() {
     return { ok: true };
   }
 
+  // the design a customer made on the customise page: only known fields, clipped, no scripts
+  const HEX = /^#[0-9a-f]{6}$/i;
+  function cleanDesign(x) {
+    if (!x || typeof x !== 'object') return null;
+    const s = (v, n) => clip(v, n), arr = v => Array.isArray(v) ? v : [], g = (o, k) => (o && typeof o === 'object' ? o[k] : '');
+    const out = { occasion: OCC[x.occasion] ? x.occasion : 'wedding', bride: s(x.bride, 60), groom: s(x.groom, 60), showVerse: x.showVerse !== false, rsvpDeadline: s(x.rsvpDeadline, 20) };
+    ['hosts', 'intro', 'welcome', 'verse', 'closing', 'headline'].forEach(k => { out[k] = s(x[k], 400); });
+    out.story = s(x.story, 1500);
+    out.events = arr(x.events).slice(0, 5).map(e => ({ id: 'e' + uid(4), name: s(g(e, 'name'), 60), date: s(g(e, 'date'), 20), time: s(g(e, 'time'), 10), venue: s(g(e, 'venue'), 100), address: s(g(e, 'address'), 160), map: /^https:\/\//.test(g(e, 'map') || '') ? s(g(e, 'map'), 400) : '', rsvp: true }));
+    out.schedule = arr(x.schedule).slice(0, 12).map(v => ({ time: s(g(v, 'time'), 10), text: s(g(v, 'text'), 80) })).filter(v => v.text);
+    out.dress = { text: s(g(x.dress, 'text'), 300), colors: arr(g(x.dress, 'colors')).filter(c => HEX.test(c)).slice(0, 6) };
+    out.contact = { name: s(g(x.contact, 'name'), 60), phone: s(g(x.contact, 'phone'), 40) };
+    out.photos = arr(x.photos).filter(u => typeof u === 'string' && /^(\/uploads\/[a-f0-9]{16}\.(jpg|png|webp)|data:image\/(jpeg|png|webp);base64,[\w+/=]+)$/.test(u)).slice(0, 6);
+    const ov = x.overrides || {}, oo = {};
+    if (ov.p && typeof ov.p === 'object') { const p = {}; ['accent', 'bg'].forEach(k => { if (HEX.test(ov.p[k] || '')) p[k] = ov.p[k]; }); if (Object.keys(p).length) oo.p = p; }
+    if (ov.f && /^[\w ]{2,30}$/.test(ov.f.s || '')) oo.f = { s: ov.f.s };
+    if (/^[\w-]{2,20}$/.test(ov.opening || '')) oo.opening = ov.opening;
+    out.overrides = oo;
+    return out;
+  }
+
   function createOrder(db, o) {
     const names = clip(o.names, 100).trim(), phone = clip(o.phone, 40).trim();
     if (!names || !phone) err(400, 'الأسماء ورقم التواصل مطلوبة');
     const order = { id: uid(8), at: now(), status: 'new', names, phone, date: clip(o.date, 20), package: clip(o.package, 20),
       template: clip(o.template, 40), city: clip(o.city, 60), notes: clip(o.notes, 1000), occasion: OCC[o.occasion] ? o.occasion : 'wedding', inviteId: null };
+    const dz = cleanDesign(o.design); if (dz) { dz.occasion = order.occasion; order.design = dz; }
     db.orders.push(order);
     return { ok: true, id: order.id };
   }
@@ -3077,10 +3166,24 @@ var qrcode = function() {
     if (o.inviteId && db.invites.some(i => i.id === o.inviteId)) return { ok: true, id: o.inviteId };
     const d = applyTemplateDefaults(db, blankInvite(o.template || 'garden'));
     if (o.occasion && o.occasion !== 'wedding') applyOccasion(d, o.occasion);
-    const parts = OCC[d.occasion] && !OCC[d.occasion].pair ? [o.names.trim()] : o.names.split(/\s*(?:&|\+|،|,)\s*|\s+(?:و|and)\s*/).filter(Boolean);
-    if (parts[0]) d.bride = parts[0]; if (parts[1]) d.groom = parts[1];
-    if (o.date) d.events[0].date = o.date;
-    if (o.city) d.events[0].address = o.city;
+    const g = o.design;
+    if (g) {
+      // the customer already designed it: take their words, dates, photos and look
+      ['bride', 'groom', 'hosts', 'intro', 'welcome', 'verse', 'story', 'closing', 'headline', 'rsvpDeadline'].forEach(k => { if (g[k]) d[k] = g[k]; });
+      if (!OCC[d.occasion].pair) d.groom = '';
+      d.showVerse = g.showVerse;
+      if (g.events.length) d.events = clone(g.events);
+      if (g.schedule.length) d.schedule = clone(g.schedule);
+      d.dress = Object.assign({}, d.dress, g.dress.text ? { text: g.dress.text } : {}, g.dress.colors.length ? { colors: g.dress.colors.slice() } : {});
+      if (g.contact.name || g.contact.phone) d.contact = clone(g.contact);
+      if (g.photos.length) d.photos = g.photos.slice();
+      d.overrides = clone(g.overrides || {});
+    } else {
+      const parts = OCC[d.occasion] && !OCC[d.occasion].pair ? [o.names.trim()] : o.names.split(/\s*(?:&|\+|،|,)\s*|\s+(?:و|and)\s*/).filter(Boolean);
+      if (parts[0]) d.bride = parts[0]; if (parts[1]) d.groom = parts[1];
+      if (o.date) d.events[0].date = o.date;
+      if (o.city) d.events[0].address = o.city;
+    }
     const r = saveInvite(db, { data: d });
     o.inviteId = r.id; if (o.status === 'new') o.status = 'in_progress';
     return r;
@@ -6771,7 +6874,7 @@ const fl = d.showFlora === false ? null : window.WaadTemplates.flora(tpl);
     const list = await API.call('listOrders', {});
     const pk = Object.fromEntries((W.settings.packages || []).map(p => [p.id, p.name]));
     shell('orders', `<div class="top"><h1>الطلبات</h1></div><div class="panel tblw">${list.length ? `<table class="tbl"><thead><tr><th>التاريخ</th><th>العروسان</th><th>التواصل</th><th>العرس</th><th>الباقة / القالب</th><th>ملاحظات</th><th>الحالة</th><th></th></tr></thead><tbody>
-      ${list.map(o => `<tr><td>${esc(W.fmtDate(o.at))}</td><td><b>${esc(o.names)}</b><br><span class="muted">${esc(o.city)}</span></td><td><a dir="ltr" target="_blank" rel="noopener" href="${esc(W.waLink(o.phone, 'مرحبا ' + o.names + '، معكم فريق وعد بخصوص طلب الدعوة رقم ' + o.id))}">${esc(o.phone)}</a></td><td>${esc(W.fmtDate(o.date))}</td><td>${esc(pk[o.package] || o.package)}<br><span class="muted">${esc((W.allTemplates().find(t => t.id === o.template) || {}).name || o.template)}</span></td><td style="max-width:220px;font-size:14px">${esc(o.notes)}</td>
+      ${list.map(o => `<tr><td>${esc(W.fmtDate(o.at))}</td><td><b>${esc(o.names)}</b><br><span class="muted">${esc(o.city)}</span>${o.design ? `<br><span class="chip" title="الزبون صمّم الدعوة بنفسه: الأسماء والمواعيد والصور والألوان تنتقل للدعوة">صمّمها الزبون${o.design.photos && o.design.photos.length ? ` · ${o.design.photos.length} صور` : ""}</span>` : ""}</td><td><a dir="ltr" target="_blank" rel="noopener" href="${esc(W.waLink(o.phone, 'مرحبا ' + o.names + '، معكم فريق وعد بخصوص طلب الدعوة رقم ' + o.id))}">${esc(o.phone)}</a></td><td>${esc(W.fmtDate(o.date))}</td><td>${esc(pk[o.package] || o.package)}<br><span class="muted">${esc((W.allTemplates().find(t => t.id === o.template) || {}).name || o.template)}</span></td><td style="max-width:220px;font-size:14px">${esc(o.notes)}</td>
       <td><select class="in" data-st="${esc(o.id)}" aria-label="الحالة">${['new', 'in_progress', 'done', 'cancelled'].map(s => `<option value="${s}"${o.status === s ? ' selected' : ''}>${stLabel(s)}</option>`).join('')}</select></td>
       <td>${o.inviteId ? `<a class="btn sm" href="#/admin/edit/${esc(o.inviteId)}">فتح الدعوة</a>` : `<button class="btn sm pri" data-mk="${esc(o.id)}">إنشاء الدعوة</button>`}</td></tr>`).join('')}</tbody></table>` : '<p class="empty">لا طلبات بعد. الطلبات تصل من صفحة «اطلبوا دعوتكم».</p>'}</div>`);
     $$('[data-st]').forEach(s => s.addEventListener('change', async () => { await API.call('updateOrder', { id: s.dataset.st, status: s.value }); W.toast('تم التحديث'); }));
@@ -6986,6 +7089,294 @@ const fl = d.showFlora === false ? null : window.WaadTemplates.flora(tpl);
 
 </script>
 <script>
+/* Waad customise page: after choosing a template the customer fills in their invitation step by step
+   and sees it live in a phone. The draft stays on their device until they send the order. */
+(function () {
+  'use strict';
+  const Core = window.WaadCore, TP = window.WaadTemplates, INV = window.WaadInvite, API = window.WaadAPI;
+  const clone = o => JSON.parse(JSON.stringify(o));
+  const get = (o, p) => p.split('.').reduce((x, k) => (x == null ? x : x[k]), o);
+  const set = (o, p, v) => { const ks = p.split('.'); let x = o; ks.slice(0, -1).forEach(k => { if (x[k] == null) x[k] = {}; x = x[k]; }); x[ks[ks.length - 1]] = v; };
+  const debounce = (f, ms) => { let t; return (...a) => { clearTimeout(t); t = setTimeout(() => f(...a), ms); }; };
+
+  const STEPS = [['names', 'الأسماء'], ['when', 'الموعد والمكان'], ['photos', 'الصور'], ['look', 'الألوان والخط'], ['words', 'الكلمات'], ['send', 'الإرسال']];
+  const ACCENTS = [['#A9824E', 'ذهبي'], ['#8C2433', 'خمري'], ['#D9535A', 'مرجاني'], ['#C98A9B', 'وردي'], ['#66724F', 'زيتي'], ['#2D3A2A', 'أخضر غامق'], ['#4A7BA8', 'أزرق'], ['#7A5A8C', 'موف']];
+  const BGS = [['#FFFFFF', 'أبيض'], ['#F6F0E6', 'كريمي'], ['#F7EFEF', 'وردي فاتح'], ['#F2F4EE', 'أخضر فاتح'], ['#EEF2F6', 'سماوي فاتح']];
+  const MAX_PHOTOS = 6;
+
+  // shrink a photo on the device before keeping it (the order sends it on)
+  function shrink(file, max) {
+    return new Promise((ok, bad) => {
+      if (!/^image\/(jpeg|png|webp|heic|heif)/.test(file.type)) return bad(new Error('اختاروا صورة JPG أو PNG'));
+      const r = new FileReader();
+      r.onerror = () => bad(new Error('تعذّرت قراءة الصورة'));
+      r.onload = () => {
+        const i = new Image();
+        i.onerror = () => bad(new Error('هذه الصورة غير مدعومة، جرّبوا صورة JPG'));
+        i.onload = () => {
+          const k = Math.min(1, max / Math.max(i.width, i.height)), c = document.createElement('canvas');
+          c.width = Math.round(i.width * k); c.height = Math.round(i.height * k);
+          c.getContext('2d').drawImage(i, 0, 0, c.width, c.height);
+          ok(c.toDataURL('image/jpeg', .8));
+        };
+        i.src = r.result;
+      };
+      r.readAsDataURL(file);
+    });
+  }
+
+  function page(app, id, q) {
+    const W = window.Waad, { esc, $, $$ } = W;
+    const tpl0 = W.tplOf(id);
+    if (!tpl0 || tpl0.id !== id && !W.allTemplates().some(t => t.id === id)) { location.replace('#/templates'); return; }
+    const KEY = 'waad-design-' + id;
+    const occQ = Core.OCC[q.get('o')] ? q.get('o') : '';
+    const fresh = () => {
+      const d = Core.blankInvite(id); TP.applyDefaults(d, W.tplOf(id));
+      if (occQ && occQ !== 'wedding') Core.applyOccasion(d, occQ);
+      d.overrides = {}; d.photos = (d.photos || []).filter(u => !/^img\/demo\//.test(u));
+      return d;
+    };
+    let cur, step = 0, sent = false, order = { phone: '', city: '', notes: '', package: q.get('p') || 'invite' };
+    try { const s = JSON.parse(localStorage.getItem(KEY)); if (s && s.d && s.d.events) { cur = s.d; step = Math.min(s.step || 0, STEPS.length - 1); order = Object.assign(order, s.order); } } catch (e) {}
+    if (!cur) cur = fresh();
+    if (occQ && occQ !== Core.occOf(cur)) Core.applyOccasion(cur, occQ);
+    cur.template = id; cur.overrides = cur.overrides || {};
+
+    let done = false;
+    const save = () => {
+      if (done) return;
+      const s = { d: cur, step, order, at: Date.now() };
+      try { localStorage.setItem(KEY, JSON.stringify(s)); }
+      catch (e) { try { localStorage.setItem(KEY, JSON.stringify(Object.assign({}, s, { d: Object.assign({}, cur, { photos: [] }) }))); } catch (x) {} }
+    };
+
+    document.title = 'صمّموا دعوتكم — ' + tpl0.name;
+    app.innerHTML = W.NAV() + `<section class="cz"><div class="wrap cz-wrap">
+      <div class="cz-main">
+        <div class="cz-head"><a class="cz-back" href="#/templates">← كل القوالب</a><h1>صمّموا دعوتكم</h1><p class="muted">قالب «${esc(tpl0.name)}». اكتبوا تفاصيلكم وشوفوا الدعوة تتغير أمامكم. كل شيء يُحفظ على جهازكم حتى ترسلوا الطلب.</p></div>
+        <ol class="cz-steps" role="tablist">${STEPS.map(([k, l], i) => `<li><button type="button" role="tab" data-go="${i}"><b>${i + 1}</b><span>${l}</span></button></li>`).join('')}</ol>
+        <div class="cz-bar"><i></i></div>
+        <form class="cz-form form" novalidate autocomplete="on"></form>
+        <div class="cz-nav"><button type="button" class="btn" data-prev>السابق</button><button type="button" class="btn pri" data-next>التالي</button></div>
+      </div>
+      <aside class="cz-side"><div class="cz-sticky"><div id="czPhone"></div><div class="acts"><button type="button" class="btn sm" data-replay>شاهدوا الافتتاحية</button></div><p class="note" data-demo-note></p></div></aside>
+    </div></section>
+    <button type="button" class="cz-fab btn pri" data-fs>معاينة دعوتي</button>
+    <div class="cz-full" hidden><div class="cz-fbar"><span>معاينة دعوتكم</span><button type="button" class="btn sm" data-fsclose>رجوع للتعديل</button></div><div class="inv-root"></div></div>` + W.FOOT();
+    W.revealSite(app);
+
+    const form = $('.cz-form'), P = W.phone($('#czPhone'));
+    const isPair = () => Core.OCC[Core.occOf(cur)].pair;
+
+    // ---------- preview ----------
+    function payload() {
+      const occ = Core.occOf(cur);
+      const pl = W.samplePayload(id, occ);
+      const sampleImgs = pl.data.photos || [];
+      pl.data = clone(cur);
+      const demo = !cur.photos.length && sampleImgs.length && isPair();
+      if (demo) pl.data.photos = sampleImgs;
+      $('[data-demo-note]').textContent = demo ? 'الصور في المعاينة تجريبية، وتتبدّل بصوركم لما ترفعوها.' : 'المعاينة تتحدث وأنتم تكتبون.';
+      return pl;
+    }
+    const tpl = () => W.tplOf(id, cur.overrides);
+    const preview = withOpening => {
+      if (innerWidth < 980) return; // phones: the preview opens on demand
+      P.show(payload(), tpl(), { skipOpening: !withOpening });
+    };
+    const later = debounce(() => { preview(false); save(); }, 450);
+    function full() {
+      const box = $('.cz-full'); box.hidden = false; document.body.classList.add('cz-lock');
+      INV.render(box.querySelector('.inv-root'), payload(), tpl(), { preview: true, onRsvp: async a => { W.toast('هذه معاينة: الرد لا يُحفظ'); return { rsvp: a }; }, onWish: async () => { W.toast('هذه معاينة'); } });
+    }
+    function closeFull() { const box = $('.cz-full'); box.hidden = true; box.querySelector('.inv-root').innerHTML = ''; document.body.classList.remove('cz-lock'); }
+
+    // ---------- fields ----------
+    const txt = (p, l, o) => `<label class="fl" for="z_${p}">${l}</label><input class="in" id="z_${p}" data-p="${p}" value="${esc(get(cur, p) || '')}"${o || ''}>`;
+    const area = (p, l, o) => `<label class="fl" for="z_${p}">${l}</label><textarea class="in" id="z_${p}" data-p="${p}"${o || ''}>${esc(get(cur, p) || '')}</textarea>`;
+    const ofield = (k, l, o) => `<label class="fl" for="zo_${k}">${l}</label><input class="in" id="zo_${k}" data-o="${k}" value="${esc(order[k] || '')}"${o || ''}>`;
+
+    const V = {
+      names() {
+        const occ = Core.occOf(cur), o = Core.OCC[occ], wed = occ === 'wedding' || occ === 'engagement' || occ === 'katb';
+        return `<h2 class="cz-t">لمين الدعوة؟</h2>
+          <label class="fl">المناسبة</label><div class="cz-chips" role="radiogroup">${Object.entries(Core.OCC).map(([k, x]) => `<button type="button" role="radio" aria-checked="${k === occ}" class="cz-chip${k === occ ? ' on' : ''}" data-occ="${k}">${esc(x.label)}</button>`).join('')}</div>
+          ${o.pair ? `<div class="row"><div>${txt('bride', wed ? 'اسم العروس' : 'الاسم الأول', ' required maxlength="60"')}</div><div>${txt('groom', wed ? 'اسم العريس' : 'الاسم الثاني', ' maxlength="60"')}</div></div>` : txt('bride', 'الاسم', ' required maxlength="60"')}
+          ${txt('hosts', 'سطر الترحيب بالعائلات', ' maxlength="200" placeholder="تتشرف عائلتا …"')}
+          ${txt('intro', 'جملة الدعوة', ' maxlength="200"')}
+          <p class="note">الأسماء تظهر كبيرة في واجهة الدعوة. اكتبوها كما تحبون أن يقرأها الضيوف.</p>`;
+      },
+      when() {
+        const ev = cur.events || [];
+        return `<h2 class="cz-t">متى وأين؟</h2>
+          ${ev.map((e, i) => `<div class="cz-card"><div class="cz-ch"><b>${ev.length > 1 ? 'المناسبة ' + (i + 1) : 'المناسبة'}</b>${ev.length > 1 ? `<button type="button" class="btn sm ghost" data-rm="events.${i}">حذف</button>` : ''}</div>
+            ${txt(`events.${i}.name`, 'اسمها', ' maxlength="60" placeholder="حفل الزفاف، كتب الكتاب، الحنّة…"')}
+            <div class="row"><div>${txt(`events.${i}.date`, 'التاريخ', ' type="date"')}</div><div>${txt(`events.${i}.time`, 'الساعة', ' type="time"')}</div></div>
+            ${txt(`events.${i}.venue`, 'المكان', ' maxlength="100" placeholder="اسم القاعة أو البيت"')}
+            ${txt(`events.${i}.address`, 'العنوان', ' maxlength="160" placeholder="المدينة، الشارع"')}
+            ${txt(`events.${i}.map`, 'رابط الموقع على خرائط Google (اختياري)', ' dir="ltr" inputmode="url" placeholder="https://maps.app.goo.gl/…"')}</div>`).join('')}
+          ${ev.length < 4 ? '<button type="button" class="btn sm" data-add="events">+ أضيفوا مناسبة ثانية</button>' : ''}
+          <div class="cz-card">${txt('rsvpDeadline', 'آخر موعد لتأكيد الحضور', ' type="date"')}<p class="note">بعد هذا التاريخ يظهر للضيوف أن الردود أُغلقت.</p></div>`;
+      },
+      photos() {
+        const ph = cur.photos || [];
+        return `<h2 class="cz-t">صوركم</h2>
+          <p class="muted">حتى ${MAX_PHOTOS} صور. الصورة الأولى هي غلاف الدعوة، والباقي يتوزع بين الأقسام والمعرض.${isPair() ? '' : ' هذه المناسبة تبدو أجمل بلا صور، والصور اختيارية.'}</p>
+          <div class="cz-photos">${ph.map((u, i) => `<figure><img src="${esc(u)}" alt="صورة ${i + 1}">${i === 0 ? '<figcaption>الغلاف</figcaption>' : `<button type="button" class="cz-pbtn cov" data-cover="${i}" aria-label="اجعلها الغلاف">غلاف</button>`}<button type="button" class="cz-pbtn x" data-rm="photos.${i}" aria-label="حذف الصورة ${i + 1}">✕</button></figure>`).join('')}
+            ${ph.length < MAX_PHOTOS ? `<label class="cz-add"><input type="file" accept="image/*" multiple data-up hidden><span>+</span><small>أضيفوا صوراً</small></label>` : ''}</div>
+          <p class="note">نصغّر الصور على جهازكم قبل الإرسال حتى تفتح الدعوة بسرعة عند الضيوف. الأجمل صور عمودية واضحة.</p>`;
+      },
+      look() {
+        const t0 = W.tplOf(id), ov = cur.overrides, acc = (ov.p && ov.p.accent) || t0.p.accent, bg = (ov.p && ov.p.bg) || t0.p.bg, fs = (ov.f && ov.f.s) || t0.f.s || t0.f.d, op = ov.opening || t0.opening;
+        const nm = isPair() ? `${cur.bride || 'لين'} & ${cur.groom || 'كريم'}` : (cur.bride || 'جود');
+        const sw = (list, kind, curV, first) => [[first, 'ألوان القالب']].concat(list.filter(([c]) => c.toLowerCase() !== first.toLowerCase())).map(([c, l]) => `<button type="button" class="cz-sw${c.toLowerCase() === curV.toLowerCase() ? ' on' : ''}" data-${kind}="${c}" style="--c:${c}" aria-label="${l}" title="${l}"></button>`).join('');
+        return `<h2 class="cz-t">الألوان والخط</h2>
+          <label class="fl">اللون المميز (الأزرار والزخارف)</label><div class="cz-sws">${sw(ACCENTS, 'acc', acc, t0.p.accent)}<label class="cz-sw cz-pick" title="لون آخر"><input type="color" value="${esc(acc)}" data-accpick aria-label="اختاروا لوناً آخر"></label></div>
+          ${t0.dark ? '' : `<label class="fl">لون الخلفية</label><div class="cz-sws">${sw(BGS, 'bg', bg, t0.p.bg)}</div>`}
+          <label class="fl">خط الأسماء</label><div class="cz-fonts">${TP.FONTS_S.concat(TP.FONTS_S.includes(t0.f.s || t0.f.d) ? [] : [t0.f.s || t0.f.d]).map(f => `<button type="button" class="cz-font${f === fs ? ' on' : ''}" data-font="${esc(f)}" style="font-family:'${esc(f)}',serif">${esc(nm)}</button>`).join('')}</div>
+          <label class="fl" for="zOpen">افتتاحية الدعوة (أول ما يراه الضيف)</label><select class="in" id="zOpen" data-open>${Object.entries(TP.OPENINGS).map(([k, l]) => `<option value="${esc(k)}"${k === op ? ' selected' : ''}>${esc(l)}${k === t0.opening ? ' (افتتاحية القالب)' : ''}</option>`).join('')}</select>
+          <div class="acts" style="margin-top:14px"><button type="button" class="btn sm" data-replay>شاهدوا الافتتاحية</button><button type="button" class="btn sm ghost" data-resetlook>رجوع لشكل القالب</button></div>`;
+      },
+      words() {
+        const sc = cur.schedule || [];
+        return `<h2 class="cz-t">كلماتكم</h2>
+          ${area('welcome', 'كلمة ترحيب للضيوف', ' maxlength="400" rows="3"')}
+          <label class="cz-check"><input type="checkbox" data-p="showVerse"${cur.showVerse !== false ? ' checked' : ''}> إظهار آية أو عبارة في الدعوة</label>
+          ${cur.showVerse !== false ? area('verse', 'الآية أو العبارة', ' maxlength="400" rows="2"') : ''}
+          ${isPair() ? area('story', 'قصتكم باختصار (اختياري)', ' maxlength="1500" rows="4" placeholder="كيف تعرّفتم، أو جملة تحبونها…"') : ''}
+          ${area('dress.text', 'ملاحظة اللباس (اختياري)', ' maxlength="300" rows="2"')}
+          <label class="fl">برنامج الحفل</label>${sc.map((s, i) => `<div class="cz-sch"><input class="in" type="time" data-p="schedule.${i}.time" value="${esc(s.time || '')}" aria-label="وقت الفقرة ${i + 1}"><input class="in" data-p="schedule.${i}.text" value="${esc(s.text || '')}" maxlength="80" aria-label="الفقرة ${i + 1}"><button type="button" class="btn sm ghost" data-rm="schedule.${i}" aria-label="حذف الفقرة">✕</button></div>`).join('')}
+          ${sc.length < 10 ? '<button type="button" class="btn sm" data-add="schedule">+ فقرة</button>' : ''}
+          ${area('closing', 'جملة الختام', ' maxlength="300" rows="2"')}
+          <div class="row"><div>${txt('contact.name', 'اسم للتواصل (يظهر للضيوف)', ' maxlength="60"')}</div><div>${txt('contact.phone', 'رقمه', ' dir="ltr" type="tel" maxlength="40"')}</div></div>`;
+      },
+      send() {
+        const pk = W.settings.packages || [], ev = (cur.events || [])[0] || {};
+        if (sent) return sent;
+        return `<h2 class="cz-t">جاهزين؟</h2>
+          <div class="cz-sum"><div>${W.thumb(id, isPair() ? [cur.bride, cur.groom] : [cur.bride, ''])}</div><ul>
+            <li><span>الأسماء</span><b>${esc(Core.namesOf(cur, ' و') || '—')}</b></li>
+            <li><span>المناسبة</span><b>${esc(Core.OCC[Core.occOf(cur)].label)}${(cur.events || []).length > 1 ? ' · ' + cur.events.length + ' مناسبات' : ''}</b></li>
+            <li><span>التاريخ</span><b>${esc(ev.date ? W.fmtDate(ev.date) : '—')}</b></li>
+            <li><span>المكان</span><b>${esc(ev.venue || '—')}</b></li>
+            <li><span>الصور</span><b>${(cur.photos || []).length || 'بدون صور'}</b></li>
+            <li><span>القالب</span><b>${esc(tpl0.name)}</b></li></ul></div>
+          <div class="row"><div><label class="fl" for="zo_package">الباقة</label><select class="in" id="zo_package" data-o="package">${pk.map(x => `<option value="${esc(x.id)}"${order.package === x.id ? ' selected' : ''}>${esc(x.name)} · ${esc(W.settings.currency)}${esc(x.price)}</option>`).join('')}</select></div>
+          <div>${ofield('phone', 'رقم واتساب للتواصل', ' type="tel" inputmode="tel" dir="ltr" placeholder="+962 7…" required autocomplete="tel"')}</div></div>
+          ${ofield('city', 'المدينة', ' placeholder="عمّان، الرياض، دبي…" autocomplete="address-level2"')}
+          <label class="fl" for="zo_notes">ملاحظات لفريقنا (اختياري)</label><textarea class="in" id="zo_notes" data-o="notes" maxlength="1000" rows="2" placeholder="دعوة خاصة للنساء، موسيقى معينة…">${esc(order.notes || '')}</textarea>
+          <p class="note">نراجع دعوتكم ونتواصل معكم على واتساب خلال يوم عمل لتأكيد التفاصيل. ما في دفع الآن. بإرسال الطلب توافقون على أن نتواصل معكم على هذا الرقم بخصوص الدعوة فقط.</p>
+          <div class="err" role="alert"></div><button type="button" class="btn pri cz-submit" data-submit>إرسال الطلب</button>`;
+      }
+    };
+
+    function draw(focus) {
+      const k = STEPS[step][0];
+      form.innerHTML = V[k]();
+      $$('.cz-steps button').forEach((b, i) => { b.classList.toggle('on', i === step); b.classList.toggle('done', i < step); b.setAttribute('aria-selected', i === step); });
+      $('.cz-bar i').style.width = ((step + 1) / STEPS.length * 100) + '%';
+      $('[data-prev]').style.visibility = step ? 'visible' : 'hidden';
+      $('[data-next]').hidden = step === STEPS.length - 1;
+      $('[data-next]').textContent = step === STEPS.length - 2 ? 'المراجعة والإرسال' : 'التالي';
+      if (focus) { const h = $('.cz-steps'); const y = h.getBoundingClientRect().top + scrollY - 90; if (scrollY > y) scrollTo({ top: y, behavior: 'smooth' }); }
+      save();
+    }
+    function go(i) {
+      if (i > step && step === 0 && !String(cur.bride || '').trim()) { W.toast('اكتبوا الاسم أولاً'); const n = $('#z_bride'); if (n) n.focus(); return; }
+      step = Math.max(0, Math.min(STEPS.length - 1, i)); draw(true);
+    }
+
+    form.addEventListener('submit', e => e.preventDefault());
+    form.addEventListener('input', e => {
+      const i = e.target;
+      if (i.dataset.o) { order[i.dataset.o] = i.value; save(); return; }
+      if (i.dataset.accpick !== undefined) { cur.overrides.p = Object.assign({}, cur.overrides.p, { accent: i.value }); $$('.cz-sw[data-acc]').forEach(b => b.classList.remove('on')); later(); return; }
+      if (!i.dataset.p) return;
+      set(cur, i.dataset.p, i.type === 'checkbox' ? i.checked : i.value);
+      if (i.dataset.p === 'showVerse') { draw(); preview(false); return; }
+      later();
+    });
+    form.addEventListener('change', async e => {
+      const f = e.target;
+      if (f.dataset.open !== undefined) { cur.overrides.opening = f.value === W.tplOf(id).opening ? undefined : f.value; save(); preview(true); setTimeout(() => P.open(), 1700); return; }
+      if (f.dataset.o) { order[f.dataset.o] = f.value; save(); return; }
+      if (f.dataset.up === undefined || !f.files.length) return;
+      const room = MAX_PHOTOS - cur.photos.length, files = [...f.files].slice(0, room);
+      if (f.files.length > room) W.toast('أقصى عدد ' + MAX_PHOTOS + ' صور');
+      for (const file of files) {
+        try { cur.photos.push(await shrink(file, 1400)); } catch (x) { W.toast(x.message); }
+      }
+      draw(); preview(false);
+    });
+    form.addEventListener('click', async e => {
+      const b = e.target.closest('button'); if (!b) return;
+      if (b.dataset.occ) { Core.applyOccasion(cur, b.dataset.occ); draw(); preview(false); return; }
+      if (b.dataset.rm) { const ks = b.dataset.rm.split('.'), idx = +ks.pop(); get(cur, ks.join('.')).splice(idx, 1); draw(); preview(false); return; }
+      if (b.dataset.add === 'events') { const last = cur.events[cur.events.length - 1] || {}; cur.events.push({ id: 'e' + Core.uid(4), name: '', date: last.date || '', time: '19:00', venue: '', address: '', map: '', rsvp: true }); draw(); preview(false); return; }
+      if (b.dataset.add === 'schedule') { (cur.schedule = cur.schedule || []).push({ time: '', text: '' }); draw(); const ins = $$('.cz-sch input[type=time]'); if (ins.length) ins[ins.length - 1].focus(); return; }
+      if (b.dataset.cover) { const i = +b.dataset.cover; cur.photos.unshift(cur.photos.splice(i, 1)[0]); draw(); preview(false); return; }
+      if (b.dataset.acc) { cur.overrides.p = Object.assign({}, cur.overrides.p, { accent: b.dataset.acc }); if (b.dataset.acc === W.tplOf(id).p.accent) delete cur.overrides.p.accent; draw(); preview(false); return; }
+      if (b.dataset.bg) { cur.overrides.p = Object.assign({}, cur.overrides.p, { bg: b.dataset.bg }); if (b.dataset.bg === W.tplOf(id).p.bg) delete cur.overrides.p.bg; draw(); preview(false); return; }
+      if (b.dataset.font) { const t0 = W.tplOf(id); if (b.dataset.font === (t0.f.s || t0.f.d)) delete cur.overrides.f; else cur.overrides.f = { s: b.dataset.font }; draw(); preview(false); return; }
+      if (b.hasAttribute('data-resetlook')) { cur.overrides = {}; draw(); preview(false); return; }
+      if (b.hasAttribute('data-replay')) { replay(); return; }
+      if (b.hasAttribute('data-submit')) submit(b);
+    });
+
+    function replay() {
+      if (innerWidth < 980) { full(); return; }
+      preview(true); setTimeout(() => P.open(), 1700);
+    }
+
+    async function submit(btn) {
+      const er = $('.err'); er.textContent = '';
+      const phone = String(order.phone || '').trim();
+      if (!String(cur.bride || '').trim()) { er.textContent = 'اكتبوا الاسم في الخطوة الأولى'; return; }
+      if (phone.replace(/\D/g, '').length < 8) { er.textContent = 'اكتبوا رقم واتساب كامل مع رمز الدولة'; $('#zo_phone').focus(); return; }
+      const ev = cur.events[0] || {};
+      const o = { names: Core.namesOf(cur, ' و'), phone, date: ev.date || '', package: order.package, template: id, city: order.city || '', notes: order.notes || '', occasion: Core.occOf(cur), design: cur };
+      const S = W.settings, pk = (S.packages || []).find(x => x.id === o.package);
+      btn.disabled = true; btn.textContent = 'جارٍ الإرسال…';
+      if (API.isStatic && S.whatsapp) {
+        // the published site has no server: the order and its details go to the team on WhatsApp
+        const lines = ['مرحبا وعد، صمّمت دعوتي وبدي أطلبها:', 'القالب: ' + tpl0.name, 'المناسبة: ' + Core.OCC[o.occasion].label, 'الأسماء: ' + o.names, 'واتساب: ' + phone,
+          pk && 'الباقة: ' + pk.name + ' (' + S.currency + pk.price + ')', o.city && 'المدينة: ' + o.city]
+          .concat(cur.events.map((e, i) => `مناسبة ${i + 1}: ${[e.name, e.date, e.time, e.venue, e.address].filter(Boolean).join(' · ')}`))
+          .concat([cur.photos.length && `الصور: ${cur.photos.length} (رح أرسلها هون)`, cur.overrides.p && cur.overrides.p.accent && 'اللون المميز: ' + cur.overrides.p.accent, cur.overrides.f && 'خط الأسماء: ' + cur.overrides.f.s, cur.overrides.opening && 'الافتتاحية: ' + (TP.OPENINGS[cur.overrides.opening] || cur.overrides.opening), o.notes && 'ملاحظات: ' + o.notes])
+          .filter(Boolean).join('\n');
+        const url = W.waLink(S.whatsapp, lines);
+        window.open(url, '_blank', 'noopener');
+        sent = `<h2 class="cz-t">خطوة أخيرة 🤍</h2><p>فتحنا لكم واتساب ورسالة الطلب جاهزة فيه. اضغطوا «إرسال» هناك ليوصلنا طلبكم${cur.photos.length ? '، وأرسلوا صوركم في نفس المحادثة' : ''}.</p><a class="btn pri" href="${esc(url)}" target="_blank" rel="noopener">افتحوا واتساب</a>`;
+        draw(); return;
+      }
+      try {
+        const r = await API.call('createOrder', o);
+        sent = `<h2 class="cz-t">وصلنا طلبكم 🤍</h2><p>رقم الطلب: <b dir="ltr">${esc(r.id)}</b></p><p class="muted">دعوتكم محفوظة عندنا كما صمّمتموها. نتواصل معكم على <span dir="ltr">${esc(phone)}</span> خلال يوم عمل لنراجعها معكم ونرسل لكم الرابط.</p>${S.whatsapp ? `<a class="btn pri" href="${esc(W.waLink(S.whatsapp, 'مرحبا وعد، أرسلت طلب دعوة رقم ' + r.id + ' باسم ' + o.names))}" target="_blank" rel="noopener">راسلونا على واتساب</a>` : ''}`;
+        done = true; try { localStorage.removeItem(KEY); } catch (x) {}
+        $$('.cz-steps button').forEach(b => { b.disabled = true; });
+        draw();
+        $('[data-prev]').style.visibility = 'hidden';
+      } catch (x) { er.textContent = x.status === 429 ? 'محاولات كثيرة، جرّبوا بعد دقيقة' : (x.message || 'تعذّر الإرسال'); btn.disabled = false; btn.textContent = 'إرسال الطلب'; }
+    }
+
+    $$('.cz-steps button').forEach(b => b.addEventListener('click', () => go(+b.dataset.go)));
+    $('[data-prev]').addEventListener('click', () => go(step - 1));
+    $('[data-next]').addEventListener('click', () => go(step + 1));
+    $('.cz-side [data-replay]').addEventListener('click', replay);
+    $('[data-fs]').addEventListener('click', full);
+    $('[data-fsclose]').addEventListener('click', closeFull);
+    addEventListener('keydown', function esc_(e) { if (!document.body.contains(form)) { removeEventListener('keydown', esc_); return; } if (e.key === 'Escape' && !$('.cz-full').hidden) closeFull(); });
+
+    draw();
+    preview(true); if (innerWidth >= 980) setTimeout(() => P.open(), 1700);
+  }
+
+  window.WaadCustomize = { page };
+})();
+
+</script>
+<script>
 /* Waad app: router, shared helpers, public site (home, templates, demo, order, invitation). */
 (function () {
   'use strict';
@@ -7109,7 +7500,7 @@ const fl = d.showFlora === false ? null : window.WaadTemplates.flora(tpl);
   const colorFam = t => TP.colorFam(t);
   function tcard(t) {
     const x = tplOf(t.id);
-    return `<article class="tcard" data-tag="${esc(t.tag)}">${thumb(t.id)}<div class="meta"><h3>${esc(t.name)} <span class="chip">${esc(t.tag)}</span></h3><div class="sws" aria-label="ألوان القالب">${[x.p.bg, x.p.accent, x.p.soft, x.p.ink].map(c => `<i style="background:${esc(c)}"></i>`).join('')}</div><p>${esc(t.desc)}</p><p style="font-size:13px">الافتتاح: ${esc((x.opv && x.opv.for === x.opening && x.opv.label) || TP.OPENINGS[x.opening] || '')} · الحركة: ${esc(TP.AMBIENTS[x.ambient] || '')}</p><div class="acts"><a class="btn sm ghost" href="#/demo/${esc(t.id)}">معاينة حيّة</a><a class="btn sm pri" href="#/order?t=${esc(t.id)}">اختيار</a></div></div></article>`;
+    return `<article class="tcard" data-tag="${esc(t.tag)}">${thumb(t.id)}<div class="meta"><h3>${esc(t.name)} <span class="chip">${esc(t.tag)}</span></h3><div class="sws" aria-label="ألوان القالب">${[x.p.bg, x.p.accent, x.p.soft, x.p.ink].map(c => `<i style="background:${esc(c)}"></i>`).join('')}</div><p>${esc(t.desc)}</p><p style="font-size:13px">الافتتاح: ${esc((x.opv && x.opv.for === x.opening && x.opv.label) || TP.OPENINGS[x.opening] || '')} · الحركة: ${esc(TP.AMBIENTS[x.ambient] || '')}</p><div class="acts"><a class="btn sm ghost" href="#/demo/${esc(t.id)}">معاينة حيّة</a><a class="btn sm pri" href="#/customize/${esc(t.id)}">اختيار</a></div></div></article>`;
   }
 
   // reveal for site pages
@@ -7310,7 +7701,7 @@ const fl = d.showFlora === false ? null : window.WaadTemplates.flora(tpl);
   function pageDemo(id, occ) {
     const t = tplOf(id); occ = Core.OCC[occ] ? occ : '';
     document.title = 'معاينة قالب ' + t.name + ' — وعد';
-    app.innerHTML = `<div class="inv-root"></div><div class="pbar"><span>معاينة «${esc(t.name)}»</span><a class="btn" href="#/templates">رجوع</a><a class="btn gold" href="#/order?t=${esc(id)}${occ ? '&o=' + occ : ''}">اختيار</a></div>`;
+    app.innerHTML = `<div class="inv-root"></div><div class="pbar"><span>معاينة «${esc(t.name)}»</span><a class="btn" href="#/templates">رجوع</a><a class="btn gold" href="#/customize/${esc(id)}${occ ? '?o=' + occ : ''}">اختيار وتخصيص</a></div>`;
     INV.render($('.inv-root'), samplePayload(id, occ), t, { preview: true, onRsvp: async a => { toast('هذه معاينة: الرد لا يُحفظ'); return { rsvp: a }; }, onWish: async () => { toast('هذه معاينة'); } });
   }
 
@@ -7392,13 +7783,14 @@ const fl = d.showFlora === false ? null : window.WaadTemplates.flora(tpl);
     if (a === 'templates') return pageTemplates();
     if (a === 'demo') return pageDemo(b || 'garden', q.get('o'));
     if (a === 'order') return pageOrder(q);
+    if (a === 'customize' && b) return window.WaadCustomize.page(app, b, q);
     if (a === 'i' && b) return pageInvite(b, c || '');
     if (a === 'h' && b) return window.WaadHost.page(app, b, c || '');
     if (a === 'admin') return window.WaadAdmin.page(app, parts.slice(1), q);
     return pageHome(a && a.startsWith('#') ? a.slice(1) : '');
   }
 
-  window.Waad = { ICONS: IC, $, $$, esc, toast, copy, download, qrSvg, showQr, modal, inviteLink, shareLink, hostLink, waLink, fmtDate, LOGO, phone, thumb, samplePayload, tplOf, allTemplates,
+  window.Waad = { ICONS: IC, NAV, FOOT, revealSite, occNames, $, $$, esc, toast, copy, download, qrSvg, showQr, modal, inviteLink, shareLink, hostLink, waLink, fmtDate, LOGO, phone, thumb, samplePayload, tplOf, allTemplates,
     get customTpls() { return customTpls; }, set customTpls(v) { customTpls = v; }, get settings() { return settings; }, set settings(v) { settings = v; }, reloadPublic, route };
 
   async function reloadPublic() {
