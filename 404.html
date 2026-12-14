@@ -347,6 +347,30 @@ body.still .htext .brush path{animation:none;stroke-dashoffset:0}
 .cmp tbody tr:hover{background:color-mix(in srgb,var(--gold) 10%,transparent)}
 @media(prefers-reduced-motion:reduce){.wipe[data-r]{clip-path:none}.tc.pop,.pbar,.band:before{animation:none}}
 
+/* ---------- hero envelope scene (v0.6): an opened paper envelope with a wax seal behind the phone ---------- */
+.shero{overflow-x:clip}
+.stage .fit{position:relative;z-index:1}
+.henv{position:absolute;z-index:0;width:calc(290px * var(--ps,1));aspect-ratio:1.45;left:calc(50% - 420px * var(--ps,1));bottom:calc(14% + 20px);rotate:-9deg;translate:calc(var(--mx,0) * -10px) calc(var(--my,0) * -10px);animation:envIn 1.4s cubic-bezier(.16,1,.3,1) .7s both;filter:drop-shadow(0 26px 30px rgba(60,30,20,.22))}
+.henv>i{position:absolute;inset:0;display:block;border-radius:6px}
+.henv .eb{background:radial-gradient(circle,rgba(160,120,70,.16) 1px,transparent 1.5px) 0 0/16px 16px,#ecdfca}
+.henv .efl{inset:auto 0 100% 0;height:62%;border-radius:0;background:#e6d6bd;clip-path:polygon(0 100%,100% 100%,50% 0)}
+.henv .ef{background:radial-gradient(circle,rgba(160,120,70,.14) 1px,transparent 1.5px) 0 0/16px 16px,#f5ecdd;clip-path:polygon(0 30%,50% 66%,100% 30%,100% 100%,0 100%);box-shadow:inset 0 -1px 0 rgba(0,0,0,.04)}
+.henv .ecard{position:absolute;inset:7% 8% 12%;background:#fffaf1;border-radius:4px;outline:1px solid #C9A56A;outline-offset:-7px;display:grid;place-content:start center;text-align:center;padding-top:9%;gap:2px;animation:cardUp 1.3s cubic-bezier(.16,1,.3,1) 1.7s both;box-shadow:0 -4px 14px rgba(0,0,0,.08)}
+.henv .ecard small{font-size:calc(10px * var(--ps,1));letter-spacing:.06em;color:#9a7a4a}
+.henv .ecard b{font-family:'Aref Ruqaa','Amiri',serif;font-size:calc(26px * var(--ps,1));color:#5a1d27;line-height:1.3}
+.henv .ecard span{font-size:calc(10px * var(--ps,1));color:#8a7a66}
+.henv .wax{position:absolute;width:24%;left:38%;top:47%;filter:drop-shadow(0 4px 5px rgba(0,0,0,.35));animation:sealPop .8s cubic-bezier(.34,1.56,.64,1) 1.3s both}
+@keyframes envIn{from{opacity:0;translate:-70px 30px;rotate:-24deg}}
+@keyframes cardUp{from{transform:translateY(0)}to{transform:translateY(-46%)}}
+@keyframes sealPop{from{scale:0;rotate:-40deg}}
+@media(max-width:860px){.henv{width:calc(200px * var(--ps,1));left:2%;bottom:4%;rotate:-9deg}}
+@media(prefers-reduced-motion:reduce){.henv,.henv .wax{animation:none}.henv .ecard{animation:none;transform:translateY(-46%)}}
+body.still .henv,body.still .henv .ecard,body.still .henv .wax{animation-delay:0s!important;animation-duration:.01s!important}
+
+.shero .stage .badge.b{left:auto;right:-2%;bottom:14%}
+@media(max-width:860px){.shero .stage .badge.b{right:2%}}
+@media(max-width:560px){.henv{display:none}}
+
 </style>
 </head>
 <body>
@@ -3007,7 +3031,7 @@ var qrcode = function() {
   const T = [
     { id: 'garden', name: 'الحديقة', tag: 'ربيعي', desc: 'عصافير وفراشات تطير فوق حديقة هادئة، وافتتاح بظرف يُفتح.',
       p: { bg: '#F3F1E7', card: '#FFFDF6', ink: '#2F3B2B', accent: '#7C8F5A', soft: '#DCE3C8', light: '#FFFFFF', muted: '#66705C' },
-      f: { d: 'Aref Ruqaa', b: 'Tajawal' }, opening: 'envelope', ambient: 'birds', orn: 'floral', hero: 'frame' },
+      f: { d: 'Aref Ruqaa', b: 'Tajawal' }, opening: 'letter', ambient: 'birds', orn: 'floral', hero: 'frame' },
     { id: 'royal', name: 'ملكي', tag: 'فاخر', desc: 'كحلي وذهبي مع غبار ذهبي يتلألأ وختم شمع.',
       p: { bg: '#14213D', card: '#1B2A4A', ink: '#F5EBD7', accent: '#D4AF6A', soft: '#2A3B60', light: '#F5EBD7', muted: '#BFB49E' },
       f: { d: 'El Messiri', b: 'Tajawal' }, opening: 'seal', ambient: 'gold', orn: 'geometric', hero: 'arch', dark: true },
@@ -3019,7 +3043,7 @@ var qrcode = function() {
       f: { d: 'Amiri', b: 'Tajawal' }, opening: 'arch', ambient: 'jasmine', orn: 'floral', hero: 'arch' },
     { id: 'rose', name: 'ورد جوري', tag: 'رومانسي', desc: 'بتلات الورد تتساقط على خلفية وردية ناعمة.',
       p: { bg: '#FBF0EE', card: '#FFFAF8', ink: '#4A2228', accent: '#B5485A', soft: '#F2D3D3', light: '#FFFFFF', muted: '#86595F' },
-      f: { d: 'Aref Ruqaa', b: 'Tajawal' }, opening: 'envelope', ambient: 'petals', orn: 'floral', hero: 'frame' },
+      f: { d: 'Aref Ruqaa', b: 'Tajawal' }, opening: 'letter', ambient: 'petals', orn: 'floral', hero: 'frame' },
     { id: 'doves', name: 'حمام السلام', tag: 'نقي', desc: 'حمام أبيض يطير في سماء زرقاء صافية.',
       p: { bg: '#E8F1F8', card: '#FFFFFF', ink: '#1F3A52', accent: '#5B8DB8', soft: '#CFE0EE', light: '#FFFFFF', muted: '#557089' },
       f: { d: 'El Messiri', b: 'Tajawal' }, opening: 'circles', ambient: 'doves', orn: 'line', hero: 'circle' },
@@ -3034,7 +3058,7 @@ var qrcode = function() {
       f: { d: 'Amiri', b: 'Tajawal' }, opening: 'seal', ambient: 'leaves', orn: 'floral', hero: 'frame' },
     { id: 'hearts', name: 'قلوب', tag: 'مرح', desc: 'قلوب صغيرة ترتفع، ألوان فرحة وخفيفة.',
       p: { bg: '#FFF1F4', card: '#FFFFFF', ink: '#5A1F35', accent: '#E05780', soft: '#FFD5E0', light: '#FFFFFF', muted: '#8E5468' },
-      f: { d: 'Marhey', b: 'Tajawal' }, opening: 'envelope', ambient: 'hearts', orn: 'line', hero: 'circle' },
+      f: { d: 'Marhey', b: 'Tajawal' }, opening: 'letter', ambient: 'hearts', orn: 'line', hero: 'circle' },
     { id: 'sea', name: 'بحر', tag: 'صيفي', desc: 'فقاعات ترتفع بألوان البحر، لعرس على الشاطئ.',
       p: { bg: '#E3F3F2', card: '#FFFFFF', ink: '#0F3D43', accent: '#18797A', soft: '#BFE3E0', light: '#FFFFFF', muted: '#4A7276' },
       f: { d: 'Reem Kufi', b: 'Tajawal' }, opening: 'curtain', ambient: 'bubbles', orn: 'line', hero: 'plain' },
@@ -3070,7 +3094,7 @@ var qrcode = function() {
       lux: { btn: '#4F6B55', dark: '#2E3A30', leaf: ['#3F5A45', '#6E8A72', '#A3B9A2'], ring: '#4F6B55' } }
   ];
 
-  const OPENINGS = { wreath: 'إكليل زهور', envelope: 'ظرف يُفتح', seal: 'ختم شمع', curtain: 'ستارة', arch: 'باب قوس', circles: 'دائرتا وعد', fade: 'حرف أول يتلاشى', none: 'بدون' };
+  const OPENINGS = { letter: 'ظرف فاخر بختم شمع', wreath: 'إكليل زهور', envelope: 'ظرف يُفتح', seal: 'ختم شمع', curtain: 'ستارة', arch: 'باب قوس', circles: 'دائرتا وعد', fade: 'حرف أول يتلاشى', none: 'بدون' };
   const AMBIENTS = { none: 'بدون', birds: 'عصافير تطير', doves: 'حمام', butterflies: 'فراشات', petals: 'بتلات ورد', jasmine: 'ياسمين', leaves: 'أوراق خريف', hearts: 'قلوب', lanterns: 'فوانيس', stars: 'نجوم وشهب', gold: 'غبار ذهبي', sand: 'رمل', bubbles: 'فقاعات' };
   const ORNS = { floral: 'زهري', geometric: 'هندسي', line: 'خطوط ناعمة', stars: 'نجوم' };
   const HEROS = { frame: 'إطار', arch: 'قوس', circle: 'دائرة', plain: 'بسيط' };
@@ -3232,6 +3256,29 @@ var qrcode = function() {
   .op-curtain.go .cl{transform:translateX(-102%)}.op-curtain.go .cr{transform:translateX(102%)}
   .op-curtain .mid{position:relative;z-index:2;text-align:center;transition:opacity .4s}
   .op-curtain.go .mid{opacity:0}
+  /* letter: full-screen envelope with a wax seal (v0.6) */
+  .op-letter{perspective:1400px;overflow:hidden;transition:background-color .9s 1.25s ease}
+  .op-letter.go{background-color:transparent!important}
+  .op-letter .lt{position:absolute;inset:0;transition:transform 1s 1.15s cubic-bezier(.7,0,.3,1)}
+  .op-letter.go .lt{transform:translateY(108%)}
+  .op-letter .lt>i{position:absolute;inset:0;display:block}
+  .op-letter .lt .fl{clip-path:polygon(0 0,51% 50%,0 100%)}
+  .op-letter .lt .fr{clip-path:polygon(100% 0,49% 50%,100% 100%)}
+  .op-letter .lt .fb{clip-path:polygon(0 100%,50% 47%,100% 100%)}
+  .op-letter .flap{position:absolute;inset:0 0 auto;height:56%;transform-origin:50% 0;z-index:3;filter:drop-shadow(0 10px 14px rgba(0,0,0,.18));transition:transform 1s .4s cubic-bezier(.5,0,.2,1)}
+  .op-letter .flap i{position:absolute;inset:0;clip-path:polygon(0 0,100% 0,50% 100%);display:block}
+  .op-letter.go .flap{transform:rotateX(178deg)}
+  .op-letter .sl{position:absolute;left:50%;top:56%;width:min(150px,40vw);aspect-ratio:1;translate:-50% -50%;z-index:5;filter:drop-shadow(0 8px 10px rgba(0,0,0,.35));animation:ltBeat 2.4s ease-in-out infinite}
+  .op-letter .sl svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;transition:transform .8s cubic-bezier(.5,0,.3,1),opacity .6s .25s}
+  .op-letter .sl .h1{clip-path:polygon(0 0,54% 0,46% 38%,55% 60%,47% 100%,0 100%)}
+  .op-letter .sl .h2{clip-path:polygon(54% 0,100% 0,100% 100%,47% 100%,55% 60%,46% 38%)}
+  .op-letter.go .sl{animation:none}
+  .op-letter.go .sl .h1{transform:translate(-38%,24%) rotate(-28deg);opacity:0}
+  .op-letter.go .sl .h2{transform:translate(38%,30%) rotate(24deg);opacity:0}
+  .op-letter .to{z-index:6;top:16%;font-size:22px;transition:opacity .4s}
+  .op-letter .hint{z-index:6;bottom:14%}
+  .op-letter.go .to,.op-letter.go .hint{opacity:0;animation:none}
+  @keyframes ltBeat{50%{scale:1.05}}
   /* seal */
   .op-seal .paper{position:absolute;top:0;bottom:0;width:50.5%;transition:transform 1.2s .35s cubic-bezier(.7,0,.25,1)}
   .op-seal .pl{left:0}.op-seal .pr{right:0}
@@ -3339,6 +3386,17 @@ var qrcode = function() {
   }
 
   // ---------- openings ----------
+  const hex = c => { c = String(c || '#888').replace('#', ''); if (c.length === 3) c = c.replace(/./g, x => x + x); const n = parseInt(c.slice(0, 6), 16) || 0; return [n >> 16 & 255, n >> 8 & 255, n & 255]; };
+  const mix = (a, b, t) => { const x = hex(a), y = hex(b); return '#' + x.map((v, i) => Math.round(v + (y[i] - v) * t).toString(16).padStart(2, '0')).join(''); };
+  // irregular wax blob around (50,50), same shape every time
+  const BLOB = (() => { const P = []; for (let i = 0; i < 18; i++) { const a = i / 18 * Math.PI * 2, r = 44 + Math.sin(i * 2.7) * 2.6 + Math.cos(i * 1.3) * 1.8; P.push([50 + Math.cos(a) * r, 50 + Math.sin(a) * r]); } const m = (p, q) => ((p[0] + q[0]) / 2).toFixed(1) + ' ' + ((p[1] + q[1]) / 2).toFixed(1); return 'M' + m(P[17], P[0]) + P.map((p, i) => ' Q' + p[0].toFixed(1) + ' ' + p[1].toFixed(1) + ' ' + m(p, P[(i + 1) % 18])).join('') + 'Z'; })();
+  function letterHtml(p, o, to, hint) {
+    const paper = p.card || '#f7f1e6', ink = p.ink || '#333', wax = p.accent || '#8a1c2b';
+    const dot = mix(paper, wax, .14);
+    const pat = `radial-gradient(circle,${dot} 1.1px,transparent 1.6px) 0 0/26px 26px`;
+    const seal = cls => `<svg class="${cls}" viewBox="0 0 100 100" aria-hidden="true"><defs><radialGradient id="wx${cls}" cx="38%" cy="32%" r="75%"><stop offset="0" stop-color="${mix(wax, '#fff', .38)}"/><stop offset=".45" stop-color="${wax}"/><stop offset="1" stop-color="${mix(wax, '#000', .5)}"/></radialGradient></defs><path d="${BLOB}" fill="url(#wx${cls})"/><circle cx="50" cy="50" r="30" fill="none" stroke="${mix(wax, '#000', .35)}" stroke-width="2.2"/><circle cx="50" cy="50" r="30" fill="none" stroke="${mix(wax, '#fff', .3)}" stroke-width=".8" transform="translate(-.8 -.8)"/><text x="50" y="50" text-anchor="middle" dominant-baseline="central" font-size="25" style="font-family:var(--fd)" fill="${mix(wax, '#fff', .72)}" stroke="${mix(wax, '#000', .45)}" stroke-width=".5" paint-order="stroke">${o.mono || ''}</text></svg>`;
+    return `<div class="lt"><i style="background:${pat},${paper}"></i><i class="fl" style="background:${mix(paper, ink, .035)}"></i><i class="fr" style="background:${mix(paper, ink, .035)}"></i><i class="fb" style="background:${pat},${mix(paper, ink, .07)}"></i></div><div class="flap"><i style="background:${pat},${mix(paper, '#fff', .25)}"></i></div><div class="sl">${seal('h1')}${seal('h2')}</div>${to}${hint.replace('اضغطوا لفتح الدعوة', 'اضغطوا على الختم لفتح الدعوة')}`;
+  }
   // p: palette, o: {to, names, mono, hint}
   function opening(type, p, o, done, root) {
     ensureCss();
@@ -3354,6 +3412,7 @@ var qrcode = function() {
     else if (type === 'circles') d.innerHTML = `${to}<svg viewBox="28 56 200 140" aria-hidden="true"><path class="l" fill="${p.ink}" fill-rule="evenodd" d="M28 126a66 66 0 1 0 132 0a66 66 0 1 0 -132 0Z${lens}"/><path class="r" fill="${p.accent}" fill-rule="evenodd" d="M96 126a66 66 0 1 0 132 0a66 66 0 1 0 -132 0Z${lens}"/></svg>${hint}`;
     else if (type === 'envelope') d.innerHTML = `${to}<div class="env"><div class="back" style="background:${p.soft}"></div><div class="card" style="background:${p.card};color:${p.ink}"><div style="font:inherit;font-family:var(--fd);font-size:28px;line-height:1.3">${o.names}</div></div><div class="front" style="background:${p.soft};filter:brightness(.96)"></div><div class="flap" style="background:${p.soft};filter:brightness(.9)"></div><div class="sealdot" style="background:${p.accent};color:${p.card};font-family:var(--fd);font-size:22px">${o.mono}</div></div>${hint}`;
     else if (type === 'curtain') { const g = `repeating-linear-gradient(90deg,${p.accent} 0 14px,color-mix(in srgb,${p.accent} 78%,#000) 14px 28px)`; d.innerHTML = `<div class="cl" style="background:${g}"></div><div class="cr" style="background:${g}"></div><div class="mid" style="color:${p.light || '#fff'}">${to.replace('class="to"', 'class="to" style="position:static;margin-bottom:18px"')}<div style="font-family:var(--fd);font-size:40px;line-height:1.2;text-shadow:0 2px 12px rgba(0,0,0,.4)">${o.names}</div></div>${hint.replace('class="hint"', `class="hint" style="color:${p.light || '#fff'};z-index:2"`)}`; }
+    else if (type === 'letter') d.innerHTML = letterHtml(p, o, to, hint);
     else if (type === 'seal') d.innerHTML = `<div class="paper pl" style="background:${p.card}"></div><div class="paper pr" style="background:${p.card}"></div>${to.replace('class="to"', 'class="to" style="z-index:2"')}<svg class="wax" viewBox="0 0 100 100" aria-hidden="true"><path fill="${p.accent}" d="M50 4 C58 4 62 9 69 10 C77 11 83 15 86 22 C89 29 95 34 95 42 C96 50 92 55 93 62 C94 70 90 77 84 82 C78 87 73 92 65 94 C57 96 53 93 46 95 C38 96 31 93 25 88 C19 83 12 79 9 71 C6 63 8 57 6 50 C4 42 7 36 11 29 C15 22 20 15 28 11 C35 7 42 4 50 4Z"/><circle cx="50" cy="50" r="32" fill="none" stroke="rgba(0,0,0,.22)" stroke-width="2.5"/><text x="50" y="62" text-anchor="middle" font-size="34" fill="${p.card}" style="font-family:var(--fd)">${o.mono}</text></svg>${hint.replace('class="hint"', 'class="hint" style="z-index:2"')}`;
     else if (type === 'arch') d.innerHTML = `${to}<div class="doors"><div class="frame" style="border:3px solid ${p.accent}"></div><div class="dl" style="background:${p.soft};box-shadow:inset -2px 0 0 ${p.accent}"></div><div class="dr" style="background:${p.soft};box-shadow:inset 2px 0 0 ${p.accent}"></div><div style="position:absolute;inset:0;display:grid;place-items:center;z-index:-1;font-family:var(--fd);font-size:30px;text-align:center">${o.names}</div></div>${hint}`;
     else d.innerHTML = `${to}<div class="mono"><div style="font-family:var(--fd);font-size:min(120px,30vw);line-height:1;color:${p.accent}">${o.mono}</div><div style="font-family:var(--fd);font-size:26px;margin-top:10px">${o.names}</div></div>${hint}`;
@@ -3362,7 +3421,7 @@ var qrcode = function() {
     const go = () => {
       if (opened) return; opened = true;
       d.classList.add('go');
-      const wait = RM() ? 50 : (type === 'envelope' ? 1700 : 1300);
+      const wait = RM() ? 50 : (type === 'letter' ? 2150 : type === 'envelope' ? 1700 : 1300);
       setTimeout(() => { d.classList.add('gone'); done && done(); setTimeout(() => d.remove(), 800); }, wait);
     };
     d.addEventListener('click', go);
@@ -3741,6 +3800,7 @@ var qrcode = function() {
 
     // countdown
     if (f0 && f0.date > new Date()) S.countdown = `<section><div class="wrap"><h2 class="sc" data-rv>${T('countdown', 'العدّ التنازلي')}</h2><div class="lx-cd cd" data-rv="1" aria-live="off"><div><b data-k="d">0</b><span>يوم</span></div><em>:</em><div><b data-k="h">0</b><span>ساعة</span></div><em>:</em><div><b data-k="m">0</b><span>دقيقة</span></div><em>:</em><div><b data-k="s">0</b><span>ثانية</span></div></div></div></section>`;
+    else if (f0) S.countdown = `<section><div class="wrap"><h2 class="sc" data-rv>${T('countdown_done', 'تمّ الفرح')}</h2><p class="cd-done" data-rv="1">شكراً لكل من شاركنا فرحتنا، ودعواتكم كانت أجمل هدية.</p></div></section>`;
 
     // timeline card (first event + schedule)
     if (main) {
@@ -3988,6 +4048,16 @@ var qrcode = function() {
   .wi .tl li:nth-child(2),.wi .lx-tl li:nth-child(2){transition-delay:.12s}.wi .tl li:nth-child(3),.wi .lx-tl li:nth-child(3){transition-delay:.24s}.wi .tl li:nth-child(4),.wi .lx-tl li:nth-child(4){transition-delay:.36s}.wi .tl li:nth-child(5),.wi .lx-tl li:nth-child(5){transition-delay:.48s}.wi .tl li:nth-child(n+6),.wi .lx-tl li:nth-child(n+6){transition-delay:.6s}
   .wi .cd b.tk{animation:wiTk .55s cubic-bezier(.16,1,.3,1)}
   @keyframes wiTk{from{transform:translateY(-48%);opacity:0;filter:blur(2px)}}
+  .wi .cd-done{font-family:var(--fd);font-size:clamp(20px,6cqi,28px);line-height:1.6;color:var(--ac);max-width:420px;margin:0 auto}
+  /* programme drawn along a gold line as the guest scrolls (v0.6) */
+  .wi .tl.tlx,.wi .lx-tl.tlx{--tlx:9px;--tlpad:30px;position:relative;padding-inline-start:var(--tlpad)}
+  .wi .tl.card.tlx{--tlx:22px;--tlpad:48px}
+  .wi .tlx:before,.wi .tlx:after{content:"";position:absolute;top:8px;bottom:8px;inset-inline-start:var(--tlx);width:2px;border-radius:2px;background:color-mix(in srgb,var(--ac) 22%,transparent)}
+  .wi .tlx:after{background:linear-gradient(var(--ac),color-mix(in srgb,var(--ac) 55%,#fff));transform:scaleY(var(--tp,0));transform-origin:50% 0}
+  .wi .tlx>li{position:relative}
+  .wi .tlx>li:before{content:"";position:absolute;inset-inline-start:calc(var(--tlx) - 4px - var(--tlpad));top:calc(50% - 5px);width:10px;height:10px;border-radius:50%;border:2px solid color-mix(in srgb,var(--ac) 45%,transparent);background:var(--bg);box-sizing:border-box;transition:background .4s,border-color .4s,scale .4s cubic-bezier(.34,1.56,.64,1)}
+  .wi .tlx>li.past:before{background:var(--ac);border-color:var(--ac);scale:1.2}
+  .wi .tlx .tlm{position:absolute;inset-inline-start:calc(var(--tlx) - 5px);top:calc(8px + var(--tp,0) * (100% - 16px));width:12px;height:12px;margin-top:-6px;border-radius:50%;background:var(--ac);box-shadow:0 0 0 5px color-mix(in srgb,var(--ac) 22%,transparent),0 0 14px var(--ac);z-index:1;pointer-events:none}
   .wi .cd div{transition:transform .4s cubic-bezier(.34,1.56,.64,1)}
   .wi .cd div:hover{transform:translateY(-4px)}
   .wi:not(.lx) .names.rv-in{background:linear-gradient(105deg,var(--ink) 40%,color-mix(in srgb,var(--ac) 75%,#fff) 50%,var(--ink) 60%) 100% 0/300% 100% no-repeat;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:wiShine 2.4s 1.5s ease-in-out forwards}
@@ -4064,6 +4134,7 @@ var qrcode = function() {
     </div></div></section>`;
 
     if (f0 && f0.date > new Date()) S.countdown = `<section><div class="wrap"><h2 data-rv>${T('countdown', 'باقي على الفرح')}</h2><div class="cd" data-rv="1" aria-live="off"><div><b data-k="d">0</b><span>يوم</span></div><div><b data-k="h">0</b><span>ساعة</span></div><div><b data-k="m">0</b><span>دقيقة</span></div><div><b data-k="s">0</b><span>ثانية</span></div></div></div></section>`;
+    else if (f0) S.countdown = `<section><div class="wrap"><h2 data-rv>${T('countdown_done', 'تمّ الفرح')}</h2><p class="cd-done" data-rv="1">شكراً لكل من شاركنا فرحتنا، ودعواتكم كانت أجمل هدية.</p></div></section>`;
 
     if (d.welcome) S.letter = `<section><div class="wrap">${titles.letter ? `<h2 data-rv>${T('letter', '')}</h2>` : `<div data-rv>${O(140)}</div>`}<p data-rv="1" style="font-size:18px;max-width:440px;margin:16px auto 0">${nl(d.welcome)}</p></div></section>`;
 
@@ -4135,6 +4206,7 @@ var qrcode = function() {
     if (cd && f0) {
       const tick = () => {
         let s = Math.max(0, Math.floor((f0.date - new Date()) / 1000));
+        if (s === 0 && !cd._done) { cd._done = true; clearInterval(root._wiTimer); const sec = cd.closest('.wrap'); const h = sec && sec.querySelector('h2'); if (h) h.textContent = 'تمّ الفرح'; cd.outerHTML = '<p class="cd-done rv rv-in">مبروك! اليوم يومنا، وننتظركم بكل حب.</p>'; return; }
         const v = { d: Math.floor(s / 86400), h: Math.floor(s % 86400 / 3600), m: Math.floor(s % 3600 / 60), s: s % 60 };
         cd.querySelectorAll('b').forEach(b => { const x = String(v[b.dataset.k]); if (b.textContent === x) return; const first = b.textContent === '0' && !b._ran; b.textContent = x; b._ran = true; if (first) return; b.classList.remove('tk'); void b.offsetWidth; b.classList.add('tk'); });
         if (!wi.isConnected) clearInterval(root._wiTimer);
@@ -4198,6 +4270,24 @@ var qrcode = function() {
     // opening + motion
     const start = () => { window.WaadFX.ambient(tpl.ambient, p, tpl.density, frame || undefined); if (audio) audio.play().then(() => audio._set(true)).catch(() => {}); };
     window.WaadFX.reveal(wi);
+    // programme line: fills and lights each item as it passes 60% of the screen
+    const tls = [...wi.querySelectorAll('.tl, .lx-tl')];
+    if (tls.length && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      tls.forEach(t => { t.classList.add('tlx'); const m = document.createElement('i'); m.className = 'tlm'; m.setAttribute('aria-hidden', 'true'); t.appendChild(m); });
+      let q = 0;
+      const upd = () => {
+        if (!wi.isConnected) { document.removeEventListener('scroll', on, true); removeEventListener('resize', on); return; }
+        const ref = frame ? frame.getBoundingClientRect() : { top: 0, height: innerHeight };
+        const mid = ref.top + ref.height * .6;
+        tls.forEach(t => {
+          const r = t.getBoundingClientRect();
+          t.style.setProperty('--tp', Math.min(1, Math.max(0, (mid - r.top) / Math.max(1, r.height))).toFixed(3));
+          t.querySelectorAll(':scope > li').forEach(li => { const b = li.getBoundingClientRect(); li.classList.toggle('past', b.top + b.height / 2 < mid); });
+        });
+      };
+      const on = () => { if (!q) q = requestAnimationFrame(() => { q = 0; upd(); }); };
+      document.addEventListener('scroll', on, true); addEventListener('resize', on); upd();
+    }
     if (luxe) window.WaadLuxe.parallax(wi, frame ? root : null);
     if (opts.skipOpening || tpl.opening === 'none') start();
     else {
@@ -5160,6 +5250,7 @@ var qrcode = function() {
         ${s.img ? `<div class="stage"><div class="glow" aria-hidden="true"></div><div class="enter"><img class="hero-img" src="${esc(s.img)}" alt=""></div></div>` : `<div class="stage">
           <div class="glow" aria-hidden="true"></div>
           <svg class="orbit" viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="96" fill="none" stroke="#C9A56A" stroke-width=".6" stroke-dasharray="1 5" stroke-linecap="round"/><circle cx="100" cy="4" r="2.4" fill="#C9A56A"/></svg>
+          <div class="henv" aria-hidden="true"><i class="eb"></i><i class="efl"></i><div class="ecard"><small>دعوة زفاف</small><b>لين &amp; كريم</b><span>٧ · ٥ · ٢٠٢٧</span></div><i class="ef"></i><svg class="wax" viewBox="0 0 100 100"><defs><radialGradient id="hwx" cx="36%" cy="30%" r="78%"><stop offset="0" stop-color="#c0566a"/><stop offset=".45" stop-color="#7d2633"/><stop offset="1" stop-color="#3d0f17"/></radialGradient></defs><path fill="url(#hwx)" d="M94 50Q94 58 90 64Q88 72 82 77Q76 84 68 86Q60 92 50 94Q41 92 33 88Q24 85 19 79Q12 72 9 63Q6 56 7 49Q7 40 10 33Q14 24 21 19Q28 13 36 9Q43 6 51 7Q60 7 67 11Q75 15 81 21Q87 28 90 36Q94 43 94 50Z"/><circle cx="50" cy="50" r="29" fill="none" stroke="#4a131c" stroke-width="2.2"/><circle cx="49.2" cy="49.2" r="29" fill="none" stroke="#d98b99" stroke-width=".7" opacity=".6"/><text x="50" y="52" text-anchor="middle" dominant-baseline="central" font-size="30" font-family="Aref Ruqaa, Amiri, serif" fill="#f1d9a6" stroke="#3d0f17" stroke-width=".6" paint-order="stroke">و</text></svg></div>
           <div class="fit"><div class="enter"><div class="tilt"><div id="heroPhone" class="float"></div></div></div></div>
           ${s.badge ? `<div class="badge a" data-depth="1.4"><i></i><div><b data-count="3">+0</b> ${esc(s.badge)}</div></div>` : ''}
           <div class="badge b" data-depth="-1"><div><b data-count="${T.length}">0</b><b>+</b> قالب متحرك</div></div>
