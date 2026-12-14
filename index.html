@@ -4103,6 +4103,192 @@ var qrcode = function() {
 
 </script>
 <script>
+/* Waad invitation body themes (v0.7). Each opening scene has a matching body style, so the whole
+   invitation changes with it: headings, cards, countdown, programme, buttons, dividers and backgrounds.
+   Applied as .th-<name> on .wi; works on both layouts (classic .card / luxe .lx-card). Colours come from the
+   template's CSS variables (--ac accent, --ink, --card, --bg, --soft, --mu, --fd display font). */
+(function () {
+  'use strict';
+  const BY_OPENING = { env2: 'letter', postcard: 'travel', gates: 'palace', bloom: 'garden', giftbox: 'giftwrap', sky: 'celestial', lantern: 'lantern', sand: 'dunes', shell: 'coastal', leaves: 'kraft', scroll: 'parchment', book: 'storybook', trifold: 'folded', ribbon: 'satin', velvet: 'theatre' };
+  const NAMES = { letter: 'ورق رسائل وأختام', travel: 'دفتر رحلات وطوابع', palace: 'أقواس القصر', garden: 'حديقة وبتلات', giftwrap: 'أشرطة وهدايا', celestial: 'سماء ونجوم', lantern: 'ليالي الفوانيس', dunes: 'كثبان ذهبية', coastal: 'أمواج ولآلئ', kraft: 'ورق كرافت ودبابيس', parchment: 'رقّ ومخطوطات', storybook: 'فصول كتاب', folded: 'بطاقات مطويّة', satin: 'ساتان ولمعة', theatre: 'تذاكر ومسرح' };
+  const svg = s => `url("data:image/svg+xml,${encodeURIComponent(s)}")`;
+  // masks (shape only; colour comes from background-color so it follows the template)
+  const M = {
+    seal: svg('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40"><path d="M20 2c5 0 7 3 11 4s6 5 6 10-2 7-1 11-3 8-8 9-6 2-10 2-6-3-10-4-5-5-6-9 1-7 0-11 3-8 8-9 5-3 10-3z"/></svg>'),
+    leaf: svg('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 24"><path d="M60 12C45 2 25 2 4 12C25 22 45 22 60 12Z M60 12C75 2 95 2 116 12C95 22 75 22 60 12Z"/><circle cx="60" cy="12" r="4"/></svg>'),
+    wave: svg('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 20" preserveAspectRatio="none"><path d="M0 10Q15 0 30 10T60 10T90 10T120 10V20H0Z"/></svg>'),
+    dune: svg('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 40" preserveAspectRatio="none"><path d="M0 30C80 4 150 10 220 26S340 34 400 14V40H0Z"/></svg>'),
+    star8: svg('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40"><path d="M20 0l5 9 10-3-3 10 8 4-8 4 3 10-10-3-5 9-5-9-10 3 3-10-8-4 8-4-3-10 10 3z"/></svg>'),
+    lantern: svg('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 30 50"><path d="M15 0l4 6h-8z M8 6h14l3 6H5z M5 12h20l3 22-13 10L2 34z M11 44h8l-2 6h-4z"/></svg>'),
+    crescent: svg('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40"><path d="M26 4A17 17 0 1 0 36 30 14 14 0 1 1 26 4z"/></svg>'),
+    bow: svg('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 40"><path d="M40 20C28 2 4 2 6 16S30 28 40 20ZM40 20C52 2 76 2 74 16S50 28 40 20Z M36 22L24 40h7l3 -6 6 -12z M44 22L56 40h-7l-3-6-6-12z"/><circle cx="40" cy="20" r="6"/></svg>'),
+    shell: svg('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 34"><path d="M20 34L2 16A18 18 0 0 1 38 16Z"/></svg>'),
+    pin: svg('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20"><circle cx="10" cy="10" r="8"/></svg>'),
+    flourish: svg('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 20"><path d="M80 10c-10-8-20-8-30 0s-26 6-46 0c20 2 34-2 46-6s24 0 30 6zM80 10c10-8 20-8 30 0s26 6 46 0c-20 2-34-2-46-6s-24 0-30 6z"/><circle cx="80" cy="10" r="3"/></svg>')
+  };
+  // T(name, S, C) : S = theme scope selector, C = any card, H = section heading
+  const css = (n, f) => { const S = `.wi.wi.th-${n}`; return f(S, `${S} .card,${S} .lx-card`, `${S} h2`, `${S} .cd>div`, `${S} .tl li,${S} .lx-tl li`); };
+  const T = {
+    // 1 stationery: laid paper, deckled cards with a wax seal, envelope-shaped countdown
+    letter: css('letter', (S, C, H, CD) => `
+      ${S}{background:repeating-linear-gradient(0deg,color-mix(in srgb,var(--ac) 6%,transparent) 0 1px,transparent 1px 7px),var(--bg)}
+      ${C}{border-radius:4px!important;border:0!important;box-shadow:0 14px 30px -20px rgba(0,0,0,.4),0 0 0 1px color-mix(in srgb,var(--ink) 8%,transparent)!important;outline:1px dashed color-mix(in srgb,var(--ac) 55%,transparent);outline-offset:-9px;padding-top:44px!important}
+      ${C}{position:relative}
+      ${S} .card::before,${S} .lx-card::after{content:'';position:absolute;top:-14px;left:50%;width:34px;height:34px;translate:-50%;background:radial-gradient(circle at 35% 30%,color-mix(in srgb,var(--ac) 50%,#fff),var(--ac) 55%,color-mix(in srgb,var(--ac) 60%,#000));-webkit-mask:${M.seal} center/contain no-repeat;mask:${M.seal} center/contain no-repeat;z-index:2}
+      ${S} .lx-card{overflow:visible}
+      ${H}{position:relative;padding-bottom:16px}
+      ${H}::after{content:'';position:absolute;bottom:0;left:50%;width:120px;height:12px;translate:-50%;background:var(--ac);-webkit-mask:${M.flourish} center/contain no-repeat;mask:${M.flourish} center/contain no-repeat;opacity:.8}
+      ${CD}{background:linear-gradient(160deg,transparent 48%,color-mix(in srgb,var(--ac) 22%,transparent) 49% 51%,transparent 52%) top/100% 50% no-repeat,linear-gradient(200deg,transparent 48%,color-mix(in srgb,var(--ac) 22%,transparent) 49% 51%,transparent 52%) top/100% 50% no-repeat,var(--card)!important;border-radius:3px!important;box-shadow:0 8px 18px -12px rgba(0,0,0,.4)!important;padding:20px 8px 12px!important}
+      ${S} .b{border-radius:4px;letter-spacing:.04em}`),
+    // 2 travel journal: postcards with stamps and airmail edges, luggage-tag countdown
+    travel: css('travel', (S, C, H, CD) => `
+      ${S}{background:linear-gradient(color-mix(in srgb,var(--ink) 5%,transparent) 1px,transparent 1px) 0 0/34px 34px,linear-gradient(90deg,color-mix(in srgb,var(--ink) 5%,transparent) 1px,transparent 1px) 0 0/34px 34px,var(--bg)}
+      ${C}{border-radius:2px!important;border:8px solid transparent!important;border-image:repeating-linear-gradient(45deg,var(--ac) 0 10px,var(--card) 10px 20px,color-mix(in srgb,var(--ink) 70%,#2a4d8a) 20px 30px,var(--card) 30px 40px) 8!important;box-shadow:0 18px 30px -18px rgba(0,0,0,.45)!important;position:relative}
+      ${S} section:nth-of-type(odd) .card,${S} section:nth-of-type(odd) .lx-card{rotate:-1.2deg}
+      ${S} section:nth-of-type(even) .card,${S} section:nth-of-type(even) .lx-card{rotate:1deg}
+      ${S} .card::after,${S} .lx-card::before{content:'';position:absolute;top:10px;inset-inline-end:10px;width:38px;height:46px;background:radial-gradient(circle at 50% 40%,color-mix(in srgb,var(--ac) 40%,#fff),var(--ac));-webkit-mask:radial-gradient(circle 2.6px at 2.6px 2.6px,transparent 98%,#000) -2.6px -2.6px/7px 7px;mask:radial-gradient(circle 2.6px at 2.6px 2.6px,transparent 98%,#000) -2.6px -2.6px/7px 7px;rotate:4deg;opacity:.9}
+      ${H}{display:inline-block;position:relative;padding:14px 26px}
+      ${H}::before{content:'';position:absolute;inset:0;border:2px dashed color-mix(in srgb,var(--ac) 60%,transparent);border-radius:50%;rotate:-6deg}
+      ${CD}{border-radius:10px 10px 10px 10px!important;position:relative;padding-top:26px!important;background:var(--card)!important;border:1.5px solid color-mix(in srgb,var(--ac) 50%,transparent)}
+      ${CD}::before{content:'';position:absolute;top:8px;left:50%;width:10px;height:10px;translate:-50%;border-radius:50%;background:var(--bg);box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--ac) 60%,transparent)}
+      ${S} .b{border-radius:3px;border-style:dashed}`),
+    // 3 palace: arched cards with double gold rules, star lattice background, arched countdown windows
+    palace: css('palace', (S, C, H, CD) => `
+      ${S}{background:conic-gradient(from 45deg at 50% 50%,color-mix(in srgb,var(--ac) 7%,transparent) 0 25%,transparent 0 50%,color-mix(in srgb,var(--ac) 7%,transparent) 0 75%,transparent 0) 0 0/44px 44px,var(--bg)}
+      ${C}{border-radius:200px 200px 10px 10px!important;border:1.5px solid var(--ac)!important;outline:1px solid color-mix(in srgb,var(--ac) 60%,transparent);outline-offset:5px;padding-top:70px!important;position:relative;margin-top:40px!important}
+      ${S} .card::before,${S} .lx-card::after{content:'';position:absolute;top:22px;left:50%;width:26px;height:26px;translate:-50%;background:var(--ac);-webkit-mask:${M.star8} center/contain no-repeat;mask:${M.star8} center/contain no-repeat}
+      ${H}{display:flex;align-items:center;justify-content:center;gap:14px}
+      ${H}::before,${H}::after{content:'';flex:0 0 46px;height:12px;background:var(--ac);-webkit-mask:${M.star8} center/12px no-repeat,linear-gradient(#000,#000) center/100% 1px no-repeat;mask:${M.star8} center/12px no-repeat,linear-gradient(#000,#000) center/100% 1px no-repeat}
+      ${CD}{border-radius:60px 60px 6px 6px!important;border:1.5px solid var(--ac);padding-top:26px!important;background:var(--card)!important}
+      ${S} .b{border-radius:30px 30px 6px 6px}`),
+    // 4 garden: organic petal cards, leaf dividers, flower-like countdown
+    garden: css('garden', (S, C, H, CD) => `
+      ${S}{background:radial-gradient(circle at 20% 10%,color-mix(in srgb,var(--ac) 10%,transparent),transparent 40%),radial-gradient(circle at 90% 60%,color-mix(in srgb,var(--ac) 9%,transparent),transparent 40%),var(--bg)}
+      ${C}{border-radius:46px 12px 46px 12px!important;border:0!important;background:linear-gradient(160deg,var(--card),color-mix(in srgb,var(--ac) 8%,var(--card)))!important;box-shadow:0 20px 40px -26px color-mix(in srgb,var(--ac) 70%,#000)!important}
+      ${H}{position:relative;padding-top:30px}
+      ${H}::before{content:'';position:absolute;top:0;left:50%;width:110px;height:22px;translate:-50%;background:color-mix(in srgb,var(--ac) 70%,#4a6b3a);-webkit-mask:${M.leaf} center/contain no-repeat;mask:${M.leaf} center/contain no-repeat}
+      ${CD}{border-radius:50%!important;aspect-ratio:1;display:grid!important;place-content:center;min-width:74px;background:var(--card)!important;box-shadow:0 0 0 6px color-mix(in srgb,var(--ac) 14%,transparent),0 0 0 12px color-mix(in srgb,var(--ac) 7%,transparent)!important}
+      ${S} .b{border-radius:22px 6px 22px 6px}`),
+    // 5 gift wrap: ribbon banner headings, cards with a corner ribbon and bow, gift-box countdown
+    giftwrap: css('giftwrap', (S, C, H, CD) => `
+      ${S}{background:radial-gradient(circle,color-mix(in srgb,var(--ac) 14%,transparent) 2px,transparent 2.5px) 0 0/26px 26px,var(--bg)}
+      ${C}{position:relative;overflow:hidden;border-radius:14px!important;border:0!important;padding-top:44px!important;box-shadow:0 18px 34px -22px rgba(0,0,0,.4)!important}
+      ${S} .card::before,${S} .lx-card::after{content:'';position:absolute;top:8px;inset-inline-end:-30px;width:100px;height:12px;background:linear-gradient(var(--ac),color-mix(in srgb,var(--ac) 70%,#fff),var(--ac));rotate:45deg;box-shadow:0 2px 6px rgba(0,0,0,.2)}
+      ${S} .lx-card{overflow:hidden}
+      ${H}{display:inline-block;position:relative;background:var(--ac);color:var(--onbtn,#fff)!important;padding:8px 34px;clip-path:polygon(0 0,100% 0,94% 50%,100% 100%,0 100%,6% 50%);font-size:clamp(22px,7cqi,30px)!important}
+      ${CD}{border-radius:6px!important;background:linear-gradient(90deg,transparent 44%,var(--ac) 44% 56%,transparent 56%) top/100% 16px no-repeat,linear-gradient(var(--ac),var(--ac)) 0 16px/100% 3px no-repeat,color-mix(in srgb,var(--ac) 10%,var(--card))!important;padding-top:26px!important;color:var(--ink)}
+      ${CD} b,${CD}{text-shadow:0 0 6px var(--card),0 0 2px var(--card)}
+      ${S} .b{border-radius:99px;border-width:2px}`),
+    // 6 celestial: star field, glass cards, glowing headings, moon-disc countdown
+    celestial: css('celestial', (S, C, H, CD) => `
+      ${S}{background:radial-gradient(1px 1px at 10% 20%,#fff,transparent),radial-gradient(1px 1px at 70% 30%,#fff,transparent),radial-gradient(1.5px 1.5px at 40% 70%,#fff,transparent),radial-gradient(1px 1px at 85% 80%,#fff,transparent),radial-gradient(1px 1px at 25% 90%,#fff,transparent) 0 0/240px 240px,radial-gradient(ellipse at 50% 0,color-mix(in srgb,var(--ac) 18%,var(--bg)),var(--bg) 60%)}
+      ${C}{background:color-mix(in srgb,var(--card) 55%,transparent)!important;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border:1px solid color-mix(in srgb,var(--ac) 40%,transparent)!important;border-radius:22px!important;box-shadow:0 0 40px -10px color-mix(in srgb,var(--ac) 40%,transparent)!important}
+      ${H}{text-shadow:0 0 18px color-mix(in srgb,var(--ac) 70%,transparent);position:relative;padding-top:34px}
+      ${H}::before{content:'';position:absolute;top:0;left:50%;width:26px;height:26px;translate:-50%;background:var(--ac);-webkit-mask:${M.crescent} center/contain no-repeat;mask:${M.crescent} center/contain no-repeat;filter:drop-shadow(0 0 6px var(--ac))}
+      ${CD}{border-radius:50%!important;aspect-ratio:1;display:grid!important;place-content:center;min-width:74px;background:radial-gradient(circle at 35% 30%,color-mix(in srgb,var(--ac) 35%,var(--card)),var(--card) 70%)!important;box-shadow:0 0 24px -4px color-mix(in srgb,var(--ac) 60%,transparent)!important}
+      ${S} .b{box-shadow:0 0 16px -4px var(--ac)}`),
+    // 7 lantern nights: warm glows, window-arched cards, lantern above headings
+    lantern: css('lantern', (S, C, H, CD) => `
+      ${S}{background:radial-gradient(circle at 15% 12%,color-mix(in srgb,var(--ac) 22%,transparent),transparent 30%),radial-gradient(circle at 85% 45%,color-mix(in srgb,var(--ac) 16%,transparent),transparent 30%),radial-gradient(circle at 30% 85%,color-mix(in srgb,var(--ac) 14%,transparent),transparent 30%),var(--bg)}
+      ${C}{border-radius:120px 120px 16px 16px / 70px 70px 16px 16px!important;border:2px solid color-mix(in srgb,var(--ac) 70%,transparent)!important;box-shadow:inset 0 0 40px -10px color-mix(in srgb,var(--ac) 50%,transparent),0 20px 40px -24px rgba(0,0,0,.6)!important;padding-top:54px!important}
+      ${H}{position:relative;padding-top:58px}
+      ${H}::before{content:'';position:absolute;top:0;left:50%;width:26px;height:46px;translate:-50%;background:linear-gradient(var(--ac),color-mix(in srgb,var(--ac) 60%,#ffd27a));-webkit-mask:${M.lantern} center/contain no-repeat;mask:${M.lantern} center/contain no-repeat;filter:drop-shadow(0 0 10px var(--ac));animation:thSwing 3s ease-in-out infinite;transform-origin:50% 0}
+      ${CD}{clip-path:polygon(50% 0,100% 18%,100% 82%,50% 100%,0 82%,0 18%);border-radius:0!important;padding:22px 8px!important;background:linear-gradient(color-mix(in srgb,var(--ac) 25%,var(--card)),var(--card))!important}
+      ${S} .b{border-radius:30px 30px 8px 8px}`),
+    // 8 dunes: sand gradients, dune dividers between sections, sun-disc countdown
+    dunes: css('dunes', (S, C, H, CD) => `
+      ${S}{background:linear-gradient(180deg,var(--bg),color-mix(in srgb,var(--ac) 12%,var(--bg)))}
+      ${S} section{position:relative}
+      ${S} section+section::before{content:'';position:absolute;top:-1px;left:0;right:0;height:28px;background:color-mix(in srgb,var(--ac) 18%,var(--bg));-webkit-mask:${M.dune} 0 0/100% 100%;mask:${M.dune} 0 0/100% 100%;rotate:180deg}
+      ${C}{border-radius:30px!important;border:0!important;background:linear-gradient(180deg,var(--card),color-mix(in srgb,var(--ac) 10%,var(--card)))!important;box-shadow:0 24px 40px -28px color-mix(in srgb,var(--ac) 80%,#000)!important}
+      ${H}{position:relative;z-index:0}
+      ${H}::before{content:'';position:absolute;z-index:-1;left:50%;top:50%;width:70px;height:70px;translate:-50% -50%;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--ac) 35%,transparent),transparent 70%)}
+      ${CD}{border-radius:50%!important;aspect-ratio:1;display:grid!important;place-content:center;min-width:74px;background:radial-gradient(circle at 50% 40%,color-mix(in srgb,var(--ac) 30%,#fff6dc),var(--card) 75%)!important;box-shadow:none!important}
+      ${S} .b{border-radius:99px 99px 99px 0}`),
+    // 9 coastal: wave dividers, pebble cards, pearl countdown
+    coastal: css('coastal', (S, C, H, CD) => `
+      ${S}{background:linear-gradient(180deg,color-mix(in srgb,var(--ac) 8%,var(--bg)),var(--bg) 30%)}
+      ${S} section{position:relative}
+      ${S} section+section::before{content:'';position:absolute;top:-6px;left:0;right:0;height:14px;background:color-mix(in srgb,var(--ac) 30%,transparent);-webkit-mask:${M.wave} 0 0/60px 100% repeat-x;mask:${M.wave} 0 0/60px 100% repeat-x}
+      ${C}{border-radius:60px 18px 60px 18px!important;border:0!important;background:linear-gradient(135deg,var(--card),color-mix(in srgb,var(--ac) 10%,var(--card)))!important}
+      ${H}{position:relative;padding-top:34px}
+      ${H}::before{content:'';position:absolute;top:0;left:50%;width:32px;height:26px;translate:-50%;background:var(--ac);-webkit-mask:${M.shell} center/contain no-repeat;mask:${M.shell} center/contain no-repeat}
+      ${CD}{border-radius:50%!important;aspect-ratio:1;display:grid!important;place-content:center;min-width:74px;background:radial-gradient(circle at 32% 28%,#fff,color-mix(in srgb,var(--ac) 14%,#fff) 45%,color-mix(in srgb,var(--ac) 30%,var(--card)))!important}
+      ${S} .b{border-radius:99px}`),
+    // 10 kraft: brown paper texture, stitched borders, washi tape and pins
+    kraft: css('kraft', (S, C, H, CD) => `
+      ${S}{background:repeating-radial-gradient(circle at 30% 30%,color-mix(in srgb,var(--ac) 5%,transparent) 0 1px,transparent 1px 4px),color-mix(in srgb,var(--ac) 10%,var(--bg))}
+      ${C}{border-radius:6px!important;border:0!important;outline:2px dashed color-mix(in srgb,var(--ac) 50%,transparent);outline-offset:-10px;position:relative;box-shadow:2px 4px 0 color-mix(in srgb,var(--ac) 25%,transparent)!important}
+      ${S} .card::before,${S} .lx-card::after{content:'';position:absolute;top:-12px;left:50%;width:90px;height:24px;translate:-50%;rotate:-3deg;background:repeating-linear-gradient(90deg,color-mix(in srgb,var(--ac) 45%,transparent) 0 8px,color-mix(in srgb,var(--ac) 30%,transparent) 8px 16px);opacity:.85}
+      ${S} .lx-card{overflow:visible}
+      ${H}{display:inline-block;padding:0 10px;background:linear-gradient(transparent 62%,color-mix(in srgb,var(--ac) 25%,transparent) 62% 90%,transparent 90%)}
+      ${CD}{border-radius:4px!important;border:2px dashed color-mix(in srgb,var(--ac) 50%,transparent);box-shadow:none!important;position:relative}
+      ${CD}::before{content:'';position:absolute;top:-6px;left:50%;width:12px;height:12px;translate:-50%;border-radius:50%;background:var(--ac);box-shadow:0 2px 2px rgba(0,0,0,.3)}
+      ${S} .b{border-radius:4px;border-style:dashed}`),
+    // 11 parchment: aged paper, scroll-rod cards, illuminated headings
+    parchment: css('parchment', (S, C, H, CD) => `
+      ${S}{background:radial-gradient(ellipse at center,transparent 50%,color-mix(in srgb,var(--ac) 14%,transparent)),color-mix(in srgb,#e9d9b4 22%,var(--bg))}
+      ${C}{border-radius:2px!important;border:0!important;background:linear-gradient(90deg,color-mix(in srgb,#8a6a3a 12%,transparent),transparent 6% 94%,color-mix(in srgb,#8a6a3a 12%,transparent)),color-mix(in srgb,#f1e3c2 40%,var(--card))!important;position:relative;margin:30px 0!important;box-shadow:none!important}
+      ${C}{border-top:10px solid color-mix(in srgb,var(--ac) 70%,#3a2410)!important;border-bottom:10px solid color-mix(in srgb,var(--ac) 70%,#3a2410)!important;border-radius:6px!important}
+      ${H}{position:relative;padding-bottom:18px}
+      ${H}::after{content:'❦';position:absolute;bottom:-6px;left:50%;translate:-50%;color:var(--ac);font-size:20px}
+      ${CD}{border-radius:50%!important;aspect-ratio:1;display:grid!important;place-content:center;min-width:74px;background:radial-gradient(circle at 35% 30%,color-mix(in srgb,var(--ac) 50%,#fff),var(--ac) 60%,color-mix(in srgb,var(--ac) 60%,#000))!important;color:#fff!important}
+      ${CD} b,${CD} span{color:#fff!important}
+      ${S} .b{border-radius:2px;border-width:2px}`),
+    // 12 storybook: numbered chapters, page cards with folio numbers, drop caps
+    storybook: css('storybook', (S, C, H, CD) => `
+      ${S}{counter-reset:chap pg;background:linear-gradient(90deg,transparent 49.6%,color-mix(in srgb,var(--ink) 6%,transparent) 50%,transparent 50.4%),var(--bg)}
+      ${S} section{counter-increment:chap}
+      ${H}::before{content:'الفصل ' counter(chap, arabic-indic);display:block;font-family:var(--fb,inherit);font-size:13px;letter-spacing:.3em;color:var(--ac);margin-bottom:6px;text-shadow:none}
+      ${C}{counter-increment:pg;border-radius:2px 10px 10px 2px!important;border:0!important;box-shadow:inset 10px 0 16px -12px rgba(0,0,0,.35),0 16px 30px -20px rgba(0,0,0,.4)!important;position:relative;padding-bottom:40px!important}
+      ${S} .card::after,${S} .lx-card::before{content:'— ' counter(pg, arabic-indic) ' —';position:absolute;bottom:12px;left:0;right:0;text-align:center;font-size:12px;color:var(--mu);border:0;background:none;width:auto;height:auto;inset-inline:0;top:auto}
+      ${S} .story::first-letter,${S} .lead::first-letter{font-family:var(--fd);font-size:2.4em;color:var(--ac);float:right;line-height:1;margin-inline-end:6px}
+      ${CD}{border-radius:2px 8px 8px 2px!important;box-shadow:inset 6px 0 8px -6px rgba(0,0,0,.3)!important;background:var(--card)!important}
+      ${S} .b{border-radius:4px}`),
+    // 13 folded cards: crease shading, folded-corner headings, panel countdown
+    folded: css('folded', (S, C, H, CD) => `
+      ${S}{background:linear-gradient(135deg,color-mix(in srgb,var(--ac) 6%,var(--bg)),var(--bg))}
+      ${C}{border-radius:4px!important;border:0!important;background:linear-gradient(90deg,transparent 32.8%,rgba(0,0,0,.06) 33.3%,rgba(255,255,255,.5) 33.8%,transparent 36%,transparent 64%,rgba(0,0,0,.06) 66.3%,rgba(255,255,255,.5) 66.8%,transparent 69%),var(--card)!important;box-shadow:0 20px 36px -24px rgba(0,0,0,.45)!important;position:relative}
+      ${S} .card::before,${S} .lx-card::after{content:'';position:absolute;top:0;inset-inline-start:0;width:34px;height:34px;background:linear-gradient(135deg,var(--bg) 50%,color-mix(in srgb,var(--ac) 35%,var(--card)) 50%);box-shadow:2px 2px 4px rgba(0,0,0,.12)}
+      ${H}{display:inline-block;position:relative;padding:6px 20px;border:1.5px solid var(--ac);border-radius:2px;box-shadow:4px 4px 0 color-mix(in srgb,var(--ac) 30%,transparent)}
+      ${CD}{border-radius:3px!important;background:linear-gradient(90deg,var(--card) 50%,color-mix(in srgb,var(--ac) 10%,var(--card)) 50%)!important;box-shadow:0 10px 16px -12px rgba(0,0,0,.4)!important}
+      ${S} .b{border-radius:3px;box-shadow:3px 3px 0 color-mix(in srgb,var(--ac) 35%,transparent)}`),
+    // 14 satin: glossy ribbon behind headings, bows on cards, pearl-sheen countdown pills
+    satin: css('satin', (S, C, H, CD) => `
+      ${S}{background:linear-gradient(115deg,transparent 40%,color-mix(in srgb,var(--ac) 8%,transparent) 50%,transparent 60%) 0 0/300% 100%,var(--bg)}
+      ${H}{position:relative;z-index:0;padding:6px 0}
+      ${H}::before{content:'';position:absolute;z-index:-1;left:-30px;right:-30px;top:50%;height:24px;translate:0 -50%;background:linear-gradient(color-mix(in srgb,var(--ac) 60%,#000),var(--ac) 30%,color-mix(in srgb,var(--ac) 40%,#fff) 50%,var(--ac) 70%,color-mix(in srgb,var(--ac) 60%,#000));opacity:.22}
+      ${C}{position:relative;border-radius:18px!important;border:1px solid color-mix(in srgb,var(--ac) 40%,transparent)!important;margin-top:36px!important}
+      ${S} .card::before,${S} .lx-card::after{content:'';position:absolute;top:-22px;left:50%;width:72px;height:36px;translate:-50%;background:linear-gradient(var(--ac),color-mix(in srgb,var(--ac) 55%,#fff),var(--ac));-webkit-mask:${M.bow} center/contain no-repeat;mask:${M.bow} center/contain no-repeat;filter:drop-shadow(0 3px 3px rgba(0,0,0,.2))}
+      ${S} .lx-card{overflow:visible}
+      ${CD}{border-radius:99px!important;background:linear-gradient(160deg,#fff,var(--card) 40%,color-mix(in srgb,var(--ac) 12%,var(--card)))!important;border:1px solid color-mix(in srgb,var(--ac) 35%,transparent)}
+      ${S} .b{background:linear-gradient(color-mix(in srgb,var(--ac) 30%,#fff),var(--ac));color:var(--onbtn,#fff);border-color:transparent}`),
+    // 15 theatre: velvet bands, ticket cards with notches and perforation, marquee-bulb headings
+    theatre: css('theatre', (S, C, H, CD) => `
+      ${S}{background:linear-gradient(90deg,color-mix(in srgb,var(--ac) 30%,transparent),transparent 8% 92%,color-mix(in srgb,var(--ac) 30%,transparent)),var(--bg)}
+      ${C}{border-radius:10px!important;border:0!important;position:relative;overflow:visible!important;background:linear-gradient(90deg,transparent 18px,color-mix(in srgb,var(--ac) 35%,transparent) 18px 19px,transparent 19px) 0 0/100% 100%,var(--card)!important;box-shadow:none!important}
+      ${H}{display:inline-block;padding:10px 26px;border-radius:8px;background:radial-gradient(circle,color-mix(in srgb,var(--ac) 60%,#ffe9a8) 2.5px,transparent 3px) 0 0/14px 14px;background-clip:border-box;box-shadow:inset 0 0 0 7px var(--bg),inset 0 0 0 9px color-mix(in srgb,var(--ac) 60%,transparent)}
+      ${CD}{border-radius:6px!important;border-inline-start:2px dashed color-mix(in srgb,var(--ac) 50%,transparent);background:var(--card)!important;box-shadow:0 10px 18px -12px rgba(0,0,0,.4)!important}
+      ${S} .b{border-radius:6px;text-transform:none}
+      ${S} .card::before,${S} .card::after,${S} .lx-card::before,${S} .lx-card::after{content:'';position:absolute;top:50%;width:28px;height:28px;margin-top:-14px;border-radius:50%;background:var(--bg);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--ac) 30%,transparent)}
+      ${S} .card::before,${S} .lx-card::before{left:-14px}${S} .card::after,${S} .lx-card::after{right:-14px}`)
+  };
+  const COMMON = `.wi.wi.lx:is(.th-garden,.th-celestial,.th-dunes,.th-coastal,.th-parchment) .lx-cd{gap:6px}
+  .wi.wi.lx:is(.th-garden,.th-celestial,.th-dunes,.th-coastal,.th-parchment) .lx-cd>div{min-width:0;flex:0 1 74px}
+  .wi.wi.lx:is(.th-garden,.th-celestial,.th-dunes,.th-coastal,.th-parchment,.th-lantern) .lx-cd b{font-size:clamp(22px,7cqi,30px)}
+  .wi.wi.lx:is(.th-garden,.th-celestial,.th-dunes,.th-coastal,.th-parchment,.th-lantern) .lx-cd em{display:none}
+  .wi.wi:is(.th-letter,.th-palace,.th-satin,.th-kraft) .lx-card:has(.lx-pill)::after{display:none}
+  @keyframes thSwing{0%,100%{rotate:-6deg}50%{rotate:6deg}}
+  @media (prefers-reduced-motion:reduce){.wi[class*="th-"] *{animation:none!important}}`;
+  let done = false;
+  function ensureCss() { if (done) return; done = true; const s = document.createElement('style'); s.id = 'waad-themes'; s.textContent = Object.values(T).join('\n') + COMMON; document.head.appendChild(s); }
+  function themeOf(tpl) { if (!tpl) return ''; if (tpl.theme === 'none') return ''; const t = tpl.theme || BY_OPENING[tpl.opening]; return T[t] ? t : ''; }
+  function apply(wi, tpl) { const t = themeOf(tpl); [...wi.classList].filter(c => c.startsWith('th-')).forEach(c => wi.classList.remove(c)); if (!t) return; ensureCss(); const s = document.getElementById('waad-themes'); if (s && s.nextSibling) document.head.appendChild(s); wi.classList.add('th-' + t); }
+  window.WaadThemes = { apply, themeOf, NAMES, BY_OPENING };
+})();
+
+</script>
+<script>
 /* Waad «luxe» layout: an editorial, photo-led invitation in the spirit of premium wedding sites.
    Script names, date | place bar, photos that melt into the page, outlined cards with notched ornaments,
    polaroids, underlined form fields, botanical wreaths drawn in SVG (no image files needed).
@@ -4816,7 +5002,8 @@ var qrcode = function() {
     window.WaadFX.stopAmbient(frame || undefined);
     const p = tpl.p;
     const luxe = tpl.layout === 'luxe' && window.WaadLuxe;
-    const wi = document.createElement('div'); wi.className = 'wi' + (luxe ? ' lx' : '') + (frame ? ' in-frame' : '') + (tpl.dark ? ' is-dark' : ''); wi.dir = 'rtl'; wi.lang = 'ar';
+    const wi = document.createElement('div'); wi.className = 'wi' + (luxe ? ' lx' : '') + (frame ? ' in-frame' : '') + (tpl.dark ? ' is-dark' : '');
+    if (window.WaadThemes) window.WaadThemes.apply(wi, tpl); wi.dir = 'rtl'; wi.lang = 'ar';
     applyVars(wi, tpl);
     root.innerHTML = ''; root.appendChild(wi);
 
