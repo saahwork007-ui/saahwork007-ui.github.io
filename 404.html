@@ -540,6 +540,16 @@ body.cz-lock{overflow:hidden}
 .cz-ver.on{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink);font-weight:600}
 .cz-ver:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 
+/* photo-and-seal design card */
+.thumb.sts{padding:0;display:flex;flex-direction:column;align-items:stretch;text-align:center}
+.sts .sbar{display:flex;justify-content:space-between;font-size:11px;letter-spacing:1px;padding:12px 16px 8px;margin:0 12px;border-bottom:1px solid}
+.sts .nm{font-size:30px;line-height:1.3;margin:12px 0 0}.sts .amp{display:inline;font-size:.6em;padding:0 .25em}
+.sts .hl{font-size:16px;margin:2px 0 12px}
+.sts .ph{position:relative;flex:1;min-height:0}
+.sts .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.sts .seal{position:absolute;left:14px;bottom:14px;width:62px;height:62px;border-radius:50%;border:1.5px solid;display:grid;place-items:center;font-style:normal;font-size:15px;box-shadow:0 0 0 5px rgba(255,255,255,.35)}
+.sts .ph.nop{display:grid;place-items:center}.sts .nop .seal{position:static;width:92px;height:92px;font-size:22px}
+
 </style>
 </head>
 <body>
@@ -7539,6 +7549,11 @@ const fl = d.showFlora === false ? null : window.WaadTemplates.flora(tpl);
       if (t.st === 'qamaria') return `<div class="thumb stt stq" style="color:${p.ink}"><img src="${ph(1)}" alt="" loading="lazy"><div class="disc"><div class="nm" style="${fd}">${N}</div><div class="dt" style="color:${p.accent}">♥</div></div></div>`;
       if (t.st === 'lilac') return `<div class="thumb stt stl"><img src="${ph(1)}" alt="" loading="lazy"><div class="tx"><div class="nm" style="${fd}">${N.replace(p.accent, '#fff')}</div><div class="dt">14 . 05 . 2027</div></div></div>`;
       return `<div class="thumb stt stg" style="background:${p.bg};color:${p.ink}"><i class="bl" style="background:${p.soft}"></i><div class="ar"><img src="${ph(1)}" alt="" loading="lazy"></div><img class="sm" src="${ph(3)}" alt="" loading="lazy"><div class="tg" style="${fd}">${N}</div><div class="sv" style="${fd}">احفظوا التاريخ</div></div>`;
+    }
+    if (t.layout === 'luxe' && !t.art && TP.familyOf(t.id).id === 'seal') {
+      // photo design: date bar, names, headline, then the couple's photo with a round seal
+      const pair = nm[1], mono = esc(String(nm[0]).charAt(0)) + (pair ? ' ' + esc(String(nm[1]).charAt(0)) : '');
+      return `<div class="thumb sts" style="background:${p.bg};color:${p.ink}"><div class="sbar" style="border-color:${p.ink}22"><span dir="ltr">14 . 05 . 2027</span><span>عمّان</span></div><div class="nm" style="font-family:'${t.f.s || t.f.d}',serif">${esc(nm[0])}${pair ? `<span class="amp" style="color:${p.accent}">&amp;</span>${esc(nm[1])}` : ''}</div><div class="hl" style="font-family:'${t.f.d}',serif">ندعوكم لحضور حفل ${pair ? 'زفافنا' : 'الفرح'}</div><div class="ph${pair ? '' : ' nop'}" style="background:${p.soft}">${pair ? '<img src="img/demo/1-t.jpg" alt="" loading="lazy">' : ''}<i class="seal" style="background:${p.bg};color:${p.ink};border-color:${p.accent}">${mono}</i></div></div>`;
     }
     if (t.layout === 'luxe' && window.WaadLuxe) {
       const fl = TP.flora(t);
