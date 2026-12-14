@@ -3029,6 +3029,12 @@ var qrcode = function() {
         { id: 'q1', label: 'هل عندكم أي حساسية من طعام معيّن؟', type: 'text' }
       ],
       contact: { name: 'منسقة الحفل: سلمى', phone: '+962 7 9000 0000' },
+      // short answers guests often ask before the day
+      faq: [
+        { q: 'هل الأطفال مدعوون؟', a: 'نحبّ أطفالكم كثيراً، وهذه الليلة خصّصناها للكبار.' },
+        { q: 'وين نصفّ السيارة؟', a: 'في موقف القاعة، وفي خدمة صفّ سيارات عند المدخل.' },
+        { q: 'متى نوصل؟', a: 'يسعدنا وصولكم قبل الموعد بربع ساعة.' }
+      ],
       rsvpDeadline: '2027-05-01',
       maxSeats: 6,
       music: '',
@@ -3170,6 +3176,7 @@ var qrcode = function() {
     ['hosts', 'intro', 'welcome', 'verse', 'closing', 'headline'].forEach(k => { out[k] = s(x[k], 400); });
     out.story = s(x.story, 1500);
     out.events = arr(x.events).slice(0, 5).map(e => ({ id: 'e' + uid(4), name: s(g(e, 'name'), 60), date: s(g(e, 'date'), 20), time: s(g(e, 'time'), 10), venue: s(g(e, 'venue'), 100), address: s(g(e, 'address'), 160), map: /^https:\/\//.test(g(e, 'map') || '') ? s(g(e, 'map'), 400) : '', rsvp: true }));
+    out.faq = arr(x.faq).slice(0, 8).map(v => ({ q: s(g(v, 'q'), 120), a: s(g(v, 'a'), 400) })).filter(v => v.q && v.a);
     out.schedule = arr(x.schedule).slice(0, 12).map(v => ({ time: s(g(v, 'time'), 10), text: s(g(v, 'text'), 80) })).filter(v => v.text);
     out.dress = { text: s(g(x.dress, 'text'), 300), men: s(g(x.dress, 'men'), 200), women: s(g(x.dress, 'women'), 200), colors: arr(g(x.dress, 'colors')).filter(c => HEX.test(c)).slice(0, 6) };
     out.contact = { name: s(g(x.contact, 'name'), 60), phone: s(g(x.contact, 'phone'), 40) };
@@ -3309,6 +3316,7 @@ var qrcode = function() {
       d.showVerse = g.showVerse;
       if (g.events.length) d.events = clone(g.events);
       if (g.schedule.length) d.schedule = clone(g.schedule);
+      d.faq = clone(g.faq || []);
       d.dress = Object.assign({}, d.dress, g.dress.text ? { text: g.dress.text } : {}, g.dress.men ? { men: g.dress.men } : {}, g.dress.women ? { women: g.dress.women } : {}, g.dress.colors.length ? { colors: g.dress.colors.slice() } : {});
       if (g.contact.name || g.contact.phone) d.contact = clone(g.contact);
       if (g.photos.length) d.photos = g.photos.slice();
@@ -3558,6 +3566,7 @@ var qrcode = function() {
     { id: 'events', name: 'المناسبات', title: 'المناسبات' },
     { id: 'dress', name: 'اللباس', title: 'اللباس' },
     { id: 'story', name: 'حكايتنا', title: 'ومن هنا تبدأ حكايتنا' },
+    { id: 'faq', name: 'أسئلة الضيوف', title: 'قبل ما تجون' },
     { id: 'rsvp', name: 'تأكيد الحضور', title: 'نرجو تأكيد الحضور' },
     { id: 'wishes', name: 'حائط التهاني', title: 'تهاني الأحباب' },
     { id: 'contact', name: 'التواصل', title: 'للتنسيق والاستفسار' },
@@ -5098,6 +5107,14 @@ var qrcode = function() {
   .lx-cd em{font-style:normal;font-family:var(--fd);font-size:34px;opacity:.4;line-height:1.2}
   .lx-sw{display:flex;gap:12px;justify-content:center;margin:20px 0 26px}
   .lx-sw i{width:clamp(52px,16cqi,68px);aspect-ratio:1;border-radius:12px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.06)}
+  .lx-faq{max-width:520px;margin:0 auto;text-align:start;border-top:1px solid color-mix(in srgb,var(--ink) 18%,transparent)}
+  .lx-faq details{border-bottom:1px solid color-mix(in srgb,var(--ink) 18%,transparent)}
+  .lx-faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:14px;padding:16px 2px;font-family:var(--fd);font-size:19px;line-height:1.4}
+  .lx-faq summary::-webkit-details-marker{display:none}
+  .lx-faq summary:after{content:"+";flex:none;font-family:var(--fb, inherit);font-size:24px;line-height:1;color:var(--ac);transition:transform .35s}
+  .lx-faq details[open] summary:after{transform:rotate(45deg)}
+  .lx-faq summary:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+  .lx-faq p{margin:0 2px 18px;font-size:15px;line-height:1.75;opacity:.85}
   .lx-dress{display:grid;grid-template-columns:1fr 1.2fr;gap:12px;align-items:center;margin:14px 0 24px;text-align:start}
   .lx-dress.rev{grid-template-columns:1.2fr 1fr}
   .lx-dress.rev .tx{order:2;text-align:end}
@@ -5346,6 +5363,12 @@ var qrcode = function() {
         ${dr.men ? `<div class="lx-dress"><div class="tx" data-rv><b>الرجال:</b><p>${esc(dr.men)}</p>${arrow(lineC, 1)}</div>${pol(photos[2], 0)}</div>` : ''}
         ${dr.women ? `<div class="lx-dress rev"><div class="tx" data-rv><b>السيدات:</b><p>${esc(dr.women)}</p>${arrow(lineC)}</div>${pol(photos[3], 1)}</div>` : ''}
         ${dr.note ? `<p data-rv>${esc(dr.note)}</p>` : ''}</div></section>`;
+    }
+
+
+    const faqs = (d.faq || []).filter(f => f && f.q && f.a);
+    if (faqs.length) {
+      S.faq = `<section><div class="wrap"><h2 class="sc" data-rv>${T('faq', 'قبل ما تجون')}</h2><div class="lx-faq" data-rv="1">${faqs.map((f, i) => `<details${i ? '' : ' open'}><summary>${esc(f.q)}</summary><p>${esc(f.a)}</p></details>`).join('')}</div></div></section>`;
     }
 
     // RSVP
@@ -5823,7 +5846,7 @@ var qrcode = function() {
     'شكراً لكل من شاركنا فرحتنا، ودعواتكم كانت أجمل هدية.': 'Thank you for sharing our joy. Your prayers were the most beautiful gift.',
     'برنامج الحفل': 'Programme', 'برنامج اليوم': 'The day\'s programme', 'المناسبات': 'Events', 'موعدنا': 'Save the date',
     'أضف للتقويم': 'Add to calendar', 'الخريطة': 'Map', 'الموقع على الخريطة': 'Open in maps', 'افتح الخريطة': 'Open the map', 'الموقع': 'Location',
-    'اللباس': 'Dress code', 'الرجال:': 'Men:', 'السيدات:': 'Women:', 'من قصتنا': 'Our moments', 'ومن هنا تبدأ حكايتنا': 'Our story',
+    'قبل ما تجون': 'Good to know', 'اللباس': 'Dress code', 'الرجال:': 'Men:', 'السيدات:': 'Women:', 'من قصتنا': 'Our moments', 'ومن هنا تبدأ حكايتنا': 'Our story',
     'تأكيد الحضور': 'RSVP', 'نرجو تأكيد الحضور': 'Kindly confirm your attendance', 'هل ستحضرون؟': 'Will you attend?',
     'نعم، بكل سرور': 'Joyfully accept', 'بكل سرور': 'Joyfully accept', 'للأسف، لن أستطيع': 'Regretfully decline', 'نعتذر': 'Regretfully decline', 'نعم': 'Yes', 'لا': 'No',
     'أي المناسبات ستحضرون؟': 'Which events will you attend?', 'اسمكم': 'Your name', 'الاسم': 'Name', 'عدد الحضور': 'Number of guests',
@@ -5875,6 +5898,7 @@ var qrcode = function() {
     if (o.dress && e.dressMen) o.dress.men = e.dressMen;
     if (o.dress && e.dressWomen) o.dress.women = e.dressWomen;
     if (e.contact && o.contact) o.contact.name = e.contact;
+    (o.faq || []).forEach((f, i) => { const x = (e.faq || [])[i] || {}; if (x.q) f.q = x.q; if (x.a) f.a = x.a; });
     (o.questions || []).forEach((q, i) => { const x = (e.questions || [])[i]; if (x) q.label = x; });
     o.months = 'en'; o.showVerse = e.verse === false ? false : o.showVerse;
     return o;
@@ -5964,6 +5988,14 @@ const NM = (d, mid, e) => { const f = e || (x => x); const C = window.WaadCore; 
   .wi .cd div{min-width:72px;padding:14px 6px;background:var(--card);border-radius:var(--r);box-shadow:0 8px 24px -16px rgba(0,0,0,.35)}
   .wi .cd b{display:block;font-family:var(--fd);font-size:32px;line-height:1.1;color:var(--ac);font-variant-numeric:tabular-nums}
   .wi .cd span{font-size:13px}
+  .wi .wfaq{padding:6px 20px;text-align:start}
+  .wi .wfaq details+details{border-top:1px solid color-mix(in srgb,var(--ink) 14%,transparent)}
+  .wi .wfaq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:15px 0;font-weight:700;font-size:16px}
+  .wi .wfaq summary::-webkit-details-marker{display:none}
+  .wi .wfaq summary:after{content:"+";flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--ac);color:var(--on,#fff);font-size:18px;line-height:1;transition:transform .35s}
+  .wi .wfaq details[open] summary:after{transform:rotate(45deg)}
+  .wi .wfaq summary:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+  .wi .wfaq p{margin:0 0 16px;line-height:1.75;opacity:.85}
   .wi .card{background:var(--card);border-radius:var(--r);padding:26px 20px;margin:0 0 16px;box-shadow:0 10px 30px -18px rgba(0,0,0,.3)}
   .wi .ev h3{font-family:var(--fd);font-size:24px;margin:0 0 8px;color:var(--ac);font-weight:600}
   .wi .ev .when{font-size:17px}
@@ -6153,6 +6185,12 @@ const fl = d.showFlora === false ? null : window.WaadTemplates.flora(tpl);
 
     if (d.photos && d.photos.length) {
       S.gallery = `<section><div class="wrap"><h2 data-rv>${T('gallery', 'من قصتنا')}</h2><div class="gal">${d.photos.slice(0, 7).map((u, i) => `<img data-rv="${i % 3}" src="${esc(u)}" alt="صورة ${i + 1} للعروسين" loading="lazy">`).join('')}</div></div></section>`;
+    }
+
+
+    const faqs = (d.faq || []).filter(f => f && f.q && f.a);
+    if (faqs.length) {
+      S.faq = `<section><div class="wrap"><h2  data-rv>${T('faq', 'قبل ما تجون')}</h2><div class="wfaq card" data-rv="1">${faqs.map((f, i) => `<details${i ? '' : ' open'}><summary>${esc(f.q)}</summary><p>${esc(f.a)}</p></details>`).join('')}</div></div></section>`;
     }
 
     // RSVP
@@ -6983,6 +7021,7 @@ const fl = d.showFlora === false ? null : window.WaadTemplates.flora(tpl);
       return {
         events: (cur.events || []).map((e, i) => `<div class="rep"><button type="button" class="btn sm danger x" data-rmv="events.${i}" aria-label="حذف">✕</button>${txt(`events.${i}.name`, 'اسم المناسبة')}<div class="row"><div>${txt(`events.${i}.date`, 'التاريخ', ' type="date"')}</div><div>${txt(`events.${i}.time`, 'الوقت', ' type="time"')}</div></div>${txt(`events.${i}.venue`, 'المكان')}${txt(`events.${i}.address`, 'العنوان')}${txt(`events.${i}.map`, 'رابط الخريطة', ' dir="ltr"')}${chk(`events.${i}.rsvp`, 'يحتاج تأكيد حضور')}</div>`).join(''),
         schedule: (cur.schedule || []).map((s, i) => `<div class="rep"><button type="button" class="btn sm danger x" data-rmv="schedule.${i}" aria-label="حذف">✕</button><div class="row"><div>${txt(`schedule.${i}.time`, 'الوقت', ' type="time"')}</div><div>${txt(`schedule.${i}.text`, 'الفقرة')}</div></div></div>`).join(''),
+        faq: (cur.faq || []).map((f, i) => `<div class="rep"><button type="button" class="btn sm danger x" data-rmv="faq.${i}" aria-label="حذف">✕</button>${txt(`faq.${i}.q`, 'السؤال')}${area(`faq.${i}.a`, 'الجواب')}</div>`).join(''),
         questions: (cur.questions || []).map((q, i) => `<div class="rep"><button type="button" class="btn sm danger x" data-rmv="questions.${i}" aria-label="حذف">✕</button>${txt(`questions.${i}.label`, 'السؤال')}</div>`).join(''),
         colors: (cur.dress.colors || []).map((c, i) => `<span style="display:inline-flex;gap:4px;align-items:center;margin:4px"><input type="color" data-p="dress.colors.${i}" value="${esc(c)}" aria-label="لون ${i + 1}"><button type="button" class="btn sm ghost" data-rmv="dress.colors.${i}" aria-label="حذف اللون">✕</button></span>`).join(''),
         photos: (cur.photos || []).map((u, i) => `<span style="display:inline-block;position:relative;margin:4px"><img src="${esc(u)}" alt="" style="width:74px;height:74px;object-fit:cover;border-radius:10px"><button type="button" class="btn sm danger" style="position:absolute;top:-6px;left:-6px;min-height:26px;padding:0 8px" data-rmv="photos.${i}" aria-label="حذف الصورة">✕</button></span>`).join('')
@@ -6995,9 +7034,10 @@ const fl = d.showFlora === false ? null : window.WaadTemplates.flora(tpl);
           <p class="note" style="margin-top:14px">للتصميم الفاخر التحريري:</p><div class="row"><div>${txt('headline', 'العنوان الكبير', ' placeholder="ندعوكم لحضور حفل زفافنا"')}</div><div>${txt('greeting', 'التحية', ' placeholder="أحبّاءنا الأعزاء"')}</div></div>${txt('city', 'المدينة (أعلى الدعوة)', ' placeholder="عمّان"')}
           <div class="row"><div><label class="fl">رابط الدعوة</label><input class="in" id="slugIn" dir="ltr" value="${esc(inv.slug)}"></div><div><label class="fl">أسماء الأشهر</label><select class="in" data-p="months"><option value="levant"${cur.months !== 'gulf' ? ' selected' : ''}>أيار، حزيران (شامي)</option><option value="gulf"${cur.months === 'gulf' ? ' selected' : ''}>مايو، يونيو</option></select></div></div></div></details>
         <details open><summary>التصميم</summary><div><label class="fl">القالب</label><select class="in" data-p="template">${tplList.map(([v, n]) => `<option value="${esc(v)}"${cur.template === v ? ' selected' : ''}>${esc(n)}</option>`).join('')}</select><p class="note">التخصيص تحت يغيّر هذه الدعوة فقط.</p>${designControls('overrides', t, cur.overrides)}</div></details>
-        <details><summary>النسخة الإنجليزية</summary><div><p class="note">عند التفعيل يظهر للضيف زر «EN» داخل الدعوة. النصوص الثابتة تُترجم تلقائياً، واكتبوا هنا نصوصكم بالإنجليزي (الحقل الفارغ يبقى كما هو).</p>${chk('en.on', 'تفعيل زر الإنجليزية')}<div class="row"><div>${txt('en.bride', 'الاسم الأول بالإنجليزي', ' dir="ltr" placeholder="Leen"')}</div><div>${txt('en.groom', 'الاسم الثاني بالإنجليزي', ' dir="ltr" placeholder="Karim"')}</div></div>${txt('en.hosts', 'الداعون', ' dir="ltr" placeholder="The Husseini and Khatib families"')}${txt('en.intro', 'جملة الدعوة', ' dir="ltr" placeholder="invite you to celebrate our wedding"')}${area('en.welcome', 'كلمة الترحيب')}${txt('en.headline', 'العنوان الكبير (التصميم الفاخر)', ' dir="ltr"')}${area('en.story', 'حكايتنا')}${txt('en.closing', 'الختام', ' dir="ltr"')}${(cur.events || []).map((e, i) => `<div class="row"><div>${txt('en.events.' + i + '.name', esc(e.name || 'مناسبة') + ': الاسم', ' dir="ltr"')}</div><div>${txt('en.events.' + i + '.venue', 'المكان', ' dir="ltr"')}</div></div>${txt('en.events.' + i + '.address', 'العنوان', ' dir="ltr"')}`).join('')}${(cur.schedule || []).map((s, i) => txt('en.schedule.' + i, esc(s.time) + ' · ' + esc(s.text), ' dir="ltr"')).join('')}${txt('en.dress', 'ملاحظة اللباس', ' dir="ltr"')}<div class="row"><div>${txt('en.dressMen', 'لباس الرجال', ' dir="ltr"')}</div><div>${txt('en.dressWomen', 'لباس السيدات', ' dir="ltr"')}</div></div>${txt('en.contact', 'اسم المنسّق', ' dir="ltr"')}${(cur.questions || []).map((q, i) => txt('en.questions.' + i, 'سؤال: ' + esc(q.label), ' dir="ltr"')).join('')}</div></details>
+        <details><summary>النسخة الإنجليزية</summary><div><p class="note">عند التفعيل يظهر للضيف زر «EN» داخل الدعوة. النصوص الثابتة تُترجم تلقائياً، واكتبوا هنا نصوصكم بالإنجليزي (الحقل الفارغ يبقى كما هو).</p>${chk('en.on', 'تفعيل زر الإنجليزية')}<div class="row"><div>${txt('en.bride', 'الاسم الأول بالإنجليزي', ' dir="ltr" placeholder="Leen"')}</div><div>${txt('en.groom', 'الاسم الثاني بالإنجليزي', ' dir="ltr" placeholder="Karim"')}</div></div>${txt('en.hosts', 'الداعون', ' dir="ltr" placeholder="The Husseini and Khatib families"')}${txt('en.intro', 'جملة الدعوة', ' dir="ltr" placeholder="invite you to celebrate our wedding"')}${area('en.welcome', 'كلمة الترحيب')}${txt('en.headline', 'العنوان الكبير (التصميم الفاخر)', ' dir="ltr"')}${area('en.story', 'حكايتنا')}${txt('en.closing', 'الختام', ' dir="ltr"')}${(cur.events || []).map((e, i) => `<div class="row"><div>${txt('en.events.' + i + '.name', esc(e.name || 'مناسبة') + ': الاسم', ' dir="ltr"')}</div><div>${txt('en.events.' + i + '.venue', 'المكان', ' dir="ltr"')}</div></div>${txt('en.events.' + i + '.address', 'العنوان', ' dir="ltr"')}`).join('')}${(cur.faq || []).map((f, i) => `<div class="row"><div>${txt('en.faq.' + i + '.q', esc(f.q || 'سؤال') + ': السؤال', ' dir="ltr"')}</div><div>${txt('en.faq.' + i + '.a', 'الجواب', ' dir="ltr"')}</div></div>`).join('')}${(cur.schedule || []).map((s, i) => txt('en.schedule.' + i, esc(s.time) + ' · ' + esc(s.text), ' dir="ltr"')).join('')}${txt('en.dress', 'ملاحظة اللباس', ' dir="ltr"')}<div class="row"><div>${txt('en.dressMen', 'لباس الرجال', ' dir="ltr"')}</div><div>${txt('en.dressWomen', 'لباس السيدات', ' dir="ltr"')}</div></div>${txt('en.contact', 'اسم المنسّق', ' dir="ltr"')}${(cur.questions || []).map((q, i) => txt('en.questions.' + i, 'سؤال: ' + esc(q.label), ' dir="ltr"')).join('')}</div></details>
         <details><summary>الأقسام وترتيبها</summary><div><p class="note">رتّبوا أقسام الدعوة، أخفوا ما لا تحتاجونه، غيّروا العناوين، أو أضيفوا أقساماً بنص وصور.</p>${sectionsHtml(TP.sectionOrder(cur, W.tplOf(cur.template)))}</div></details>
         <details><summary>المناسبات (${(cur.events || []).length})</summary><div>${R.events}<button type="button" class="btn sm" data-addr="events" style="margin-top:10px">+ مناسبة</button></div></details>
+        <details><summary>أسئلة الضيوف (${(cur.faq || []).length})</summary><div><p class="note">تظهر في الدعوة قسماً قابلاً للفتح، قبل تأكيد الحضور.</p>${R.faq}<button type="button" class="btn sm" data-addr="faq" style="margin-top:10px">+ سؤال</button></div></details>
         <details><summary>برنامج الحفل</summary><div>${R.schedule}<button type="button" class="btn sm" data-addr="schedule" style="margin-top:10px">+ فقرة</button></div></details>
         <details><summary>اللباس</summary><div>${area('dress.text', 'ملاحظة اللباس')}<div class="row"><div>${area('dress.men', 'لباس الرجال')}</div><div>${area('dress.women', 'لباس السيدات')}</div></div><label class="fl">ألوان الحفل</label><div>${R.colors}<button type="button" class="btn sm" data-addr="dress.colors">+ لون</button></div></div></details>
         <details><summary>تأكيد الحضور والأسئلة</summary><div><div class="row"><div>${txt('rsvpDeadline', 'آخر موعد للرد', ' type="date"')}</div><div>${txt('maxSeats', 'أقصى عدد على الرابط العام', ' type="number" min="1" max="20"')}</div></div>${R.questions}<button type="button" class="btn sm" data-addr="questions" style="margin-top:10px">+ سؤال</button></div></details>
@@ -7037,6 +7077,7 @@ const fl = d.showFlora === false ? null : window.WaadTemplates.flora(tpl);
         const k = b.dataset.addr, arr = get(cur, k) || (set(cur, k, []), get(cur, k));
         if (k === 'events') arr.push({ id: 'e' + Core.uid(4), name: 'مناسبة جديدة', date: (cur.events[0] || {}).date || '2027-01-01', time: '19:00', venue: '', address: '', map: '', rsvp: true });
         if (k === 'schedule') arr.push({ time: '20:00', text: '' });
+        if (k === 'faq') arr.push({ q: '', a: '' });
         if (k === 'questions') arr.push({ id: 'q' + Core.uid(4), label: 'سؤال جديد', type: 'text' });
         if (k === 'dress.colors') arr.push(cur.overrides.p && cur.overrides.p.accent || W.tplOf(cur.template).p.accent);
         dirty = true; redraw();
@@ -7503,6 +7544,9 @@ const fl = d.showFlora === false ? null : window.WaadTemplates.flora(tpl);
           ${W.tplOf(id).layout === 'luxe' && !W.tplOf(id).st ? `<div class="row"><div>${area('dress.men', 'لباس الرجال (اختياري)', ' maxlength="200" rows="2"')}</div><div>${area('dress.women', 'لباس السيدات (اختياري)', ' maxlength="200" rows="2"')}</div></div><p class="note">بجانب كل واحدة تظهر صورة من صوركم (الصورة 3 و4).</p>` : ''}
           <label class="fl">برنامج الحفل</label>${sc.map((s, i) => `<div class="cz-sch"><input class="in" type="time" data-p="schedule.${i}.time" value="${esc(s.time || '')}" aria-label="وقت الفقرة ${i + 1}"><input class="in" data-p="schedule.${i}.text" value="${esc(s.text || '')}" maxlength="80" aria-label="الفقرة ${i + 1}"><button type="button" class="btn sm ghost" data-rm="schedule.${i}" aria-label="حذف الفقرة">✕</button></div>`).join('')}
           ${sc.length < 10 ? '<button type="button" class="btn sm" data-add="schedule">+ فقرة</button>' : ''}
+          <label class="fl">أسئلة الضيوف (اختياري)</label><p class="note" style="margin-top:0">أجوبة قصيرة على ما يسأله الضيوف عادةً: الأطفال، المواقف، وقت الوصول، الهدايا…</p>
+          ${(cur.faq || []).map((f, i) => `<div class="cz-card cz-faq"><div class="cz-ch"><b>سؤال ${i + 1}</b><button type="button" class="btn sm ghost" data-rm="faq.${i}">حذف</button></div><input class="in" data-p="faq.${i}.q" value="${esc(f.q || '')}" maxlength="120" placeholder="السؤال" aria-label="السؤال ${i + 1}"><textarea class="in" data-p="faq.${i}.a" maxlength="400" rows="2" placeholder="الجواب" aria-label="جواب السؤال ${i + 1}">${esc(f.a || '')}</textarea></div>`).join('')}
+          ${(cur.faq || []).length < 8 ? '<button type="button" class="btn sm" data-add="faq">+ سؤال</button>' : ''}
           ${area('closing', 'جملة الختام', ' maxlength="300" rows="2"')}
           <div class="row"><div>${txt('contact.name', 'اسم للتواصل (يظهر للضيوف)', ' maxlength="60"')}</div><div>${txt('contact.phone', 'رقمه', ' dir="ltr" type="tel" maxlength="40"')}</div></div>`;
       },
@@ -7571,6 +7615,7 @@ const fl = d.showFlora === false ? null : window.WaadTemplates.flora(tpl);
       if (b.dataset.occ) { Core.applyOccasion(cur, b.dataset.occ); draw(); preview(false); return; }
       if (b.dataset.rm) { const ks = b.dataset.rm.split('.'), idx = +ks.pop(); get(cur, ks.join('.')).splice(idx, 1); draw(); preview(false); return; }
       if (b.dataset.add === 'events') { const last = cur.events[cur.events.length - 1] || {}; cur.events.push({ id: 'e' + Core.uid(4), name: '', date: last.date || '', time: '19:00', venue: '', address: '', map: '', rsvp: true }); draw(); preview(false); return; }
+      if (b.dataset.add === 'faq') { (cur.faq = cur.faq || []).push({ q: '', a: '' }); draw(); const ins = $$('.cz-faq input'); if (ins.length) ins[ins.length - 1].focus(); return; }
       if (b.dataset.add === 'schedule') { (cur.schedule = cur.schedule || []).push({ time: '', text: '' }); draw(); const ins = $$('.cz-sch input[type=time]'); if (ins.length) ins[ins.length - 1].focus(); return; }
       if (b.dataset.mv) { const [i, dz] = b.dataset.mv.split(':').map(Number), j = i + dz; if (cur.photos[j] !== undefined) { const t = cur.photos[i]; cur.photos[i] = cur.photos[j]; cur.photos[j] = t; } draw(); preview(false); return; }
       if (b.dataset.where) { where(+b.dataset.where); return; }
