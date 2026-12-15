@@ -39,3 +39,5 @@ Files ending in -t.webp are smaller copies of the same paintings, used for templ
 
 Painted in code for Waad (app/tools/art/paint.js), original work, no outside source:
 nada-*.webp, qurtuba-*.webp, kanoon*.webp
+
+almas*: stills of the live 3D scene in js/scene3d.js (original work for Waad; no external models or libraries).
