@@ -460,7 +460,7 @@ footer.site a[href="#/admin"]{display:inline-block;padding:12px 4px}
 .stg .tg{display:inline-block;border:1px solid currentColor;padding:1px 10px;margin-top:8px;font-size:15px}.stg .sv{font-size:24px;line-height:1.2}
 
 .stn .a{position:absolute;top:0;right:0;width:80%}.stn .b{position:absolute;bottom:0;left:0;width:56%;rotate:180deg}.stn .tx{position:absolute;inset:34% 0 auto;z-index:1}.stn .nm{font-size:34px;margin:0;line-height:1.3}
-.stz{background:url(../img/art/qurtuba-t.webp) 50% 0/150px!important}.stz svg{position:absolute;bottom:0;left:50%;translate:-50% 0;height:90%;width:auto}.stz .tx{position:absolute;inset:26% 0 auto;z-index:1}.stz .nm{font-size:27px;margin:0;line-height:1.25}.stz .amp{display:block!important;font-size:.6em;line-height:1}.stz .dt{font-size:10px;margin-top:12px}
+.stz svg{position:absolute;bottom:0;left:50%;translate:-50% 0;height:90%;width:auto}.stz .tx{position:absolute;inset:26% 0 auto;z-index:1}.stz .nm{font-size:27px;margin:0;line-height:1.25}.stz .amp{display:block!important;font-size:.6em;line-height:1}.stz .dt{font-size:10px;margin-top:12px}
 .stk img{position:absolute;inset:0;width:100%;height:100%;object-position:50% 25%}.stk .tx{position:absolute;inset:17% 0 auto;z-index:1;color:#FBF6EA;text-shadow:0 2px 14px rgba(6,12,32,.8)}.stk .nm{font-size:31px;margin:0;line-height:1.3;white-space:nowrap}.stk .amp{display:inline!important;margin:0 .15em}.stk .dt{letter-spacing:2px;font-size:11px;color:#FFE2AE}
 
 /* customise page: steps + live phone */
@@ -3621,6 +3621,21 @@ var qrcode = function() {
   const AMBIENTS = { none: 'بدون', birds: 'عصافير تطير', doves: 'حمام', butterflies: 'فراشات', petals: 'بتلات ورد', jasmine: 'ياسمين', leaves: 'أوراق خريف', hearts: 'قلوب', lanterns: 'فوانيس', stars: 'نجوم وشهب', gold: 'غبار ذهبي', sand: 'رمل', bubbles: 'فقاعات', snow: 'ثلج ناعم' };
   const ORNS = { floral: 'زهري', geometric: 'هندسي', line: 'خطوط ناعمة', stars: 'نجوم' };
   const HEROS = { frame: 'إطار', arch: 'قوس', circle: 'دائرة', plain: 'بسيط' };
+  // colour versions of the painted designs: same layout and opening, artwork re-coloured (va)
+  [['nada', { id: 'nadablue', name: 'ندى أزرق', va: 'blue', desc: 'باقات زرقاء بالألوان المائية، وصوركم بحواف ضربات الفرشاة.',
+      p: { bg: '#FCFDFF', ink: '#2E3A52', accent: '#35629E', soft: '#E8F0FA', muted: '#5F6B82', petal: '#97B8E2' }, lux: { btn: '#35629E', dark: '#2E3A52', petal: '#D3E2F5', ring: '#35629E' } }],
+    ['nada', { id: 'nadalilac', name: 'ندى ليلكي', va: 'lilac', desc: 'باقات ليلكية ووردية بالألوان المائية، وصوركم بحواف ضربات الفرشاة.',
+      p: { bg: '#FEFCFF', ink: '#42345A', accent: '#7A4A9E', soft: '#F3EAF9', muted: '#6E6280', petal: '#C5A5DE' }, lux: { btn: '#7A4A9E', dark: '#42345A', petal: '#E9DBF3', ring: '#7A4A9E' } }],
+    ['qurtuba', { id: 'qurtubawine', name: 'قرطبة عنّابي', va: 'wine', desc: 'زليج عنّابي ورملي، وأقواس عنّابية وعاجية على أعمدة رخام.',
+      p: { bg: '#FBF4E8', ink: '#3E171D', accent: '#7F2834', soft: '#F1E0D0', muted: '#6B5652' }, lux: { btn: '#7F2834', dark: '#5C1823', leaf: ['#7F2834', '#C08A6A', '#D59A34'] } }],
+    ['qurtuba', { id: 'qurtubagreen', name: 'قرطبة زمرّدي', va: 'emerald', desc: 'زليج زمرّدي وأخضر فستقي، وأقواس خضراء وعاجية على أعمدة رخام.',
+      p: { bg: '#F8F6E9', ink: '#12332A', accent: '#14654F', soft: '#E2EAD8', muted: '#55625A' }, lux: { btn: '#14654F', dark: '#0C4A3B', leaf: ['#14654F', '#86AD92', '#D59A34'] } }],
+    ['kanoon', { id: 'kanoonsunset', name: 'كانون الغروب', va: 'sunset', desc: 'غروب بنفسجي وذهبي فوق الثلج، وصورتكم خلف شبّاك مضيء.',
+      p: { bg: '#FBF1EC', ink: '#3A2A4E', accent: '#A2432F', soft: '#F5DFD8', muted: '#74607A' }, lux: { btn: '#A2432F', dark: '#2A2352', leaf: ['#553F63', '#8A5C7C', '#E6B3B0'], ring: '#A2432F' } }],
+    ['kanoon', { id: 'kanoonaurora', name: 'كانون الشفق', va: 'aurora', desc: 'شفق قطبي أخضر فوق الثلج، وصورتكم خلف شبّاك مضيء.',
+      p: { bg: '#EDF6F3', ink: '#12333A', accent: '#17685E', soft: '#D6EAE4', muted: '#4F6A6C' }, lux: { btn: '#17685E', dark: '#0B2C38', leaf: ['#24504F', '#3F7374', '#9FC6BF'], ring: '#17685E' } }]
+  ].forEach(([base, v]) => { const i = T.findIndex(t => t.id === base), b = T[i]; let at = i + 1; while (T[at] && T[at].st === b.st) at++; T.splice(at, 0, Object.assign({}, b, v, { p: Object.assign({}, b.p, v.p), lux: Object.assign({}, b.lux, v.lux) })); });
+
   const FONTS_D = ['Noto Naskh Arabic', 'Aref Ruqaa', 'Amiri', 'El Messiri', 'Reem Kufi', 'Changa', 'Marhey', 'Tajawal'];
   const FONTS_B = ['Tajawal', 'El Messiri', 'Changa', 'Amiri', 'Noto Naskh Arabic'];
   const FONTS_S = ['Aref Ruqaa', 'Ruwudu', 'Amiri', 'El Messiri', 'Reem Kufi'];
@@ -3718,9 +3733,9 @@ var qrcode = function() {
   }
   // designs: templates that share one composition are shown as one design with colour versions
   const FAMILIES = [
-    { id: 'nada', name: 'ندى', members: ['nada'] },
-    { id: 'qurtuba', name: 'قرطبة', members: ['qurtuba'] },
-    { id: 'kanoon', name: 'كانون', members: ['kanoon'] },
+    { id: 'nada', name: 'ندى', members: ['nada', 'nadablue', 'nadalilac'] },
+    { id: 'qurtuba', name: 'قرطبة', members: ['qurtuba', 'qurtubawine', 'qurtubagreen'] },
+    { id: 'kanoon', name: 'كانون', members: ['kanoon', 'kanoonsunset', 'kanoonaurora'] },
     { id: 'bustan', name: 'بستان', members: ['bustan'] },
     { id: 'qamaria', name: 'قمرية', members: ['qamaria'] },
     { id: 'ghusn', name: 'غصن', members: ['ghusn'] },
@@ -3889,7 +3904,7 @@ var qrcode = function() {
   const AMB = {
     birds: { every: 2200, max: 6, make: (p, W) => fly(SHAPES.bird(p.ink), rnd(34, 58), rnd(5, 40), false, W) },
     doves: { every: 3200, max: 4, make: (p, W) => fly(SHAPES.dove(p.light || '#fff'), rnd(60, 90), rnd(8, 45), false, W) },
-    petals: { every: 380, max: 26, make: (p) => fall(SHAPES.petal(pick([p.accent, p.soft, '#E9A6A6'])), rnd(12, 22)) },
+    petals: { every: 380, max: 26, make: (p) => fall(SHAPES.petal(pick([p.accent, p.soft, p.petal || '#E9A6A6'])), rnd(12, 22)) },
     jasmine: { every: 520, max: 20, make: () => fall(SHAPES.jasmine('#FFFDF7'), rnd(16, 26)) },
     leaves: { every: 520, max: 20, make: (p) => fall(SHAPES.leaf(pick(['#C7772E', '#D9A441', '#8A9A5B', p.accent])), rnd(14, 24)) },
     hearts: { every: 600, max: 18, make: (p) => rise(SHAPES.heart(pick([p.accent, p.soft])), rnd(10, 20), .8) },
@@ -4329,7 +4344,7 @@ var qrcode = function() {
       for (let i = 0; i < 6; i++) { const cy = y + 74 + i * 66; k += `<g fill="none" stroke="#C8922F" stroke-width="1.3"><rect x="${c - 19}" y="${cy - 19}" width="38" height="38"/><rect x="${c - 19}" y="${cy - 19}" width="38" height="38" transform="rotate(45 ${c} ${cy})"/><circle cx="${c}" cy="${cy}" r="9"/></g><circle cx="${c}" cy="${cy}" r="3.4" fill="#E2B659"/>`; }
       return `<g class="rd-l ${s}">${k}<circle cx="${s === 'a' ? x + w - 9 : x + 9}" cy="${y + 272}" r="6.5" fill="none" stroke="#E9C46E" stroke-width="2.6"/></g>`; };
     const A = window.WaadPainted.arch('', false, (x0, x1, y, H) => `<rect x="30" y="${y}" width="240" height="${H}" fill="#FFF3D2"/>${door(44, 106, y, H, 'a')}${door(150, 106, y, H, 'b')}`);
-    return { wait: 2700, burst: [(o.v && o.v.burst) || 'stars', 16, [50, 46]], html: `<div class="rd"><div class="rd-a">${A}<div class="rd-n" style="color:${p.ink}">${names(o)}<small>${o.date || ''}</small></div></div></div>` };
+    return { wait: 2700, burst: [(o.v && o.v.burst) || 'stars', 16, [50, 46]], html: `<div class="rd" style="${window.WaadPainted.varStyle(o.tpl)}"><div class="rd-a">${A}<div class="rd-n" style="color:${p.ink}">${names(o)}<small>${o.date || ''}</small></div></div></div>` };
   };
   // 19) frost: a cabin window covered in frost; a warm hand clears the glass and the snowy night appears
   const fern = (() => { // ice ferns, grown once
@@ -4337,15 +4352,15 @@ var qrcode = function() {
     const grow = (x, y, a, l, n) => { for (let i = 0; i < 9; i++) { const x2 = x + Math.cos(a) * l, y2 = y + Math.sin(a) * l; d += `M${x.toFixed(1)} ${y.toFixed(1)}L${x2.toFixed(1)} ${y2.toFixed(1)}`; x = x2; y = y2; a += (r() - .5) * .22; if (n) [-1, 1].forEach(k => grow(x, y, a + k * 1.02, l * .52 * (1 - i / 11), n - 1)); l *= .93; } };
     return () => { if (!d) [[0, 0, .6], [0, 0, 1.1], [400, 0, 2.2], [400, 0, 2.7], [0, 700, -.5], [0, 700, -1.1], [400, 700, -2.1], [400, 700, -2.7]].forEach(q => grow(q[0], q[1], q[2], 21, 2)); return d; };
   })();
-  SC.frost = (p, o) => ({ wait: 2700, burst: ['stars', 12, [50, 44]], html: `<div class="fz"><i class="fz-bg"></i><div class="fz-ice"><svg viewBox="0 0 400 700" preserveAspectRatio="none" aria-hidden="true"><path d="${fern()}" fill="none" stroke="#fff" stroke-width="1.1" stroke-linecap="round"/></svg><div class="fz-n">${names(o)}<small>${o.date || ''}</small></div></div><i class="fz-v"></i><i class="fz-h"></i><i class="fz-f"></i></div>` });
+  SC.frost = (p, o) => ({ wait: 2700, burst: ['stars', 12, [50, 44]], html: `<div class="fz" style="${window.WaadPainted.varStyle(o.tpl)}"><i class="fz-bg"></i><div class="fz-ice"><svg viewBox="0 0 400 700" preserveAspectRatio="none" aria-hidden="true"><path d="${fern()}" fill="none" stroke="#fff" stroke-width="1.1" stroke-linecap="round"/></svg><div class="fz-n">${names(o)}<small>${o.date || ''}</small></div></div><i class="fz-v"></i><i class="fz-h"></i><i class="fz-f"></i></div>` });
 
   // 20) bouquet: watercolour bouquets meet over the names; a tap parts them
-  SC.bouquet = (p, o) => ({ wait: 2500, burst: ['petals', 20, [50, 50]], html: `<div class="bq"><div class="bq-n" style="color:${p.ink}">${names(o)}<small style="color:${p.accent}">${o.date || ''}</small></div>${['a', 'b', 'c', 'd'].map(k => `<i class="bq-w ${k}"><img src="img/art/nada-corner.webp" alt=""></i>`).join('')}</div>` });
+  SC.bouquet = (p, o) => ({ wait: 2500, burst: ['petals', 20, [50, 50]], html: `<div class="bq" style="${window.WaadPainted.varStyle(o.tpl)}"><div class="bq-n" style="color:${p.ink}">${names(o)}<small style="color:${p.accent}">${o.date || ''}</small></div>${['a', 'b', 'c', 'd'].map(k => `<i class="bq-w ${k}"><img src="${o.tpl && o.tpl.st === 'nada' ? window.WaadPainted.art(o.tpl, 'nada-corner') : 'img/art/nada-corner.webp'}" alt=""></i>`).join('')}</div>` });
 
   const CSS = `
   /* 20 bouquet */
   .bq{position:absolute;inset:0;overflow:hidden;background:#FFFDFA}
-  .bq:before{content:'';position:absolute;inset:50% auto auto 50%;translate:-50% -50%;width:min(130cqw,820px);aspect-ratio:4/3;background:url(img/art/nada-wash.webp) center/contain no-repeat;opacity:0;scale:.5;transition:opacity 1.2s ease .3s,scale 1.6s cubic-bezier(.2,.8,.2,1) .3s}
+  .bq:before{content:'';position:absolute;inset:50% auto auto 50%;translate:-50% -50%;width:min(130cqw,820px);aspect-ratio:4/3;background:var(--wash,url(img/art/nada-wash.webp)) center/contain no-repeat;opacity:0;scale:.5;transition:opacity 1.2s ease .3s,scale 1.6s cubic-bezier(.2,.8,.2,1) .3s}
   .bq-n{position:absolute;inset:50% 0 auto;translate:0 -50%;text-align:center;opacity:0;filter:blur(8px);transition:opacity 1s ease .7s,filter 1s ease .7s}
   .bq-n .nm{font-size:min(14cqmin,72px)}.bq-n small{display:block;margin-top:6px;font-size:15px}
   .bq-w{position:absolute;width:max(58cqh,92cqw);max-width:130cqh;transition:transform 1.9s cubic-bezier(.55,0,.2,1)}
@@ -4358,7 +4373,7 @@ var qrcode = function() {
   @keyframes bqSway{from{transform:rotate(-1.5deg)}to{transform:rotate(1.5deg)}}
   .op-bouquet>:is(.to,.hint){background:rgba(255,253,250,.94);color:#4A3A3E;border:1px solid rgba(168,72,90,.35);padding:7px 20px;border-radius:99px;opacity:1;width:max-content;max-width:80%;margin-inline:auto;animation:none}
   /* 18 riad */
-  .rd{position:absolute;inset:0;display:grid;place-items:end center;background:url(img/art/qurtuba-tile.webp) 50% 0/440px;perspective:900px}
+  .rd{position:absolute;inset:0;display:grid;place-items:end center;background:var(--tile,url(img/art/qurtuba-tile.webp)) 50% 0/440px;perspective:900px}
   .rd-a{position:relative;height:min(84cqh,170cqw);aspect-ratio:300/560;transition:transform 1.5s cubic-bezier(.6,0,.3,1) 1.15s,opacity .7s ease 1.9s;transform-origin:50% 45%}
   .rd-a svg{display:block;height:100%;width:100%;filter:drop-shadow(0 14px 22px rgba(6,12,28,.5))}
   .rd-l{transform-box:fill-box;transition:transform 1.3s cubic-bezier(.55,0,.25,1),filter 1.3s}
@@ -4371,9 +4386,9 @@ var qrcode = function() {
   .op-riad>.to{top:3.5%}
   /* 19 frost */
   @property --fzm{syntax:'<percentage>';inherits:false;initial-value:-30%}
-  .fz{position:absolute;inset:0;overflow:hidden;background:#0c1530}
-  .fz-bg{position:absolute;inset:0;background:url(img/art/kanoon.webp) 50% 100%/cover;transition:transform 2.2s cubic-bezier(.4,0,.2,1) .2s;transform:scale(1.08)}
-  @container (min-width:700px){.fz-bg{background-image:url(img/art/kanoon-wide.webp);background-position:30% 45%}}
+  .fz{position:absolute;inset:0;overflow:hidden;background:var(--n1,#0c1530)}
+  .fz-bg{position:absolute;inset:0;background:var(--sky,url(img/art/kanoon.webp)) 50% 100%/cover;transition:transform 2.2s cubic-bezier(.4,0,.2,1) .2s;transform:scale(1.08)}
+  @container (min-width:700px){.fz-bg{background-image:var(--skyw,url(img/art/kanoon-wide.webp));background-position:30% 45%}}
   .fz-ice{position:absolute;inset:0;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 46%,rgba(232,240,252,.62),rgba(236,243,253,.9) 75%);-webkit-backdrop-filter:blur(9px);backdrop-filter:blur(9px);-webkit-mask:radial-gradient(circle at 50% 46%,transparent var(--fzm),#000 calc(var(--fzm) + 26%));mask:radial-gradient(circle at 50% 46%,transparent var(--fzm),#000 calc(var(--fzm) + 26%));transition:--fzm 1.7s cubic-bezier(.4,0,.5,1) .1s}
   .fz-ice svg{position:absolute;inset:0;width:100%;height:100%;filter:drop-shadow(0 1px 1px rgba(90,120,175,.55))}
   .fz-n{position:relative;text-align:center;color:#1B2A48;margin-top:-16cqh}.fz-n .nm{font-size:min(13cqmin,58px)}.fz-n small{display:block;margin-top:6px;font-size:15px}
@@ -6123,7 +6138,7 @@ var qrcode = function() {
   .st-nada .n-c.n1{top:-8px;right:-14px;width:min(84%,560px)}
   .st-nada .n-c.n2{bottom:-8px;left:-14px;width:min(66%,440px);rotate:180deg;transform-origin:50% 50%}
   .st-nada .n-tx{position:relative;padding:250px 22px 200px;width:100%;box-sizing:border-box}
-  .st-nada .n-tx:before{content:"";position:absolute;z-index:-1;inset:50% auto auto 50%;translate:-50% -50%;width:min(118%,760px);aspect-ratio:4/3;background:url(img/art/nada-wash.webp) center/contain no-repeat;opacity:.7}
+  .st-nada .n-tx:before{content:"";position:absolute;z-index:-1;inset:50% auto auto 50%;translate:-50% -50%;width:min(118%,760px);aspect-ratio:4/3;background:var(--wash,url(img/art/nada-wash.webp)) center/contain no-repeat;opacity:.7}
   .st-nada .names{font-family:var(--fs);font-size:clamp(50px,16cqi,78px);line-height:1.25;margin:6px 0}
   .st-nada .names i{font-style:normal;font-size:.62em;color:var(--ac);padding:0 .16em}
   .st-nada .n-hl{margin:12px 0 0;color:var(--mu);font-size:17px}
@@ -6136,7 +6151,7 @@ var qrcode = function() {
   .st-nada .n-sprig{height:auto;display:block;width:min(64%,300px);margin:0 auto -6px}
   .st-nada h2.sc{font-family:var(--fs);color:var(--ink)}
   .st-nada .lx-cd{gap:0}
-  .wi.st-nada .lx-cd div{flex:1 1 0;max-width:120px;aspect-ratio:1;display:grid;place-content:center;background:url(img/art/nada-wash.webp) center/128% auto no-repeat}
+  .wi.st-nada .lx-cd div{flex:1 1 0;max-width:120px;aspect-ratio:1;display:grid;place-content:center;background:var(--wash,url(img/art/nada-wash.webp)) center/128% auto no-repeat}
   .wi.st-nada .lx-cd em{display:none}
   .st-nada .n-ev{position:relative;background:var(--card);border:1px solid color-mix(in srgb,var(--ac) 32%,transparent);outline:1px solid color-mix(in srgb,var(--ac) 18%,transparent);outline-offset:-9px;border-radius:4px;padding:96px 24px 34px;margin:96px 0 0;box-shadow:0 26px 50px -38px rgba(120,60,74,.55)}
   .st-nada .n-ev>img{height:auto;position:absolute;top:-76px;left:50%;translate:-50% 0;width:min(86%,370px)}
@@ -6144,7 +6159,7 @@ var qrcode = function() {
   .st-nada .n-ev p{margin:3px 0}
   .st-nada .n-ev p.m{color:var(--mu);font-size:14.5px}
   .wi.wi.st-nada .n-story{position:relative;isolation:isolate;overflow:hidden;padding:90px 0}
-  .st-nada .n-story:before{content:"";position:absolute;z-index:-1;inset:-8% -14%;background:url(img/art/nada-wash.webp) center/100% 100% no-repeat;opacity:.9}
+  .st-nada .n-story:before{content:"";position:absolute;z-index:-1;inset:-8% -14%;background:var(--wash,url(img/art/nada-wash.webp)) center/100% 100% no-repeat;opacity:.9}
   .st-nada .n-story .lead{font-family:var(--fd);font-size:clamp(20px,5.8cqi,26px);line-height:2}
   .st-nada .n-gal{display:grid;grid-template-columns:1fr 1fr;gap:10px}
   .st-nada .n-gal .n-brush{width:100%}.st-nada .n-gal .n-brush:nth-child(even){margin-top:34px}
@@ -6156,8 +6171,7 @@ var qrcode = function() {
   .st-nada .lx-card{border-radius:6px}
 
   /* ================= qurtuba ================= */
-  .st-qurtuba{--tile:url(img/art/qurtuba-tile.webp)}
-  .st-qurtuba .st-hero{position:relative;overflow:hidden;min-height:min(100svh,900px);display:grid;place-items:end center;padding:34px 0 0;box-sizing:border-box;background:var(--tile) 50% 0/440px;isolation:isolate}
+  .st-qurtuba .st-hero{position:relative;overflow:hidden;min-height:min(100svh,900px);display:grid;place-items:end center;padding:34px 0 0;box-sizing:border-box;background:var(--tile,url(img/art/qurtuba-tile.webp)) 50% 0/440px;isolation:isolate}
   .st-qurtuba .st-hero:before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse at 50% 45%,rgba(10,20,40,0) 30%,rgba(8,16,34,.5))}
   .st-qurtuba .z-row{display:flex;justify-content:center;align-items:flex-end;gap:0;width:100%}
   .st-qurtuba .z-arch{position:relative;width:min(100%,470px);flex:none}
@@ -6168,36 +6182,36 @@ var qrcode = function() {
   .st-qurtuba .z-hl{font-size:14px;color:var(--mu);margin:4px 0 0;max-width:15em}
   .st-qurtuba .names{font-family:var(--fs);font-weight:500;color:var(--ink);font-size:clamp(40px,12.6cqi,60px);line-height:1.25;margin:4px 0 0}
   .st-qurtuba .names .nw{display:block}
-  .st-qurtuba .names i.nw{font-style:normal;font-size:.5em;line-height:1;color:#A8472E}
+  .st-qurtuba .names i.nw{font-style:normal;font-size:.5em;line-height:1;color:var(--v1,#A8472E)}
   .st-qurtuba .z-dt{margin-top:auto;font-family:var(--fd);font-size:clamp(15px,4.4cqi,19px);line-height:1.7;color:var(--ink)}
-  .st-qurtuba .z-dt b{display:block;font-size:1.9em;line-height:1.2;color:#A8472E;font-weight:600}
+  .st-qurtuba .z-dt b{display:block;font-size:1.9em;line-height:1.2;color:var(--v1,#A8472E);font-weight:600}
   .st-qurtuba .z-dt small{font-family:var(--fb);font-size:.82em}
   .st-qurtuba .z-star{width:120px;height:24px;margin:clamp(14px,4cqi,26px) auto 10px;background:${STAR_SVG('#B07A22')} center/contain no-repeat}
-  .st-qurtuba .z-strip{height:40px;background:var(--tile) 50% 50%/240px;border-block:3px solid #C8922F;box-shadow:inset 0 0 0 2px var(--bg)}
+  .st-qurtuba .z-strip{height:40px;background:var(--tile,url(img/art/qurtuba-tile.webp)) 50% 50%/240px;border-block:3px solid #C8922F;box-shadow:inset 0 0 0 2px var(--bg)}
   .wi.st-qurtuba h2.sc{font-family:var(--fs);font-weight:500;font-size:clamp(26px,7.6cqi,34px)}
   .st-qurtuba h2.sc:after{content:"";display:block;width:120px;height:24px;margin:8px auto 0;background:${STAR_SVG('#B07A22')} center/contain no-repeat}
   .st-qurtuba .z-ph{width:min(84%,360px);margin:0 auto 30px}
   .st-qurtuba .z-ph svg{display:block;width:100%;height:auto}
-  .wi.wi.st-qurtuba .z-cd{background:#14365F;color:#FAF4E6;padding:56px 0;position:relative;isolation:isolate}
-  .st-qurtuba .z-cd:before{content:"";position:absolute;inset:0;z-index:-1;background:var(--tile) 50% 50%/300px;opacity:.13;mix-blend-mode:luminosity}
+  .wi.wi.st-qurtuba .z-cd{background:var(--d1,#14365F);color:#FAF4E6;padding:56px 0;position:relative;isolation:isolate}
+  .st-qurtuba .z-cd:before{content:"";position:absolute;inset:0;z-index:-1;background:var(--tile,url(img/art/qurtuba-tile.webp)) 50% 50%/300px;opacity:.13;mix-blend-mode:luminosity}
   .wi.st-qurtuba .z-cd h2.sc{color:#FAF4E6}
   .st-qurtuba .z-cd .lx-cd{gap:6px}
   .wi.st-qurtuba .z-cd .lx-cd div{flex:1 1 0;max-width:120px;aspect-ratio:1;display:grid;place-content:center;background:#FAF4E6;clip-path:polygon(${STAR})}
-  .wi.st-qurtuba .z-cd .lx-cd b{color:#14365F;font-size:clamp(24px,7.4cqi,38px)}
+  .wi.st-qurtuba .z-cd .lx-cd b{color:var(--d1,#14365F);font-size:clamp(24px,7.4cqi,38px)}
   .st-qurtuba .z-cd .lx-cd span{color:#7A3B26;font-size:12px}
   .st-qurtuba .z-cd .lx-cd em{display:none}
   .st-qurtuba .z-ev{position:relative;background:var(--card);border:1px solid #C8922F;margin:0 0 30px;padding:0 0 28px;box-shadow:0 26px 50px -36px rgba(20,40,80,.6)}
-  .st-qurtuba .z-ev .tb{height:92px;background:var(--tile) 50% 50%/260px;border-bottom:3px solid #C8922F}
+  .st-qurtuba .z-ev .tb{height:92px;background:var(--tile,url(img/art/qurtuba-tile.webp)) 50% 50%/260px;border-bottom:3px solid #C8922F}
   .st-qurtuba .z-ev .md{width:92px;height:92px;margin:-48px auto 8px;display:grid;place-items:center;background:#C8922F;clip-path:polygon(${STAR})}
   .st-qurtuba .z-ev .md i{width:84px;height:84px;display:grid;place-items:center;background:var(--card);clip-path:polygon(${STAR});color:var(--ac)}
   .st-qurtuba .z-ev .sti{width:38px;height:38px}
   .st-qurtuba .z-ev h3{font-family:var(--fs);font-weight:500;font-size:clamp(23px,6.6cqi,28px);margin:0 0 6px}
   .st-qurtuba .z-ev p{margin:3px 20px}.st-qurtuba .z-ev p.m{color:var(--mu);font-size:14.5px}
-  .wi.wi.st-qurtuba .z-band{background:var(--tile) 50% 50%/440px;padding:56px 18px}
+  .wi.wi.st-qurtuba .z-band{background:var(--tile,url(img/art/qurtuba-tile.webp)) 50% 50%/440px;padding:56px 18px}
   .st-qurtuba .z-pl{position:relative;max-width:620px;margin:0 auto;background:var(--bg);padding:44px 26px;text-align:center;border:3px solid #C8922F;outline:1px solid #C8922F;outline-offset:-12px;box-shadow:0 22px 40px -20px rgba(6,12,28,.7)}
   .st-qurtuba .z-pl .verse{font-family:'Amiri',serif;font-size:clamp(20px,5.8cqi,26px);line-height:2;margin:0 auto}
   .st-qurtuba .z-pl .nm{font-family:var(--fs);font-size:clamp(32px,10cqi,48px);margin:8px 0;color:var(--ac)}
-  .wi.wi.st-qurtuba .z-story{background:#1A5F61;color:#FAF4E6;padding:70px 0;text-align:center}
+  .wi.wi.st-qurtuba .z-story{background:var(--d2,#1A5F61);color:#FAF4E6;padding:70px 0;text-align:center}
   .wi.st-qurtuba .z-story h2.sc{color:#FAF4E6}
   .st-qurtuba .z-story .lead{color:#FAF4E6;font-size:clamp(18px,5.2cqi,22px);line-height:2.1}
   .st-qurtuba .lx-card,.st-qurtuba .b{border-radius:2px}
@@ -6205,15 +6219,15 @@ var qrcode = function() {
 
   /* ================= kanoon ================= */
   .st-kanoon .st-hero{position:relative;min-height:min(100svh,920px);overflow:hidden;isolation:isolate;color:#FBF6EA;padding:0;text-align:center}
-  .st-kanoon .k-sky{position:absolute;inset:0;z-index:-1;background:#0c1530 url(img/art/kanoon.webp) 50% 100%/cover no-repeat;transform-origin:50% 78%}
+  .st-kanoon .k-sky{position:absolute;inset:0;z-index:-1;background:var(--n1,#0c1530) var(--sky,url(img/art/kanoon.webp)) 50% 100%/cover no-repeat;transform-origin:50% 78%}
   .st-kanoon .st-hero:before{content:"";position:absolute;inset:0 0 35%;z-index:-1;background:linear-gradient(180deg,rgba(8,14,34,.35),rgba(8,14,34,.4) 60%,transparent)}
-  @container (min-width:700px){.st-kanoon .k-sky,.st-kanoon .k-end .k-sky{background-image:url(img/art/kanoon-wide.webp);background-position:30% 45%}}
+  @container (min-width:700px){.st-kanoon .k-sky,.st-kanoon .k-end .k-sky{background-image:var(--skyw,url(img/art/kanoon-wide.webp));background-position:30% 45%}.st-kanoon .k-dt{display:inline-block;padding:3px 20px 5px;border-radius:99px;background:color-mix(in srgb,var(--n1,#0c1530) 62%,transparent)}}
   @media(max-height:500px) and (orientation:landscape){.st-nada .n-tx{padding:54px 22px}.st-nada .n-c.n1{width:38%}.st-nada .n-c.n2{width:30%}.st-kanoon .k-tx{padding-top:26px}}
   .wi.in-frame:is(.st-nada,.st-qurtuba,.st-kanoon) .st-hero{min-height:196cqi}
   .wi.in-frame.st-nada .n-tx{padding:62cqi 22px 40cqi}
   .st-kanoon .st-hero:after{content:"";position:absolute;inset:auto 0 0;height:15%;background:linear-gradient(180deg,transparent,var(--bg));z-index:-1}
   .st-kanoon .k-tx{padding:min(15svh,130px) 20px 0}
-  .st-kanoon .st-hero .lx-to{color:#FBF6EA;border-color:rgba(251,246,234,.5);margin:0 0 12px;background:rgba(12,21,48,.35)}
+  .st-kanoon .st-hero .lx-to{color:#FBF6EA;border-color:rgba(251,246,234,.5);margin:0 0 12px;background:color-mix(in srgb,var(--n1,#0c1530) 45%,transparent)}
   .st-kanoon .st-hero .names{font-family:var(--fs);color:#FBF6EA;font-size:clamp(54px,17cqi,88px);line-height:1.2;margin:0;text-shadow:0 2px 24px rgba(6,12,32,.75)}
   .st-kanoon .names i{font-style:normal;font-size:.56em;color:#FFD58A;padding:0 .14em}
   .st-kanoon .k-hl{margin:0 0 4px;font-size:16px;color:#E3E8F4;text-shadow:0 1px 10px rgba(6,12,32,.9)}
@@ -6226,9 +6240,9 @@ var qrcode = function() {
   .st-kanoon .k-win i.h{inset:calc(30% - 4px) 12px auto;height:8px}
   .st-kanoon .k-win:before{content:"";position:absolute;z-index:2;inset:auto -16px -20px;height:34px;background:${DRIFT('#FFFFFF')} center/100% 100% no-repeat;filter:drop-shadow(0 4px 5px rgba(60,80,130,.25))}
   .st-kanoon .k-win:after{content:"";position:absolute;z-index:2;inset:-16px -12px auto;height:26px;background:${DRIFT('#FFFFFF')} center/100% 100% no-repeat;filter:drop-shadow(0 4px 5px rgba(60,80,130,.25))}
-  .wi.wi.st-kanoon .k-night{position:relative;color:#FBF6EA;padding:100px 0 110px;isolation:isolate;overflow:hidden;background:linear-gradient(0deg,var(--bg) 5px,transparent 5px),linear-gradient(180deg,#0c1530,#1d3157 70%,#4d678f)}
-  .st-kanoon .k-night:before{content:"";position:absolute;z-index:-1;inset:0;background:url(img/art/kanoon-wide.webp) 0 0/max(100%,1300px) auto no-repeat;opacity:.9;-webkit-mask:linear-gradient(#000 45%,transparent 72%);mask:linear-gradient(#000 45%,transparent 72%);background-position:36% 0}
-  .st-kanoon .k-night:after{content:"";position:absolute;inset:auto 0 -2px;height:54px;background:${EDGE('#EEF2F9')} center/100% 100% no-repeat}
+  .wi.wi.st-kanoon .k-night{position:relative;color:#FBF6EA;padding:100px 0 110px;isolation:isolate;overflow:hidden;background:linear-gradient(0deg,var(--bg) 5px,transparent 5px),linear-gradient(180deg,var(--n1,#0c1530),var(--n2,#1d3157) 70%,var(--n3,#4d678f))}
+  .st-kanoon .k-night:before{content:"";position:absolute;z-index:-1;inset:0;background:var(--skyw,url(img/art/kanoon-wide.webp)) 0 0/max(100%,1300px) auto no-repeat;opacity:.9;-webkit-mask:linear-gradient(#000 45%,transparent 72%);mask:linear-gradient(#000 45%,transparent 72%);background-position:36% 0}
+  .st-kanoon .k-night:after{content:"";position:absolute;inset:auto 0 -2px;height:54px;background:var(--edge) center/100% 100% no-repeat}
   .wi.st-kanoon .k-night h2.sc{color:#FBF6EA;text-shadow:0 1px 12px rgba(6,12,32,.8)}
   .wi.st-kanoon .k-night .lx-cd b{color:#FFE2AE;text-shadow:0 0 22px rgba(255,200,110,.45)}
   .st-kanoon .k-night .lx-cd span,.st-kanoon .k-night .lx-cd em{color:#DCE4F4}
@@ -6246,7 +6260,7 @@ var qrcode = function() {
   .st-kanoon .k-end .sc{color:#FBF6EA;text-shadow:0 1px 12px rgba(6,12,32,.9);font-size:clamp(20px,6cqi,28px);margin:0}
   .st-kanoon .k-end .nm{font-family:var(--fs);font-size:clamp(40px,13cqi,64px);margin:6px 0;color:#FFE2AE;text-shadow:0 2px 20px rgba(6,12,32,.8)}
   .st-kanoon .k-end .mk{margin:10px 0 0;font-size:13px;color:#DCE4F4;text-shadow:0 1px 8px rgba(6,12,32,.9)}
-  .st-kanoon .k-end>div.wrap:before{content:"";position:absolute;inset:-1px 0 auto;height:52px;rotate:180deg;background:${EDGE('#EEF2F9')} center/100% 100% no-repeat}
+  .st-kanoon .k-end>div.wrap:before{content:"";position:absolute;inset:-1px 0 auto;height:52px;rotate:180deg;background:var(--edge) center/100% 100% no-repeat}
 
   @media(prefers-reduced-motion:no-preference){
     .st-nada .n-c.n1 img{animation:nSway 9s ease-in-out infinite alternate;transform-origin:100% 0}
@@ -6313,13 +6327,29 @@ var qrcode = function() {
   let cssDone = false;
   function ensureCss() { if (cssDone) return; cssDone = true; const s = document.createElement('style'); s.id = 'waad-painted-css'; s.textContent = CSS; document.head.appendChild(s); }
 
+  // colour versions (tpl.va): the same paintings re-coloured (tools/art/paint.js) plus the few colours that are not in the palette
+  const VA = { wine: { v1: '#8C2433', v2: '#A03443', d1: '#5C1823', d2: '#234766' }, emerald: { v1: '#14654F', v2: '#1F7A61', d1: '#0C4A3B', d2: '#1D4F6E' },
+    sunset: { n1: '#2a2352', n2: '#6d3a72', n3: '#c9657a' }, aurora: { n1: '#06141f', n2: '#0b2c38', n3: '#1f5a5c' } };
+  const art = (tpl, name) => `img/art/${name}${tpl && tpl.va ? '-' + tpl.va : ''}.webp`;
+  // the same as CSS variables, for the invitation, its opening and the template card
+  function vars(tpl) {
+    const o = {}; if (!tpl || !['nada', 'qurtuba', 'kanoon'].includes(tpl.st)) return o;
+    const u = n => `url(${art(tpl, n)})`;
+    if (tpl.st === 'nada') o['--wash'] = u('nada-wash');
+    if (tpl.st === 'qurtuba') o['--tile'] = u('qurtuba-tile');
+    if (tpl.st === 'kanoon') { o['--sky'] = u('kanoon'); o['--skyw'] = u('kanoon-wide'); o['--edge'] = EDGE(tpl.p.bg); }
+    Object.entries(VA[tpl.va] || {}).forEach(([k, v]) => { o['--' + k] = v; });
+    return o;
+  }
+  const varStyle = tpl => Object.entries(vars(tpl)).filter(([k]) => k !== '--edge').map(([k, v]) => `${k}:${v}`).join(';');
+
   // a horseshoe arch with red and ivory voussoirs on marble columns. inner: what shows through the opening.
   let uid = 0;
   function arch(inner, short, leaves) {
     const H = short ? 400 : 560, N = 17, cx = 150, cy = 158, r = 106, q = 142, id = 'zA' + (++uid);
     const P = (R, a) => (cx + R * Math.cos(a)).toFixed(1) + ' ' + (cy + R * Math.sin(a)).toFixed(1);
     const A0 = Math.PI - .56, A1 = 2 * Math.PI + .56, st = (A1 - A0) / N; // springs a little below the centre
-    let v = ''; for (let i = 0; i < N; i++) { const a = A0 + i * st, b = a + st; v += `<path style="--i:${Math.abs(i - 8)}" fill="${i % 2 ? '#F3E8D0' : i % 4 ? '#A8472E' : '#B5533A'}" stroke="#F8F0DE" stroke-width="1.2" d="M${P(r, a)}L${P(q, a)}A${q} ${q} 0 0 1 ${P(q, b)}L${P(r, b)}A${r} ${r} 0 0 0 ${P(r, a)}Z"/>`; }
+    let v = ''; for (let i = 0; i < N; i++) { const a = A0 + i * st, b = a + st; v += `<path style="--i:${Math.abs(i - 8)}${i % 2 ? '' : i % 4 ? ';fill:var(--v1,#A8472E)' : ';fill:var(--v2,#B5533A)'}" fill="#F3E8D0" stroke="#F8F0DE" stroke-width="1.2" d="M${P(r, a)}L${P(q, a)}A${q} ${q} 0 0 1 ${P(q, b)}L${P(r, b)}A${r} ${r} 0 0 0 ${P(r, a)}Z"/>`; }
     const x0 = cx - r * Math.cos(.56), x1 = cx + r * Math.cos(.56), y = cy + r * Math.sin(.56);
     const open = `M${x0.toFixed(1)} ${H}V${y.toFixed(1)}A${r} ${r} 0 1 1 ${x1.toFixed(1)} ${y.toFixed(1)}V${H}Z`;
     const col = (x, w) => `<g><rect x="${x}" y="${y + 24}" width="${w}" height="${H - y - 40}" fill="url(#${id}m)"/><path d="M${x - 5} ${y + 24}l3-17h${w + 4}l3 17z" fill="#D9B56A"/><path d="M${x - 2} ${y + 15}h${w + 4}M${x - 3} ${y + 20}h${w + 6}" stroke="#A97E2E" stroke-width="1"/><rect x="${x - 7}" y="${y - 1}" width="${w + 14}" height="8" fill="#EBD7A6"/><path d="M${x - 5} ${H}v-9h3v-7h${w + 4}v7h3v9z" fill="#D9B56A"/></g>`;
@@ -6347,9 +6377,9 @@ var qrcode = function() {
     const end = esc(d.closing || 'نتمنى أن نراكم'), made = 'صُنعت بحب مع <b>وعد</b>';
 
     if (st === 'nada') {
-      const foot = '<img src="img/art/nada-foot.webp" width="1000" height="413" alt="" loading="lazy">';
+      const foot = '<img src="' + art(tpl, 'nada-foot') + '" width="1000" height="413" alt="" loading="lazy">';
       const brush = (src, cls, rv) => `<div class="n-brush ${cls || ''}" data-rv="${rv || 0}">${im(src, 'صورة')}</div>`;
-      S.hero = `<header class="lx-hero st-hero" style="padding:0"><div class="n-c n1"><img src="img/art/nada-corner.webp" alt="" style="width:100%;display:block" fetchpriority="high"></div><div class="n-c n2"><img src="img/art/nada-corner.webp" alt="" style="width:100%;display:block"></div>
+      S.hero = `<header class="lx-hero st-hero" style="padding:0"><div class="n-c n1"><img src="${art(tpl, 'nada-corner')}" alt="" style="width:100%;display:block" fetchpriority="high"></div><div class="n-c n2"><img src="${art(tpl, 'nada-corner')}" alt="" style="width:100%;display:block"></div>
         <div class="n-tx">${to}<p class="n-hl" data-rv>${hl}</p>${names}${day ? `<div class="n-dt" data-rv="2">${esc(day.day)}، ${esc(day.greg)}</div>` : ''}${where ? `<p class="n-pl" data-rv="3">${esc(where)}</p>` : ''}</div></header>`;
       S.letter = `<section><div class="wrap">${cover ? brush(cover) : ''}<div>${greet}</div></div></section>`;
       if (events.length) S.events = `<section><div class="wrap"><h2 class="sc" data-rv>${T('events', 'المناسبات')}</h2>${evs('n-ev', () => foot)}</div></section>`;
@@ -6386,7 +6416,7 @@ var qrcode = function() {
     }
   }
 
-  window.WaadPainted = { patch, ensureCss, arch };
+  window.WaadPainted = { patch, ensureCss, arch, art, vars, varStyle };
 })();
 
 </script>
@@ -6860,6 +6890,7 @@ const NM = (d, mid, e) => { const f = e || (x => x); const C = window.WaadCore; 
     const wi = document.createElement('div'); wi.className = 'wi' + (luxe ? ' lx' : '') + (frame ? ' in-frame' : '') + (tpl.dark ? ' is-dark' : '') + (luxe && tpl.st ? ' st st-' + tpl.st : '');
     if (window.WaadThemes) window.WaadThemes.apply(wi, tpl); wi.dir = EN ? 'ltr' : 'rtl'; wi.lang = EN ? 'en' : 'ar';
     applyVars(wi, tpl);
+    if (luxe && window.WaadPainted) Object.entries(window.WaadPainted.vars(tpl)).forEach(([k, v]) => wi.style.setProperty(k, v));
     root.innerHTML = ''; root.appendChild(wi);
 
     // locked with a PIN
@@ -8496,7 +8527,8 @@ const fl = d.showFlora === false ? null : window.WaadTemplates.flora(tpl);
   // sample photos per template (Unsplash License, see img/demo/CREDITS.txt): the cover comes first,
   // so colour versions of one design do not all show the same couple
   const DEMO = { olive: [1, 2, 3, 4, 5, 6], champagne: [7, 12, 3, 2, 5, 13], blush: [11, 13, 2, 12, 5, 3], sage: [9, 12, 3, 4, 2, 13], midnight: [10, 13, 2, 12, 5, 3],
-    bustan: [11, 12, 3, 9, 5, 13], qamaria: [1, 8, 3, 12, 7, 13], lilac: [8, 2, 12, 3, 9, 13], ghusn: [9, 3, 12, 1, 5, 13], nada: [1, 12, 2, 3, 9, 13], qurtuba: [11, 8, 2, 3, 12, 13], kanoon: [7, 12, 8, 3, 9, 13] };
+    bustan: [11, 12, 3, 9, 5, 13], qamaria: [1, 8, 3, 12, 7, 13], lilac: [8, 2, 12, 3, 9, 13], ghusn: [9, 3, 12, 1, 5, 13], nada: [1, 12, 2, 3, 9, 13], qurtuba: [11, 8, 2, 3, 12, 13], kanoon: [7, 12, 8, 3, 9, 13],
+    nadablue: [8, 12, 2, 3, 7, 13], nadalilac: [12, 1, 2, 3, 8, 13], qurtubawine: [1, 11, 2, 3, 8, 13], qurtubagreen: [9, 12, 2, 3, 11, 13], kanoonsunset: [10, 12, 8, 3, 2, 13], kanoonaurora: [12, 7, 8, 3, 9, 13] };
   const demoSet = id => (DEMO[id] || [1, 2, 3, 4, 5, 6]).map(n => 'img/demo/' + n + '.jpg');
   const demoCover = (id, k) => 'img/demo/' + (DEMO[id] || [1, 2, 3])[k || 0] + '-t.jpg';
   function samplePayload(tplId, occ) {
@@ -8544,9 +8576,9 @@ const fl = d.showFlora === false ? null : window.WaadTemplates.flora(tpl);
       if (t.st === 'bustan') return `<div class="thumb stt stb" style="background:${p.bg};color:${p.ink}"><div class="tx"><div class="nm" style="${fd}">${N}</div><div class="dt">14 أيار 2027</div><i class="bt" style="border-color:${p.ink}">أكّدوا حضوركم</i></div><img src="${ph(1)}" alt="" loading="lazy"><i class="bar" style="background:${p.ink}"></i></div>`;
       if (t.st === 'qamaria') return `<div class="thumb stt stq" style="color:${p.ink}"><img src="${ph(1)}" alt="" loading="lazy"><div class="disc"><div class="nm" style="${fd}">${N}</div><div class="dt" style="color:${p.accent}">♥</div></div></div>`;
       if (t.st === 'lilac') return `<div class="thumb stt stl"><img src="${ph(1)}" alt="" loading="lazy"><div class="tx"><div class="nm" style="${fd}">${N.replace(p.accent, '#fff')}</div><div class="dt">14 . 05 . 2027</div></div></div>`;
-      if (t.st === 'nada') return `<div class="thumb stt stn" style="background:${p.bg};color:${p.ink}"><img class="a" src="img/art/nada-t.webp" alt="" loading="lazy"><img class="b" src="img/art/nada-t.webp" alt="" loading="lazy"><div class="tx"><div class="nm" style="${fd}">${N}</div><div class="dt" style="color:${p.accent}">14 أيار 2027</div></div></div>`;
-      if (t.st === 'qurtuba') return `<div class="thumb stt stz" style="color:${p.ink}">${window.WaadPainted.arch('')}<div class="tx"><div class="nm" style="${fd}">${N}</div><div class="dt">14 . 05 . 2027</div></div></div>`;
-      if (t.st === 'kanoon') return `<div class="thumb stt stk"><img src="img/art/kanoon-t.webp" alt="" loading="lazy"><div class="tx"><div class="nm" style="${fd}">${N.replace(p.accent, '#FFD58A')}</div><div class="dt">14 . 05 . 2027</div></div></div>`;
+      if (t.st === 'nada') return `<div class="thumb stt stn" style="background:${p.bg};color:${p.ink}"><img class="a" src="${window.WaadPainted.art(t, 'nada-t')}" alt="" loading="lazy"><img class="b" src="${window.WaadPainted.art(t, 'nada-t')}" alt="" loading="lazy"><div class="tx"><div class="nm" style="${fd}">${N}</div><div class="dt" style="color:${p.accent}">14 أيار 2027</div></div></div>`;
+      if (t.st === 'qurtuba') return `<div class="thumb stt stz" style="color:${p.ink};background:url(${window.WaadPainted.art(t, 'qurtuba-t')}) 50% 0/150px;${window.WaadPainted.varStyle(t)}">${window.WaadPainted.arch('')}<div class="tx"><div class="nm" style="${fd}">${N}</div><div class="dt">14 . 05 . 2027</div></div></div>`;
+      if (t.st === 'kanoon') return `<div class="thumb stt stk"><img src="${window.WaadPainted.art(t, 'kanoon-t')}" alt="" loading="lazy"><div class="tx"><div class="nm" style="${fd}">${N.replace(p.accent, '#FFD58A')}</div><div class="dt">14 . 05 . 2027</div></div></div>`;
       return `<div class="thumb stt stg" style="background:${p.bg};color:${p.ink}"><i class="bl" style="background:${p.soft}"></i><div class="ar"><img src="${ph(1)}" alt="" loading="lazy"></div><img class="sm" src="${ph(3)}" alt="" loading="lazy"><div class="tg" style="${fd}">${N}</div><div class="sv" style="${fd}">احفظوا التاريخ</div></div>`;
     }
     if (t.layout === 'luxe' && !t.art && TP.familyOf(t.id).id === 'seal') {
