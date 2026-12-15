@@ -41,5 +41,6 @@ Painted in code for Waad (app/tools/art/paint.js), original work, no outside sou
 nada-*.webp, qurtuba-*.webp, kanoon*.webp
 
 almas*: stills of the live 3D scene in js/scene3d.js (original work for Waad; no external models or libraries).
+fusul*: stills of the live glass globe in js/fusul3d.js (original work for Waad; no external models or libraries).
 hikaya*: stills of the live pop-up book in js/hikaya3d.js; its paper scenes are drawn in js/hikaya-art.js (original work for Waad).
 riwaq*: stills of the live 3D world in js/riwaq3d.js (original work for Waad; no external models or libraries).
