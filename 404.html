@@ -3595,6 +3595,13 @@ var qrcode = function() {
       p: { bg: '#F3E1DF', card: '#FFFAF7', ink: '#4A1F2E', accent: '#97405A', soft: '#F3DCDA', light: '#FFFFFF', muted: '#7A5560' },
       f: { d: 'Aref Ruqaa', b: 'Tajawal', s: 'Aref Ruqaa' }, opening: 'ringbox', ambient: 'none', orn: 'line', hero: 'plain', dark: false,
       lux: { btn: '#8A3350', dark: '#4A1F2E', leaf: ['#97405A', '#D9A0A8', '#E3BE82'], ring: '#B98A48', silk: ['#B77F8A', '#ECCBCB', '#FFF3EC'], box: '#7A1F3A', satin: '#F7E6DA' } },
+    // ---- «ufuq»: a balloon flight over a valley, real-time 3D (ufuq3d.js, ufuq.js) ----
+    { id: 'ufuq', name: 'أُفُق', tag: 'ثلاثي الأبعاد', layout: 'luxe', st: 'ufuq', theme: 'none', flora: false, desc: 'منطاد مكتوب عليه اسماكما يطير بكما فوق وادٍ وقت الصباح. مع التمرير يعلو فوق الغيوم فتظهر أسماؤكما مزروعة ورداً في الأرض، ثم يحلّ المساء وتضيء المناطيد في السماء.',
+      p: { bg: '#D5E6EE', card: '#FFFCF6', ink: '#1B3247', accent: '#A63A24', soft: '#EAF2F4', light: '#FFFFFF', muted: '#586A78' },
+      f: { d: 'Aref Ruqaa', b: 'Tajawal', s: 'Aref Ruqaa' }, opening: 'balloon', ambient: 'none', orn: 'line', hero: 'plain', dark: false,
+      lux: { btn: '#B5432C', dark: '#1E3549', leaf: ['#B5432C', '#F3A43C', '#3F86B4'], ring: '#D9A04A', line: '#D2A35C', sky: { env: ['#D9503A', '#F2A33A', '#FFF6E6', '#D69A34', '#1E3A56'],
+        a: { sky: ['#F6E8D8', '#B4D8EB', '#8FC4E2'], hill: '#7E9DB6', sun: '#FFE9BE', key: [.78, .66, .5], amb: [.46, .52, .6] },
+        b: { sky: ['#E08C78', '#5E5C9C', '#1E2D60'], hill: '#333B68', sun: '#FFC088', key: [.2, .17, .26], amb: [.17, .19, .34], star: .9, night: .95 } } } },
     // ---- «wisal»: two swans on a lake whose necks close into a heart, real-time 3D (wisal3d.js, wisal.js) ----
     { id: 'wisal', name: 'وِصال', tag: 'ثلاثي الأبعاد', layout: 'luxe', st: 'wisal', theme: 'none', flora: false, desc: 'بجعتان على بحيرة وقت الغروب، تقتربان حتى يرسم عنقاهما قلباً أمام الشمس. ومع التمرير تسبحان وترسمان على الماء قلباً من الشموع حول اسميكما، وترتفع الفوانيس في السماء.',
       p: { bg: '#F7DDD6', card: '#FFFBF8', ink: '#4B2735', accent: '#A8435F', soft: '#FBEAE5', light: '#FFFFFF', muted: '#7A5A62' },
@@ -3656,7 +3663,7 @@ var qrcode = function() {
       lux: { btn: '#66724F', dark: '#3F4A33', leaf: ['#3F4A33', '#66724F', '#A3AE8C'], ring: '#66724F' } }
   ];
 
-  const OPENINGS = { swans: 'بجعتان يرسم عنقاهما قلباً', pocketwatch: 'ساعة جيب محفور عليها اسماكما', snowglobe: 'كرة زجاجية محفور عليها اسماكما', popbook: 'كتاب منبثق بأسماء العروسين', portal: 'باب منقوش يُفتح على البحر', ringbox: 'علبة خاتم ثلاثية الأبعاد', env2: 'ظرف فاخر بختم مشكّل', clock: 'ساعة تدور حتى موعد الفرح', bouquet: 'باقات مائية تنفرج', riad: 'باب خشبي بقوس أندلسي', frost: 'زجاج متجمّد يذوب', shutters: 'شبّاك بدرفتين ينفتح', postcard: 'بطاقة بريدية', gates: 'بوابة تنفتح', bloom: 'زهرة تتفتّح', giftbox: 'صندوق هدية', sky: 'سماء الليل', lantern: 'فانوس يضيء', sand: 'كثبان الصحراء', shell: 'صدفة ولؤلؤة', leaves: 'أوراق الخريف', scroll: 'لفافة رقّ', book: 'كتاب يُفتح', trifold: 'بطاقة ثلاثية', ribbon: 'شريطة ساتان', velvet: 'ستارة مسرح مخملية', letter: 'ظرف فاخر بختم شمع', wreath: 'إكليل زهور', envelope: 'ظرف يُفتح', seal: 'ختم شمع', curtain: 'ستارة', arch: 'باب قوس', circles: 'دائرتا وعد', fade: 'ميدالية ذهبية بأول حرفين', none: 'بدون' };
+  const OPENINGS = { balloon: 'منطاد عليه اسماكما يُقلع', swans: 'بجعتان يرسم عنقاهما قلباً', pocketwatch: 'ساعة جيب محفور عليها اسماكما', snowglobe: 'كرة زجاجية محفور عليها اسماكما', popbook: 'كتاب منبثق بأسماء العروسين', portal: 'باب منقوش يُفتح على البحر', ringbox: 'علبة خاتم ثلاثية الأبعاد', env2: 'ظرف فاخر بختم مشكّل', clock: 'ساعة تدور حتى موعد الفرح', bouquet: 'باقات مائية تنفرج', riad: 'باب خشبي بقوس أندلسي', frost: 'زجاج متجمّد يذوب', shutters: 'شبّاك بدرفتين ينفتح', postcard: 'بطاقة بريدية', gates: 'بوابة تنفتح', bloom: 'زهرة تتفتّح', giftbox: 'صندوق هدية', sky: 'سماء الليل', lantern: 'فانوس يضيء', sand: 'كثبان الصحراء', shell: 'صدفة ولؤلؤة', leaves: 'أوراق الخريف', scroll: 'لفافة رقّ', book: 'كتاب يُفتح', trifold: 'بطاقة ثلاثية', ribbon: 'شريطة ساتان', velvet: 'ستارة مسرح مخملية', letter: 'ظرف فاخر بختم شمع', wreath: 'إكليل زهور', envelope: 'ظرف يُفتح', seal: 'ختم شمع', curtain: 'ستارة', arch: 'باب قوس', circles: 'دائرتا وعد', fade: 'ميدالية ذهبية بأول حرفين', none: 'بدون' };
   const AMBIENTS = { none: 'بدون', birds: 'عصافير تطير', doves: 'حمام', butterflies: 'فراشات', petals: 'بتلات ورد', jasmine: 'ياسمين', leaves: 'أوراق خريف', hearts: 'قلوب', lanterns: 'فوانيس', stars: 'نجوم وشهب', gold: 'غبار ذهبي', sand: 'رمل', bubbles: 'فقاعات', snow: 'ثلج ناعم' };
   const ORNS = { floral: 'زهري', geometric: 'هندسي', line: 'خطوط ناعمة', stars: 'نجوم' };
   const HEROS = { frame: 'إطار', arch: 'قوس', circle: 'دائرة', plain: 'بسيط' };
@@ -3665,6 +3672,14 @@ var qrcode = function() {
       p: { bg: '#141C42', card: '#1A234E', ink: '#F6EFE2', accent: '#EBC583', soft: '#2A3568', light: '#8E9CD0', muted: '#BFC5DE' }, lux: { btn: '#EBC583', dark: '#0E1534', leaf: ['#EBC583', '#8E9CD0', '#F6EFE2'], ring: '#EBC583', silk: ['#0D1126', '#222A50', '#64709C'], box: '#22306E', satin: '#E9E2D6', ext: ['#B98A48', '#6E4E22'], shade: 'rgba(2,5,22,.7)' } }],
     ['almas', { id: 'almasgreen', name: 'ألماس زمرّدي', va: 'green', dark: true, desc: 'حرير زمرّدي وذهب وألماسة تلمع، مشهد ثلاثي الأبعاد يتحرك مع التمرير.',
       p: { bg: '#0E382E', card: '#113F34', ink: '#F7F0E0', accent: '#E9C888', soft: '#1D5646', light: '#7FB09C', muted: '#BED0C5' }, lux: { btn: '#E9C888', dark: '#0A2A22', leaf: ['#E9C888', '#7FB09C', '#F7F0E0'], ring: '#E9C888', silk: ['#06261E', '#135242', '#3F9078'], box: '#10503F', satin: '#EFE6D4', ext: ['#B98A48', '#6E4E22'], shade: 'rgba(1,16,11,.7)' } }],
+    ['ufuq', { id: 'ufuqsunset', name: 'أُفُق الغروب', va: 'sunset', desc: 'المنطاد فوق الوادي وقت الغروب الذهبي، واسماكما على قماشه ومزروعان ورداً في الأرض، ثم تضيء المناطيد مع المساء.',
+      p: { bg: '#F8E2CC', card: '#FFFBF4', ink: '#43261C', accent: '#8C2F3E', soft: '#FBEEDF', light: '#FFFFFF', muted: '#77594C' }, lux: { btn: '#8C2F3E', dark: '#43261C', leaf: ['#8C2F3E', '#E9A03C', '#C4683E'], ring: '#D69A34', line: '#D8A466', sky: { env: ['#8C2F45', '#E58B4E', '#FFF2DE', '#D69A34', '#5A1F2E'], c: { fl: ['#B23A52', '#FFD2B8', '#F0A24A', '#FFF1E2'] }, land: ['#F0BC94', '#C87C62', '#A9A268', '#CDB676'], field: ['#B54A70', '#E68A8E', '#FFF6E4'],
+        a: { sky: ['#FFCB92', '#F8C2A6', '#EEC4BC'], hill: '#AE7478', sun: '#FFDDA0', key: [.86, .56, .36], amb: [.52, .46, .5] },
+        b: { sky: ['#DE7A5E', '#7A4478', '#2A2150'], hill: '#382A52', sun: '#FFB070', key: [.24, .16, .22], amb: [.2, .17, .32], star: .8, night: .95 } } } }],
+    ['ufuq', { id: 'ufuqnight', name: 'أُفُق ليلي', va: 'night', dark: true, desc: 'رحلة ليلية بالمنطاد تحت القمر والنجوم: اسماكما على قماش مضاء من الداخل، وبيوت الوادي منوّرة، ومناطيد تلمع حولكما.',
+      p: { bg: '#17264A', card: '#1B2C54', ink: '#F8F1E4', accent: '#F4C483', soft: '#263B69', light: '#A9C0EE', muted: '#C3CDE6' }, lux: { btn: '#F4C483', dark: '#0E1833', leaf: ['#F4C483', '#E98A6A', '#F8F1E4'], ring: '#F4C483', line: '#C9A778', sky: { moon: 1, env: ['#C2405A', '#3C5AA8', '#FFF0D6', '#E8B45C', '#2A2350'], land: ['#B9A6B4', '#8A7893', '#6E8C82', '#8A9C8C'],
+        a: { sky: ['#6C82BC', '#2F4684', '#152350'], hill: '#1C2A58', sun: '#FFF2D8', key: [.36, .42, .62], amb: [.24, .3, .48], star: .9, night: .8 },
+        b: { sky: ['#4C5C9C', '#1F2E62', '#0C1636'], hill: '#131D42', sun: '#FFEBCB', key: [.28, .32, .5], amb: [.19, .23, .4], star: 1, night: 1 } } } }],
     ['wisal', { id: 'wisalnight', name: 'وِصال ليلي', va: 'night', dark: true, desc: 'البجعتان على بحيرة هادئة والبدر خلف القلب الذي يرسمه عنقاهما، وقلب من الشموع على الماء وفوانيس ترتفع بين النجوم.',
       p: { bg: '#1B2450', card: '#1F2957', ink: '#F8F1E6', accent: '#F2C88E', soft: '#2C3870', light: '#AFC0F2', muted: '#C6CDE8' }, lux: { btn: '#F2C88E', dark: '#10173A', leaf: ['#F2C88E', '#E7A0B8', '#F8F1E6'], ring: '#F2C88E', line: '#C9A778', lake: { moon: 1, lamps: .22, c: { leaf: '#3F6C66', leaf2: '#5F8C7C', reed: '#7C83A0' },
         a: { sky: ['#7F8FD0', '#37478F', '#18204C'], hill: '#151C46', sun: '#FFF1D2', deep: '#141C48', key: [.5, .54, .72], amb: [.27, .31, .5], star: .8 },
@@ -3807,6 +3822,7 @@ var qrcode = function() {
   // designs: templates that share one composition are shown as one design with colour versions
   const FAMILIES = [
     { id: 'almas', name: 'ألماس', members: ['almas', 'almasnight', 'almasgreen'] },
+    { id: 'ufuq', name: 'أُفُق', members: ['ufuq', 'ufuqsunset', 'ufuqnight'] },
     { id: 'wisal', name: 'وِصال', members: ['wisal', 'wisalnight', 'wisallilac'] },
     { id: 'miqat', name: 'ميقات', members: ['miqat', 'miqatnight', 'miqatrose'] },
     { id: 'fusul', name: 'فصول', members: ['fusul', 'fusulnight', 'fusulrose'] },
@@ -4440,6 +4456,7 @@ var qrcode = function() {
   SC.ringbox = (p, o) => window.WaadAlmas.scene(p, Object.assign({}, o, { nm: names(o) }));
 
   // 22) portal: carved doors open on the arches of «riwaq» in real 3D (riwaq.js, riwaq3d.js)
+  SC.balloon = (p, o) => window.WaadUfuq.scene(p, Object.assign({}, o, { nm: names(o) })); // 27) balloon: it fills, lifts off and rises over the valley (ufuq.js)
   SC.swans = (p, o) => window.WaadWisal.scene(p, Object.assign({}, o, { nm: names(o) })); // 26) swans: two necks close into a heart (wisal.js)
   SC.pocketwatch = (p, o) => window.WaadMiqat.scene(p, Object.assign({}, o, { nm: names(o) })); // 25) pocketwatch: the engraved lid of «miqat» springs open (miqat.js)
   SC.snowglobe = (p, o) => window.WaadFusul.scene(p, Object.assign({}, o, { nm: names(o) })); // 24) snowglobe: the mist clears inside the globe of «fusul» (fusul.js)
@@ -6184,6 +6201,7 @@ var qrcode = function() {
     if (window.WaadAlmas) window.WaadAlmas.patch(S, more);
     if (window.WaadRiwaq) window.WaadRiwaq.patch(S, more);
     if (window.WaadHikaya) window.WaadHikaya.patch(S, more);
+    if (window.WaadUfuq) window.WaadUfuq.patch(S, more);
     if (window.WaadWisal) window.WaadWisal.patch(S, more);
     if (window.WaadMiqat) window.WaadMiqat.patch(S, more);
     if (window.WaadFusul) window.WaadFusul.patch(S, more);
@@ -9316,6 +9334,471 @@ var qrcode = function() {
 
 </script>
 <script>
+/* Waad — the real-time flight of «ufuq»: a hot-air balloon with the names on its side over a valley of rock chimneys, a sea
+   of clouds, a field where the names grow in flowers, and other balloons that glow after sunset. Plain WebGL2 on the stage of
+   scene3d.js; every part is modelled here in code, no downloaded files.
+   Units: the balloon has radius 1 around its own origin, its basket hangs down to y = -2.3; the ground lies at about y = -9. */
+(function () {
+  'use strict';
+  const SC = window.WaadScene, { lin, mul, rx, ry, rz, app } = SC.m, { clamp, lerp } = SC, PI = Math.PI, TAU = PI * 2, GORES = 24, GY = -9, FZ = 2.4, FR = 3.4;
+  const rnd = s => () => (s = s * 16807 % 2147483647) / 2147483647, sm = (a, b, x) => { x = clamp((x - a) / (b - a), 0, 1); return x * x * (3 - 2 * x); };
+  const table = (T, u) => { const n = T.length - 1, x = clamp(u, 0, 1) * n, i = Math.min(n - 1, Math.floor(x)), f = x - i, p = k => T[clamp(k, 0, n)], a = p(i - 1), b = p(i), c = p(i + 1), d = p(i + 2); return b + .5 * f * (c - a + f * (2 * a - 5 * b + 4 * c - d + f * (3 * (b - c) + d - a))); };
+
+  // ---------- modelling: position 3, normal 3, colour 3, material 1, place on the part 2 ----------
+  // materials: 0 balloon cloth, 1 wicker, 2 matt, 3 metal, 4 petal, 5 loose ribbon, 7 flame, 8 rock, 9 foliage, 10 house, 11 bird
+  function kit() {
+    const v = [], ix = [], C = c => typeof c === 'string' ? lin(c) : c;
+    return { v, ix,
+      surf(P, nu, nw, col, m, flip) {
+        const b = v.length / 12, e = 1e-3, f = flip ? -1 : 1;
+        for (let i = 0; i <= nu; i++) for (let j = 0; j <= nw; j++) {
+          const u = i / nu, w = j / nw, p = P(u, w), u0 = clamp(u, .004, .996), a = P(u0 + e, w), a0 = P(u0 - e, w), c = P(u0, w + e), c0 = P(u0, w - e), x = [0, 1, 2].map(k => a[k] - a0[k]), y = [0, 1, 2].map(k => c[k] - c0[k]);
+          let n = [x[1] * y[2] - x[2] * y[1], x[2] * y[0] - x[0] * y[2], x[0] * y[1] - x[1] * y[0]]; const l = Math.hypot(...n) || 1; n = n.map(q => q / l * f);
+          const k = C(typeof col === 'function' ? col(u, w) : col); v.push(...p, ...n, ...k, m, u, w);
+        }
+        for (let i = 0; i < nu; i++) for (let j = 0; j < nw; j++) { const k = b + i * (nw + 1) + j; ix.push(k, k + 1, k + nw + 1, k + 1, k + nw + 2, k + nw + 1); }
+      },
+      ball(o, r, col, m, n = 10) { this.surf((u, w) => { const a = u * PI, b = w * TAU; return [o[0] + r[0] * Math.sin(a) * Math.cos(b), o[1] + r[1] * Math.cos(a), o[2] + r[2] * Math.sin(a) * Math.sin(b)]; }, n, n * 2 - 4, col, m, 1); },
+      // a round body through [radius x, radius z, y] steps around o
+      loft(o, T, col, m, n = 14, w2 = 16) { const X = T.map(t => t[0]), Z = T.map(t => t[1]), Y = T.map(t => t[2]); this.surf((u, w) => { const a = w * TAU; return [o[0] + table(X, u) * Math.sin(a), o[1] + table(Y, u), o[2] + table(Z, u) * Math.cos(a)]; }, n, w2, col, m); },
+      // a straight or bent tube through points
+      tube(P, r, col, m, n = 6) { const X = P.map(p => p[0]), Y = P.map(p => p[1]), Z = P.map(p => p[2]), at = u => [table(X, u), table(Y, u), table(Z, u)]; this.surf((u, w) => { const p = at(u), q = at(Math.min(1, u + .01)), q0 = at(Math.max(0, u - .01)); let t = [0, 1, 2].map(k => q[k] - q0[k]); const l = Math.hypot(...t) || 1; t = t.map(x => x / l); const s = Math.abs(t[1]) < .9 ? [0, 1, 0] : [1, 0, 0]; let a = [t[1] * s[2] - t[2] * s[1], t[2] * s[0] - t[0] * s[2], t[0] * s[1] - t[1] * s[0]]; const k = Math.hypot(...a); a = a.map(x => x / k); const b = [t[1] * a[2] - t[2] * a[1], t[2] * a[0] - t[0] * a[2], t[0] * a[1] - t[1] * a[0]], c = Math.cos(w * TAU) * r, d = Math.sin(w * TAU) * r; return [0, 1, 2].map(i => p[i] + a[i] * c + b[i] * d); }, Math.max(1, (P.length - 1) * (P.length > 2 ? 3 : 1)), n, col, m, 1); } };
+  }
+  const part = f => { const K = kit(); f(K); return K; };
+
+  // ---------- the land ----------
+  const H2 = (x, y) => { const s = Math.sin(x * 127.1 + y * 311.7) * 43758.5453; return s - Math.floor(s); };
+  const N2 = (x, y) => { const i = Math.floor(x), j = Math.floor(y); let f = x - i, g = y - j; f = f * f * (3 - 2 * f); g = g * g * (3 - 2 * g); return lerp(lerp(H2(i, j), H2(i + 1, j), f), lerp(H2(i, j + 1), H2(i + 1, j + 1), f), g); };
+  const river = z => 8 + 3.2 * Math.sin(z * .085 + .9) + 1.4 * Math.sin(z * .21);
+  function ground(x, z) {
+    const ax = Math.abs(x - river(z) * .45 + 1), k = sm(6, 27, ax + 5 * (N2(x * .09 + 3, z * .09) - .5)), r = 1 - Math.abs(N2(x * .075, z * .075 + 7) * 2 - 1), h = N2(x * .2 + 9, z * .2);
+    let y = k * (2 + 5.4 * r * r + 1.8 * h) + .5 * (N2(x * .3, z * .3 + 5) - .5) * (.3 + k); const s = y * 1.25, q = Math.floor(s); y = lerp(y, (q + sm(.55, .95, s - q)) / 1.25, .55 * k); // terraces in the soft rock
+    const flat = sm(8.5, 5, Math.hypot(x * .9, z - FZ)); y = lerp(y, 0, flat); const rv = Math.abs(x - river(z)); y -= .55 * sm(1.25, .5, rv) * (1 - flat); return GY + y;
+  }
+  const LD = (() => { const a = [-.78, .46, .34], l = Math.hypot(...a); return a.map(x => x / l); })();
+  let LAND = null; // the same valley for the opening and the page: worked out once
+  const land = () => LAND || (LAND = makeLand());
+  function makeLand() {
+    const n = 190, X = i => { const t = i / n * 2 - 1; return 78 * Math.sign(t) * Math.pow(Math.abs(t), 1.55); }, Z = j => 24 - 138 * Math.pow(j / n, 1.35), v = [], ix = [], y = []; for (let j = 0; j <= n; j++) for (let i = 0; i <= n; i++) y.push(ground(X(i), Z(j)));
+    const at = (x, z) => { const a = clamp((Math.sign(x) * Math.pow(Math.abs(x) / 78, 1 / 1.55) + 1) / 2 * n, 0, n - .001), b = clamp(n * Math.pow(Math.max(0, 24 - z) / 138, 1 / 1.35), 0, n - .001), i = Math.floor(a), j = Math.floor(b), k = j * (n + 1) + i; return lerp(lerp(y[k], y[k + 1], a - i), lerp(y[k + n + 1], y[k + n + 2], a - i), b - j); };
+    for (let j = 0; j <= n; j++) for (let i = 0; i <= n; i++) {
+      const x = X(i), z = Z(j), h = y[j * (n + 1) + i], e = .25, a = ground(x + e, z) - ground(x - e, z), b = ground(x, z + e) - ground(x, z - e), l = Math.hypot(a, 2 * e, b); let s = 1; // long shadows of the early light
+      for (let k = 1; k < 13; k++) { const d = k * k * .085 + .15, q = at(x + LD[0] * d, z + LD[2] * d) - (h + .05 + LD[1] * d); if (q > 0) s = Math.min(s, 1 - Math.min(1, q * 2.6)); }
+      v.push(x, h, z, -a / l, 2 * e / l, -b / l, s, clamp(.5 + (h - GY) * .1, 0, 1));
+    }
+    for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) { const k = j * (n + 1) + i; ix.push(k, k + 1, k + n + 1, k + 1, k + n + 2, k + n + 1); } return { v, ix };
+  }
+
+  // ---------- the balloon ----------
+  const ER = [.15, .27, .45, .64, .81, .935, .995, 1.0, .945, .82, .61, .33, .004], EY = [-1.34, -1.2, -1.0, -.77, -.5, -.2, .1, .36, .6, .8, .955, 1.045, 1.07];
+  function build(th) {
+    const G = {}, c = th.c, r = rnd(31);
+    const envelope = (K, nu, nw) => K.surf((u, w) => { const a = w * TAU, q = Math.abs(Math.sin(a * GORES / 2)), R = table(ER, u) * (1 + .05 * (Math.pow(q + 1e-4, .62) - .75) * Math.sin(PI * Math.min(1, u * .93 + .07))); return [R * Math.sin(a), table(EY, u), R * Math.cos(a)]; }, nu, nw, [1, 1, 1], 0);
+    G.env = part(K => envelope(K, 46, GORES * 8));
+    const box = (K, hx, hz, y0, y1, col, m, f = 1) => K.surf((u, w) => { const a = w * TAU, s = Math.sin(a), q = Math.cos(a), p = 2 / 5, k = lerp(.86, 1, u) * f; return [hx * k * Math.sign(s) * Math.pow(Math.abs(s), p), lerp(y0, y1, u), hz * k * Math.sign(q) * Math.pow(Math.abs(q), p)]; }, 6, 48, col, m);
+    const BX = .27, BZ = .21, RIM = -1.93, FLOOR = -2.3;
+    G.basket = part(K => {
+      box(K, BX, BZ, FLOOR, RIM, c.wicker, 1); box(K, BX, BZ, RIM, FLOOR + .03, c.wicker, 1, .95); K.surf((u, w) => [(w - .5) * .46, FLOOR + .015, (u - .5) * .36], 1, 1, '#5A3A22', 2, 1);
+      const ring = (y, f, rr, col, m) => { const P = []; K.surf((u, w) => { const a = u * TAU, s = Math.sin(a), q = Math.cos(a), p = 2 / 5, X = BX * f * Math.sign(s) * Math.pow(Math.abs(s), p), Z = BZ * f * Math.sign(q) * Math.pow(Math.abs(q), p), l = Math.hypot(X, Z), b = w * TAU; return [X * (1 + rr * Math.cos(b) / l), y + rr * Math.sin(b), Z * (1 + rr * Math.cos(b) / l)]; }, 56, 8, col, m, 1); return P; };
+      ring(RIM, .99, .021, c.leather, 2); ring(FLOOR + .01, .87, .018, c.leather, 2); ring(-2.13, .935, .01, c.leather, 2);
+      const CN = [[1, 1], [1, -1], [-1, 1], [-1, -1]], fx = .12, fz = .1, FY = -1.5;
+      CN.forEach(([a, b]) => { K.tube([[a * BX * .9, RIM, b * BZ * .9], [a * fx, FY, b * fz]], .0085, c.leather, 2); [.35, .0].forEach(k => K.tube([[a * fx, FY, b * fz], [a * .15 * Math.cos(k + .6), -1.335, b * .15 * Math.sin(k + .6)]], .0035, '#4A3B30', 2, 4)); });
+      [[[-fx, -fz], [fx, -fz]], [[fx, -fz], [fx, fz]], [[fx, fz], [-fx, fz]], [[-fx, fz], [-fx, -fz]]].forEach(([a, b]) => K.tube([[a[0], FY, a[1]], [b[0], FY, b[1]]], .008, c.metal, 3)); K.tube([[-fx, FY, 0], [fx, FY, 0]], .007, c.metal, 3);
+      K.loft([0, 0, 0], [[.03, .03, FY - .035], [.036, .036, FY], [.05, .05, FY + .035], [.052, .052, FY + .05], [.045, .045, FY + .05]], c.metal, 3, 8, 18);
+    });
+    // blossoms around the rim, with leaves: rings of petals as in a garden rose
+    const flower = (K, o, s, col, R) => [[7, 1, .22, .5], [6, .74, .62, .46], [4, .42, .95, .4]].forEach(([n, l, up, wd], k) => { for (let i = 0; i < n; i++) { const g = (i + k * .5) / n * TAU, cg = Math.cos(g), sg = Math.sin(g); K.surf((a, b) => { const q = (b - .5) * 2, w = q * wd * s * Math.sin(Math.min(1, a * .82 + .18) * PI * .9), d = s * l * Math.sin(a * 1.3) * (1 - up * .5) + .02 * s, h = s * (up * a * l + .2 * q * q * (1 - a * .4) - .12 * a * a * (1 - up)), p = app(R, [cg * d - sg * w, h, sg * d + cg * w]); return p.map((x, j) => x + o[j]); }, 5, 2, a => lin(col).map(x => x * (.6 + .4 * a) * (1 - k * .05)), 4); } });
+    G.garland = part(K => {
+      const n = 46; for (let i = 0; i < n; i++) { const a = (i + r() * .4) / n * TAU, s = Math.sin(a), q = Math.cos(a), p = 2 / 5, X = BX * Math.sign(s) * Math.pow(Math.abs(s), p), Z = BZ * Math.sign(q) * Math.pow(Math.abs(q), p), sw = Math.abs(Math.sin(a * 4)), y = RIM - .012 - .085 * sw, out = Math.atan2(X, Z), R = mul(ry(out), rx(1.1 + r() * .35)), k = 1.045;
+        if (i % 4 !== 3) flower(K, [X * k, y, Z * k], .032 + .022 * r() * (1 - .4 * sw), c.fl[i % c.fl.length], R);
+        for (let j = 0; j < 4; j++) { const g = r() * TAU, L = .04 + .035 * r(), Q = mul(R, ry(g)), o = [X * 1.02, y + (r() - .5) * .03, Z * 1.02], cc = lin(c.leaf).map(x => x * (.75 + .5 * r())); K.surf((u, w) => app(Q, [(w - .5) * .5 * L * Math.sin(u * PI), .012 + .3 * L * u * (1 - u), u * L + .012]).map((x, t) => x + o[t]), 4, 2, cc, 9); } }
+    });
+    // the two of them, seen from afar: plain shapes, no faces
+    G.pair = part(K => {
+      const skin = '#D8A482', man = [.085, 0, .02], wo = [-.07, 0, .035];
+      K.loft(man, [[.05, .036, -2.25], [.052, .038, -2.02], [.056, .04, -1.9], [.066, .042, -1.8], [.062, .038, -1.752], [.024, .024, -1.735], [.018, .019, -1.715]], c.suit, 2, 18, 18); K.surf((u, w) => [man[0] + (w - .5) * .034 * (1 - u * .8), -1.745 - u * .1, man[2] + .0385 + .006 * Math.sin(u * 3)], 4, 2, '#FFFFFF', 2, 1); K.loft([man[0], 0, man[2]], [[.018, .018, -1.74], [.017, .018, -1.7]], skin, 2, 2, 10); K.ball([man[0] - .006, -1.664, man[2]], [.036, .045, .039], skin, 2, 12); K.ball([man[0] - .004, -1.647, man[2] - .01], [.0395, .042, .038], '#2A1C16', 2, 12);
+      K.loft(wo, [[.085, .07, -2.25], [.06, .05, -2.0], [.037, .032, -1.89], [.045, .038, -1.83], [.048, .032, -1.785], [.03, .024, -1.762], [.014, .015, -1.75]], c.dress, 2, 18, 18); K.loft(wo, [[.0145, .0145, -1.775], [.0135, .0135, -1.72]], skin, 2, 2, 10); K.ball([wo[0] + .008, -1.69, wo[2]], [.033, .042, .036], skin, 2, 12); K.ball([wo[0] + .006, -1.674, wo[2] - .009], [.037, .04, .037], '#4A2C1C', 2, 12); K.ball([wo[0] + .004, -1.672, wo[2] - .05], [.021, .021, .019], '#4A2C1C', 2, 8);
+      K.tube([[man[0] - .058, -1.785, man[2]], [man[0] - .085, -1.85, man[2] - .02], [wo[0] + .012, -1.86, wo[2] - .04]], .0165, c.suit, 2, 8); K.tube([[man[0] + .06, -1.785, man[2]], [man[0] + .085, -1.87, man[2] + .03], [man[0] + .075, -1.915, man[2] + .13]], .0165, c.suit, 2, 8); K.ball([man[0] + .074, -1.917, man[2] + .143], [.015, .012, .016], skin, 2, 6);
+      K.tube([[wo[0] - .044, -1.79, wo[2]], [wo[0] - .065, -1.865, wo[2] + .03], [wo[0] - .012, -1.868, wo[2] + .085]], .0105, skin, 2, 8); K.tube([[wo[0] + .044, -1.79, wo[2]], [wo[0] + .05, -1.865, wo[2] + .045], [wo[0] + .004, -1.868, wo[2] + .088]], .0105, skin, 2, 8);
+      for (let i = 0; i < 9; i++) { const a = i * 2.4, d = .013 * Math.sqrt(i); flower(K, [wo[0] + d * Math.cos(a), -1.85 + d * Math.sin(a) * .9, wo[2] + .098 - d * .25], .02, c.fl[i % c.fl.length], rx(1.1)); }
+      K.surf((u, w) => { const q = (w - .5) * 2, f = .034 + u * .075; return [wo[0] + .006 + q * f * 1.05 - .02 * u, -1.634 - u * .3 + .012 * (1 - q * q), wo[2] - .022 - Math.sqrt(Math.max(0, 1 - q * q * .75)) * (.03 + .06 * u) - .05 * u]; }, 14, 14, c.veil || '#FFFFFF', 6);
+    });
+    // long ribbons tied to the basket
+    G.ribbon = part(K => [[-1, 0, c.fl[0]], [1, 1.7, c.fl[1]], [-1, 3.1, c.fl[2 % c.fl.length]]].forEach(([s, ph, col], i) => K.surf((u, w) => [s * BX * .93 + s * u * .14 * (1 + i * .2), RIM - .05 - u * (1.02 - .2 * i), -BZ * .7 + (w - .5) * .05 * (1 - u * .3) + ph * 1e-4 - u * .35], 40, 2, col, 5)));
+    G.flame = part(K => { K.surf((u, w) => { const a = w * TAU, R = .046 * Math.sin(PI * Math.pow(u, .55)) * (1 - .25 * u); return [R * Math.cos(a), -1.46 + u * .4, R * Math.sin(a)]; }, 12, 12, '#FFB04A', 7, 1); });
+    // a smaller, simpler one for the sky around
+    G.far = part(K => { envelope(K, 16, GORES * 4); box(K, .2, .17, -1.9, -1.64, c.wicker, 1); [[1, 1], [1, -1], [-1, 1], [-1, -1]].forEach(([a, b]) => K.tube([[a * .17, -1.64, b * .14], [a * .11, -1.33, b * .1]], .007, '#4A3B30', 2, 3)); });
+    G.rock = part(K => { const b = (a, u) => .5 * (N2(Math.cos(a) * 1.6 + 5, Math.sin(a) * 1.6 + u * 4) - .5); K.surf((u, w) => { const a = w * TAU, R = table([.62, .5, .42, .35, .27, .17, .13], u) * (1 + b(a, u)); return [R * Math.cos(a) + .04 * Math.sin(u * 4), u * 1.5 - .2, R * Math.sin(a)]; }, 12, 18, c.rock, 8, 1); K.surf((u, w) => { const a = w * TAU, R = table([.12, .25, .27, .2, .1, .003], u) * (1 + .7 * b(a + 2, u)); return [R * Math.cos(a) - .03, 1.24 + u * .42, R * Math.sin(a)]; }, 8, 14, c.cap, 8, 1); });
+    G.tree = part(K => { K.surf((u, w) => { const a = w * TAU, R = table([.05, .15, .17, .14, .08, .004], u) * (1 + .3 * (N2(Math.cos(a) * 2 + 3, Math.sin(a) * 2 + u * 7) - .5)); return [R * Math.cos(a), .06 + u * .95, R * Math.sin(a)]; }, 9, 10, u => lin(c.tree).map(x => x * (.6 + .6 * u)), 9, 1); });
+    G.house = part(K => { const q = (p, n, col, m, uv) => { const b = K.v.length / 12; p.forEach((x, i) => K.v.push(...x, ...n, ...lin(col), m, ...uv[i])); K.ix.push(b, b + 1, b + 2, b, b + 2, b + 3); }, W = .3, D = .22, H = .34, U = [[0, 0], [1, 0], [1, 1], [0, 1]]; [[1, 0], [0, 1], [-1, 0], [0, -1]].forEach(([nx, nz]) => { const hw = nx ? D : W, d = nx ? W : D, at = (s, y) => nx ? [nx * d, y, -nx * s * hw] : [nz * s * hw, y, nz * d]; q([at(-1, -.2), at(1, -.2), at(1, H), at(-1, H)], [nx, 0, nz], c.wall, 10, U); });
+      [1, -1].forEach(s => q([[-W - .05, H - .03, s * (D + .05)], [W + .05, H - .03, s * (D + .05)], [W + .05, H + .2, 0], [-W - .05, H + .2, 0]], [0, .8, s * .6], c.roof, 2, U)); [1, -1].forEach(s => { const b = K.v.length / 12; [[s * W, H, -D], [s * W, H, D], [s * W, H + .18, 0]].forEach(p => K.v.push(...p, s, 0, 0, ...lin(c.wall), 2, 0, 0)); K.ix.push(b, b + 1, b + 2); }); });
+    G.bird = part(K => { [1, -1].forEach(s => K.surf((u, w) => [s * u * .5, 0, (w - .5) * .16 * (1 - u * .85) + u * u * .12], 5, 1, c.bird || '#4B5560', 11)); K.surf((u, w) => { const a = w * TAU, R = .035 * Math.sin(PI * u); return [R * Math.cos(a), R * Math.sin(a), (u - .4) * .34]; }, 5, 6, c.bird || '#4B5560', 11); });
+    G.bit = part(K => K.surf((a, b) => { const q = (b - .5) * 2; return [a - .5, .2 * q * q * Math.sin(a * PI), q * .46 * Math.sin(Math.min(1, a * .88 + .12) * PI * .93)]; }, 5, 2, [1, 1, 1], 4));
+    return G;
+  }
+
+  const COM = `#version 300 es
+  precision highp float;
+  uniform vec3 uCP, uHz, uMd, uTp, uHl, uSunC, uKey, uAmb, uBal; uniform mat3 uCR; uniform vec2 uF, uSh; uniform float uT, uStar, uNight, uMist; uniform vec3 uSun;
+  const vec3 LD = vec3(${LD.map(x => x.toFixed(4)).join(', ')});
+  vec4 proj(vec3 W){ vec3 q = (W - uCP) * uCR; return vec4(q.x * uF.x - uSh.x * q.z, q.y * uF.y - uSh.y * q.z, -1.0005 * q.z - .20005, -q.z); }
+  vec3 outc(vec3 c){ vec3 h = .7 + .3 * (1. - exp(-(c - .7) / .3)); c = mix(c, h, step(.7, c)); return pow(max(c, 0.), vec3(1. / 2.2)); }
+  float hash(vec2 p){ p = fract(p * vec2(123.34, 345.45)); p += dot(p, p + 34.345); return fract(p.x * p.y); }
+  float noise(vec2 p){ vec2 i = floor(p), f = fract(p); f = f * f * (3. - 2. * f); return mix(mix(hash(i), hash(i + vec2(1, 0)), f.x), mix(hash(i + vec2(0, 1)), hash(i + vec2(1, 1)), f.x), f.y); }
+  // the air between: haze with distance, and morning mist that lies low in the valley
+  vec3 air(vec3 c, vec3 W){ vec3 v = W - uCP; float d = length(v), s = max(dot(v / d, uSun), 0.); float lo = exp(-max(W.y + 8.6, 0.) * .62) * uMist * (1. - exp(-max(d - 3., 0.) * .035)); float k = 1. - (1. - lo * .85) * exp(-max(d - 9., 0.) * .0098); return mix(c, uHz * .97 + uSunC * .2 * pow(s, 6.), clamp(k, 0., 1.)); }
+  `;
+  const MESHV = `layout(location=0) in vec3 p; layout(location=1) in vec3 n; layout(location=2) in vec3 c; layout(location=3) in float m; layout(location=4) in vec2 uv; layout(location=5) in vec4 iA; layout(location=6) in vec4 iB; layout(location=7) in vec4 iC;
+  uniform mat3 uR; uniform vec3 uO; uniform float uInf; out vec3 W, N, C, L; out vec2 U; out float Fl; flat out float Mt; flat out vec4 Ic;
+  void main(){ vec3 q = p, k = n; float e = iC.a > .5 ? 1. : uInf;
+    if (m < .5 && e < .999) { float a = atan(p.x, p.z), h = (p.y + 1.34) / 2.41, s = 1. - e; q.xz *= mix(1., mix(.75, .42 + .2 * h, smoothstep(0., .5, h)), s) * (1. + s * .17 * sin(a * 11. + h * 7. + uT * 1.2) * smoothstep(0., .2, h)); q.y = -1.34 + (p.y + 1.34) * (1. - .36 * s); q.x += s * .3 * h * h * sin(uT * .9); k.y += s * .4 * sin(a * 11. + h * 7.); }
+    if (m > 4.5 && m < 5.5) { float u = uv.x, t = uT * 1.5 + p.x * 3. + p.z * 4000. * 0.; q += u * vec3(.16 * sin(t - u * 5.), .07 * sin(t * 1.3 - u * 7. + 1.), .2 * cos(t * .8 - u * 4.5 + p.x * 5.)); }
+    if (m > 5.5 && m < 6.5) q += uv.x * uv.x * vec3(.03 * sin(uT * 1.9 - uv.x * 4.), .0, .03 * cos(uT * 1.4 - uv.x * 5.));
+    if (m > 10.5) q.y += abs(p.x) * .8 * sin(uT * 7. + iB.w * 6.);
+    float a = iB.x, s1 = sin(a), c1 = cos(a), s2 = sin(iB.y), c2 = cos(iB.y), s3 = sin(iB.z), c3 = cos(iB.z);
+    mat3 T = mat3(c1, 0., -s1, 0., 1., 0., s1, 0., c1) * mat3(1., 0., 0., 0., c2, s2, 0., -s2, c2) * mat3(c3, s3, 0., -s3, c3, 0., 0., 0., 1.);
+    W = uR * (T * q * iA.w) + iA.xyz + uO; N = uR * (T * k); C = mix(c, c * iC.rgb, step(.5, iC.a) * step(.5, m)); L = p; Mt = m; U = uv; Ic = iC; Fl = iB.w; gl_Position = proj(W); }`;
+  const SKY = `vec3 sky(vec3 d){ float y = d.y, a = atan(d.x, -d.z); vec3 c = mix(uHz, uMd, smoothstep(-.01, .26, y)); c = mix(c, uTp, smoothstep(.16, .72, y)); float s = acos(clamp(dot(d, uSun), -1., 1.)); c += uSunC * (.3 * exp(-s * 4.) + .3 * exp(-s * 14.));
+      vec2 q = vec2(a * 2.6 + uT * .004, y * 11.); float k = noise(q) * .5 + noise(q * vec2(2.1, 2.4) + 7.) * .3 + noise(q * vec2(5.2, 4.6) + 3.) * .2; float cl = smoothstep(.52, .8, k) * smoothstep(.03, .14, y) * smoothstep(.8, .4, y); c = mix(c, mix(uHz, vec3(1.), .35) * (1. - .62 * uNight) + uSunC * .12, cl * .5); return c; }`;
+  const FULL = `#version 300 es
+    out vec2 v; void main(){ v = vec2(gl_VertexID == 1 ? 3. : -1., gl_VertexID == 2 ? 3. : -1.); gl_Position = vec4(v, .999999, 1.); }`;
+  const SRC = {
+    bg: [FULL, COM + SKY + `in vec2 v; out vec4 o; uniform float uMoon;
+    void main(){ vec3 d = normalize(uCR * vec3((v - uSh) / uF, -1.)); float y = d.y, a = atan(d.x, -d.z), s = acos(clamp(dot(d, uSun), -1., 1.)); vec3 c = sky(d);
+      vec2 sq = vec2(a, y) * 90., si = floor(sq), sf = fract(sq) - .5 - (vec2(hash(si + 7.), hash(si + 3.)) - .5) * .6; float sh = hash(si), st = step(.975, sh) * smoothstep(.1 + .14 * fract(sh * 913.), .02, length(sf)) * smoothstep(.04, .25, y); c += uStar * st * (.35 + .65 * pow(.5 + .5 * sin(uT * 1.3 + sh * 900.), 2.)) * vec3(.95, .95, 1.);
+      float R = uMoon > .5 ? .05 : .036, e = fwidth(s) * 1.2; vec3 dc = uSunC * 1.7; if (uMoon > .5) { vec2 m = (vec2(a, y) - vec2(atan(uSun.x, -uSun.z), uSun.y)) / R; dc = uSunC * (1.05 - .25 * smoothstep(.4, .72, noise(m * 1.6 + 4.) * .6 + noise(m * 3.6 + 9.) * .4)); } c = mix(c, dc, smoothstep(R + e, R - e, s));
+      for (int i = 0; i < 2; i++) { float f = float(i), h = (.052 - f * .02) * (noise(vec2(a * (3. + f * 2.), 3. + f * 5.)) * .65 + noise(vec2(a * (9. + f * 5.), 7. + f)) * .35) * 1.4; c = mix(c, mix(uHz + uSunC * .12 * exp(-abs(a - uSun.x) * 3.), uHl, .22 + f * .16), smoothstep(h + .002, h - .001, y)); }
+      c = mix(c, uHz * .98, smoothstep(.012, -.006, y)); c += (hash(v * 517. + .5) - .5) * .006; o = vec4(outc(c), 1.); }`],
+    land: [COM + `layout(location=0) in vec3 p; layout(location=1) in vec3 n; layout(location=2) in vec2 a; out vec3 W, N; out vec2 A; void main(){ W = p; N = n; A = a; gl_Position = proj(p); }`, COM + `in vec3 W, N; in vec2 A; out vec4 o; uniform vec3 uG[4]; uniform vec3 uFl[4]; uniform sampler2D uFld; uniform float uNm, uPad;
+    void main(){ vec3 n = normalize(N), V = normalize(uCP - W); float d = length(uCP - W), dt = smoothstep(46., 10., d); vec2 p = W.xz; float g1 = noise(p * 1.7), g2 = noise(p * 6.3 + 4.);
+      float st = W.y * 3.1 + noise(p * .35) * 1.6, b = noise(vec2(st * 1.4, 3.)) * .6 + noise(vec2(st * 4.1, 9.)) * .4; vec3 rock = mix(uG[0], uG[1], smoothstep(.32, .7, b)); rock *= .9 + .2 * g2 * dt + .1 * g1;
+      float fl = smoothstep(.80, .95, n.y + (g1 - .5) * .12); vec3 grass = mix(uG[2], uG[3], smoothstep(.3, .75, noise(p * .55 + 2.) * .6 + g1 * .4)) * (.86 + .28 * mix(.5, g2, dt)); vec3 c = mix(rock, grass, fl * smoothstep(5.8, 1., W.y + 9.));
+      // strips of farmland on the valley floor
+      vec2 q = mat2(.9, .43, -.43, .9) * p; vec2 cell = floor(q / vec2(3.1, 2.3)); float h = hash(cell + 3.), row = sin((h > .5 ? q.x : q.y) * 15.); float farm = step(.45, hash(cell + 11.)) * smoothstep(.97, .995, n.y) * smoothstep(.9, .1, W.y + 9.); c = mix(c, mix(grass * mix(vec3(1.15, 1.05, .8), vec3(.8, .95, .8), h), rock, .3 * h) * (.93 + .1 * row * dt), farm * .75);
+      // the field of names: rows of colour, the letters left in white blossom
+      vec2 f = (p - vec2(0., ${FZ})) / ${FR.toFixed(1)}; float in1 = smoothstep(1.02, .985, max(abs(f.x), abs(f.y))); if (in1 > 0.) { float rw = f.y * 34., t = fract(rw), id = floor(rw), fd = smoothstep(1.2, .3, fwidth(rw)); float bl = mix(.8, smoothstep(.08, .3, t) * smoothstep(.95, .7, t), fd); vec2 gp = vec2(f.x * 110., rw * 3.); float dots = mix(.8, .55 + .6 * noise(gp) , smoothstep(1.4, .4, fwidth(gp.x))); vec3 k = mix(uFl[0], uFl[1], .5 + .5 * sin(id * .9)); k = mix(uG[2] * .62, k * dots * 1.1, bl);
+        float tx = texture(uFld, f * vec2(.5, -.5) + .5).a * uNm; vec3 w = uFl[2] * (.72 + .45 * noise(gp * 1.3 + 8.)); k = mix(k, w, tx); c = mix(c, k, in1); }
+      float path = smoothstep(.07, .0, abs(max(abs(f.x), abs(f.y)) - 1.05)); c = mix(c, uG[0] * 1.05, path * .8 * step(in1, .9));
+      float nl = max(dot(n, LD), 0.), s = A.x; vec3 am = uAmb * (.62 + .38 * n.y) * mix(.75, 1., A.y); vec3 l = c * (am + uKey * nl * 1.25 * s);
+      float u = length(p - uBal.xz); l *= 1. - .5 * uPad * smoothstep(.7, .1, u); l += c * vec3(1., .55, .2) * uPad * .6 * exp(-u * .9) * uNight;
+      float wt = smoothstep(-9.22, -9.3, W.y); if (wt > 0.) { vec3 r = reflect(-V, normalize(vec3((g1 - .5) * .05, 1., (g2 - .5) * .05))); vec3 sk = mix(uHz, uMd, smoothstep(0., .5, r.y)) * .92; l = mix(l, sk, wt * .9); }
+      o = vec4(outc(air(l, W)), 1.); }`],
+    mesh: [COM + MESHV, COM + `in vec3 W, N, C, L; in vec2 U; in float Fl; flat in float Mt; flat in vec4 Ic; out vec4 o; uniform vec3 uE[5]; uniform sampler2D uBand; uniform float uBurn;
+    void main(){ vec3 V = normalize(uCP - W), n = normalize(N), c; if (Mt > 4.5 && Mt < 6.5) n = normalize(cross(dFdx(W), dFdy(W))); if (dot(n, V) < 0.) n = -n; float nv = max(dot(n, V), 0.), nl = dot(n, LD), bk = pow(max(dot(-V, uSun), 0.), 3.), rim = pow(1. - nv, 3.); vec3 am = mix(uHz * .42 + uAmb * .25, uAmb, smoothstep(-.8, .7, n.y));
+      if (Mt < .5) { bool own = Ic.a < .5; vec3 A = own ? uE[0] : Ic.rgb, B = own ? uE[1] : uE[2]; float y = L.y, g = U.y * ${GORES}., id = floor(g), f = fract(g), tri = abs(f - .5) * 2., odd = mod(id, 2.); float e = fwidth(y) + .003;
+        vec3 k = uE[2]; float up = .455 + .1 * (1. - tri), lo = -.315 - .1 * (1. - tri); vec3 crown = odd > .5 ? A : B, low = odd > .5 ? A : mix(uE[2], B, step(.5, Ic.a) * .0);
+        if (!own) { float z = step(.5, fract(Fl)); crown = odd > .5 ? A : uE[2]; low = z > .5 ? A : crown; k = z > .5 ? uE[2] : crown; }
+        k = mix(k, crown, smoothstep(up - e, up + e, y)); k = mix(k, low, smoothstep(lo + e, lo - e, y)); if (own) { float z1 = min(abs(y - up - .035), abs(y - lo + .035)); k = mix(k, uE[3], smoothstep(.009 + e, .009, z1)); float r2 = -.93 - .07 * (1. - tri); k = mix(k, B, smoothstep(r2 + e, r2 - e, y)); }
+        if (own) { float a = U.y > .5 ? U.y - 1. : U.y; vec2 q = vec2(a * 6.2832 / 1.96 + .5, (y + .33) / .80); if (q.x > 0. && q.x < 1. && q.y > 0. && q.y < 1.) { vec4 t = texture(uBand, q); k = mix(k, t.r > .5 ? uE[3] : uE[4], t.a); } }
+        float seam = smoothstep(.0, .05 + fwidth(g), .5 - abs(f - .5)); k *= mix(.8, 1., seam); float pn = abs(fract(y * 6.) - .5); k *= 1. - .05 * smoothstep(.03 + e * 6., .0, pn);
+        float wr = clamp((nl + .35) / 1.35, 0., 1.); c = k * (am * .92 + uKey * wr * 1.02) + k * uSunC * bk * .5 + uSunC * rim * .1 * (1. - .6 * uNight); if (!gl_FrontFacing == (dot(N, V) > 2.)) c *= 1.;
+        float fire = own ? uBurn : uNight * (.35 + .65 * smoothstep(.2, .9, .5 + .5 * sin(uT * .7 + Fl * 40.))); float gl = exp(-(y + 1.34) * .78); c += k * vec3(1.15, .68, .32) * fire * (own ? .28 + 1.25 * gl : .5 + 1.7 * gl) * (.75 + .25 * nv); }
+      else if (Mt < 1.5) { vec2 q = vec2(U.y * 96., L.y * 62.); float w = mod(floor(q.y), 2.), x = fract(q.x * .5 + w * .5), bx = sin(x * 3.1416), by = sin(fract(q.y) * 3.1416), fd = smoothstep(1.3, .4, fwidth(q.x) + fwidth(q.y)); float k = mix(.72, .34 + .76 * bx * pow(by, .5), fd); k *= .9 + .2 * noise(q); c = C * k * (am + uKey * clamp((nl + .25) / 1.25, 0., 1.)); c += C * vec3(1., .6, .3) * uBurn * .25 * smoothstep(-2.3, -1.9, L.y); }
+      else if (Mt < 2.5) { c = C * (am + uKey * clamp((nl + .3) / 1.3, 0., 1.)) + (C * .5 + .1) * uSunC * rim * .3; c += C * vec3(1., .6, .3) * uBurn * .35 * max(n.y, 0.); }
+      else if (Mt < 3.5) { vec3 R = reflect(-V, n); c = C * (mix(uHz * .5, uTp + .25, smoothstep(-.2, .7, R.y)) * .7 + uKey * pow(max(dot(R, LD), 0.), 24.) * 3. + am * .2); }
+      else if (Mt < 6.5) { float t = .3 + .7 * max(0., dot(-n, LD)); c = C * (am * .95 + uKey * (.22 + .72 * max(nl, 0.)) + uSunC * bk * .35 + uKey * t * .14); if (Mt > 5.5) { c = c * .86 + .05; } c += C * vec3(1., .6, .3) * uBurn * .2; }
+      else if (Mt < 7.5) { float h = U.x; c = mix(vec3(.5, .75, 1.6), vec3(2.2, 1.35, .45), smoothstep(.02, .3, h)) * (1.1 - .4 * h); if (uBurn < .12) discard; }
+      else if (Mt < 8.5) { float s = W.y * 5.2, b = noise(vec2(s * 1.3, 2.)) * .6 + noise(vec2(s * 3.7, 5.)) * .4; c = C * (.78 + .36 * b) * (am + uKey * max(nl, 0.) * 1.15); }
+      else if (Mt < 9.5) c = C * (am + uKey * clamp((nl + .2) / 1.2, 0., 1.) + uSunC * bk * .2);
+      else if (Mt < 10.5) { vec2 q = fract(U * vec2(3., 1.)) - vec2(.5, .62); float w = step(max(abs(q.x) * 1.7, abs(q.y) * 1.9), .27); c = C * (am + uKey * max(nl, 0.)); c = mix(c, mix(C * .22, vec3(2., 1.25, .5), smoothstep(.2, .8, uNight)), w); }
+      else c = C * (am + uKey * .4);
+      o = vec4(outc(air(c, W)), 1.); }`],
+    cloud: [COM + `layout(location=0) in vec4 iP; layout(location=1) in vec4 iC; out vec2 v, uv; out vec3 W; out float A; void main(){ v = vec2(gl_VertexID & 1, gl_VertexID >> 1) * 2. - 1.; float f = iC.y > .5 ? -1. : 1.; uv = (vec2(v.x * f, v.y) * .496 + .5) * .5 + vec2(mod(iC.x, 2.), floor(iC.x * .5)) * .5; W = iP.xyz + uCR * vec3(v.x, v.y * iC.w, 0.) * iP.w; float d = length(uCP - iP.xyz); A = iC.z * smoothstep(1.6, 6., d); gl_Position = proj(W); }`, COM + `in vec2 v, uv; in vec3 W; in float A; out vec4 o; uniform sampler2D uCl; void main(){ vec4 t = texture(uCl, uv); float a = t.a * A; if (a < .004) discard; vec3 V = normalize(uCP - W); float li = t.r; vec3 c = mix(uMd * .55 + uHz * .42, uHz * .55 + uKey * .75 + .12 * (1. - uNight), li); c += uSunC * .3 * pow(max(dot(-V, uSun), 0.), 4.) * (1. - t.a * .6); c = mix(c, uHz, clamp(1. - exp(-max(length(uCP - W) - 12., 0.) * .014), 0., 1.)); o = vec4(outc(c) * a, a); }`],
+    glow: [COM + `layout(location=0) in vec4 iP; layout(location=1) in vec4 iC; out vec2 v; out vec3 c; void main(){ v = vec2(gl_VertexID & 1, gl_VertexID >> 1) * 2. - 1.; vec4 q = proj(iP.xyz); q.xy += v * iP.w * uF; c = iC.rgb * iC.a; gl_Position = q; }`, `#version 300 es
+    precision highp float; in vec2 v; in vec3 c; out vec4 o; void main(){ float r = length(v), a = pow(max(0., 1. - r), 2.4); if (a < .004) discard; o = vec4(c * a, 0.); }`]
+  };
+
+  function theme(tpl) {
+    const L = tpl.lux.sky, hour = q => ({ hz: lin(q.sky[0]), md: lin(q.sky[1]), tp: lin(q.sky[2]), hl: lin(q.hill), sun: lin(q.sun).map(x => x * (q.sunk || 1)), key: q.key, amb: q.amb, star: q.star || 0, night: q.night || 0 });
+    const c = Object.assign({ wicker: '#C08A50', leather: '#6E4026', metal: '#D8DCE2', fl: ['#E2604A', '#FFD9C4', '#F3A43C', '#FFF4E8'], leaf: '#5F8A54', tree: '#5E8560', suit: '#25304A', dress: '#FFFDF8', rock: '#E8B58E', cap: '#96604A', wall: '#F6E6D0', roof: '#C0603F' }, L.c);
+    return { c, a: hour(L.a), b: hour(L.b), env: L.env.map(lin), land: (L.land || ['#E9B48A', '#C27B5E', '#7FA05A', '#B5BE6C']).map(lin), field: (L.field || ['#A9418A', '#D982BC', '#FFFBF0']).map(lin), others: (L.others || ['#E2604A', '#F3A43C', '#3F86B4', '#7A5AA8', '#4FA08A', '#D84A78']).map(lin), pet: (L.pet || ['#F6A08E', '#FFE0CC', '#F8C36A']).map(lin), moon: !!L.moon };
+  }
+  const canvas = (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; return c; };
+  const fit = (g, t, font, z, max) => { g.font = `${z}px "${font}", serif`; const w = g.measureText(t).width; if (w > max) { z *= max / w; g.font = `${z}px "${font}", serif`; } return z; };
+  // the cloth around the middle: the names, a heart above and the date below. Red channel = gilt
+  function band(names, date, font, latin) {
+    const c = canvas(1024, 420), g = c.getContext('2d'); g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = '#000'; g.direction = latin ? 'ltr' : 'rtl'; fit(g, names, font, 190, 900); g.fillText(names, 512, 205);
+    g.fillStyle = g.strokeStyle = '#f00'; const heart = (x, y, s) => { g.beginPath(); g.moveTo(x, y + s * .9); g.bezierCurveTo(x - s * 1.5, y - s * .1, x - s * .8, y - s, x, y - s * .25); g.bezierCurveTo(x + s * .8, y - s, x + s * 1.5, y - s * .1, x, y + s * .9); g.fill(); }; heart(512, 62, 22); g.lineWidth = 5; [-1, 1].forEach(k => { g.beginPath(); g.moveTo(512 + k * 48, 64); g.bezierCurveTo(512 + k * 110, 44, 512 + k * 150, 88, 512 + k * 215, 62); g.stroke(); g.beginPath(); g.arc(512 + k * 228, 62, 6, 0, 7); g.fill(); });
+    if (date) { g.direction = 'ltr'; g.fillStyle = '#000'; g.font = '600 62px "Cormorant Garamond", serif'; g.fillText(date, 512, 345); } return c;
+  }
+  function field(names, font, latin) {
+    const c = canvas(1024, 1024), g = c.getContext('2d'), L = names.split(' & '), R = L.length > 1 ? [L[0], '&', L[1]] : [names]; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = g.strokeStyle = '#fff'; g.direction = latin ? 'ltr' : 'rtl'; g.lineJoin = 'round'; let y = R.length > 1 ? 225 : 480;
+    R.forEach(t => { fit(g, t, font, t === '&' ? 150 : 350, 840); g.lineWidth = 9; g.strokeText(t, 512, y); g.fillText(t, 512, y); y += 285; }); return c;
+  }
+  // four clouds on one sheet, each a heap of soft balls lit from the upper left; red = light
+  function clouds() {
+    const c = canvas(512, 512), g = c.getContext('2d'), r = rnd(5); for (let k = 0; k < 4; k++) { const ox = (k % 2) * 256, oy = (k >> 1) * 256, B = []; for (let i = 0; i < 34; i++) { const a = r() * 2 - 1, x = a * 82, R = (19 + 27 * r()) * (1 - .5 * Math.abs(a)); B.push([x, 34 - R * .5 - (1 - a * a) * 62 * r(), R]); } B.sort((a, b) => a[1] - b[1]); g.save(); g.beginPath(); g.rect(ox, oy, 256, 256); g.clip();
+      B.forEach(([x, y, R]) => { const X = ox + 128 + x, Y = oy + 138 + y, l = Math.round(clamp(150 + 90 * -y / 60 + 20 * r(), 60, 255)), q = g.createRadialGradient(X - R * .25, Y - R * .35, R * .1, X, Y, R * 1.25); q.addColorStop(0, `rgba(${l},0,0,.62)`); q.addColorStop(.5, `rgba(${Math.round(l * .86)},0,0,.36)`); q.addColorStop(1, `rgba(${Math.round(l * .6)},0,0,0)`); g.fillStyle = q; g.fillRect(X - R * 1.3, Y - R * 1.3, R * 2.6, R * 2.6); }); g.restore(); } return c;
+  }
+
+  // create(host, {theme, band(), field(), tick}) draws the flight.
+  // o.tick(S, now, {asp}) sets S.cam { x, y, z, yaw, pitch, dist, hv, sx, sy }, S.alt (height of the balloon), S.face (which way its
+  // names look), S.inf (how full it is), S.day (0..1 between the two hours), S.part (how far the clouds have opened over the field),
+  // S.nm (the names in flower). S.joy(k): the burner roars and petals are thrown from the basket.
+  function create(host, o) {
+    const th = o.theme, S = { cam: { x: 0, y: -.6, z: 0, yaw: 0, pitch: .05, dist: 11, hv: .3, sx: 0, sy: -.38 }, alt: 0, face: 0, inf: 1, day: 0, part: 0, nm: 0, E: 0, bu: 9, joy(k) { S.E = Math.min(1.3, k || 1); if (S.bu > 1.6 || k > 1) { S.bu = 0; S.by = S.alt; } } };
+    let gl, PR, G, TX = {}, last = 0, burn = 0; const small = matchMedia('(pointer:coarse)').matches || innerWidth < 600, BUF = {}, r = rnd(17), NB = 60, NC = small ? 44 : 58;
+    const CL = Array.from({ length: NC }, (_, i) => { const far = i % 3 === 0, z = far ? -22 - r() * 34 : 6 - r() * 26, x = (r() * 2 - 1) * (far ? 40 : 13); return { x, z, y: -5.4 + r() * 1.7 + (far ? -.4 : 0), s: (far ? 5.5 : 2.6) * (.75 + .6 * r()), k: i % 4, f: r() > .5 ? 1 : 0, a: .55 + .4 * r(), v: .04 + .05 * r() }; });
+    const FARS = [[-3.6, 1.1, -9], [4.7, -2.5, -7.8], [6.6, 3.1, -15], [-5.8, -2.4, -14], [2.9, 3.0, -24], [-2.2, -4.0, -18], [8.5, -.6, -20], [-10, 2.2, -22], [-7.5, 4.8, -34], [12, 3.2, -32], [.6, -2.6, -34], [-15, -1.2, -30], [6, -4.4, -11], [-4.4, -4.6, -5], [17, 1, -38]], BT = Array.from({ length: NB }, () => [r(), r(), r(), r(), r()]);
+    function init(g, programs) {
+      gl = g; PR = programs; G = build(th); Object.keys(G).forEach(k => { G[k] = SC.upload(gl, G[k], [3, 3, 3, 1, 2]); }); G.land = SC.upload(gl, land(), [3, 3, 2]);
+      const par = (k, v) => gl.texParameteri(gl.TEXTURE_2D, k, v), pic = src => { const t = gl.createTexture(); gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, t); gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, src); gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false); gl.generateMipmap(gl.TEXTURE_2D); par(gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR); par(gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); par(gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE); const an = gl.getExtension('EXT_texture_filter_anisotropic'); if (an) gl.texParameterf(gl.TEXTURE_2D, an.TEXTURE_MAX_ANISOTROPY_EXT, 8); return t; };
+      TX.band = pic(o.band ? o.band() : canvas(2, 2)); TX.field = pic(o.field ? o.field() : canvas(2, 2)); TX.cl = pic(clouds());
+      const inst = (k, n, data) => { const b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, data || n * 48, data ? gl.STATIC_DRAW : gl.DYNAMIC_DRAW); gl.bindVertexArray(G[k].va); [5, 6, 7].forEach((l, i) => { gl.enableVertexAttribArray(l); gl.vertexAttribPointer(l, 4, gl.FLOAT, false, 48, i * 16); gl.vertexAttribDivisor(l, 1); }); gl.bindVertexArray(null); BUF[k] = { b, n, a: data || new Float32Array(n * 12) }; };
+      const q = rnd(23), R = [], T = [], H = []; let guard = 0;
+      while (R.length < 62 && guard++ < 4000) { const z = 10 - q() * 62, x = (q() * 2 - 1) * 24, y = ground(x, z), e = Math.abs(ground(x + .8, z) - ground(x - .8, z)) + Math.abs(ground(x, z + .8) - ground(x, z - .8)); if (y < GY + .5 || y > GY + 5 || e > 2.6 || Math.hypot(x, z - FZ) < 8.5) continue; const n = 1 + Math.floor(q() * 4); for (let i = 0; i < n; i++) { const X = x + (q() - .5) * 2.2, Z = z + (q() - .5) * 2.2, s = .9 + q() * 1.15; R.push([X, ground(X, Z) - .15, Z, s, q() * 6, 0, 0, 0, 1, .92 + .1 * q(), .88 + .14 * q(), 1]); } }
+      guard = 0; while (T.length < 170 && guard++ < 6000) { const z = 11 - q() * 58, x = (q() * 2 - 1) * 19, y = ground(x, z), w = Math.abs(x - river(z)); if (y > GY + 1.5 || w < 1.3 || Math.hypot(x, z - FZ) < 5.6 || (w > 3 && q() < .6)) continue; T.push([x, y - .04, z, .75 + q() * .8, q() * 6, 0, 0, 0, .85 + .3 * q(), .85 + .3 * q(), .8 + .3 * q(), 1]); }
+      [[-6.6, -9], [-5.2, -10.2], [-7.6, -11], [-4.4, -8.4], [-6.1, -12], [-8.6, -9.6], [-3.6, -11.4], [-7.2, -7.5], [3.4, -17], [2.2, -18.4], [4.5, -18.6], [.8, -17.3], [-9.5, 2.4], [-10.6, 3.6], [-9, 4.6]].forEach(([x, z], i) => H.push([x, ground(x, z), z, .95 + (i % 3) * .16, i * 1.9, 0, 0, 0, 1, 1, 1, 1]));
+      const flat = L => new Float32Array([].concat(...L)); inst('rock', R.length, flat(R)); inst('tree', T.length, flat(T)); inst('house', H.length, flat(H)); inst('far', FARS.length); inst('bird', 9); inst('bit', NB);
+      const sprites = (k, n) => { const va = gl.createVertexArray(), b = gl.createBuffer(); gl.bindVertexArray(va); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, n * 32, gl.DYNAMIC_DRAW); [0, 1].forEach(l => { gl.enableVertexAttribArray(l); gl.vertexAttribPointer(l, 4, gl.FLOAT, false, 32, l * 16); gl.vertexAttribDivisor(l, 1); }); gl.bindVertexArray(null); BUF[k] = { va, b, n, a: new Float32Array(n * 8) }; }; sprites('cloud', NC); sprites('glow', 80);
+    }
+    const ID = rz(0), mix3 = (a, b, t) => a.map((x, i) => lerp(x, b[i], t));
+    function draw(now, { W, H, px, py, rm }) {
+      const t = rm ? 5 : now / 1000, dt = Math.min(.05, last ? now / 1000 - last : .016), asp = W / H; last = now / 1000; if (o.tick) o.tick(S, now, { asp });
+      const c = S.cam, CR = mul(ry(c.yaw + px * .08), rx(-(c.pitch + py * .03))), off = app(CR, [0, 0, c.dist]), CP = [c.x + off[0], Math.max(GY + .5, c.y + off[1]), c.z + off[2]], fy = 1 / c.hv, d = S.day, A = th.a, B = th.b; S.E = Math.max(0, S.E - dt * .42); S.bu += dt;
+      const Q = {}; ['hz', 'md', 'tp', 'hl', 'sun', 'key', 'amb'].forEach(k => { Q[k] = mix3(A[k], B[k], d); }); const star = lerp(A.star, B.star, d), night = lerp(A.night, B.night, d), sd = [-.16, lerp(.085, .06, d), -1], sl = Math.hypot(...sd), SUN = sd.map(x => x / sl);
+      // the burner: now and then a breath of fire by itself, and a long one when touched
+      const beat = rm ? .3 : Math.max(0, Math.sin(t * .62)) ** 6 * .6, want = Math.max(beat * (.45 + .55 * night), S.E * 1.1, S.fire || 0, night * .5); burn += (want - burn) * (rm ? 1 : Math.min(1, dt * 7)); const fire = burn * (rm ? 1 : .93 + .07 * Math.sin(t * 31) * Math.sin(t * 17));
+      const bob = rm ? 0 : .05 * Math.sin(t * .8), sw = rm ? 0 : .022 * Math.sin(t * .62), BP = [rm ? 0 : .04 * Math.sin(t * .43), S.alt + bob, 0], BR = mul(rz(sw), ry((S.face || 0) + (rm ? 0 : .1 * Math.sin(t * .24)))), swing = mul(rz(sw * -1.2), ry((S.face || 0) + (rm ? 0 : .1 * Math.sin(t * .24))));
+
+      const put = (a, i, v) => a.set(v, i * 12); let ng = 0; const GL = BUF.glow.a, glow = (x, y, z, s, col, k) => { if (ng < BUF.glow.n && k > .004) GL.set([x, y, z, s, col[0], col[1], col[2], k], ng++ * 8); };
+      FARS.forEach((q, i) => { const x = q[0] + (rm ? 0 : .5 * Math.sin(t * .07 + i * 1.7)), y = q[1] + (rm ? 0 : .22 * Math.sin(t * .21 + i * 2.3)), k = th.others[i % th.others.length]; put(BUF.far.a, i, [x, y, q[2], .92, i * 1.3 + t * .03, 0, .03 * Math.sin(t * .5 + i), (i * .37) % 1, ...k, 1]); const f = night * (.35 + .65 * Math.max(0, Math.sin(t * .7 + (i * .37 % 1) * 40))); glow(x, y - .7, q[2] + .2, 2.1, [1, .58, .24], f * .42); });
+      for (let i = 0; i < 9; i++) { const a = t * .085 + (i % 2 ? 1 : 0) * 0, m = i - 4, X = -9 + ((t * .55 + 6) % 22), n = Math.abs(m); put(BUF.bird.a, i, [X - n * .42, 1.9 + Math.sin(t * .4) * .3 + n * .06, -8 - m * .4 + a * 0, .42, PI / 2 + PI, 0, 0, i * .31, 1, 1, 1, 1]); }
+      BT.forEach((q, i) => { const u = S.bu - q[4] * .4, live = u > 0 && u < 5 && !rm, w = Math.max(0, u), a = q[0] * TAU, v = .7 + 1.5 * q[1], dr = (1 - Math.exp(-w * 1.5)) / 1.5; put(BUF.bit.a, i, [BP[0] + Math.cos(a) * (.2 + v * dr) + .2 * Math.sin(w * 2 + i), (S.by || 0) + bob - 1.9 + (1.3 + 1.7 * q[2]) * dr - .34 * w * w * .5 - .12 * w, Math.sin(a) * (.2 + v * dr), live ? (.055 + .04 * q[3]) * Math.min(1, u * 5) * Math.min(1, 5 - u) : 0, i + w * 2, Math.sin(w * 3 + i) * 1.3, Math.cos(w * 2.4 + i), 0, ...th.pet[i % 3], 1]); });
+      ['far', 'bird', 'bit'].forEach(k => { gl.bindBuffer(gl.ARRAY_BUFFER, BUF[k].b); gl.bufferSubData(gl.ARRAY_BUFFER, 0, BUF[k].a); });
+      const fp = app(swing, [0, -1.3, 0]).map((x, i) => x + BP[i]); glow(fp[0], fp[1], fp[2], .62 + .2 * fire, [1, .62, .26], Math.min(1, fire) * .6);
+      for (let i = 0; i < 22; i++) { const a = i * 2.399, R = 1.2 + (i % 7) * .5; glow(Math.cos(a + t * .02) * R, S.alt - 2.6 + (i * .37 % 1) * 3.6 + .2 * Math.sin(t * .4 + i), Math.sin(a + t * .02) * R, .03, [1, .85, .6], .5 * Math.pow(.5 + .5 * Math.sin(t * 1.2 + i * 4), 4)); }
+      gl.bindBuffer(gl.ARRAY_BUFFER, BUF.glow.b); gl.bufferSubData(gl.ARRAY_BUFFER, 0, GL);
+      // clouds drift, open over the field, and are drawn from far to near
+      const L = CL.map(q => { let x = ((q.x + t * q.v * 2 + 40) % 80) - 40, z = q.z; if (S.part > 0) { const dx = x, dz = z - 3, l = Math.hypot(dx, dz) || 1, m = S.part * Math.max(0, 11 - l); x += dx / l * m; z += dz / l * m; } const y = q.y + (rm ? 0 : .12 * Math.sin(t * .2 + q.x)); return [x, y, z, q.s, q.k, q.f, q.a * (S.cl == null ? 1 : S.cl), .78, (x - CP[0]) ** 2 + (y - CP[1]) ** 2 + (z - CP[2]) ** 2]; }).sort((a, b) => b[8] - a[8]); L.forEach((q, i) => BUF.cloud.a.set(q.slice(0, 8), i * 8)); gl.bindBuffer(gl.ARRAY_BUFFER, BUF.cloud.b); gl.bufferSubData(gl.ARRAY_BUFFER, 0, BUF.cloud.a);
+
+      const unit = (u, k, x) => { if (!u) return; gl.activeTexture(gl.TEXTURE0 + k); gl.bindTexture(gl.TEXTURE_2D, x); gl.uniform1i(u, k); };
+      const use = k => { const { p, u } = PR[k]; gl.useProgram(p); const f3 = (n, v) => u[n] && gl.uniform3fv(u[n], v), f1 = (n, v) => u[n] && gl.uniform1f(u[n], v); f3('uCP', CP); if (u.uCR) gl.uniformMatrix3fv(u.uCR, false, CR); if (u.uF) gl.uniform2f(u.uF, fy / asp, fy); if (u.uSh) gl.uniform2f(u.uSh, c.sx, c.sy); f1('uT', t % 4000); f3('uHz', Q.hz); f3('uMd', Q.md); f3('uTp', Q.tp); f3('uHl', Q.hl); f3('uSunC', Q.sun); f3('uKey', Q.key); f3('uAmb', Q.amb); f3('uBal', BP); f3('uSun', SUN); f1('uStar', star); f1('uNight', night); f1('uMist', .62 * (1 - .9 * S.part)); f1('uMoon', th.moon ? 1 : 0); f1('uBurn', fire); f1('uInf', S.inf); f1('uNm', S.nm); f1('uPad', clamp((GY + 4.2 - S.alt) / 1.9, 0, 1)); return u; };
+      const one = (u, k, R, O) => { const g = G[k]; gl.uniformMatrix3fv(u.uR, false, R); gl.uniform3fv(u.uO, O); gl.vertexAttrib4f(5, 0, 0, 0, 1); gl.vertexAttrib4f(6, 0, 0, 0, 0); gl.vertexAttrib4f(7, 1, 1, 1, 0); gl.bindVertexArray(g.va); gl.drawElements(gl.TRIANGLES, g.n, gl.UNSIGNED_SHORT, 0); };
+      const many = (u, k) => { gl.uniformMatrix3fv(u.uR, false, ID); gl.uniform3fv(u.uO, [0, 0, 0]); gl.bindVertexArray(G[k].va); gl.drawElementsInstanced(gl.TRIANGLES, G[k].n, gl.UNSIGNED_SHORT, 0, BUF[k].n); };
+      let u = use('mesh'); gl.uniform3fv(u.uE, [].concat(...th.env)); unit(u.uBand, 0, TX.band); one(u, 'env', BR, BP); ['basket', 'garland', 'pair', 'ribbon', 'flame'].forEach(k => one(u, k, swing, BP)); ['far', 'rock', 'tree', 'house', 'bird'].forEach(k => many(u, k)); if (S.bu < 6) many(u, 'bit');
+      u = use('land'); gl.uniform3fv(u.uG, [].concat(...th.land)); gl.uniform3fv(u.uFl, [].concat(...th.field, th.field[0])); unit(u.uFld, 1, TX.field); gl.bindVertexArray(G.land.va); gl.drawElements(gl.TRIANGLES, G.land.n, gl.UNSIGNED_SHORT, 0);
+      gl.depthMask(false); use('bg'); gl.bindVertexArray(null); gl.drawArrays(gl.TRIANGLES, 0, 3);
+      gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); u = use('cloud'); unit(u.uCl, 2, TX.cl); gl.bindVertexArray(BUF.cloud.va); gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, 4, NC);
+      gl.blendFunc(gl.ONE, gl.ONE); use('glow'); gl.bindVertexArray(BUF.glow.va); gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, 4, ng); gl.disable(gl.BLEND); gl.depthMask(true); gl.bindVertexArray(null);
+    }
+    const st = SC.stage(host, o, SRC, init, draw); if (st.ok) st.state = S; return st;
+  }
+  window.WaadUfuq3D = { create, theme, band, field, REST: GY + 2.31 };
+})();
+
+</script>
+<script>
+/* Waad — «ufuq»: the invitation around a balloon flight (ufuq3d.js). The couple drift over a valley in the morning; scrolling
+   goes down to their basket, up above the clouds where their names grow in a field, through the evening when every balloon
+   glows, and back to the morning. Also the «balloon» opening: it fills on the ground and lifts off. */
+(function () {
+  'use strict';
+  const SC = window.WaadScene, U3 = window.WaadUfuq3D, E = SC.ease, PI = Math.PI, mixp = (a, b, t) => { const o = {}; for (const k in a) o[k] = SC.lerp(a[k], b[k] == null ? a[k] : b[k], t); return o; };
+  const CSS = `
+  .wi.wi.st-ufuq{overflow:clip;--rim:var(--ln3,#D9A184);--hl:color-mix(in srgb,var(--rim) 55%,transparent);--glass:color-mix(in srgb,var(--card) 94%,transparent)}
+  .st-ufuq .u-stage{position:sticky;top:0;height:100vh;height:100lvh;margin-bottom:-100vh;margin-bottom:-100lvh;z-index:0;overflow:hidden;background:var(--bg) var(--poster) 50% 50%/cover no-repeat;pointer-events:none}
+  /* the still picture behind the live one, for the moment before it is ready and for devices without WebGL */
+  @media(min-aspect-ratio:11/20){.st-ufuq .u-stage{background:var(--bg)}.st-ufuq .u-stage:before{content:"";position:absolute;inset:0;margin:auto;aspect-ratio:1/2;background:var(--poster) 50% 50%/100% 100% no-repeat;-webkit-mask:linear-gradient(90deg,transparent,#000 14% 86%,transparent);mask:linear-gradient(90deg,transparent,#000 14% 86%,transparent)}}
+  @media(orientation:landscape){.st-ufuq .u-stage:before{margin:0;inset-inline-end:8%;inset-inline-start:auto}}
+  .st-ufuq .u-stage canvas{opacity:0;transition:opacity .5s}.st-ufuq .u-stage canvas[data-ready]{opacity:1}
+  .st-ufuq>:not(.u-stage,.mus,.wlang){position:relative;z-index:1}
+  .wi.wi.st-ufuq section{padding:44px 0 30px;background:none}
+  .wi.wi.st-ufuq h2.sc{font-family:var(--fs);font-weight:400;font-size:clamp(30px,9cqi,42px)}
+  /* a section: a flight ticket, a stub with the balloon above a torn line, notches cut out of both sides */
+  .wi.wi.st-ufuq section:not(.u-free)>.wrap,.wi.wi.st-ufuq .u-ev{--nt:92px;position:relative;isolation:isolate;width:calc(100% - 36px);box-sizing:border-box;max-width:490px;margin-inline:auto;padding:14px 28px 44px}
+  .wi.wi.st-ufuq section:not(.u-free)>.wrap:before,.st-ufuq .u-ev:before{content:"";position:absolute;z-index:-1;inset:0;border-radius:20px;background:linear-gradient(var(--rim),var(--rim)) 0 0/100% 4px no-repeat,var(--glass);-webkit-mask:radial-gradient(circle 12px at 0 var(--nt),transparent 11.5px,#000 12px) 0 0/51% 100% no-repeat,radial-gradient(circle 12px at 100% var(--nt),transparent 11.5px,#000 12px) 100% 0/51% 100% no-repeat;mask:radial-gradient(circle 12px at 0 var(--nt),transparent 11.5px,#000 12px) 0 0/51% 100% no-repeat,radial-gradient(circle 12px at 100% var(--nt),transparent 11.5px,#000 12px) 100% 0/51% 100% no-repeat}
+  .wi.wi.st-ufuq section:not(.u-free)>.wrap:after,.st-ufuq .u-ev:after{content:"";position:absolute;inset:calc(var(--nt) - 1px) 22px auto;height:2px;background:repeating-linear-gradient(90deg,var(--rim) 0 6px,transparent 6px 13px);opacity:.75;pointer-events:none}
+  .st-ufuq .u-ic{display:flex;align-items:center;justify-content:center;gap:10px;height:66px;margin:0 auto 34px;color:var(--ac)}.st-ufuq .u-ic svg{display:block;height:62px;width:auto;overflow:visible}
+  .st-ufuq .u-ic:before,.st-ufuq .u-ic:after{content:"";flex:1 1 0;height:0;border-top:1px solid var(--hl)}
+  .wi.wi.st-ufuq .lx-card:before,.wi.wi.st-ufuq .lx-card:after{display:none}
+  .wi.st-ufuq .lx-card{border:0;background:none;box-shadow:none;padding:6px 0 0;margin:0}.wi.st-ufuq .lx-card .lx-notch{display:none}
+  .wi.wi.st-ufuq .lx-card:has(>.lx-pill){margin-top:30px;padding-top:38px}
+  .wi.wi.st-ufuq .b{border-radius:10px}
+  /* hero: the words in the sky above the balloon */
+  .wi.wi.st-ufuq .st-hero{min-height:100svh;display:flex;flex-direction:column;justify-content:flex-start;align-items:center;padding:7svh 20px 0!important;box-sizing:border-box;background:none;text-align:center;touch-action:manipulation}
+  .wi.in-frame.in-frame.st-ufuq .st-hero{min-height:590px;padding-top:40px!important}
+  .st-ufuq .st-hero .lx-to{margin:0 0 12px;background:var(--glass);border:1px solid var(--rim);border-radius:99px;color:var(--ink)}
+  .st-ufuq .u-hl{margin:0;font-size:16.5px;color:var(--ink)}
+  .st-ufuq .names{font-family:var(--fs);font-size:clamp(46px,15cqi,90px);line-height:1.25;margin:0;color:var(--ink)}
+  .st-ufuq .names i{font-style:normal;font-size:.5em;color:var(--ac);padding:0 .18em;vertical-align:.16em}
+  .st-ufuq .u-dt{margin:2px 0 0;font-size:16.5px;line-height:1.55;color:var(--ink)}.st-ufuq .u-dt b{font-weight:500}
+  .st-ufuq .u-tap{position:absolute;bottom:max(2.6svh,20px);left:50%;translate:-50% 0;display:flex;align-items:center;gap:8px;width:max-content;padding:6px 18px;border-radius:99px;background:var(--glass);color:var(--ink);font-size:14px;box-shadow:0 8px 16px -8px var(--shade)}
+  .wi.in-frame.st-ufuq .u-tap{bottom:14px}.st-ufuq .u-tap svg{width:15px;height:15px;color:var(--ac)}
+  .st-ufuq .u-gap{height:180svh;touch-action:manipulation}.wi.in-frame.st-ufuq .u-gap{height:960px}
+  .st-ufuq .u-ph{position:relative;margin:0 0 28px;padding:9px 9px 34px;background:#fffdf8;box-shadow:0 14px 24px -16px var(--shade);rotate:-1.6deg}
+  .st-ufuq .u-ph:after{content:"";position:absolute;inset:auto 0 11px;height:13px;background:radial-gradient(circle at 50% 50%,var(--ph,#B5432C) 0 3.4px,transparent 4px),linear-gradient(90deg,transparent 20%,rgba(60,40,30,.28) 20% 43%,transparent 43% 57%,rgba(60,40,30,.28) 57% 80%,transparent 80%) 50% 50%/100% 1px no-repeat}
+  .st-ufuq .u-ph img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover}
+  .st-ufuq .u-band{width:calc(100% - 44px);max-width:470px;margin:0 auto}.st-ufuq .u-band .u-ph{margin:0}
+  /* countdown: one strip like a departure board */
+  .wi.wi.st-ufuq .lx-cd{gap:0;margin:12px 0 12px;border-radius:12px;background:var(--bd,var(--ink));overflow:hidden}.wi.wi.st-ufuq .lx-cd em{display:none}
+  .wi.wi.st-ufuq .lx-cd div{position:relative;flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:15px 2px 12px;border-radius:0;background:none;box-shadow:none;-webkit-mask:none}
+  .wi.wi.st-ufuq .lx-cd div+div{border-inline-start:1px dashed color-mix(in srgb,var(--card) 34%,transparent)}
+  .wi.wi.st-ufuq .lx-cd div:before{content:"";position:absolute;inset:auto 0;top:37px;height:1px;background:color-mix(in srgb,var(--bd,var(--ink)) 70%,transparent);z-index:2}.wi.wi.st-ufuq .lx-cd div:after{display:none}
+  .wi.wi.st-ufuq .lx-cd b{font-size:clamp(26px,8cqi,40px);line-height:1.15;font-weight:500;color:#FFF6E4}.wi.wi.st-ufuq .lx-cd span{font-size:12.5px;color:#F3D9A6}
+  .wi.wi.st-ufuq h2.u-h{width:max-content;max-width:88%;box-sizing:border-box;margin:0 auto 12px;padding:4px 34px 11px;border-radius:12px;background:var(--glass);box-shadow:0 16px 26px -18px var(--shade)}
+  .wi.wi.st-ufuq section.u-free>.wrap{padding:0}
+  .wi.wi.st-ufuq .u-ev{--nt:74px;margin-top:22px;padding:14px 24px 38px}
+  .st-ufuq .u-ev h3{font-family:var(--fs);font-weight:400;font-size:clamp(28px,8.4cqi,36px);margin:4px 0 6px}
+  .st-ufuq .u-ev .sti{display:block;width:46px;height:46px;margin:2px auto 28px;color:var(--ac)}
+  .st-ufuq .u-ev p{margin:4px 0}.st-ufuq .u-ev p.m{color:var(--mu);font-size:14.5px}
+  /* photos: a small pile of prints; the top one is carried off into the air */
+  .st-ufuq .u-gal{position:relative;width:min(58cqi,290px);aspect-ratio:4/5;margin:34px auto 34px;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
+  .st-ufuq .u-gal figure{--p:max(0,var(--o));--q:max(0,calc(var(--o)*-1));position:absolute;inset:0;margin:0;padding:8px 8px 8px;background:#fffdf8;box-shadow:0 10px 20px -12px var(--shade);transform:translate(calc(var(--q)*var(--dx)*42%),calc(var(--p)*-13px - var(--q)*72%)) rotate(calc(var(--q)*var(--dx)*16deg + var(--p)*var(--t,2)*1deg)) scale(calc(1 - var(--p)*.045 - var(--q)*.22));opacity:calc(1.02 - var(--q) - max(0,var(--p) - 2));transition:transform .75s cubic-bezier(.35,.9,.4,1),opacity .55s;pointer-events:none}
+  .st-ufuq .u-gal figure:nth-child(odd){--t:-2.4}
+  .st-ufuq .u-gal.drag figure{transition:none}
+  .st-ufuq .u-gal img{display:block;width:100%;height:100%;object-fit:cover;pointer-events:none}
+  .st-ufuq .u-nav{position:relative;display:flex;justify-content:center;align-items:center;gap:14px;direction:ltr;z-index:30}
+  .st-ufuq .u-nav button{width:48px;height:48px;border:1px solid var(--hl);border-radius:50%;background:var(--card);color:var(--ink);cursor:pointer;display:grid;place-items:center}
+  .st-ufuq .u-nav button[disabled]{opacity:.4;cursor:default}
+  .st-ufuq .u-nav svg{width:20px;height:20px}.st-ufuq .u-nav span{min-width:64px;text-align:center;color:var(--ink);font-size:15px}
+  /* closing */
+  .wi.wi.st-ufuq .u-end{min-height:100svh;margin-top:112svh;display:flex;flex-direction:column;align-items:center;padding:8svh 20px 0;background:none;box-sizing:border-box;text-align:center;touch-action:manipulation}
+  .wi.in-frame.in-frame.st-ufuq .u-end{min-height:588px;margin-top:640px;padding-top:46px}
+  .wi.st-ufuq .u-end .wrap{padding:0}
+  .wi.st-ufuq .u-end .sc{font-family:var(--fb);font-size:17.5px;line-height:1.6;margin:0;color:var(--ink)}
+  .wi.st-ufuq .u-end .nm{font-family:var(--fs);font-size:clamp(42px,13.5cqi,80px);line-height:1.3;margin:0;color:var(--ink)}
+  .wi.st-ufuq .u-end .u-at{font-size:16.5px;margin:2px 0 0;color:var(--ink)}
+  .wi.st-ufuq .u-end .by{position:absolute;bottom:max(2.6svh,20px);left:50%;translate:-50% 0;width:max-content;margin:0;font-size:13px;color:var(--ink);padding:5px 16px;border-radius:99px;background:var(--glass)}
+  .wi.in-frame.st-ufuq .u-end .by{bottom:14px}
+  @media(prefers-reduced-motion:no-preference){.st-ufuq .u-tap svg{animation:uTap 1.9s ease-in-out infinite}.wi.wi.st-ufuq .u-ic.rv{opacity:1;transform:none}.st-ufuq .u-ic svg{transition:transform 1.8s cubic-bezier(.25,.9,.35,1) .1s,opacity .8s .1s}.st-ufuq .u-ic.rv:not(.rv-in) svg{transform:translateY(46px) rotate(-7deg);opacity:0}.st-ufuq .u-ic:before,.st-ufuq .u-ic:after{transition:transform 1.1s .3s}.st-ufuq .u-ic.rv:not(.rv-in):before,.st-ufuq .u-ic.rv:not(.rv-in):after{transform:scaleX(0)}}
+  @media(prefers-reduced-motion:reduce){.st-ufuq .u-gal figure{transition:none}}
+  @keyframes uTap{50%{transform:translateY(3px)}}
+  @media(orientation:landscape){@container (min-width:560px){
+    W.st-ufuq .st-hero,W.st-ufuq .u-end{width:48%;margin-inline-end:auto;justify-content:center;padding:0 3cqi 4svh!important}
+    .wi.wi.st-ufuq :is(.st-hero,.u-end):before{content:"";position:absolute;z-index:-1;top:50%;left:50%;width:100%;height:min(86%,600px);translate:-50% -52%;background:radial-gradient(closest-side,color-mix(in srgb,var(--bg) 88%,transparent) 35%,transparent);pointer-events:none}
+    .st-ufuq .names{font-size:clamp(38px,8.6cqi,150px)}.st-ufuq .u-tap{position:static;translate:none;margin-top:20px}.wi.st-ufuq .u-end .nm{font-size:clamp(34px,7.4cqi,120px)}.wi.st-ufuq .u-end .by{position:static;translate:none;margin-top:22px}}}
+  @container (min-width:1000px){
+    W.st-ufuq .u-hl{font-size:23px}W.st-ufuq .u-dt,W.st-ufuq .u-end .u-at{font-size:23px}W.st-ufuq .u-end .sc{font-size:24px}
+    W.st-ufuq section:not(.u-free)>.wrap{max-width:860px;padding:18px 78px 60px}
+    W.st-ufuq [data-s=rsvp] .lx-card{padding:0}
+    W.st-ufuq [data-s=letter]>.wrap:has(.u-ph){max-width:980px;display:grid;grid-template-columns:350px 1fr;gap:0 58px;align-items:center;padding:18px 58px 54px}W.st-ufuq [data-s=letter]>.wrap:has(.u-ph)>.u-ic{grid-column:1/-1}
+    W.st-ufuq [data-s=faq]>.wrap>.u-ic{grid-column:1/-1}W.st-ufuq .u-ph{margin:0}W.st-ufuq .u-band{max-width:470px}
+    W.st-ufuq [data-s=events]>.wrap{max-width:1000px;align-items:stretch}W.st-ufuq [data-s=events]>.wrap>.u-h{flex:0 0 auto;margin-inline:30%}
+    W.st-ufuq [data-s=events]>.wrap>.u-ev{flex:0 1 calc(50% - 26px);max-width:450px;min-width:0;margin-inline:0;padding:18px 40px 46px;--nt:78px}
+    W.st-ufuq .lx-cd div{padding:24px 4px 20px}W.st-ufuq .lx-cd div:before{top:56px}W.st-ufuq .lx-cd b{font-size:54px}W.st-ufuq .lx-cd span{font-size:16px}
+    W.st-ufuq .u-gal{width:330px}
+  }`.replace(/\bW(?=\.)/g, '.wi.wi.wi');
+  let done = false;
+  function ensureCss() { if (done) return; done = true; const s = document.createElement('style'); s.id = 'waad-ufuq-css'; s.textContent = CSS; document.head.appendChild(s); }
+  const poster = (tpl, small) => `img/art/ufuq${tpl.va ? '-' + tpl.va : ''}${small ? '-t' : ''}.webp`;
+  function vars(tpl) { return { '--poster': `url(${poster(tpl)})`, '--ln3': (tpl.lux || {}).line || '#D2A35C', '--bd': tpl.dark ? '#0E1833' : tpl.lux.dark, '--ph': tpl.lux.btn, '--shade': tpl.dark ? 'rgba(4,8,28,.8)' : 'rgba(40,50,66,.42)' }; }
+
+  // a balloon in line, between two threads of horizon
+  const emblem = `<i class="u-ic" data-rv aria-hidden="true"><svg viewBox="0 0 48 64" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M24 2.500c11.500 0 19.500 8 19.500 18.500 0 9.500-8.500 15.500-13 23.500h-13c-4.500-8-13-14-13-23.500C4.500 10.500 12.500 2.500 24 2.500z"/><path d="M24 2.500c-5.500 3-8.500 10-8.500 18.500 0 8.500 3.500 16 5 23.500M24 2.500c5.500 3 8.500 10 8.500 18.500 0 8.500-3.500 16-5 23.500"/><path d="M19 44.500l1 7M29 44.500l-1 7M18.500 51.500h11l-1 8.500a1.500 1.500 0 0 1-1.500 1.500h-6a1.500 1.500 0 0 1-1.500-1.500z"/><path d="M24 25.500c-2.700-2-4-3.500-4-5.100 0-1.200.9-2.100 2-2.100.9 0 1.600.5 2 1.300.4-.8 1.100-1.300 2-1.300 1.100 0 2 .9 2 2.100 0 1.600-1.300 3.100-4 5.100z" fill="currentColor" stroke="none"/></svg></i>`;
+
+  function patch(S, c) {
+    const { tpl, d, g, esc, nl, fmt, NM, events, photos, cover, T, h } = c;
+    if (tpl.st !== 'ufuq') return;
+    ensureCss();
+    const { icon, iconFor, nwords, evBtns, pair, day, where } = h;
+    const gap = n => `<div class="u-gap" data-sea="${n}" aria-hidden="true"></div>`;
+    const print = (src, alt) => `<div class="u-ph" data-rv><img src="${esc(src)}" alt="${alt}" loading="lazy"></div>`;
+    const ar = p => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${p}"/></svg>`;
+    Object.keys(S).forEach(n => { if (typeof S[n] === 'string' && !/hero|letter|events|band|story|gallery|closing/.test(n)) S[n] = S[n].replace('<div class="wrap">', `<div class="wrap">${emblem}`); });
+    const last = events.slice().sort((a, b) => String(a.date || '').localeCompare(String(b.date || ''))).pop() || {}, dt = /^\d{4}-\d\d-\d\d/.test(last.date || '') ? last.date.slice(0, 10).split('-').reverse().join(' . ') : '', lt = last.date ? fmt(last.date, last.time, d.months) : null;
+    S.hero = `<header class="lx-hero st-hero" data-d="${esc(dt)}">${g ? `<div class="lx-to" data-rv>إلى ${esc(g.name)}</div>` : ''}<p class="u-hl" data-rv>${esc(d.headline || 'ندعوكم لحضور حفل زفافنا')}</p>
+      <div class="names" data-rv role="heading" aria-level="1">${nwords(d, NM, esc, pair ? '&amp;' : '')}</div>${day ? `<p class="u-dt" data-rv="2"><b>${esc(day.day)}، ${esc(day.greg)}</b>${where ? `<br>${esc(where)}` : ''}</p>` : ''}<div class="u-tap" aria-hidden="true"><span>المسوا المنطاد</span>${ar('M6 9l6 6 6-6')}</div></header>`;
+    S.letter = `<section><div class="wrap">${emblem}${cover ? print(cover, pair ? 'صورة العروسين' : 'صورة') : ''}<div><h2 class="sc" data-rv>${T('letter', esc(d.greeting || 'أحبّاءنا الأعزاء'))}</h2>${d.hosts || d.intro ? `<p class="lead" data-rv="1">${esc(d.hosts || '')} ${esc(d.intro || '')}</p>` : ''}${d.welcome ? `<p class="lead" data-rv="2" data-read>${nl(d.welcome)}</p>` : ''}</div></div></section>`;
+    if (S.countdown) S.countdown = S.countdown.replace('<section>', `<section>${gap(1)}`);
+    if (events.length) S.events = `<section class="u-free"><div class="wrap"><h2 class="sc u-h" data-rv>${T('events', 'المناسبات')}</h2>${events.map((e, i) => { const x = fmt(e.date, e.time, d.months); return `<article class="u-ev" data-rv="${i % 2}">${icon(iconFor(e.name))}<h3>${esc(e.name)}</h3><p>${esc(x.day)}، ${esc(x.greg)}</p><p class="m">${esc(x.hijri)}</p><p>الساعة ${esc(x.time)}</p><p><b>${esc(e.venue)}</b></p>${e.address ? `<p class="m">${esc(e.address)}</p>` : ''}${evBtns(e)}</article>`; }).join('')}</div></section>`;
+    const verse = d.showVerse && d.verse;
+    S.band1 = verse ? `<section>${gap(2)}<div class="wrap">${emblem}<p class="lead" data-rv style="font-family:'Amiri',serif;margin:0 auto">﴿ ${esc(d.verse)} ﴾</p></div></section>` : photos[1] ? `<section class="u-free">${gap(2)}<div class="u-band">${print(photos[1], 'صورة')}</div></section>` : '';
+    S.band2 = '';
+    if (d.story) S.story = `<section>${S.band1 ? '' : gap(2)}<div class="wrap">${emblem}<h2 class="sc" data-rv>${T('story', 'ومن هنا تبدأ حكايتنا')}</h2><p class="lead" data-read>${esc(d.story).replace(/\n/g, '<br>')}</p></div></section>`;
+    const gp = photos.slice(verse ? 1 : 2), N = gp.length;
+    S.gallery = N ? `<section>${gap(3)}<div class="wrap u-pan">${emblem}<h2 class="sc" data-rv>${T('gallery', 'من قصتنا')}</h2><div class="u-gal" role="group" aria-label="صور">${gp.map((u, i) => `<figure style="--o:${i};--a:${i}"${i ? ' aria-hidden="true"' : ''}><img src="${esc(u)}" alt="صورة ${i + 1}" loading="lazy" draggable="false"></figure>`).join('')}</div>${N > 1 ? `<div class="u-nav"><button type="button" data-go="-1" aria-label="السابق">${ar('M15 5l-7 7 7 7')}</button><span aria-live="polite" dir="ltr">1 / ${N}</span><button type="button" data-go="1" aria-label="التالي">${ar('M9 5l7 7-7 7')}</button></div>` : ''}</div></section>` : '';
+    S.closing = `<footer class="lx-close u-end"><div class="wrap"><p class="sc" data-rv>${esc(d.closing || 'نتمنى أن نراكم')}</p><p class="nm" data-rv="1">${NM(d, ' و', esc)}</p>${lt ? `<p class="u-at" data-rv="2">${esc(lt.day)}، ${esc(lt.greg)} · الساعة ${esc(lt.time)}</p>` : ''}</div><p class="by">صُنعت بحب مع <b>وعد</b></p></footer>`;
+  }
+
+  const FZ = 2.4, UP = U3.REST;
+  // the five places of the camera: 0 the balloon in the morning, 1 beside the basket, 2 straight above the field, 3 the evening, 4 as 0
+  function places(v, dir) {
+    const a = v.asp, wide = a > 1.05, tab = !wide && a > .6, hv = .3, need = (w, h) => Math.max(w / (hv * a), h / hv);
+    const front = wide ? { x: 0, y: -.6, z: 0, yaw: 0, pitch: .05, dist: need(0, 2.15), hv, sx: -.46 * dir, sy: 0 } : { x: 0, y: -.6, z: 0, yaw: 0, pitch: .05, dist: tab ? need(1.5, 3.5) : need(1.36, v.frame ? 3.95 : 3.6), hv, sx: 0, sy: v.frame ? -.4 : -.35 };
+    return [front, { x: 0, y: -1.66, z: 0, yaw: .5 * dir, pitch: .2, dist: need(.62, .95), hv, sx: 0, sy: 0 }, { x: 0, y: -9, z: FZ, yaw: 0, pitch: 1.45, dist: need(3.65, 7.6), hv, sx: 0, sy: wide ? -.08 : 0 }, { x: wide ? 0 : .5 * dir, y: -.7, z: 0, yaw: -.3 * dir, pitch: .03, dist: need(2.9, 3.7), hv, sx: 0, sy: -.12 }, front];
+  }
+  // everything that depends on how far the story has come (s = 0..4)
+  function setAt(S, s, v, dir) {
+    const P = places(v, dir), i = Math.min(3, Math.floor(s)), f = s - i, e = E(f, 0, 1), cam = i === 1 ? mixp(P[1], P[2], E(f, 0, .66)) : i === 2 ? mixp(P[2], P[3], E(f, 0, .8)) : mixp(P[i], P[i + 1], e);
+    if (i === 0) cam.yaw -= .5 * dir * Math.sin(PI * e) * .6; if (i === 1) cam.dist += 2.5 * Math.sin(PI * E(f, 0, .66)); if (i === 3) { cam.yaw += .7 * dir * Math.sin(PI * e); cam.dist *= 1 - .12 * Math.sin(PI * e); }
+    S.day = s < 2 ? 0 : s < 3 ? E(f, .1, .85) : 1 - E(f, .1, .9); S.part = s < 1 ? 0 : s < 2 ? E(f, .2, .62) : s < 3 ? 1 - E(f, .1, .6) : 0; S.nm = s < 1 ? 0 : s < 2 ? E(f, .36, .84) : 1;
+    S.alt = 0; S.inf = 1; S.fire = i === 1 ? .9 * Math.sin(PI * E(f, .02, .5)) : 0; S.face = cam.yaw * .62 * (i === 1 || i === 2 ? 1 : 1); S.cl = 1; return cam;
+  }
+  const fontOf = wi => (getComputedStyle(wi).getPropertyValue('--fs') || '').split(',')[0].replace(/["']/g, '').trim() || 'Aref Ruqaa';
+  const ready = (font, text) => Promise.race([Promise.all([document.fonts.load(`40px "${font}"`, text || 'وعد'), document.fonts.load('600 40px "Cormorant Garamond"', '2027')]), new Promise(r => setTimeout(r, 1800))]).catch(() => {});
+
+  function mount(wi, frame, tpl, scroller) {
+    if (tpl.st !== 'ufuq') return;
+    Object.entries(vars(tpl)).forEach(([k, v]) => wi.style.setProperty(k, v));
+    const stage = document.createElement('div'); stage.className = 'u-stage'; wi.prepend(stage);
+    if (frame) { const x = scroller.clientHeight || 588; stage.style.height = x + 'px'; stage.style.marginBottom = -x + 'px'; }
+    const latin = wi.dir === 'ltr', dir = latin ? -1 : 1, rm = SC.RM(), gaps = [...wi.querySelectorAll('.u-gap')], end = wi.querySelector('.u-end'), hero = wi.querySelector('.st-hero');
+    let first = true, last = null, vh = 0, s = 0, sc = null, met = false;
+    const story = ft => { let x = 0; const step = (to, p) => { x += (to - x) * SC.clamp(p, 0, 1); }; gaps.forEach(g => { const r = g.getBoundingClientRect(); step(+g.dataset.sea, (vh * .74 - (r.top - ft)) / (r.height * .64)); }); if (end) step(4, (vh * 1.5 - (end.getBoundingClientRect().top - ft)) / (vh * 1.36)); return x; };
+    gallery(wi, dir);
+    const text = (wi.querySelector('.names') || wi).textContent.replace(/\s+/g, ' ').replace(/ ?& ?/, ' & ').trim(), font = fontOf(wi), th = U3.theme(tpl);
+    ready(font, text).then(() => { if (!stage.isConnected) return; sc = U3.create(stage, {
+      theme: th, band: () => U3.band(text, hero ? hero.dataset.d : '', font, latin), field: () => U3.field(text, font, latin),
+      skip: () => !!(frame || document).querySelector('.op:not(.gone)'),
+      tick(S, now, v) {
+        const ft = frame ? scroller.getBoundingClientRect().top : 0, t = ft - wi.getBoundingClientRect().top; vh = stage.clientHeight; v.frame = !!frame; 
+        const d = last == null ? 0 : t - last, snap = first || rm || Math.abs(d) > vh * 1.6, q = story(ft); first = false;
+        s = snap ? q : SC.lerp(s, q, .09); if (Math.abs(s - q) < .0006) s = q; if (rm) s = Math.round(s);
+        S.cam = setAt(S, s, v, dir); if (s > 3.93 && !met) { met = true; if (!rm) S.joy(.6); } else if (s < 3.5) met = false;
+        if (d && sc && sc.touch) sc.touch(); last = t;
+      }
+    }); });
+    // a tap on the open stretches: the burner roars and petals are thrown from the basket
+    [hero, end, ...gaps].forEach(e => e && e.addEventListener('click', ev => { if (!ev.target.closest('a,button') && sc && sc.state && !rm) sc.state.joy(1); }));
+  }
+
+  // the photos: swipe or use the buttons; the top print flies off
+  function gallery(wi, dir) {
+    wi.querySelectorAll('.u-gal').forEach(el => {
+      const F = [...el.children], nav = el.nextElementSibling, n = F.length, has = nav && nav.matches('.u-nav'); let i = 0, x0 = null, dx = 0;
+      const lay = f => F.forEach((e, j) => { const o = j - i + f, a = Math.min(3, Math.abs(o)); e.style.setProperty('--o', o < -1.2 ? -1.2 : o > 3 ? 3 : o); e.style.setProperty('--dx', dir); e.style.zIndex = o < 0 ? 30 : 20 - Math.round(a * 5); });
+      const show = k => { i = SC.clamp(k, 0, n - 1); lay(0); F.forEach((e, j) => e.toggleAttribute('aria-hidden', j !== i)); if (has) { nav.children[1].textContent = `${i + 1} / ${n}`; nav.children[dir > 0 ? 2 : 0].disabled = !i; nav.children[dir > 0 ? 0 : 2].disabled = i === n - 1; } };
+      if (has) nav.addEventListener('click', e => { const b = e.target.closest('[data-go]'); if (b) show(i - b.dataset.go * dir); }); // in Arabic the next one waits on the left
+      el.addEventListener('pointerdown', e => { x0 = e.clientX; dx = 0; el.classList.add('drag'); });
+      el.addEventListener('pointermove', e => { if (x0 == null) return; dx = e.clientX - x0; lay(-dx * dir / el.clientWidth); });
+      const up = e => { if (x0 == null) return; x0 = null; el.classList.remove('drag'); if (e.type === 'pointerup' && Math.abs(dx) < 6) return show(i === n - 1 ? 0 : i + 1); show(Math.abs(dx) > 36 ? i + Math.sign(dx) * dir : i); };
+      ['pointerup', 'pointercancel', 'pointerleave'].forEach(t => el.addEventListener(t, up)); show(0);
+    });
+  }
+
+  // the «balloon» opening
+  const OPEN_CSS = `.op-balloon .vgl{position:absolute;inset:0;background-position:center;background-size:cover}
+  .op-balloon .vgl-n{position:absolute;inset:14% 0 auto;text-align:center;font-size:34px}.op-balloon.gl3 .vgl-n{width:1px;height:1px;overflow:hidden;clip-path:inset(50%);inset:0}
+  .op-balloon>.to{top:7%}.op-balloon>.hint{bottom:9%}
+  .op-balloon>.to,.op-balloon>.hint{width:max-content;max-width:84%;inset-inline:0;margin-inline:auto;padding:7px 20px;border-radius:10px;background:var(--pc);color:var(--pi)!important;box-shadow:0 10px 16px -10px rgba(30,40,60,.5)}
+  @media(max-height:520px){.op-balloon>.to{top:3%}.op-balloon>.hint{bottom:3%}}`;
+  const scene = (p, o) => ({
+    wait: SC.RM() ? 50 : SC.supported() ? 4600 : 700,
+    html: `<div class="vgl"></div><div class="vgl-n" style="color:${p.ink}">${o.nm}<small>${o.date || ''}</small></div>`,
+    after(d) {
+      if (!document.getElementById('waad-balloon-css')) { const s = document.createElement('style'); s.id = 'waad-balloon-css'; s.textContent = OPEN_CSS; document.head.appendChild(s); }
+      const own = o.tpl && o.tpl.lux && o.tpl.lux.sky, tpl = own ? o.tpl : window.WaadTemplates.resolve(o.tpl && o.tpl.dark ? 'ufuqnight' : 'ufuq', [], null);
+      d.style.setProperty('--pc', p.card); d.style.setProperty('--pi', p.ink);
+      const host = d.querySelector('.vgl'), nm = d.querySelector('.vgl-n .nm'), text = (nm ? nm.textContent : '').replace(/\s+/g, ' ').replace(/ ?& ?/, ' & ').trim(), font = fontOf(nm || d);
+      if (!SC.supported()) { host.style.backgroundImage = `url(${poster(tpl)})`; return; } d.classList.add('gl3');
+      let t0 = 0; ready(font, text).then(() => { if (!host.isConnected) return; const wi = d.parentNode && d.parentNode.querySelector && d.parentNode.querySelector('.wi'), latin = !!wi && wi.dir === 'ltr', dir = latin ? -1 : 1, th = U3.theme(tpl);
+        U3.create(host, { theme: th, band: () => U3.band(text, o.date || '', font, latin), field: () => U3.field(text, font, latin), tick(S, now, v) {
+          if (d.classList.contains('go') && !t0) t0 = now; const u = t0 ? (now - t0) / 1000 : 0, rm = SC.RM(), wide = v.asp > 1.05; v.frame = host.clientHeight < 640 && host.clientWidth < 340;
+          const end = setAt(S, 0, v, dir), up = rm ? 1 : E(u, .9, 4.3), fill = rm ? 1 : E(u, 0, 1.5);
+          // it stands half full among the flowers; the burner fills it, then it rises and the valley opens below
+          S.inf = .42 + .58 * fill; S.alt = UP * (1 - up); S.nm = .9; S.fire = rm ? 0 : u > 0 ? 1.1 * (1 - E(u, 2.4, 3.6)) : .22 + .14 * Math.sin(now / 700); S.part = .55 * (1 - up);
+          const low = Object.assign({}, end, { y: UP - .55, pitch: .075, yaw: .34 * dir, sx: 0, sy: wide ? -.02 : -.16, dist: end.dist * (wide ? 1.15 : .98) }); S.cam = mixp(low, end, up); S.cam.y = SC.lerp(UP - .55, end.y, E(u, 1.15, 4.45)); if (rm) S.cam.y = end.y; S.face = S.cam.yaw * .75; if (wide) S.cam.sx = end.sx * E(u, 3.2, 4.6);
+          if (u > 1.5 && !S.was) { S.was = 1; S.joy(1.2); }
+        } }); });
+    }
+  });
+
+  window.WaadUfuq = { patch, mount, ensureCss, vars, poster, scene };
+})();
+
+</script>
+<script>
 /* Waad — the real-time glass globe of «fusul»: a small world under glass on a turned wooden base. The globe turns a quarter
    for every season, and the tree, the ground, the pond and what floats in the glass change with it. Plain WebGL2 on the
    stage of scene3d.js; every model is built here, no downloaded files.
@@ -9953,7 +10436,7 @@ var qrcode = function() {
     'شكراً لكل من شاركنا فرحتنا، ودعواتكم كانت أجمل هدية.': 'Thank you for sharing our joy. Your prayers were the most beautiful gift.',
     'برنامج الحفل': 'Programme', 'برنامج اليوم': 'The day\'s programme', 'المناسبات': 'Events', 'موعدنا': 'Save the date',
     'أضف للتقويم': 'Add to calendar', 'الخريطة': 'Map', 'الموقع على الخريطة': 'Open in maps', 'افتح الخريطة': 'Open the map', 'الموقع': 'Location',
-    'قبل ما تجون': 'Good to know', 'اللباس': 'Dress code', 'الرجال:': 'Men:', 'السيدات:': 'Women:', 'من قصتنا': 'Our moments', 'المسوا البجعتين': 'Touch the swans', 'المسوا الكرة': 'Touch the globe', 'المسوا الساعة': 'Touch the watch', 'ومن هنا تبدأ حكايتنا': 'Our story',
+    'قبل ما تجون': 'Good to know', 'اللباس': 'Dress code', 'الرجال:': 'Men:', 'السيدات:': 'Women:', 'من قصتنا': 'Our moments', 'المسوا المنطاد': 'Touch the balloon', 'المسوا البجعتين': 'Touch the swans', 'المسوا الكرة': 'Touch the globe', 'المسوا الساعة': 'Touch the watch', 'ومن هنا تبدأ حكايتنا': 'Our story',
     'تأكيد الحضور': 'RSVP', 'نرجو تأكيد الحضور': 'Kindly confirm your attendance', 'هل ستحضرون؟': 'Will you attend?',
     'نعم، بكل سرور': 'Joyfully accept', 'بكل سرور': 'Joyfully accept', 'للأسف، لن أستطيع': 'Regretfully decline', 'نعتذر': 'Regretfully decline', 'نعم': 'Yes', 'لا': 'No',
     'أي المناسبات ستحضرون؟': 'Which events will you attend?', 'اسمكم': 'Your name', 'الاسم': 'Name', 'عدد الحضور': 'Number of guests',
@@ -10442,6 +10925,7 @@ const fl = d.showFlora === false ? null : window.WaadTemplates.flora(tpl);
     if (luxe && window.WaadAlmas) window.WaadAlmas.mount(wi, frame, tpl, root);
     if (luxe && window.WaadRiwaq) window.WaadRiwaq.mount(wi, frame, tpl, root);
     if (luxe && window.WaadHikaya) window.WaadHikaya.mount(wi, frame, tpl, root);
+    if (luxe && window.WaadUfuq) window.WaadUfuq.mount(wi, frame, tpl, root);
     if (luxe && window.WaadWisal) window.WaadWisal.mount(wi, frame, tpl, root);
     if (luxe && window.WaadMiqat) window.WaadMiqat.mount(wi, frame, tpl, root);
     if (luxe && window.WaadFusul) window.WaadFusul.mount(wi, frame, tpl, root);
@@ -11872,6 +12356,7 @@ const fl = d.showFlora === false ? null : window.WaadTemplates.flora(tpl);
   const DEMO = { olive: [1, 2, 3, 4, 5, 6], champagne: [7, 12, 3, 2, 5, 13], blush: [11, 13, 2, 12, 5, 3], sage: [9, 12, 3, 4, 2, 13], midnight: [10, 13, 2, 12, 5, 3],
     bustan: [11, 12, 3, 9, 5, 13], qamaria: [1, 8, 3, 12, 7, 13], lilac: [8, 2, 12, 3, 9, 13], ghusn: [9, 3, 12, 1, 5, 13], nada: [1, 12, 2, 3, 9, 13], qurtuba: [11, 8, 2, 3, 12, 13], kanoon: [7, 12, 8, 3, 9, 13],
     almas: [12, 1, 2, 3, 8, 13, 9], almasnight: [7, 12, 2, 8, 3, 13, 9], almasgreen: [9, 1, 2, 3, 12, 13, 8],
+    ufuq: [1, 12, 8, 9, 3, 13, 2], ufuqsunset: [12, 8, 1, 11, 3, 13, 2], ufuqnight: [10, 12, 1, 8, 3, 13, 2],
     wisal: [11, 12, 1, 8, 3, 13, 9], wisalnight: [8, 12, 2, 10, 3, 13, 1], wisallilac: [9, 12, 8, 1, 2, 3, 13],
     miqat: [1, 12, 2, 8, 3, 13, 9], miqatnight: [8, 12, 2, 10, 3, 13, 1], miqatrose: [12, 8, 1, 2, 3, 9, 13],
     fusul: [12, 2, 8, 1, 13, 3, 9], fusulnight: [10, 12, 2, 8, 3, 13, 1], fusulrose: [3, 8, 12, 2, 1, 9, 13],
@@ -11927,6 +12412,7 @@ const fl = d.showFlora === false ? null : window.WaadTemplates.flora(tpl);
       if (t.st === 'lilac') return `<div class="thumb stt stl"><img src="${ph(1)}" alt="" loading="lazy"><div class="tx"><div class="nm" style="${fd}">${N.replace(p.accent, '#fff')}</div><div class="dt">14 . 05 . 2027</div></div></div>`;
       if (t.st === 'nada') return `<div class="thumb stt stn" style="background:${p.bg};color:${p.ink}"><img class="a" src="${window.WaadPainted.art(t, 'nada-t')}" alt="" loading="lazy"><img class="b" src="${window.WaadPainted.art(t, 'nada-t')}" alt="" loading="lazy"><div class="tx"><div class="nm" style="${fd}">${N}</div><div class="dt" style="color:${p.accent}">14 أيار 2027</div></div></div>`;
       if (t.st === 'qurtuba') return `<div class="thumb stt stz" style="color:${p.ink};background:url(${window.WaadPainted.art(t, 'qurtuba-t')}) 50% 0/150px;${window.WaadPainted.varStyle(t)}">${window.WaadPainted.arch('')}<div class="tx"><div class="nm" style="${fd}">${N}</div><div class="dt">14 . 05 . 2027</div></div></div>`;
+      if (t.st === 'ufuq') return `<div class="thumb stt sta sth" style="background:${p.bg};color:${p.ink}"><img src="${window.WaadUfuq.poster(t, true)}" alt="" loading="lazy"><div class="tx"><div class="nm" style="${fd}">${N}</div><div class="dt">14 أيار 2027</div></div><i class="d3">3D</i></div>`;
       if (t.st === 'wisal') return `<div class="thumb stt sta sth" style="background:${p.bg};color:${p.ink}"><img src="${window.WaadWisal.poster(t, true)}" alt="" loading="lazy"><div class="tx"><div class="nm" style="${fd}">${N}</div><div class="dt">14 أيار 2027</div></div><i class="d3">3D</i></div>`;
       if (t.st === 'miqat') return `<div class="thumb stt sta sth" style="background:${p.bg};color:${p.ink}"><img src="${window.WaadMiqat.poster(t, true)}" alt="" loading="lazy"><div class="tx"><div class="nm" style="${fd}">${N}</div><div class="dt">14 أيار 2027</div></div><i class="d3">3D</i></div>`;
       if (t.st === 'fusul') return `<div class="thumb stt sta sth" style="background:${p.bg};color:${p.ink}"><img src="${window.WaadFusul.poster(t, true)}" alt="" loading="lazy"><div class="tx"><div class="nm" style="${fd}">${N}</div><div class="dt">14 أيار 2027</div></div><i class="d3">3D</i></div>`;
@@ -12153,7 +12639,7 @@ const fl = d.showFlora === false ? null : window.WaadTemplates.flora(tpl);
   }
 
   // home showcase: a mix of the different designs, newest first, so the gallery does not repeat one look
-  const SHOWCASE = ['wisal', 'miqat', 'fusul', 'hikaya', 'riwaq', 'almas', 'nada', 'qurtuba', 'kanoon', 'bustan', 'qamaria', 'ghusn', 'lilac', 'amalfi', 'olive', 'night', 'alhambra', 'midnight', 'andalus', 'blush', 'royal'];
+  const SHOWCASE = ['ufuq', 'wisal', 'miqat', 'fusul', 'hikaya', 'riwaq', 'almas', 'nada', 'qurtuba', 'kanoon', 'bustan', 'qamaria', 'ghusn', 'lilac', 'amalfi', 'olive', 'night', 'alhambra', 'midnight', 'andalus', 'blush', 'royal'];
   function showcase(T) { const pick = SHOWCASE.map(id => T.find(t => t.id === id)).filter(Boolean); return pick.concat(T.filter(t => !pick.includes(t))); }
 
   function pageTemplates() {

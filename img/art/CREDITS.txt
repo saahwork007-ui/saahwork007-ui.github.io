@@ -46,3 +46,4 @@ hikaya*: stills of the live pop-up book in js/hikaya3d.js; its paper scenes are 
 miqat*: stills of the live pocket watch in js/miqat3d.js (original work for Waad; no external models or libraries).
 riwaq*: stills of the live 3D world in js/riwaq3d.js (original work for Waad; no external models or libraries).
 wisal*: stills of the live lake in js/wisal3d.js (original work for Waad; no external models or libraries).
+ufuq*: stills of the live balloon flight in js/ufuq3d.js (original work for Waad; no external models or libraries).
