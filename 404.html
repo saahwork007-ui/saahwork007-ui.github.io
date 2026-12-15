@@ -3588,7 +3588,7 @@ var qrcode = function() {
       lux: { btn: '#2D3A2A', dark: '#2D3A2A', leaf: ['#2D3A2A', '#4A5A3C', '#8C9A76'], ring: '#2D3A2A' } },
     { id: 'qamaria', name: 'قمرية', tag: 'رومانسي', layout: 'luxe', st: 'qamaria', theme: 'none', stArt: 'coast', desc: 'دائرة شفافة بالأسماء فوق صورتكم، فواصل مسنّنة، وصور بإطار على شكل قلب.',
       p: { bg: '#FFFFFF', card: '#FFFFFF', ink: '#3A3436', accent: '#D9535A', soft: '#FBEDEC', light: '#FFFFFF', muted: '#6E6467' },
-      f: { d: 'El Messiri', b: 'Tajawal', s: 'Aref Ruqaa' }, opening: 'seal', ambient: 'petals', density: 'low', orn: 'floral', hero: 'plain',
+      f: { d: 'El Messiri', b: 'Tajawal', s: 'Aref Ruqaa' }, opening: 'clock', opv: {burst: 'hearts', label: 'ساعة تدور عقاربها حتى موعد الفرح', for: 'clock'}, ambient: 'petals', density: 'low', orn: 'floral', hero: 'plain',
       lux: { btn: '#D9535A', dark: '#1F1A1E', leaf: ['#9A9194', '#D9535A', '#F2B8BB'], ring: '#D9535A' } },
     { id: 'lilac', name: 'ليلك', tag: 'فاخر', layout: 'luxe', st: 'lilac', theme: 'none', desc: 'صورة كاملة بالأسماء، إطار ذهبي مزاح مع ختم يدور، وبرنامج بأرقام كبيرة مفرّغة.',
       p: { bg: '#F8F3F1', card: '#FFFFFF', ink: '#4B4141', accent: '#A9824E', soft: '#EFE6E2', light: '#FFFFFF', muted: '#70625F' },
@@ -3596,11 +3596,11 @@ var qrcode = function() {
       lux: { btn: '#A9824E', dark: '#3A302E', leaf: ['#A9824E', '#C9A97A', '#E6D3B6'], ring: '#A9824E' } },
     { id: 'ghusn', name: 'غصن', tag: 'ربيعي', layout: 'luxe', st: 'ghusn', theme: 'none', stArt: 'villa', desc: 'صورة مقوّسة بخطوط بيضاء وصورتين دائريتين، بقع لونية ناعمة، ومناسبات على شكل دفتر.',
       p: { bg: '#F2F4EE', card: '#FFFFFF', ink: '#2F3329', accent: '#66724F', soft: '#E3E8DA', light: '#FFFFFF', muted: '#646A5C' },
-      f: { d: 'Ruwudu', b: 'Tajawal', s: 'Ruwudu' }, opening: 'sketch', ambient: 'none', orn: 'floral', hero: 'plain',
+      f: { d: 'Ruwudu', b: 'Tajawal', s: 'Ruwudu' }, opening: 'shutters', opv: {burst: 'leaves', label: 'شبّاك مقوّس تنفتح درفتاه على الربيع', for: 'shutters'}, ambient: 'none', orn: 'floral', hero: 'plain',
       lux: { btn: '#66724F', dark: '#3F4A33', leaf: ['#3F4A33', '#66724F', '#A3AE8C'], ring: '#66724F' } }
   ];
 
-  const OPENINGS = { env2: 'ظرف فاخر بختم مشكّل', postcard: 'بطاقة بريدية', gates: 'بوابة تنفتح', bloom: 'زهرة تتفتّح', giftbox: 'صندوق هدية', sky: 'سماء الليل', lantern: 'فانوس يضيء', sand: 'كثبان الصحراء', shell: 'صدفة ولؤلؤة', leaves: 'أوراق الخريف', scroll: 'لفافة رقّ', book: 'كتاب يُفتح', trifold: 'بطاقة ثلاثية', ribbon: 'شريطة ساتان', velvet: 'ستارة مسرح مخملية', letter: 'ظرف فاخر بختم شمع', wreath: 'إكليل زهور', envelope: 'ظرف يُفتح', seal: 'ختم شمع', curtain: 'ستارة', arch: 'باب قوس', circles: 'دائرتا وعد', fade: 'حرف أول يتلاشى', none: 'بدون' };
+  const OPENINGS = { env2: 'ظرف فاخر بختم مشكّل', clock: 'ساعة تدور حتى موعد الفرح', shutters: 'شبّاك بدرفتين ينفتح', postcard: 'بطاقة بريدية', gates: 'بوابة تنفتح', bloom: 'زهرة تتفتّح', giftbox: 'صندوق هدية', sky: 'سماء الليل', lantern: 'فانوس يضيء', sand: 'كثبان الصحراء', shell: 'صدفة ولؤلؤة', leaves: 'أوراق الخريف', scroll: 'لفافة رقّ', book: 'كتاب يُفتح', trifold: 'بطاقة ثلاثية', ribbon: 'شريطة ساتان', velvet: 'ستارة مسرح مخملية', letter: 'ظرف فاخر بختم شمع', wreath: 'إكليل زهور', envelope: 'ظرف يُفتح', seal: 'ختم شمع', curtain: 'ستارة', arch: 'باب قوس', circles: 'دائرتا وعد', fade: 'حرف أول يتلاشى', none: 'بدون' };
   const AMBIENTS = { none: 'بدون', birds: 'عصافير تطير', doves: 'حمام', butterflies: 'فراشات', petals: 'بتلات ورد', jasmine: 'ياسمين', leaves: 'أوراق خريف', hearts: 'قلوب', lanterns: 'فوانيس', stars: 'نجوم وشهب', gold: 'غبار ذهبي', sand: 'رمل', bubbles: 'فقاعات' };
   const ORNS = { floral: 'زهري', geometric: 'هندسي', line: 'خطوط ناعمة', stars: 'نجوم' };
   const HEROS = { frame: 'إطار', arch: 'قوس', circle: 'دائرة', plain: 'بسيط' };
@@ -4262,7 +4262,103 @@ var qrcode = function() {
       </div>` };
   };
 
+  // 16) clock: a frosted dial over the couple's photo, a live second hand; on tap the hands race
+  //     round to the wedding hour and the dial opens out into the invitation
+  SC.clock = (p, o, v) => {
+    const bg = o.cover ? `url('${String(o.cover).replace(/"/g, '%22').replace(/'/g, '%27')}') center/cover` : `radial-gradient(circle at 50% 40%,${mix(p.accent, '#fff', .75)},${mix(p.accent, p.bg, .35)})`;
+    const heart = '<path d="M24 41C18 36 5 28 5 17C5 11 10 6 16 6C20 6 22.5 8 24 11C25.5 8 28 6 32 6C38 6 43 11 43 17C43 28 30 36 24 41Z"/>';
+    return { wait: 2600, burst: [v.burst || 'hearts', 22, [50, 48]], html: `
+      <div class="ck" style="--ac:${p.accent};--ink:${hex(p.ink).reduce((t, c) => t + c, 0) > 380 ? '#2f2a2c' : p.ink}">
+        <div class="ck-bg" style="background:${bg}"></div>
+        <div class="ck-disc">
+          <i class="ck-ticks"></i>
+          <small class="ck-k">${v.kicker || 'حان الموعد'}</small>
+          <i class="ck-h ck-hh"></i><i class="ck-h ck-mh"></i><i class="ck-h ck-sh"></i>
+          <svg class="ck-hub" viewBox="0 0 48 48" aria-hidden="true">${heart}</svg>
+          <div class="ck-txt">${names(o)}<small>${o.date || ''}</small></div>
+        </div>
+      </div>` };
+  };
+
+  // 17) shutters: an arched window with painted louvred shutters and a branch drawn across them;
+  //     the shutters swing open on a sunlit view and the window opens into the invitation
+  SC.shutters = (p, o, v) => {
+    const paint = v.paint || p.accent, view = o.cover ? `url('${String(o.cover).replace(/"/g, '%22').replace(/'/g, '%27')}') center/cover` : `linear-gradient(${mix(p.accent, '#fff', .7)},${mix(p.accent, '#fff', .4)})`;
+    const slats = `repeating-linear-gradient(180deg,${mix(paint, '#fff', .12)} 0 7px,${mix(paint, '#000', .22)} 7px 9px,${paint} 9px 12px)`;
+    const leaf = (x, y, r) => `<ellipse cx="${x}" cy="${y}" rx="7" ry="3.2" transform="rotate(${r} ${x} ${y})"/>`;
+    return { wait: 2500, burst: [v.burst || 'leaves', 22, [50, 42]], html: `
+      <div class="swn" style="--paint:${paint};--frame:${mix(paint, '#000', .3)};--paper:${p.card || '#fff'}">
+        <div class="swn-win">
+          <div class="swn-view" style="background:${view}"><i class="swn-sun"></i></div>
+          <div class="swn-s swn-l" style="background:${slats}"><i class="swn-k"></i></div>
+          <div class="swn-s swn-r" style="background:${slats}"><i class="swn-k"></i></div>
+          <svg class="swn-br" viewBox="0 0 200 120" aria-hidden="true">
+            <path pathLength="1" d="M-6 96C34 86 58 66 92 62S150 40 206 16" />
+            <path pathLength="1" d="M70 68C74 52 70 44 64 36M128 50C140 58 152 58 164 54" />
+            <g class="lv">${leaf(30, 86, -30)}${leaf(52, 74, 30)}${leaf(64, 34, -70)}${leaf(110, 52, -20)}${leaf(146, 40, 40)}${leaf(166, 54, -10)}${leaf(186, 24, -40)}</g>
+          </svg>
+        </div>
+        <div class="swn-txt" style="color:${p.ink}">${names(o)}<small>${o.date || ''}</small></div>
+      </div>` };
+  };
+
   const CSS = `
+  /* 16 clock */
+  .ck{position:absolute;inset:0;display:grid;place-items:center}
+  .ck-bg{position:absolute;inset:-4%;filter:blur(10px) saturate(1.05);transform:scale(1.08);transition:filter 1.6s ease 1s,transform 2s ease .8s}
+  .ck-bg::after{content:'';position:absolute;inset:0;background:rgba(255,255,255,.18)}
+  .ck-disc{position:relative;width:min(80cqmin,350px);aspect-ratio:1;border-radius:50%;background:rgba(255,255,255,.8);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:0 30px 80px -30px rgba(60,30,40,.55),inset 0 0 0 1px rgba(255,255,255,.7);animation:ckIn 1.3s cubic-bezier(.16,1,.3,1) backwards;transition:transform 1.1s cubic-bezier(.7,0,.3,1) 1.5s,opacity .7s ease 1.85s}
+  .ck-ticks{position:absolute;inset:4%;border-radius:50%;opacity:.55;background:repeating-conic-gradient(from -1deg,var(--ac) 0 2deg,transparent 2deg 30deg);-webkit-mask:radial-gradient(circle closest-side,transparent calc(100% - 10px),#000 calc(100% - 9px));mask:radial-gradient(circle closest-side,transparent calc(100% - 10px),#000 calc(100% - 9px))}
+  .ck-k{position:absolute;top:19%;left:0;right:0;text-align:center;font-size:11px;letter-spacing:3px;color:var(--ac)}
+  .op-clock>.to,.op-clock>.hint{background:rgba(255,255,255,.82);color:#2f2a2c;opacity:1;width:max-content;max-width:86%;margin-inline:auto;padding:8px 20px;border-radius:99px}
+  .ck-h{position:absolute;left:50%;bottom:50%;transform-origin:50% 100%;border-radius:4px;translate:-50% 0}
+  .ck-hh{width:4px;height:22%;background:var(--ink);rotate:-60deg;transition:rotate 2s cubic-bezier(.65,0,.25,1)}
+  .ck-mh{width:3px;height:33%;background:var(--ink);rotate:60deg;transition:rotate 2s cubic-bezier(.65,0,.25,1)}
+  .ck-sh{width:1.5px;height:38%;background:var(--ac);animation:ckSec 60s steps(60) infinite}
+  .ck-hub{position:absolute;left:50%;top:50%;width:26px;height:26px;translate:-50% -50%;fill:var(--ac);filter:drop-shadow(0 2px 3px rgba(0,0,0,.2));animation:ckBeat 1s ease-out infinite}
+  .ck-txt{position:absolute;left:8%;right:8%;top:60%;text-align:center;color:var(--ink)}
+  .ck-txt .nm{font-size:min(8cqmin,34px)}
+  .ck-txt small{display:block;margin-top:4px;font-size:12px;letter-spacing:2px;opacity:.7}
+  .opx.go .ck-mh{rotate:1140deg}.opx.go .ck-hh{rotate:120deg}
+  .opx.go .ck-sh{animation:none;opacity:0;transition:opacity .3s}
+  .opx.go .ck-hub{animation:ckBeat .4s ease-out 5}
+  .opx.go .ck-disc{transform:scale(5);opacity:0}
+  .opx.go .ck-bg{filter:blur(0);transform:scale(1)}
+  @keyframes ckIn{from{opacity:0;transform:scale(.86)}}
+  @keyframes ckSec{to{rotate:360deg}}
+  @keyframes ckBeat{0%{scale:1.22}40%,100%{scale:1}}
+
+  /* 17 shutters */
+  .swn{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px}
+  .swn-win{position:relative;width:min(60cqmin,250px);aspect-ratio:3/4.4;perspective:900px;animation:ckIn 1.2s cubic-bezier(.16,1,.3,1) backwards;transition:transform 1.1s cubic-bezier(.7,0,.3,1) 1.35s,opacity .7s ease 1.7s}
+  .swn-win::before{content:'';position:absolute;inset:-9px;border:7px solid var(--frame);border-radius:50% 50% 4px 4px/34% 34% 4px 4px;box-shadow:0 26px 50px -24px rgba(0,0,0,.45);z-index:3;pointer-events:none}
+  .swn-view{position:absolute;inset:0;border-radius:50% 50% 0 0/34% 34% 0 0;overflow:hidden}
+  .swn-sun{position:absolute;inset:0;background:radial-gradient(circle at 50% 30%,rgba(255,250,225,.95),rgba(255,240,200,.35) 45%,transparent 70%);opacity:0;transition:opacity 1s ease .4s}
+  .swn-s{position:absolute;top:0;bottom:0;width:50%;box-shadow:inset 0 0 0 5px var(--frame),inset 0 0 0 7px rgba(255,255,255,.15);transition:transform 1.4s cubic-bezier(.55,0,.25,1)}
+  .swn-l{left:0;border-top-left-radius:100% 34%;transform-origin:0 50%}
+  .swn-r{right:0;border-top-right-radius:100% 34%;transform-origin:100% 50%}
+  .swn-k{position:absolute;top:56%;width:8px;height:8px;border-radius:50%;background:#d8c38f;box-shadow:0 1px 2px rgba(0,0,0,.4)}
+  .swn-l .swn-k{right:10px}.swn-r .swn-k{left:10px}
+  .swn-br{position:absolute;left:-14%;top:30%;width:128%;z-index:4;overflow:visible;fill:none;stroke:var(--paper);stroke-width:2.2;stroke-linecap:round;filter:drop-shadow(0 1px 1px rgba(0,0,0,.25));transition:opacity .35s}
+  .swn-br path{stroke-dasharray:1;stroke-dashoffset:1;animation:swDraw 2.2s cubic-bezier(.65,0,.35,1) .5s forwards}
+  .swn-br path+path{animation-delay:1.3s}
+  .swn-br .lv{fill:var(--paper);stroke:none;opacity:0;animation:swFade .9s 2s forwards}
+  .swn-txt{text-align:center;animation:swFade 1s .6s backwards;transition:opacity .4s}
+  .swn-txt small{display:block;margin-top:4px;font-size:12px;letter-spacing:2px;opacity:.7}
+  .opx.go .swn-br{opacity:0}
+  .opx.go .swn-l{transform:rotateY(-112deg)}.opx.go .swn-r{transform:rotateY(112deg)}
+  .opx.go .swn-sun{opacity:1}
+  .opx.go .swn-win{transform:scale(3.4);opacity:0}
+  .opx.go .swn-txt{opacity:0;transition:opacity .4s}
+  @keyframes swDraw{to{stroke-dashoffset:0}}
+  @keyframes swFade{from{opacity:0}to{opacity:1}}
+  /* a phone held sideways: names and hint stand beside the clock / window instead of over it */
+  @container (max-height:520px) and (orientation:landscape){
+    .op-clock>.to,.op-shutters>.to{inset-inline:4% auto;top:34%;width:26%;margin:0;text-align:center}
+    .op-clock>.hint,.op-shutters>.hint{inset-inline:auto 4%;bottom:auto;top:34%;width:26%;margin:0}
+    .ck-disc{width:68cqh;margin-bottom:12cqh}.ck-txt .nm{font-size:6.6cqh}.ck-txt small{font-size:10px}.ck-k{font-size:9px}
+    .swn{gap:10px;padding-bottom:14cqh}.swn-win{width:36cqh}.swn-txt .nm{font-size:7cqh}.swn-txt small{display:none}
+  }
   .op.opx{container-type:size;overflow:hidden}
   .opx .to{z-index:5;transition:opacity .4s}.op-lantern .to{top:auto;bottom:26%}.opx .hint{z-index:5;transition:opacity .4s}
   .opx.go .to,.opx.go .hint{opacity:0;animation:none}
