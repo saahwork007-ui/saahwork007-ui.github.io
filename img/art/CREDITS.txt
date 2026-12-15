@@ -36,3 +36,6 @@ agapanthus.webp   Augustine Dufour, "Agapanthus ombellifère" (1837)
                   https://commons.wikimedia.org/wiki/File:Agapanthus_ombellif%C3%A8res.jpg
 
 Files ending in -t.webp are smaller copies of the same paintings, used for template cards.
+
+Painted in code for Waad (app/tools/art/paint.js), original work, no outside source:
+nada-*.webp, qurtuba-*.webp, kanoon*.webp
