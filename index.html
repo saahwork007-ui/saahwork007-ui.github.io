@@ -6762,7 +6762,7 @@ var qrcode = function() {
     cv.addEventListener('webglcontextlost', e => { e.preventDefault(); cancelAnimationFrame(raf); });
     cv.addEventListener('webglcontextrestored', () => { if (!dead && build()) loop(); });
 
-    let dpr = Math.min(devicePixelRatio || 1, o.dpr || 2), before = 0, step = 0, warm = 0, sum = 0, cnt = 0, fixed = false, last = 0, W = 0, H = 0, px = 0, py = 0, tx = 0, ty = 0, seen = performance.now();
+    let dpr = Math.min(devicePixelRatio || 1, o.dpr || 2), before = 0, step = 0, warm = 0, fixed = false, last = 0, W = 0, H = 0, px = 0, py = 0, tx = 0, ty = 0, seen = performance.now();
     const dpr0 = dpr;
     const move = e => { const r = cv.getBoundingClientRect(); if (!r.width) return; tx = clamp((e.clientX - r.left) / r.width * 2 - 1, -1, 1); ty = clamp((e.clientY - r.top) / r.height * 2 - 1, -1, 1); seen = performance.now(); };
     const tilt = e => { if (e.gamma == null) return; tx = clamp(e.gamma / 28, -1, 1); ty = clamp((e.beta - 45) / 32, -1, 1); };
@@ -6776,7 +6776,7 @@ var qrcode = function() {
       draw(now, { W, H, px, py, rm, low: dpr < dpr0 });
     }
     const keep = F => { if (cv.clientWidth > innerWidth * .8) F.forget(); }; // a small preview does not decide for the whole visit
-    let first = true;
+    let first = true; const late = [];
     function loop(now) {
       if (dead) return; if (!cv.isConnected) { destroy(); return; }
       raf = requestAnimationFrame(loop); now = performance.now();
@@ -6786,13 +6786,13 @@ var qrcode = function() {
       // keep it smooth on weaker phones: fewer pixels when frames are late. If that does not help, the browser itself
       // is holding the page at 30 frames (low-power mode), so the sharp picture comes back and stays.
       if (!o.dpr && !idle && !fixed && dt < 400) {
-        sum += dt; if (++cnt < 45) return; const avg = sum / cnt; sum = cnt = 0;
+        late.push(dt); if (late.length < 45) return; const avg = late.sort((a, b) => a - b)[22]; late.length = 0; // the middle one: a single hitch says nothing about the device
         const F = o.film && o.film(); if (F) { // a scene with a film layer gives that up first, before any sharpness
           if (F.state === 0) return; // still compiling: too early to judge
-          if (F.live && !warm) { warm = 1; return; } // nor by the first frames of it
+          if (F.live && warm < 2) { warm++; return; } // nor by the first frames of it
           if (F.live && avg > 24 && !step) { before = avg; step = 1; F.pause(true); return; }
-          if (step === 1) { if (avg > 24 && avg > before * .88) { dpr = Math.max(.8, dpr * .75); step = 3; return; } keep(F); step = 2; }
-          else if (step === 3) { if (avg > before * .88) { F.pause(false); dpr = dpr0; fixed = true; } else { keep(F); step = 2; } return; }
+          if (step === 1) { if (avg > 24 && avg > before * .8) { dpr = Math.max(.8, dpr * .75); step = 3; return; } keep(F); step = 2; }
+          else if (step === 3) { if (avg > before * .8) { F.pause(false); dpr = dpr0; fixed = true; } else { keep(F); step = 2; } return; }
         }
         if (before && avg > before * .88) { dpr = dpr0; fixed = true; } else if (avg > 24 && dpr > .8) { before = avg; dpr = Math.max(.8, dpr * .75); } else before = 0;
       }
