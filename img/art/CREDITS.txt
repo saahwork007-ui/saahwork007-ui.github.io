@@ -50,3 +50,6 @@ ufuq*: stills of the live balloon flight in js/ufuq3d.js (original work for Waad
 ahd*: stills of the live love lock in js/ahd3d.js (original work for Waad; no external models or libraries).
 layla*: stills of the live wedding gate in js/layla3d.js (original work for Waad; no external models or libraries).
 injaz*: stills of the live desk, models and hall in js/injaz3d.js (original work for Waad; no external models or libraries).
+
+js/cine3d.js (shadow, highlights, focus, glow): GLSL functions adapted from «shader-art-coding»
+(github.com/gokayfem/shader-skills) and «shader-dev» (github.com/MiniMax-AI/skills), both MIT licence.
