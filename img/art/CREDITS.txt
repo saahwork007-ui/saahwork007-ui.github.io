@@ -49,6 +49,7 @@ wisal*: stills of the live lake in js/wisal3d.js (original work for Waad; no ext
 ufuq*: stills of the live balloon flight in js/ufuq3d.js (original work for Waad; no external models or libraries).
 ahd*: stills of the live love lock in js/ahd3d.js (original work for Waad; no external models or libraries).
 layla*: stills of the live wedding gate in js/layla3d.js (original work for Waad; no external models or libraries).
+waraq*: stills of the live paper palace in js/waraq3d.js; its sheets are drawn in js/waraq-sheets.js and js/waraq-art.js (original work for Waad; no external models or libraries).
 tiraz*: stills of the live embroidery in js/tiraz3d.js; its stitches are drawn in js/tiraz-art.js (original work for Waad; no external models or libraries).
 injaz*: stills of the live desk, models and hall in js/injaz3d.js (original work for Waad; no external models or libraries).
 

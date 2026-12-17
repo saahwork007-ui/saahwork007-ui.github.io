@@ -518,13 +518,16 @@ footer.site a[href="#/admin"]{display:inline-block;padding:12px 4px}
 .cz-sticky .note{text-align:center;max-width:280px;margin:0}
 .cz-fab{display:none}
 .cz-full{position:fixed;inset:0;z-index:200;background:#fff;overflow:auto}
-.cz-full[hidden]{display:none}
+:is(.cz-full,.cz-nav .btn)[hidden]{display:none}
 .cz-fbar{position:sticky;top:0;z-index:50;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 14px;background:rgba(255,253,248,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);font-weight:600}
 body.cz-lock{overflow:hidden}
 @media (max-width:979px){
   .cz-wrap{grid-template-columns:minmax(0,1fr)}.cz-side{display:none}
-  .cz-fab.btn{display:inline-flex;position:fixed;bottom:16px;left:50%;translate:-50% 0;z-index:60;box-shadow:0 14px 30px -12px rgba(0,0,0,.5)}
-  .cz{padding-bottom:110px}
+  /* one bar at the bottom holds back, preview and next, so nothing floats over the fields */
+  .cz-fab.btn{display:inline-flex;border-color:var(--line);background:var(--paper)}
+  .cz-nav{position:sticky;bottom:0;z-index:40;margin-inline:-20px;padding:10px 20px calc(10px + env(safe-area-inset-bottom));background:color-mix(in srgb,var(--ivory) 94%,transparent);backdrop-filter:blur(8px);border-top:1px solid var(--line)}
+  .cz-nav .btn{padding-inline:16px;white-space:nowrap}
+  .cz-form .in{scroll-margin-bottom:90px}
 }
 @media (max-width:600px){
   .cz-form{padding:18px}
@@ -598,8 +601,6 @@ img.cz-flash{animation:czFlash 1.4s ease 2}
   .nav nav a{padding-block:8px}
 }
 .cz-back{display:inline-block;padding:10px 0}
-/* the floating preview button never covers the last controls */
-@media(max-width:979px){.cz{padding-bottom:84px}}
 
 /* ---- phones: the product shows on the first screen ---- */
 @media(max-width:900px){
@@ -636,6 +637,20 @@ img.cz-flash{animation:czFlash 1.4s ease 2}
   .filters::-webkit-scrollbar{display:none}
   .filters button,.filters .fl-l{flex:none;white-space:nowrap}
   .filters .fl-l{min-width:0}
+}
+
+/* ---- phones: the gallery shows two designs side by side ---- */
+@media(max-width:620px){
+  #tgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  #tgrid .tcard{height:100%;border-radius:18px}
+  #tgrid .thumb{aspect-ratio:10/15}
+  #tgrid .meta{padding:11px 11px 12px;gap:9px}
+  #tgrid .meta h3{font-size:17px;line-height:1.35}
+  #tgrid :is(.chip,.vname,.tdesc,.wd){display:none}
+  #tgrid .vers{margin:0}
+  #tgrid .d3{top:auto;bottom:8px;font-size:11px;padding:2px 8px}
+  #tgrid .acts{gap:6px;margin-top:auto}
+  #tgrid .acts .btn{padding:8px 4px;min-height:44px;font-size:14px}
 }
 
 /* ---- phones: shorter home page ---- */
@@ -3635,6 +3650,11 @@ var qrcode = function() {
       lux: { btn: '#A01F3A', dark: '#431722', leaf: ['#A01F3A', '#E8A07E', '#D7A04E'], ring: '#D9A04A', line: '#DBA670', lock: { enamel: ['#7E0A22', '#E5263F'],
         a: { sky: ['#FFC9A6', '#F9BDB8', '#E6B4CC'], hill: '#A66F86', sun: '#FFD9A0', key: [.82, .64, .52], amb: [.5, .43, .47] },
         b: { sky: ['#EE8F72', '#8E5590', '#3A2B66'], hill: '#4A2F5C', sun: '#FFB878', key: [.34, .25, .28], amb: [.25, .21, .33], star: .8, night: .95 } } } },
+    // ---- «waraq»: a palace of cut paper in an arched niche, real-time 3D (waraq3d.js, waraq-sheets.js, waraq.js) ----
+    { id: 'waraq', name: 'وَرَق', tag: 'ملكي', layout: 'luxe', st: 'waraq', theme: 'none', flora: false, desc: 'قصر من الورق المقصوص والألوان المائية: تنفكّ صفحة مختومة بالشمع فيقف القصر قطعة قطعة، ويُفتح بابه على العروسين، ويهبط شريط اسميكما مع اللؤلؤ وعلبة الخاتمين. ومع التمرير تدخلون من الباب إلى القاعة فالحديقة فجسر البحيرة، حتى جوسق الورد في النهاية.',
+      p: { bg: '#F1E7DE', card: '#FDF9F5', ink: '#4A3527', accent: '#8A5229', soft: '#F0E4DA', light: '#FFFFFF', muted: '#6B5545' },
+      f: { d: 'Aref Ruqaa', b: 'Tajawal', s: 'Aref Ruqaa' }, opening: 'niche', ambient: 'none', orn: 'line', hero: 'plain', dark: false,
+      lux: { btn: '#8A5229', dark: '#4A3527', leaf: ['#A3A896', '#F1CDB9', '#D69A62'], ring: '#C9A36E', line: '#CFA27C', waraq: {} } },
     // ---- «tiraz»: an invitation embroidered on linen by a sewing machine, real-time 3D (tiraz3d.js, tiraz.js) ----
     { id: 'tiraz', name: 'طِراز', tag: 'ملكي', layout: 'luxe', st: 'tiraz', theme: 'none', flora: false, desc: 'دعوة مطرّزة على الكتّان: إبرة ماكينة الخياطة تطرّز تاريخكم رقماً رقماً بلقطة قريبة ثم قلباً، وترجع الكاميرا فتظهر البطاقة كاملة بإطارها واسميكما وجوسق الحديقة. ومع التمرير تُطرَّز خاتمان وحمامتان وباقة، وفي النهاية يكتمل إكليل الورد حول اسميكما.',
       p: { bg: '#DDD4CA', card: '#FBF7F1', ink: '#46331F', accent: '#7A4E26', soft: '#EBE3DA', light: '#FFFFFF', muted: '#66513D' },
@@ -3720,7 +3740,7 @@ var qrcode = function() {
       lux: { btn: '#66724F', dark: '#3F4A33', leaf: ['#3F4A33', '#66724F', '#A3AE8C'], ring: '#66724F' } }
   ];
 
-  const OPENINGS = { needle: 'إبرة تطرّز التاريخ وقلباً على الكتّان', satin: 'ظرف ساتان مطرّز باللؤلؤ يُفتح على حديقة', palace: 'باب قصر يُفتح ويجتمع الورد حول اسميكما', projectfolder: 'مجلّد مشروع يُفتح ويرتفع منه المخطط', weddinggate: 'بوابة مورّدة تُفتح على قاعة الزفاف', lovelock: 'نصفا قلب يجتمعان ويُقفلان بمفتاح', balloon: 'منطاد عليه اسماكما يُقلع', swans: 'بجعتان يرسم عنقاهما قلباً', pocketwatch: 'ساعة جيب محفور عليها اسماكما', snowglobe: 'كرة زجاجية محفور عليها اسماكما', popbook: 'كتاب منبثق بأسماء العروسين', portal: 'باب منقوش يُفتح على البحر', ringbox: 'علبة خاتم ثلاثية الأبعاد', env2: 'ظرف فاخر بختم مشكّل', clock: 'ساعة تدور حتى موعد الفرح', bouquet: 'باقات مائية تنفرج', riad: 'باب خشبي بقوس أندلسي', frost: 'زجاج متجمّد يذوب', shutters: 'شبّاك بدرفتين ينفتح', postcard: 'بطاقة بريدية', gates: 'بوابة تنفتح', bloom: 'زهرة تتفتّح', giftbox: 'صندوق هدية', sky: 'سماء الليل', lantern: 'فانوس يضيء', sand: 'كثبان الصحراء', shell: 'صدفة ولؤلؤة', leaves: 'أوراق الخريف', scroll: 'لفافة رقّ', book: 'كتاب يُفتح', trifold: 'بطاقة ثلاثية', ribbon: 'شريطة ساتان', velvet: 'ستارة مسرح مخملية', letter: 'ظرف فاخر بختم شمع', wreath: 'إكليل زهور', envelope: 'ظرف يُفتح', seal: 'ختم شمع', curtain: 'ستارة', arch: 'باب قوس', circles: 'دائرتا وعد', fade: 'ميدالية ذهبية بأول حرفين', none: 'بدون' };
+  const OPENINGS = { niche: 'صفحة مختومة تنطوي فيقف خلفها قصر من الورق قطعة قطعة', needle: 'إبرة تطرّز التاريخ وقلباً على الكتّان', satin: 'ظرف ساتان مطرّز باللؤلؤ يُفتح على حديقة', palace: 'باب قصر يُفتح ويجتمع الورد حول اسميكما', projectfolder: 'مجلّد مشروع يُفتح ويرتفع منه المخطط', weddinggate: 'بوابة مورّدة تُفتح على قاعة الزفاف', lovelock: 'نصفا قلب يجتمعان ويُقفلان بمفتاح', balloon: 'منطاد عليه اسماكما يُقلع', swans: 'بجعتان يرسم عنقاهما قلباً', pocketwatch: 'ساعة جيب محفور عليها اسماكما', snowglobe: 'كرة زجاجية محفور عليها اسماكما', popbook: 'كتاب منبثق بأسماء العروسين', portal: 'باب منقوش يُفتح على البحر', ringbox: 'علبة خاتم ثلاثية الأبعاد', env2: 'ظرف فاخر بختم مشكّل', clock: 'ساعة تدور حتى موعد الفرح', bouquet: 'باقات مائية تنفرج', riad: 'باب خشبي بقوس أندلسي', frost: 'زجاج متجمّد يذوب', shutters: 'شبّاك بدرفتين ينفتح', postcard: 'بطاقة بريدية', gates: 'بوابة تنفتح', bloom: 'زهرة تتفتّح', giftbox: 'صندوق هدية', sky: 'سماء الليل', lantern: 'فانوس يضيء', sand: 'كثبان الصحراء', shell: 'صدفة ولؤلؤة', leaves: 'أوراق الخريف', scroll: 'لفافة رقّ', book: 'كتاب يُفتح', trifold: 'بطاقة ثلاثية', ribbon: 'شريطة ساتان', velvet: 'ستارة مسرح مخملية', letter: 'ظرف فاخر بختم شمع', wreath: 'إكليل زهور', envelope: 'ظرف يُفتح', seal: 'ختم شمع', curtain: 'ستارة', arch: 'باب قوس', circles: 'دائرتا وعد', fade: 'ميدالية ذهبية بأول حرفين', none: 'بدون' };
   const AMBIENTS = { none: 'بدون', birds: 'عصافير تطير', doves: 'حمام', butterflies: 'فراشات', petals: 'بتلات ورد', jasmine: 'ياسمين', leaves: 'أوراق خريف', hearts: 'قلوب', lanterns: 'فوانيس', stars: 'نجوم وشهب', gold: 'غبار ذهبي', sand: 'رمل', bubbles: 'فقاعات', snow: 'ثلج ناعم' };
   const ORNS = { floral: 'زهري', geometric: 'هندسي', line: 'خطوط ناعمة', stars: 'نجوم' };
   const HEROS = { frame: 'إطار', arch: 'قوس', circle: 'دائرة', plain: 'بسيط' };
@@ -3737,6 +3757,10 @@ var qrcode = function() {
       p: { bg: '#F5DDD9', card: '#FFFBF9', ink: '#4E2830', accent: '#9B4453', soft: '#FBEDEA', light: '#FFFFFF', muted: '#7F5C62' }, lux: { btn: '#9B4453', dark: '#4E2830', leaf: ['#9B4453', '#E5A98E', '#A9B79A'], ring: '#DE9C80', line: '#E0AC96', gate: { c: { gold: '#EDAA88', wall: '#F4D8D3', wall2: '#FBEAE5', door: '#F9E4DF', hall: '#F6DFD0', aisle: '#FBF1EA', aisle2: '#F3B9BC', drape: '#FCEBE6', sofa: '#F3C9C8', floor: '#F0DDD6' }, rose: ['#FFFFFF', '#FFF1EE', '#FAD3D3', '#E88D9C', '#FFE3DE'] } } }],
     ['layla', { id: 'laylaemerald', name: 'ليلة العمر الملكية', va: 'emerald', dark: true, desc: 'بوابة خضراء زمردية بنقوش ذهبية في ليلة الزفاف، والضوء الدافئ يخرج من القاعة على الورد الأبيض، وحرفا اسميكما بالذهب في المقدمة.',
       p: { bg: '#12352E', card: '#143A32', ink: '#FAF1DE', accent: '#EBC27C', soft: '#1F4A40', light: '#A8D2C2', muted: '#C9D6C8' }, lux: { btn: '#EBC27C', dark: '#0B2620', leaf: ['#EBC27C', '#FAF1DE', '#7FAF93'], ring: '#EBC27C', line: '#C7A260', gate: { c: { wall: '#154A3D', wall2: '#1F5A4A', door: '#1A5445', hall: '#F0DDB8', aisle: '#B2394F', aisle2: '#E9C9B4', sofa: '#1F5D4D', floor: '#4C625A', leaf: '#86A878' }, key: [.56, .54, .48], amb: [.6, .59, .56], warm: [1.22, .82, .44], rose: ['#FFFDF6', '#FFF6EA', '#FBE3DC', '#FFFFFF', '#F3C0BE'] } } }],
+    ['waraq', { id: 'waraqsage', name: 'وَرَق أخضر', va: 'sage', desc: 'القصر الورقي نفسه بأخضر المريمية: سماء ربيعية وأشجار خضراء وباب زيتوني وستائر عاجية، وورد أبيض من الدرج حتى جوسق البحيرة.',
+      p: { bg: '#E8ECE0', card: '#FBFCF8', ink: '#2E3B2A', accent: '#6A4E1E', soft: '#E1E7D8', light: '#FFFFFF', muted: '#53604B' }, lux: { btn: '#4F6747', dark: '#2E3B2A', leaf: ['#8FA682', '#EFE6D2', '#C9A868'], ring: '#C9A868', line: '#B6AE85', waraq: { wall: '#D3D9CB', sky: '#E6ECE2', sky2: '#F1F3EA', cloud: '#E9D3B4', stone: '#F2EFE4', stone2: '#D3D3BF', roof: '#8B9A8C', wood: '#6E7A5A', tree: '#8FA46E', ink: '#4A4A38', gold: '#A98A4A', rose: '#FDFBF4', rose2: '#F0E3CB', leaf: '#93A684', suit: '#6C6F5E', drape: '#DCD3B4', hill: '#BFC9AF', water: '#D3DED8', wax: '#49613F', glow: '#FFD08A', glass: '#F6DDB0', key: '#FFFBF0', shade: '#6F7A60' } } }],
+    ['waraq', { id: 'waraqnight', name: 'وَرَق ليلي', va: 'night', dark: true, desc: 'القصر الورقي في ليلة زرقاء: نوافذ مضاءة وفوانيس وذهب على ورق كحلي، وقمر كبير خلف الجوسق في النهاية.',
+      p: { bg: '#222B49', card: '#28335A', ink: '#F7EEDF', accent: '#F0C98A', soft: '#33406C', light: '#A9B4DA', muted: '#CDD2E6' }, lux: { btn: '#F0C98A', dark: '#161D36', leaf: ['#F0C98A', '#A9B4DA', '#F7EEDF'], ring: '#F0C98A', line: '#C0A06A', waraq: { dark: true, wall: '#454D6E', sky: '#36405F', sky2: '#525D82', cloud: '#7C86A8', stone: '#A0A6BE', stone2: '#6E7593', roof: '#3C4462', wood: '#7A4B3A', tree: '#B98A5A', ink: '#1B2140', gold: '#E7BC77', rose: '#EFEAF4', rose2: '#D9B9C6', leaf: '#6F83A0', suit: '#2B3250', dress: '#EEF0FA', drape: '#7A4A62', hill: '#3D4C7A', water: '#3C4F86', wax: '#7A2436', lip: '#DCE1F4', glow: '#FFC774', glass: '#FFD593', key: '#EDEBF5', sun: .95, shade: '#4A4A5C', name: '#8A5A22', box: '#E9E6F2', word: '#F6E3BC' } } }],
     ['tiraz', { id: 'tirazsage', name: 'طِراز أخضر', va: 'sage', desc: 'التطريز نفسه على كتّان بأخضر المريمية: خيوط عاجية وذهبية، وإكليل من الورد الأبيض يكتمل حول اسميكما في النهاية.',
       p: { bg: '#CFD6C5', card: '#FAFBF5', ink: '#2B3A27', accent: '#5E4A1E', soft: '#E3E8DB', light: '#FFFFFF', muted: '#4E5C47' }, lux: { btn: '#4A6446', dark: '#2B3A27', leaf: ['#6F8C66', '#E9DCC0', '#CFAE72'], ring: '#C9A868', line: '#A9A57C', tiraz: { cloth: '#B9C4AE', cloth2: '#A9B59D', ivory: '#F6EEDC', gold: '#DDBE85', ink: '#86693A', word: '#33452D', rose: '#FBF4EA', leaf: '#8FA682', warm: '#8E9C78' } } }],
     ['tiraz', { id: 'tiraznight', name: 'طِراز كحلي', va: 'night', dark: true, desc: 'خيوط ذهب على قماش كحلي: الإبرة تطرّز التاريخ باللمعة الذهبية، ثم يظهر الإطار واسماكما والورد كلها بالذهب والعاجي.',
@@ -3914,6 +3938,7 @@ var qrcode = function() {
   const FAMILIES = [
     { id: 'almas', name: 'ألماس', members: ['almas', 'almasnight', 'almasgreen'] },
     { id: 'injaz', name: 'إنجاز', members: ['injaz', 'injazivory', 'injazneon'] },
+    { id: 'waraq', name: 'وَرَق', members: ['waraq', 'waraqsage', 'waraqnight'] },
     { id: 'tiraz', name: 'طِراز', members: ['tiraz', 'tirazsage', 'tiraznight'] },
     { id: 'rawda', name: 'رَوْضة', members: ['rawda', 'rawdasage', 'rawdasky'] },
     { id: 'bahw', name: 'بَهْو', members: ['bahw', 'bahwrose', 'bahwnight'] },
@@ -4235,7 +4260,10 @@ var qrcode = function() {
     return io;
   }
 
-  window.WaadFX = { ambient, stopAmbient, opening, reveal, SHAPES, list: Object.keys(AMB) };
+  // a full-page opening lives on <body>: take it away when the visitor leaves before opening it
+  function closeOpening() { document.querySelectorAll('body > .op').forEach(n => n.remove()); }
+
+  window.WaadFX = { ambient, stopAmbient, opening, closeOpening, reveal, SHAPES, list: Object.keys(AMB) };
 })();
 
 </script>
@@ -4555,6 +4583,7 @@ var qrcode = function() {
 
   // 22) portal: carved doors open on the arches of «riwaq» in real 3D (riwaq.js, riwaq3d.js)
   SC.projectfolder = (p, o) => window.WaadInjaz.scene(p, Object.assign({}, o, { nm: names(o) })); // 30) project folder: it opens and the blueprint rises (injaz.js)
+  SC.niche = (p, o) => window.WaadWaraq.scene(p, Object.assign({}, o, { nm: names(o) })); // 34) niche: the first page rolls down and a paper palace stands up (waraq.js)
   SC.needle = (p, o) => window.WaadTiraz.scene(p, Object.assign({}, o, { nm: names(o) })); // 33) needle: a sewing machine embroiders the date, then the whole card is seen (tiraz.js)
   SC.satin = (p, o) => window.WaadRawda.scene(p, Object.assign({}, o, { nm: names(o) })); // 32) satin: the embroidered envelope opens on a garden and the names are written in gold (rawda.js)
   SC.palace = (p, o) => window.WaadBahw.scene(p, Object.assign({}, o, { nm: names(o) })); // 31) palace: the gilded door opens on the lit hall and a wreath gathers round the names (bahw.js)
@@ -6307,6 +6336,7 @@ var qrcode = function() {
     if (window.WaadRiwaq) window.WaadRiwaq.patch(S, more);
     if (window.WaadHikaya) window.WaadHikaya.patch(S, more);
     if (window.WaadInjaz) window.WaadInjaz.patch(S, more);
+    if (window.WaadWaraq) window.WaadWaraq.patch(S, more);
     if (window.WaadTiraz) window.WaadTiraz.patch(S, more);
     if (window.WaadRawda) window.WaadRawda.patch(S, more);
     if (window.WaadBahw) window.WaadBahw.patch(S, more);
@@ -12433,6 +12463,757 @@ var qrcode = function() {
 
 </script>
 <script>
+/* Waad — the paper of «waraq»: every cut-out of the pop-up palace is painted here, in code, with a watercolour brush, an ink pen and
+   a gold pen. A sheet is a canvas with its place in "design" units: x 0..720, y 0..1280 (down), the size of one phone screen. */
+(function () {
+  'use strict';
+  const PI = Math.PI, TAU = PI * 2, RAD = PI / 180, clamp = (x, a, b) => Math.min(b, Math.max(a, x)), lerp = (a, b, t) => a + (b - a) * t;
+  const rng = s => () => (s = s * 16807 % 2147483647) / 2147483647;
+  const hex = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16)), rgba = (h, a) => `rgba(${hex(h).join()},${a})`;
+  const mix = (a, b, t) => { const x = hex(a), y = hex(b); return '#' + x.map((v, i) => Math.round(v + (y[i] - v) * t).toString(16).padStart(2, '0')).join(''); };
+  const PAL = { wall: '#E1D8CF', sky: '#F0E2D5', sky2: '#F6EADF', cloud: '#EFB78C', stone: '#F3E8DE', stone2: '#E0CDBD', roof: '#9A9AA4', wood: '#9A624B', glass: '#F7CFA0', glow: '#FFC27C', tree: '#D69A62', ink: '#5D4737', gold: '#B5854A', rose: '#FBF4EB', rose2: '#F1CDB9', leaf: '#A3A896', suit: '#7B6859', dress: '#FCF8F2', lip: '#FFFAF2', drape: '#E3B9A4', wax: '#6E1F2A', skin: '#EDC6A6', hair: '#6A4935', hill: '#C9C3AC', water: '#D8DAD3' };
+
+  // ---------- paints ----------
+  let PIG = null; // pigment: soft blooms and grain, multiplied into every wash
+  function pigment() {
+    if (PIG) return PIG; const S = 512, r = rng(91), g = n => { const a = new Float32Array(n * n); for (let i = 0; i < a.length; i++) a[i] = r(); return a; }, N = [4, 8, 16, 64, 256].map(n => [n, g(n)]), c = document.createElement('canvas'); c.width = c.height = S; const x = c.getContext('2d'), d = x.createImageData(S, S);
+    const at = (n, a, u, v) => { const X = u * n, Y = v * n, i = Math.floor(X), j = Math.floor(Y), f = X - i, h = Y - j, s = f * f * (3 - 2 * f), t = h * h * (3 - 2 * h), q = (p, w) => a[((w % n + n) % n) * n + (p % n + n) % n]; return lerp(lerp(q(i, j), q(i + 1, j), s), lerp(q(i, j + 1), q(i + 1, j + 1), s), t); };
+    for (let j = 0; j < S; j++) for (let i = 0; i < S; i++) { const u = i / S, v = j / S, a = at(...N[0], u, v) * .5 + at(...N[1], u, v) * .3 + at(...N[2], u, v) * .2, b = Math.abs(((a * 5) % 1) - .5) * 2, e = Math.pow(b, 14) * .35, k = 255 * clamp(1.085 - .30 * Math.pow(a, 1.5) - e * .10 - .06 * at(...N[3], u, v) - .05 * at(...N[4], u, v), 0, 1), o = (j * S + i) * 4; d.data[o] = k + 6; d.data[o + 1] = k + (k - 250) * .10; d.data[o + 2] = k - 3 + (k - 250) * .28; d.data[o + 3] = 255; }
+    x.putImageData(d, 0, 0); return PIG = c;
+  }
+  // the brush: everything below draws through one of these
+  function brush(x, seed) {
+    const r = rng(seed * 7919 + 13), pat = x.createPattern(pigment(), 'repeat'), path = p => typeof p === 'string' ? new Path2D(p) : p, A = {
+      x, r, path,
+      // a wash: colour, a second colour running into it, pigment, and the darker rim where the water dried
+      wash(p, c, o = {}) {
+        p = path(p); if (x.shadowBlur) { x.fillStyle = c; x.fill(p); } x.save(); x.shadowBlur = 0; x.shadowColor = 'transparent'; x.clip(p, o.rule || 'nonzero'); x.fillStyle = c; x.fill(p, o.rule || 'nonzero');
+        if (o.to) { const g = x.createLinearGradient(...(o.g || [0, 0, 0, 1280])); g.addColorStop(0, rgba(o.to, 0)); g.addColorStop(1, o.to); x.fillStyle = g; x.fillRect(-4000, -4000, 9000, 9000); }
+        x.globalCompositeOperation = 'multiply'; x.globalAlpha = o.pig == null ? .75 : o.pig; pat.setTransform(new DOMMatrix().translate(r() * 512, r() * 512).rotate(r() * 360).scale(o.ps || .8)); x.fillStyle = pat; x.fillRect(-4000, -4000, 9000, 9000);
+        if (o.rim !== 0) { x.strokeStyle = o.rc || mix(c, '#6B4A30', .5); x.globalAlpha = .12 * (o.rim || 1); x.lineWidth = o.rw || 9; x.stroke(p); x.globalAlpha = .20 * (o.rim || 1); x.lineWidth = (o.rw || 9) * .36; x.stroke(p); }
+        x.restore(); return A;
+      },
+      ink(p, c, w = 1, a = .8) { x.save(); x.shadowBlur = 0; x.shadowColor = 'transparent'; x.lineCap = x.lineJoin = 'round'; x.strokeStyle = c; x.globalAlpha = a; x.lineWidth = w; x.stroke(path(p)); x.restore(); return A; },
+      fill(p, c, a = 1) { x.save(); x.globalAlpha = a; x.fillStyle = c; x.fill(path(p)); x.restore(); return A; },
+      // the gold pen: a dark side, the metal, a light on top
+      gold(p, w = 1.6, c = '#B5854A') { A.ink(p, mix(c, '#4A2E12', .45), w * 1.25, .55); x.save(); x.translate(-w * .16, -w * .2); A.ink(p, c, w, 1); A.ink(p, mix(c, '#FFF3CF', .7), w * .36, .9); x.restore(); return A; },
+      // the shadow a raised layer drops on the paper under it
+      drop(f, s = 5, a = .35, dx = 2, dy = 3) { const m = x.getTransform(), k = Math.hypot(m.a, m.b); x.save(); x.shadowColor = `rgba(92,58,34,${a})`; x.shadowBlur = s * k; x.shadowOffsetX = dx * k; x.shadowOffsetY = dy * k; f(); x.restore(); return A; },
+      at(X, Y, s, a, f, fl) { x.save(); x.translate(X, Y); if (a) x.rotate(a); x.scale(fl ? -s : s, s); f(); x.restore(); return A; },
+      both(f, c = 360) { f(1); x.save(); x.translate(c * 2, 0); x.scale(-1, 1); f(-1); x.restore(); return A; }
+    };
+    return A;
+  }
+  const R = (x, y, w, h) => `M${x} ${y}h${w}v${h}h${-w}z`, O = (x, y, a, b = a) => `M${x - a} ${y}a${a} ${b} 0 1 0 ${a * 2} 0a${a} ${b} 0 1 0 ${-a * 2} 0z`;
+  const archP = (cx, w, top, bot) => `M${cx - w} ${bot}V${top + w}A${w} ${w} 0 0 1 ${cx + w} ${top + w}V${bot}z`;
+
+  // ---------- plants ----------
+  function leaf(B, l, w, c) { const p = `M0 0C${l * .25} ${-w} ${l * .7} ${-w * .9} ${l} 0C${l * .7} ${w * .9} ${l * .25} ${w} 0 0z`; B.wash(p, c, { pig: .9, ps: .3, rw: w * .7 }).ink(`M${l * .06} 0Q${l * .5} ${-w * .14} ${l * .92} 0M${l * .35} -.4l${l * .16} ${-w * .42}M${l * .4} .4l${l * .16} ${w * .42}`, mix(c, '#4C3A2A', .55), .55, .55); }
+  function rose(B, s, c, deep) {
+    const r = B.r, x = B.x, dk = mix(c, deep || '#B98D72', .55), ln = mix(c, '#7A543C', .62), n0 = 5 + Math.floor(r() * 2), a0 = r() * TAU;
+    const petal = (a, q, w, k) => { const X = Math.cos(a) * q, Y = Math.sin(a) * q; B.at(X, Y, 1, a + PI / 2, () => { const p = `M${-w} ${w * .34}C${-w * 1.16} ${-w * .6} ${-w * .42} ${-w * .98} 0 ${-w * .82}C${w * .5} ${-w * 1.02} ${w * 1.14} ${-w * .55} ${w} ${w * .34}C${w * .5} ${w * .8} ${-w * .5} ${w * .8} ${-w} ${w * .34}z`; const g = x.createLinearGradient(0, -w * .9, 0, w * .7); g.addColorStop(0, mix(c, '#FFFFFF', .35)); g.addColorStop(.5, c); g.addColorStop(1, mix(c, dk, k)); B.drop(() => { x.fillStyle = g; x.fill(new Path2D(p)); }, s * .10, .26, 0, s * .03); B.ink(p, ln, s * .022 + .25, .42); }); };
+    for (let i = 0; i < n0; i++) petal(a0 + i / n0 * TAU + r() * .2, s * .50, s * .50, .75);
+    for (let i = 0; i < 4; i++) petal(a0 + .5 + i / 4 * TAU + r() * .2, s * .30, s * .40, .9);
+    for (let i = 0; i < 3; i++) petal(a0 + .2 + i / 3 * TAU, s * .14, s * .30, 1);
+    B.fill(O(0, 0, s * .17), dk, .8); let p = ''; for (let i = 0; i <= 22; i++) { const a = a0 + i * .46, q = s * (.03 + .21 * i / 22); p += (i ? 'L' : 'M') + (Math.cos(a) * q).toFixed(2) + ' ' + (Math.sin(a) * q).toFixed(2); } B.ink(p, ln, s * .03 + .3, .7);
+  }
+  function bud(B, s, c, g) { B.at(0, 0, 1, 0, () => { B.wash(`M0 ${s}C${-s * .8} ${s * .6} ${-s * .6} ${-s * .6} 0 ${-s}C${s * .6} ${-s * .6} ${s * .8} ${s * .6} 0 ${s}z`, c, { ps: .3, rw: s * .4 }); B.ink(`M${-s * .1} ${s * .8}C${-s * .5} 0 0 ${-s * .4} ${s * .1} ${-s * .8}M${s * .3} ${s * .5}C${s * .4} 0 ${s * .1} ${-s * .4} 0 ${-s * .9}`, mix(c, '#7A543C', .6), .6, .55); B.wash(`M0 ${s * 1.25}C${-s * .7} ${s} ${-s * .6} ${s * .4} ${-s * .34} ${s * .16}L0 ${s * .7}L${s * .34} ${s * .16}C${s * .6} ${s * .4} ${s * .7} ${s} 0 ${s * 1.25}z`, g, { ps: .3, rw: 2 }); }); }
+  // a full bunch inside an ellipse: leaves round the rim, buds between them, roses to the middle
+  function bunch(B, C, cx, cy, a, b, n, o = {}) {
+    const r = B.r, x = B.x, half = o.half; for (let i = 0, k = o.leaves || 15; i < k; i++) { const t = half ? -PI - .25 + (PI + .5) * i / (k - 1) : i / k * TAU + r() * .2, q = .80 + r() * .22; B.drop(() => B.at(cx + Math.cos(t) * a * q * .8, cy + Math.sin(t) * b * q * .8, 1, t + (r() - .5) * .7, () => leaf(B, a * (.34 + r() * .12), a * .115, mix(C.leaf, i % 3 ? '#FFFFFF' : C.ink, i % 3 ? r() * .25 : .12))), 3, .25); }
+    for (let i = 0, k = o.buds == null ? 5 : o.buds; i < k; i++) { const t = half ? -PI * (.1 + .8 * i / Math.max(1, k - 1)) : r() * TAU; B.at(cx + Math.cos(t) * a * .95, cy + Math.sin(t) * b * 1.0, 1, t + PI / 2, () => bud(B, a * .13, i % 2 ? C.rose2 : C.rose, C.leaf)); }
+    const L = []; for (let i = 0; i < n; i++) { const t = i * 2.39996 + (o.turn || 0), q = Math.sqrt((i + .4) / n) * .74; L.push([cx + Math.cos(t) * a * q, cy + Math.sin(t) * b * q, a * (.36 - .10 * q) * (o.k || 1), i]); }
+    L.reverse().forEach(([X, Y, s, i]) => B.drop(() => B.at(X, Y, 1, r() * 6, () => rose(B, s, i % 3 === 1 ? C.rose2 : C.rose)), 4, .22));
+  }
+  // a garland along a curve f(t) -> [x, y]
+  function garland(B, C, f, n, s, o = {}) { const r = B.r; for (let i = 0; i <= n * 2; i++) { const [X, Y] = f(clamp(i / (n * 2), 0, 1)), [U, V] = f(clamp(i / (n * 2) + .01, 0, 1)), t = Math.atan2(V - Y, U - X); [-1, 1].forEach(k => B.drop(() => B.at(X, Y, 1, t + k * (.6 + r() * .6), () => leaf(B, s * (1.2 + r() * .5), s * .38, mix(C.leaf, i % 2 ? '#FFFFFF' : C.ink, .12 + r() * .1))), 3, .22)); } for (let i = 0; i <= n; i++) { const [X, Y] = f(i / n); const k = .72 + .5 * r(); B.drop(() => B.at(X + (r() - .5) * s * .6, Y + (r() - .5) * s * .6, 1, r() * 6, () => rose(B, s * k, i % 3 === 1 ? C.rose2 : C.rose)), 4, .24); if (o.hang && i % 3 === 1) { for (let j = 1; j < 5; j++) B.at(X + Math.sin(j) * 2, Y + s * .6 + j * s * .42, 1, PI / 2 + (j % 2 ? .6 : -.6), () => leaf(B, s * .62, s * .18, C.leaf)); } } }
+  function acanthus(B, w, c) { // a curling gold sprig, from 0,0 to the right
+    B.gold('M0 0C14 -2 26 -10 40 -10C56 -10 62 4 52 10C45 14 38 8 42 3M18 -4C24 -16 36 -24 46 -22M30 -9C40 -18 52 -22 64 -18C76 -14 78 -2 70 2C65 4 61 0 64 -4M8 -1C12 6 20 12 30 12M46 -10C54 -4 66 8 84 6C94 4 96 -6 90 -9C86 -10 83 -7 85 -4', w, c);
+    [[22, -12, -70], [34, -20, -50], [50, -22, -20], [16, 7, 40], [30, 12, 10], [66, 4, 30], [78, 6, 0]].forEach(([X, Y, a]) => B.at(X, Y, 1, a * RAD, () => B.fill('M0 0C3 -4 9 -4 12 0C9 3 3 3 0 0z', c, .9)));
+  }
+  // an autumn tree: branches with clumps of cut leaves
+  function tree(B, C, o) {
+    const r = B.r, col = o.c || C.tree, tk = mix(col, '#5A3420', .55); B.wash(`M-7 0C-4 -60 -9 -110 -2 -170L-14 -230L-8 -232L2 -190L10 -260L15 -258L8 -170C6 -110 4 -60 8 0z`, tk, { rw: 4, ps: .4 }); B.ink('M-2 -150C-20 -190 -40 -200 -56 -236M4 -160C22 -200 44 -214 58 -250M0 -190C-6 -240 -20 -270 -14 -310M6 -120C24 -140 40 -150 54 -152M-4 -110C-24 -130 -36 -134 -50 -136', tk, 2.6, .95);
+    const cl = [[-58, -138, 26], [60, -156, 26], [-62, -232, 34], [62, -250, 34], [-20, -210, 30], [26, -206, 28], [-36, -292, 34], [36, -306, 34], [0, -264, 36], [-4, -342, 36], [-80, -186, 22], [82, -204, 22]];
+    cl.forEach(([X, Y, s], i) => { const c = mix(col, i % 3 === 0 ? '#FFE3B8' : i % 3 === 1 ? '#8E4F2A' : col, .22); let p = ''; const n = 9, a0 = r() * 6; for (let k = 0; k < n; k++) { const a = a0 + k / n * TAU, b = a + TAU / n, q = s * (.95 + r() * .35), m = s * (.66 + r() * .1), P = (t, v) => `${(X + Math.cos(t) * v * 1.1).toFixed(1)} ${(Y + Math.sin(t) * v).toFixed(1)}`; p += (k ? 'L' : 'M') + P(a, m) + 'L' + P(a + TAU / n * .22, q * .86) + 'L' + P(a + TAU / n * .34, q * .8) + 'L' + P(a + TAU / n * .5, q * 1.12) + 'L' + P(a + TAU / n * .66, q * .8) + 'L' + P(a + TAU / n * .78, q * .86); } p += 'z'; B.drop(() => B.wash(p, c, { pig: 1, ps: .45, rw: 7, rim: 1.3 }), 5, .32); B.ink(p, mix(c, C.lip, .75), 1, .7); let v = ''; for (let k = 0; k < 5; k++) { const a = a0 + k * 1.3; v += `M${X} ${Y}L${(X + Math.cos(a) * s * .7).toFixed(1)} ${(Y + Math.sin(a) * s * .7).toFixed(1)}`; } B.ink(v, tk, .6, .4); });
+  }
+  const cypress = (B, C, h, c) => { B.wash(`M0 0C${-h * .12} ${-h * .04} ${-h * .13} ${-h * .4} 0 ${-h}C${h * .13} ${-h * .4} ${h * .12} ${-h * .04} 0 0z`, c, { ps: .5, rw: 6 }); let p = ''; for (let i = 0; i < 9; i++) { const y = -h * (.08 + i * .09), w = h * .09 * (1 - i / 11); p += `M${-w} ${y}q${w * .6} ${-h * .02} ${w * .9} ${-h * .07}M${w} ${y}q${-w * .6} ${-h * .02} ${-w * .9} ${-h * .07}`; } B.ink(p, mix(c, C.ink, .5), .8, .45); };
+
+  // ---------- stone ----------
+  const panel = (B, C, x, y, w, h, o = {}) => { B.ink(R(x, y, w, h), mix(C.stone2, C.ink, .35), .9, .6).ink(`M${x + 1.2} ${y + h - 1}V${y + 1.2}H${x + w - 1}`, mix(C.stone2, C.ink, .25), 1.8, .35).ink(`M${x + 1.5} ${y + h + .6}H${x + w + .6}V${y + 1}`, '#FFFFFF', 1.1, .5); if (o.gold) B.ink(R(x + 3, y + 3, w - 6, h - 6), C.gold, .9, .8); };
+  const band = (B, C, x0, x1, y, h, o = {}) => { B.drop(() => B.wash(R(x0, y, x1 - x0, h), mix(C.stone, '#FFFFFF', .3), { rw: 3, ps: .5 }), 5, .34, 1, 3); B.ink(`M${x0} ${y + h * .34}H${x1}M${x0} ${y + h * .66}H${x1}`, mix(C.stone2, C.ink, .4), .7, .6).ink(`M${x0} ${y + .6}H${x1}`, '#FFFFFF', 1.2, .9).ink(`M${x0} ${y + h}H${x1}`, C.ink, .8, .55); if (o.teeth) { let p = ''; for (let x = x0 + 4; x < x1 - 4; x += 8) p += R(x, y + h, 4, 4); B.fill(p, mix(C.stone2, C.ink, .12), .9); } };
+  function win(B, C, x, y, w, h, o = {}) { // a lit window in its stone frame
+    const g = B.x; B.drop(() => B.wash(R(x - 9, y - 8, w + 18, h + 18), mix(C.stone, '#FFFFFF', .35), { rw: 3, ps: .4 }), 5, .3); B.ink(R(x - 9, y - 8, w + 18, h + 18), C.ink, .7, .5).ink(R(x - 5, y - 4, w + 10, h + 9), mix(C.stone2, C.ink, .3), .7, .6).ink(R(x - 2.5, y - 2, w + 5, h + 5), C.gold, 1, .85);
+    B.drop(() => B.wash(`M${x - 12} ${y - 6}Q${x + w / 2} ${y - 22} ${x + w + 12} ${y - 6}l-2 4H${x - 10}z`, C.stone, { rw: 3, ps: .4 }), 3, .3); B.ink(`M${x - 12} ${y - 6}Q${x + w / 2} ${y - 22} ${x + w + 12} ${y - 6}`, C.ink, .7, .6); B.at(x + w / 2, y - 15, .9, 0, () => { B.wash('M0 -9C5 -8 8 -3 7 3C4 7 -4 7 -7 3C-8 -3 -5 -8 0 -9z', C.stone, { rw: 2 }); B.ink('M0 -7V4M-3 -5Q-5 0 -3 4M3 -5Q5 0 3 4', C.gold, .9, .9); });
+    g.save(); g.clip(new Path2D(R(x, y, w, h))); const q = g.createLinearGradient(0, y, 0, y + h); q.addColorStop(0, mix(C.glass, C.roof, .45)); q.addColorStop(.5, C.glass); q.addColorStop(1, mix(C.glow, C.tree, .25)); g.fillStyle = q; g.fillRect(x, y, w, h); const u = g.createRadialGradient(x + w / 2, y + h * .74, 1, x + w / 2, y + h * .74, w * .9); u.addColorStop(0, 'rgba(255,246,214,.95)'); u.addColorStop(1, 'rgba(255,236,190,0)'); g.fillStyle = u; g.fillRect(x, y, w, h); B.wash(R(x, y, w, h), 'rgba(255,255,255,0)', { pig: .5, rim: 0 }); g.restore();
+    const n = o.rows || 5; let p = `M${x + w / 2} ${y}V${y + h}`; for (let i = 1; i < n; i++) p += `M${x} ${y + h * i / n}H${x + w}`; B.ink(p, mix(C.stone, C.ink, .28), 3, 1).ink(p, '#FFF8EC', 1.5, .95).ink(R(x, y, w, h), mix(C.stone, C.ink, .4), 1.4, .9);
+    if (o.rail) { const Y = y + h - 16; let k = `M${x - 4} ${Y}H${x + w + 4}M${x - 4} ${Y + 15}H${x + w + 4}`; for (let i = 0; i < 5; i++) { const X = x + w * (i + .5) / 5; k += `M${X - 4} ${Y + 7.5}a4 4.5 0 1 0 8 0a4 4.5 0 1 0 -8 0M${X} ${Y}v3M${X} ${Y + 12}v3`; } B.ink(k, mix(C.ink, '#2E2018', .3), 1, .9); }
+  }
+  function baluster(B, C, x, y, h) { const w = h * .13; B.drop(() => B.wash(`M${x - w} ${y}h${w * 2}v${h * .08}l${-w * .4} ${h * .05}C${x + w * 1.8} ${y + h * .34} ${x + w * 1.9} ${y + h * .62} ${x + w * .5} ${y + h * .80}l${w * .4} ${h * .09}V${y + h}h${-w * 2}v${-h * .11}l${w * .4} ${-h * .09}C${x - w * 1.9} ${y + h * .62} ${x - w * 1.8} ${y + h * .34} ${x - w * .6} ${y + h * .13}l${-w * .4} ${-h * .05}z`, mix(C.stone, '#FFFFFF', .25), { rw: 5, ps: .3, rim: 1.4 }), 3, .35); B.ink(`M${x - w * .4} ${y + h * .3}Q${x - w * .8} ${y + h * .5} ${x - w * .1} ${y + h * .72}`, C.ink, .6, .35); }
+  const urnP = 'M-34 0C-36 -5 36 -5 34 0C33 4 29 6 27 10C24 30 18 42 8 48L7 56C14 58 18 62 19 68H-19C-18 62 -14 58 -7 56L-8 48C-18 42 -24 30 -27 10C-29 6 -33 4 -34 0z';
+  function urn(B, C) { B.drop(() => B.wash(urnP, C.stone, { rw: 12, ps: .5, rim: 1.5 }), 5, .3); B.ink(urnP, C.ink, 1, .6); let p = ''; for (let i = -4; i <= 4; i++) p += `M${i * 4.6} 24Q${i * 4.2} 38 ${i * 1.6} 46`; B.ink(p, mix(C.stone2, C.ink, .5), .8, .6).ink('M-25 22C-12 28 12 28 25 22', mix(C.stone2, C.ink, .4), .9, .7); B.gold('M-33 3C-16 8 16 8 33 3', 1.6, C.gold); B.gold('M-18 66H18M-8 53H8', 1.4, C.gold); }
+  const pedestal = (B, C, x, y, w, h) => { B.drop(() => B.wash(R(x - w / 2, y, w, h), C.stone, { rw: 8, ps: .6 }), 5, .3); B.ink(R(x - w / 2, y, w, h), C.ink, .9, .55); panel(B, C, x - w / 2 + 7, y + 14, w - 14, h - 24); B.drop(() => B.wash(R(x - w / 2 - 5, y - 4, w + 10, 11), mix(C.stone, '#FFFFFF', .35), { rw: 3 }), 4, .3); B.ink(R(x - w / 2 - 5, y - 4, w + 10, 11), C.ink, .8, .5); B.gold(`M${x - w / 2 - 2} ${y + 5}H${x + w / 2 + 2}`, 1.2, C.gold); };
+
+  // ---------- words ----------
+  // words in ink or gold, bent along an arc when k is given (the middle rises by k)
+  function words(B, str, o) {
+    const x = B.x, m = x.getTransform(), K = Math.hypot(m.a, m.b) * 1.5, cv = document.createElement('canvas'), g = cv.getContext('2d'); let s = o.s; const font = () => `${o.w || 400} ${s * K}px "${o.f}", "Amiri", serif`; g.font = font(); let w = g.measureText(str).width / K; if (w > o.max) { s *= o.max / w; g.font = font(); w = g.measureText(str).width / K; }
+    const pad = s * .6; cv.width = Math.ceil((w + pad * 2) * K); cv.height = Math.ceil(s * 2.6 * K); g.font = font(); g.textAlign = 'center'; g.textBaseline = 'alphabetic'; g.direction = /[؀-ۿ]/.test(str) ? 'rtl' : 'ltr'; const X = cv.width / 2, Y = s * 1.62 * K;
+    if (o.gold) { g.fillStyle = mix(o.c, '#3B220C', .35); g.fillText(str, X + .7 * K, Y + .9 * K); g.fillStyle = o.c; g.fillText(str, X, Y); g.globalCompositeOperation = 'source-atop'; const q = g.createLinearGradient(0, Y - s * K, 0, Y + s * .5 * K); q.addColorStop(0, rgba('#FFF0C8', .55)); q.addColorStop(.5, rgba('#FFF0C8', 0)); q.addColorStop(1, rgba('#4A2E12', .35)); g.fillStyle = q; g.fillRect(0, 0, cv.width, cv.height); }
+    else { g.fillStyle = o.hi || '#FFFFFF'; g.globalAlpha = .8; g.fillText(str, X + .6 * K, Y + .8 * K); g.globalAlpha = 1; g.fillStyle = o.c; g.fillText(str, X, Y); }
+    const W = w + pad * 2, H = s * 2.6, n = o.k ? Math.min(160, cv.width) : 1, b = g.measureText(str), mid = (b.actualBoundingBoxAscent - b.actualBoundingBoxDescent) / 2 / K; for (let i = 0; i < n; i++) { const u0 = i / n, u = (u0 + .5 / n) * 2 - 1, dy = o.k ? -o.k * (1 - Math.pow(u * W / (o.span || W), 2)) : 0; x.drawImage(cv, u0 * cv.width, 0, cv.width / n, cv.height, o.x - W / 2 + u0 * W, o.y + mid - s * 1.62 + dy, W / n + (n > 1 ? .3 : 0), H); } return s;
+  }
+
+  // ---------- a sheet: painted, cut out, with the pale lip of the cut paper around it ----------
+  function sheet(box, seed, k, f, o = {}) {
+    const [x0, y0, x1, y1] = box, W = Math.round((x1 - x0) * k), H = Math.round((y1 - y0) * k), cv = document.createElement('canvas'); cv.width = W; cv.height = H; const x = cv.getContext('2d'); x.setTransform(k, 0, 0, k, -x0 * k, -y0 * k); x.lineJoin = 'round'; f(brush(x, seed), x);
+    if (o.lip === 0) return { c: cv, box }; const l = (o.lip || 2.6) * k, s = document.createElement('canvas'); s.width = W; s.height = H; const g = s.getContext('2d'); g.drawImage(cv, 0, 0); g.globalCompositeOperation = 'source-in'; g.fillStyle = o.lc || '#FFFAF2'; g.fillRect(0, 0, W, H);
+    const out = document.createElement('canvas'); out.width = W; out.height = H; const q = out.getContext('2d'); for (let i = 0; i < 14; i++) { const a = i / 14 * TAU; q.drawImage(s, Math.cos(a) * l, Math.sin(a) * l); } q.drawImage(cv, 0, 0); return { c: out, box };
+  }
+
+  window.WaadWaraqArt = { PAL, sheet, brush, mix, rgba, rng, R, O, archP, leaf, rose, bud, bunch, garland, acanthus, tree, cypress, panel, band, win, baluster, urn, urnP, pedestal, words, hex };
+})();
+
+</script>
+<script>
+/* Waad — the sheets of «waraq» (painted with the tools of waraq-art.js). First the palace of the first picture, laid out on a screen of
+   720 x 1280; then the paper worlds behind its door: the hall, the garden, the lake and the rotunda of the last picture, laid out round
+   their own middle in units of 1/360 of a world unit (x to the right, y down, 0 is the floor). */
+(function () {
+  'use strict';
+  const A = window.WaadWaraqArt, { sheet, mix, rgba, rng, R, O, archP, hex } = A, PI = Math.PI, TAU = PI * 2, RAD = PI / 180, lerp = (a, b, t) => a + (b - a) * t;
+  const light = (c, t) => mix(c, '#FFFFFF', t), dark = (C, c, t) => mix(c, C.ink, t);
+  const grad = (x, p, st) => { const g = x.createLinearGradient(...p); st.forEach(([o, c]) => g.addColorStop(o, c)); return g; }, rad = (x, X, Y, r0, r1, st) => { const g = x.createRadialGradient(X, Y, r0, X, Y, r1); st.forEach(([o, c]) => g.addColorStop(o, c)); return g; };
+  // a watercolour cloud: a ragged wash, wet at the bottom, with a broken pen line on top
+  function cloud(B, C, cx, cy, w, h, c) {
+    const r = B.r, x = B.x, n = 11, T = [], U = []; for (let i = 0; i <= n; i++) { const t = i / n, e = Math.sin(t * PI); T.push([cx - w / 2 + w * t, cy - h * e * (.45 + r() * .6)]); } for (let i = n; i >= 0; i--) { const t = i / n; U.push([cx - w / 2 + w * t, cy + h * .22 * (r() - .2) * Math.sin(t * PI)]); }
+    const bump = (L, k) => L.slice(1).map(([X, Y], i) => { const [a, b] = L[i], mx = (a + X) / 2, my = (b + Y) / 2, d = Math.hypot(X - a, Y - b) * k; return `Q${(mx + (Y - b) / 9).toFixed(1)} ${(my - d).toFixed(1)} ${X.toFixed(1)} ${Y.toFixed(1)}`; }).join(''); const top = `M${T[0].map(v => v.toFixed(1))}` + bump(T, .45), p = top + 'L' + U[0].map(v => v.toFixed(1)) + bump(U, -.18) + 'z';
+    x.save(); x.globalAlpha = .9; B.wash(p, rgba(c, .55), { pig: .5, ps: 1.1, rim: 1.2, rw: h * .10, rc: mix(c, '#8A4A22', .35) }); x.clip(new Path2D(p)); x.globalAlpha = .5; x.fillStyle = grad(x, [0, cy - h, 0, cy + h * .3], [[0, rgba(c, 0)], [1, light(c, .75)]]); x.fillRect(cx - w, cy - h * 2, w * 2, h * 3); x.restore(); x.save(); x.setLineDash([w * .16, w * .03, w * .05, w * .04]); B.ink(top, mix(c, '#7A4322', .55), .9, .55); x.restore();
+  }
+  const bricks = (B, C, x0, y0, x1, y1, h, n) => { let p = ''; for (let y = y0, i = 0; y < y1; y += h, i++) { p += `M${x0} ${y}H${x1}`; for (let k = 0; k <= n; k++) p += `M${x0 + (x1 - x0) * (k + (i % 2) * .5) / n} ${y}v${Math.min(h, y1 - y)}`; } B.ink(p, dark(C, C.stone2, .35), .7, .35); };
+  const slate = (B, C, path, box) => { B.wash(path, C.roof, { pig: 1, ps: .5, rw: 5 }); const x = B.x; x.save(); x.clip(new Path2D(path)); let p = ''; for (let y = box[1], i = 0; y < box[3]; y += 7, i++) { p += `M${box[0]} ${y}H${box[2]}`; for (let k = box[0] + (i % 2) * 5; k < box[2]; k += 10) p += `M${k} ${y}v7`; } B.ink(p, mix(C.roof, '#2E3038', .5), .6, .32); x.restore(); B.ink(path, mix(C.roof, '#2E3038', .6), 1, .7); };
+
+  // ---------- the palace ----------
+  const sky = (C, o = {}) => sheet(o.box || [30, 60, 690, 1230], 5, o.k || .8, (B, x) => { const b = o.box || [30, 60, 690, 1230]; B.wash(R(b[0], b[1], b[2] - b[0], b[3] - b[1]), C.sky, { to: C.sky2, g: [0, b[1], 0, b[3]], pig: .55, ps: 2, rim: 0 }); cloud(B, C, 215, 252, 300, 62, C.cloud); cloud(B, C, 505, 190, 210, 34, light(C.cloud, .25)); cloud(B, C, 590, 282, 240, 46, C.cloud); cloud(B, C, 400, 150, 130, 18, light(C.cloud, .4)); cloud(B, C, 105, 330, 150, 26, light(C.cloud, .3)); if (o.hole) { x.globalCompositeOperation = 'destination-out'; x.fillRect(284, 540, 152, 336); } }, { lip: 0 });
+
+  const wing = (C, k) => sheet([46, 296, 204, 884], 11, k, (B, x) => {
+    const st = C.stone; B.drop(() => B.wash('M113 318h34v40h-34z', st, { rw: 4 }), 4, .3).ink('M113 318h34v40h-34zM109 313h42v7h-42z', C.ink, .9, .6).fill('M109 313h42v7h-42z', light(st, .4)); x.fillStyle = st; B.ink('M122 318v34M138 318v34', C.ink, .6, .3);
+    slate(B, C, 'M46 432L68 352H204V432z', [46, 352, 204, 432]); B.fill('M62 346H204v8H60z', mix(C.roof, '#FFFFFF', .25)).ink('M62 346H204M60 354H204', C.ink, .9, .6);
+    // the dormer
+    B.at(130, 432, 1, 0, () => { const p = 'M-36 0V-10C-28 -14 -26 -22 -26 -32V-54C-34 -56 -36 -64 -30 -68C-26 -70 -22 -68 -20 -64C-14 -78 14 -78 20 -64C22 -68 26 -70 30 -68C36 -64 34 -56 26 -54V-32C26 -22 28 -14 36 -10V0z'; B.drop(() => B.wash(p, light(st, .2), { rw: 5 }), 6, .4); B.ink(p, C.ink, .9, .65); B.gold('M-28 -8C-20 -12 -22 -22 -24 -26M28 -8C20 -12 22 -22 24 -26M-18 -60C-10 -72 10 -72 18 -60', 1.1, C.gold); const w = archP(0, 15, -58, -6); B.wash(w, mix(C.glass, C.roof, .35), { to: C.glow, g: [0, -58, 0, -6], rw: 3 }); B.ink('M0 -58V-6M-15 -42H15M-15 -30H15M-15 -18H15', '#FFF8EC', 1.5, .95).ink(w, C.ink, 1.1, .75).ink(archP(0, 19, -63, -4), dark(C, C.stone2, .4), .8, .6); });
+    B.wash(R(46, 432, 158, 452), st, { to: C.stone2, g: [0, 520, 0, 900], pig: .9, ps: .9, rim: 0 }); bricks(B, C, 46, 456, 204, 880, 26, 4);
+    A.band(B, C, 46, 204, 430, 12, { teeth: 1 }); B.gold('M46 434H204', 1, C.gold); B.drop(() => B.wash(R(78, 462, 104, 148), light(st, .1), { rw: 4, pig: .6 }), 3, .22).ink(R(78, 462, 104, 148), C.ink, .7, .4); A.win(B, C, 111, 490, 46, 110, { rail: 1, rows: 5 });
+    A.band(B, C, 46, 204, 612, 9); B.drop(() => B.wash(R(78, 632, 104, 176), light(st, .1), { rw: 4, pig: .6 }), 3, .22).ink(R(78, 632, 104, 176), C.ink, .7, .4); A.win(B, C, 112, 662, 46, 142, { rows: 6 }); B.at(134, 452, .34, 0, () => A.acanthus(B, 3, C.gold)); B.at(134, 452, .34, 0, () => A.acanthus(B, 3, C.gold), true);
+    B.drop(() => B.wash(R(58, 462, 12, 418), light(st, .25), { rw: 3 }), 3, .3).ink(R(58, 462, 12, 418), C.ink, .7, .45);
+  });
+
+  function block(C, c, k) {
+    return sheet([160, 218, 560, 894], 21, k, (B, x) => {
+      const st = C.stone, li = light(st, .3), ln = dark(C, C.stone2, .4);
+      B.both(() => { const p = 'M214 246h30v70h-30z'; B.wash(p, st, { rw: 6 }).ink(p, C.ink, 1, .65).ink('M222 254v60M236 254v60', C.ink, .6, .35); B.wash('M209 238h40v9h-40z', li, { rw: 3 }).ink('M209 238h40v9h-40z', C.ink, 1, .65); slate(B, C, 'M200 330L240 268H330V330z', [200, 268, 330, 330]); });
+      // the pediment
+      const ped = 'M168 348L360 230L552 348z'; B.drop(() => B.wash(ped, li, { rw: 8, ps: .6 }), 6, .4); B.ink(ped, C.ink, 1.1, .7); const tym = 'M204 338L360 246L516 338z'; B.wash(tym, mix(st, C.stone2, .45), { rw: 14, rim: 1.6, ps: .6 }).ink(tym, C.ink, .9, .6).ink('M192 341L360 240L528 341', ln, .8, .6).ink('M182 344L360 236L538 344', C.gold, 1, .8);
+      B.both(() => { B.at(340, 331, 1.22, PI, () => A.acanthus(B, 1.7, C.gold), false); B.at(330, 318, .78, PI + .42, () => A.acanthus(B, 1.8, C.gold)); B.at(262, 331, .5, PI, () => A.acanthus(B, 2, C.gold)); });
+      const w = archP(360, 15, 276, 334); B.drop(() => B.wash(archP(360, 22, 268, 338), li, { rw: 4 }), 5, .35); B.ink(archP(360, 22, 268, 338), C.ink, .9, .6).ink(archP(360, 18.5, 272, 336), C.gold, 1, .8); B.wash(w, mix(C.glass, C.roof, .5), { rw: 4 }).ink('M360 276V334M345 296H375M345 315H375', '#FFF8EC', 1.5, .95).ink(w, C.ink, 1, .75); B.drop(() => B.wash('M351 262C348 252 356 246 360 246C364 246 372 252 369 262L366 272H354z', li, { rw: 3 }), 3, .3).ink('M351 262C348 252 356 246 360 246C364 246 372 252 369 262L366 272H354zM355 254Q354 262 357 270M365 254Q366 262 363 270M360 249V271', C.ink, .8, .6);
+      // the walls
+      B.wash(R(186, 360, 348, 530), st, { to: mix(st, C.stone2, .6), g: [0, 560, 0, 900], pig: .9, ps: .8, rim: .6 }); B.ink(R(186, 360, 348, 530), C.ink, 1, .5); bricks(B, C, 240, 470, 480, 880, 22, 7);
+      A.band(B, C, 170, 550, 346, 9, { teeth: 1 }); A.band(B, C, 178, 542, 355, 8); B.gold('M172 350H548', 1.1, C.gold);
+      // the frieze: the plate of the names, two medallions, the date
+      B.both(() => { A.panel(B, C, 193, 374, 34, 52, { gold: 1 }); B.at(210, 400, 1, 0, () => { for (let i = 0; i < 8; i++) B.at(0, 0, 1, i * PI / 4, () => B.gold('M0 -3C5 -6 5 -11 0 -14C-5 -11 -5 -6 0 -3', .9, C.gold)); B.fill(O(0, 0, 2.2), C.gold); }); });
+      B.drop(() => B.wash('M244 374h232a6 6 0 0 0 6 6v42a6 6 0 0 0 -6 6h-232a6 6 0 0 0 -6 -6v-42a6 6 0 0 0 6 -6z', light(st, .45), { rw: 5, pig: .5 }), 5, .36); B.ink('M244 374h232a6 6 0 0 0 6 6v42a6 6 0 0 0 -6 6h-232a6 6 0 0 0 -6 -6v-42a6 6 0 0 0 6 -6z', C.ink, .9, .6).ink('M250 379h220a7 7 0 0 0 7 7v30a7 7 0 0 0 -7 7h-220a7 7 0 0 0 -7 -7v-30a7 7 0 0 0 7 -7z', C.gold, 1.2, .9);
+      const two = (c.names || []).length > 1, ar = /[؀-ۿ]/.test((c.names || []).join('')); if (c.names) A.words(B, c.names.join(ar ? ' و' : ' & '), { f: c.f, s: 31, x: 360, y: 401, max: 208, c: C.name || C.gold, gold: 1 }); if (c.date) A.words(B, c.date, { f: 'Amiri', w: 700, s: 20, x: 360, y: 452, max: 170, c: dark(C, C.gold, .35) });
+      A.band(B, C, 180, 540, 470, 10); B.ink('M186 483H534', ln, .8, .5);
+      // pilasters
+      B.both(() => { B.drop(() => B.wash(R(190, 482, 46, 398), light(st, .18), { rw: 6, ps: .7 }), 6, .34).ink(R(190, 482, 46, 398), C.ink, .9, .55); A.panel(B, C, 199, 612, 28, 214, { gold: 1 }); for (let i = 0; i < 4; i++) A.panel(B, C, 196, 502 + i * 24, 34, 20); A.band(B, C, 186, 240, 480, 12); B.drop(() => B.wash('M184 846h58v36h-58z', li, { rw: 5 }), 5, .3).ink('M184 846h58v36h-58zM188 852h50M188 874h50', C.ink, .8, .5); B.at(213, 599, .24, 0, () => A.acanthus(B, 3.4, C.gold)); B.at(213, 599, .24, 0, () => A.acanthus(B, 3.4, C.gold), true); });
+      // gold corners over the arch
+      B.both(() => { const p = 'M250 490H322C290 498 262 524 256 566L250 566z'; B.drop(() => B.wash(p, mix(st, C.stone2, .4), { rw: 6 }), 3, .25).ink(p, C.ink, .8, .5).ink('M254 494H306C282 504 262 526 254 552z', C.gold, 1.1, .9); B.at(258, 498, .62, .42, () => A.acanthus(B, 2, C.gold)); B.at(257, 500, .5, 1.25, () => A.acanthus(B, 2.2, C.gold), false); });
+      // the arch: two mouldings, carved leaves, a keystone
+      const ring = (r0, r1) => `M${360 - r1} 880V580A${r1} ${r1} 0 0 1 ${360 + r1} 580V880H${360 + r0}V580A${r0} ${r0} 0 0 0 ${360 - r0} 580V880z`; B.drop(() => B.wash(ring(74, 102), light(st, .28), { rw: 6, ps: .5 }), 6, .4).ink(ring(74, 102), C.ink, 1, .6); B.ink(ring(79, 97), ln, .9, .6).ink(`M${360 - 99.5} 880V580A99.5 99.5 0 0 1 459.5 580V880`, C.gold, 1, .8);
+      for (let i = 0; i < 25; i++) { const t = PI + PI * (i + .5) / 25; B.at(360 + Math.cos(t) * 88, 580 + Math.sin(t) * 88, 1, t + PI / 2, () => { B.wash('M-4.600 5C-6 -1 -3 -6 0 -7.500C3 -6 6 -1 4.600 5z', light(st, .1), { rw: 2.500, rim: 1.6 }); B.ink('M-4.600 5C-6 -1 -3 -6 0 -7.500C3 -6 6 -1 4.600 5M0 -5V5', i % 2 ? C.gold : ln, .8, .85); }); } B.both(() => { for (let i = 0; i < 18; i++) B.at(272, 596 + i * 15.5, 1, 0, () => B.ink('M-4.600 -5C-6 1 -3 6 0 7.500C3 6 6 1 4.600 -5', i % 2 ? C.gold : ln, .8, .7)); });
+      B.drop(() => B.wash('M345 474H375L370 508H350z', li, { rw: 4 }), 5, .42).ink('M345 474H375L370 508H350zM351 478L354 504M369 478L366 504', C.ink, .9, .6); B.gold('M360 480C354 486 354 494 360 500C366 494 366 486 360 480', 1.1, C.gold);
+      // the fan of glass over the door
+      const wd = C.wood, dk = mix(wd, '#2A140C', .45), fan = 'M286 590V580A74 74 0 0 1 434 580V590z'; B.wash(fan, wd, { rw: 5, ps: .4 }); x.save(); x.shadowColor = 'rgba(40,18,8,.6)'; x.restore(); [['M296 578A64 64 0 0 1 354 515V578z'], ['M366 578V515A64 64 0 0 1 424 578z']].forEach(([p]) => { B.fill(p, C.glass); x.save(); x.clip(new Path2D(p)); x.fillStyle = rad(x, 360, 584, 4, 84, [[0, '#FFF4D2'], [.6, rgba(C.glow, .9)], [1, rgba(C.tree, .75)]]); x.fillRect(280, 500, 160, 90); x.restore(); B.ink(p, dk, 1.5, .8); }); B.ink('M360 578L326 524M360 578L394 524M360 578L304 552M360 578L416 552', wd, 3.4, 1).ink('M335 578A26 26 0 0 1 385 578', wd, 3.4, 1).ink('M286 584H434M290 580A70 70 0 0 1 430 580', light(wd, .25), 1, .6).ink(fan, dk, 1.4, .9);
+      // the way in stays open
+      x.save(); x.globalCompositeOperation = 'destination-out'; x.fillStyle = '#000'; x.fillRect(288, 590, 144, 310); x.restore(); B.ink('M287.500 590V890M432.500 590V890', dk, 2, .7);
+    });
+  }
+  // one leaf of the door, hinge on the left; both sides are painted the same
+  const door = (C, k) => sheet([286, 586, 362, 882], 31, k, (B, x) => { const wd = C.wood, dk = mix(wd, '#2A140C', .5), lt = light(wd, .28), P = (a, b, w, h) => { B.drop(() => B.wash(R(a, b, w, h), mix(wd, '#FFFFFF', .05), { rw: 5, rim: 1.8, ps: .4 }), 3, .5, 1, 1.5); B.ink(R(a, b, w, h), dk, 1.2, .8).ink(R(a + 5, b + 5, w - 10, h - 10), dk, 1, .65).ink(`M${a + 6} ${b + h - 6}V${b + 6}H${a + w - 6}`, lt, 1, .7).ink(`M${a + 1} ${b + h + 1}H${a + w + 1}V${b}`, lt, 1, .6); };
+    B.wash(R(288, 588, 72, 292), wd, { to: mix(wd, '#2A140C', .22), g: [0, 640, 0, 890], rw: 6, ps: .45, pig: 1 }); let g = ''; for (let i = 0; i < 12; i++) g += `M${290 + i * 6} 588q${2 - i % 4} 140 0 292`; B.ink(g, dk, .6, .16); B.ink(R(288, 588, 72, 292), dk, 1.6, .9); P(299, 600, 50, 112); P(299, 724, 50, 60); P(299, 796, 50, 70); B.ink('M324 740l14 14l-14 14l-14 -14z', lt, .9, .5); B.gold('M353 712V770', 3.2, '#C99A4E'); B.gold('M353 706a3.500 3.500 0 1 0 .1 0M353 770a3.500 3.500 0 1 0 .1 0', 2, '#C99A4E'); });
+  const tree = (C, k) => sheet([-112, -392, 112, 6], 41, k, B => A.tree(B, C, {}), { lip: 5 });
+
+  // the terrace beside the stairs, its bushes and the wall under it
+  const terr = (C, k) => sheet([46, 792, 240, 1200], 51, k, (B, x) => { const st = C.stone; B.wash(R(46, 866, 190, 334), mix(st, C.stone2, .45), { to: C.stone2, g: [0, 1000, 0, 1190], ps: 1, rim: 0 }); const r = B.r; for (let i = 0; i < 9; i++) { const X = 46 + i * 17, s = 16 + r() * 12, c = mix(C.leaf, i % 2 ? C.stone2 : C.ink, .3); B.wash(`M${X - s} ${900 + s * .6}C${X - s} ${896 - s * .5} ${X - s * .3} ${884 - s * .5} ${X} ${886 - s * .3}C${X + s * .6} ${878 - s * .2} ${X + s * 1.2} ${892} ${X + s} ${900 + s * .6}z`, rgba(c, .75), { rw: 5, ps: .5 }); } B.wash('M46 906C90 896 130 912 170 902C200 896 220 906 240 902V980H46z', rgba(mix(st, C.stone2, .5), .9), { rim: 0 });
+    for (let X = 62; X < 190; X += 23) A.baluster(B, C, X, 813, 46); B.drop(() => B.wash(R(46, 799, 170, 14), light(st, .35), { rw: 3 }), 5, .36).ink('M46 799H216M46 803H216M46 813H216', C.ink, .9, .5); B.drop(() => B.wash(R(46, 858, 170, 13), light(st, .2), { rw: 3 }), 4, .32).ink('M46 858H216M46 871H216', C.ink, .9, .5); B.gold('M46 806H214', 1, C.gold); });
+  // the stairs: S = { steps: [[yTop, yBot, half width, yBack, half width back], ...] } as seen by the eye of the first picture
+  const stairs = (C, S, k) => sheet(S.box, 61, k, (B, x) => { const st = C.stone, r = B.r; x.fillStyle = C.stone2; x.fillRect(S.box[0], S.box[1], S.box[2] - S.box[0], S.box[3] - S.box[1]); S.steps.forEach(([t, b, w, yb, wb], i) => { const tr = `M${360 - wb} ${yb}H${360 + wb}L${360 + w} ${t}H${360 - w}z`; B.wash(tr, light(st, .42), { pig: .7, ps: .7, rw: 3 }); if (i > 0) { const X = 360 + (r() - .5) * w * 1.4; B.ink(`M${X} ${yb}l${(X - 360) * .08} ${t - yb}`, C.ink, .7, .4); }
+      B.wash(R(360 - w, t, w * 2, b - t), mix(st, C.stone2, .45), { to: mix(C.stone2, C.wood, .10), g: [0, t, 0, b + 3], pig: 1, ps: .55, rw: 5, rim: 1.2 }); x.save(); x.beginPath(); x.rect(360 - w, t, w * 2, b - t); x.clip(); for (let j = 0; j < 5; j++) { const X = 360 + (r() - .5) * 2 * w, s = 30 + r() * 60; B.wash(`M${X - s} ${b + 2}C${X - s * .7} ${t + 5} ${X} ${t + 10} ${X + s * .3} ${t + 6}C${X + s * .8} ${t + 4} ${X + s} ${b - 4} ${X + s} ${b + 2}z`, rgba(mix(C.stone2, C.tree, .3), .22), { rw: 2, rim: .5, rc: mix(C.stone2, C.tree, .6) }); } x.restore(); B.ink(`M${360 - w} ${t}H${360 + w}`, '#FFFFFF', 1.8, .95).ink(`M${360 - w} ${t + 1.8}H${360 + w}`, C.ink, .9, .6).ink(`M${360 - w} ${b}H${360 + w}`, C.ink, 1.1, .5); }); }, { lip: 0 });
+  // the sloping side of the stairs with its two posts
+  const rail = (C, k) => sheet([100, 826, 244, 1156], 71, k, (B, x) => { const st = C.stone, side = 'M184 872L226 872V900L190 1070H112z'; const body = 'M180 884L116 1010V1124H168V1086L226 930V870H186z'; B.wash(body, mix(st, C.stone2, .3), { rw: 8, ps: .7 }).ink(body, C.ink, .9, .55); B.drop(() => B.wash('M176 872L206 880L146 1018L106 1010z', light(st, .35), { rw: 6, ps: .5 }), 6, .36).ink('M176 872L206 880L146 1018L106 1010zM184 880L122 1010', C.ink, .9, .55); B.gold('M203 884L143 1016', 1.1, C.gold); for (let i = 0; i < 5; i++) { const t = i / 4, X = lerp(206, 160, t), Y = lerp(894, 1014, t); B.drop(() => B.wash(`M${X - 5} ${Y}h11v${lerp(34, 60, t)}h-11z`, light(st, .2), { rw: 4 }), 3, .35).ink(`M${X - 5} ${Y}h11v${lerp(34, 60, t)}h-11z`, C.ink, .7, .45); }
+    A.pedestal(B, C, 206, 852, 42, 84); });
+  // a vase of roses: the small one for the top of the stairs, the large one on its pedestal for the foot of them
+  const vase = (C, k, seed, n, ped) => sheet([-84, -214, 84, ped ? 98 : 4], seed, k, B => { if (ped) A.pedestal(B, C, 0, 4, 66, 92); B.at(0, -70, 1.02, 0, () => A.urn(B, C)); A.bunch(B, C, 0, -124, 62, 64, n, { turn: seed, leaves: 20, buds: 6 }); }, { lip: 3.2 });
+  const base = (C, k) => sheet([46, 1084, 674, 1204], 81, k, (B, x) => { B.fill(R(46, 1100, 628, 104), light(C.stone, .42)); B.wash(R(46, 1100, 628, 104), rgba(light(C.stone, .3), .4), { pig: .35, ps: 1.4, rim: 0 }); B.wash('M84 1134H636C640 1146 620 1152 600 1150C570 1160 540 1150 500 1158C440 1172 400 1150 340 1156C280 1162 250 1152 200 1156C160 1160 120 1150 96 1150C84 1150 80 1142 84 1134z', rgba(mix(C.stone2, C.tree, .28), .62), { rw: 7, rim: 1.5, ps: .6 }); });
+
+  // ---------- the two of them ----------
+  const couple = (C, k) => sheet([-120, -250, 118, 8], 91, k, (B, x) => {
+    B.at(-125, -247, .2, 0, () => { // drawn in fifths, feet at 1235
+      const L = mix(C.ink, '#2A1B14', .35), dr = C.dress, sh = mix(dr, '#B79F90', .22), su = C.suit, sk = C.skin, hr = C.hair, ink = (p, w = 5, a = .9) => B.ink(p, L, w, a), W = (p, c, o) => B.wash(p, c, Object.assign({ ps: 3, rw: 26, pig: .7 }, o));
+      // him: shoes, trousers, jacket
+      [['M772 1216C770 1190 806 1176 836 1170L872 1172C880 1192 872 1214 862 1218C832 1226 796 1226 772 1216z'], ['M896 1222C890 1196 900 1176 912 1172L952 1172C966 1190 968 1212 962 1224C940 1234 912 1232 896 1222z']].forEach(([p]) => { W(p, mix(su, '#1E120C', .62), { rw: 12 }); ink(p, 4); });
+      const tr = 'M760 560L752 676C756 800 776 980 800 1172C824 1184 850 1184 874 1176C872 1040 868 900 862 776C872 900 884 1040 894 1178C914 1186 938 1186 958 1176C966 1000 972 800 966 660L960 560z'; W(tr, mix(su, '#FFFFFF', .05), { to: mix(su, '#2A1B14', .22), g: [0, 760, 0, 1230] }); ink(tr); ink('M862 776C860 740 858 710 856 690M818 760C830 900 838 1030 840 1160M926 760C930 900 930 1030 926 1164', 3.4, .6);
+      // neck, face, hair
+      W('M812 168C816 200 812 222 800 238L850 300L902 232C886 222 880 200 884 160z', mix(sk, '#A4623A', .16)); const fc = 'M768 92C762 112 766 126 764 140C758 152 750 160 752 166C756 170 762 170 762 176C760 182 764 186 763 192C762 206 772 214 788 212C808 210 822 202 834 188L862 150L866 92L820 70z'; W(fc, sk, { rw: 14 }); ink('M768 100C762 114 766 128 764 140C758 152 750 160 752 166C756 170 762 170 762 176C760 182 764 186 763 192C762 206 772 214 788 212C808 210 826 202 836 186', 4.4); ink('M772 122C782 116 792 118 798 122', 4.2, .9).ink('M776 136C782 133 790 134 794 138M786 137v5', L, 3.4, .9).ink('M764 184C770 186 776 185 781 182', mix('#A04A38', L, .35), 3.6, .85); B.fill(O(800, 168, 20, 14), '#E39A78', .22);
+      W('M846 130C858 122 872 130 868 148C864 164 850 168 844 160z', sk, { rw: 8 }); ink('M848 132C860 126 870 134 866 148C862 160 852 164 846 158M852 142C858 142 860 148 856 152', 3.4, .8);
+      const hm = 'M760 106C744 96 748 78 766 74C780 56 822 46 854 56C888 66 902 98 896 132C894 152 888 168 880 178C874 168 872 158 868 142C866 128 856 124 848 132C842 126 842 112 838 104C812 108 784 100 760 106z'; W(hm, hr, { rw: 16 }); ink(hm, 4.2); ink('M768 92C800 78 836 80 856 96M776 80C812 66 850 72 872 100M880 110C884 130 884 150 880 166M846 64C874 76 888 100 890 124', 3, .5); B.ink('M790 72C816 62 846 66 864 80', light(hr, .35), 5, .5);
+      // shirt, tie
+      W('M800 232L856 300L902 226L896 300L856 446L820 340z', light(dr, .3), { rw: 12 }); const jk = 'M804 236C770 256 742 264 726 278C712 330 700 400 692 470C700 520 726 544 758 560C756 600 750 640 748 676C774 690 808 688 826 678C840 650 850 620 858 596C872 630 888 662 900 676C922 688 952 686 972 672C974 640 972 600 968 560L966 470C972 540 978 590 984 640C998 650 1022 648 1034 640C1042 560 1044 480 1032 420C1024 360 1010 310 998 274C972 256 930 240 898 216C890 250 874 330 852 446C836 380 814 300 804 236z';
+      W(jk, su, { to: mix(su, '#2A1B14', .16), g: [700, 0, 1060, 0], rw: 30 }); ink(jk, 5.4);
+      const lap = p => { W(p, mix(su, '#FFFFFF', .10), { rw: 12 }); ink(p, 4.2); }; lap('M804 236C790 252 778 270 770 286L788 300L778 318C800 370 826 420 852 448C838 380 818 300 804 236z'); lap('M898 216C912 236 924 256 932 280L910 292L924 312C904 360 876 410 852 448C870 360 886 280 898 216z');
+      const bw = mix(su, '#140C08', .6); W('M814 238C824 236 838 242 846 248C854 240 870 232 884 232C888 246 888 262 882 274C870 272 856 266 848 260C840 268 826 274 816 274C810 262 810 248 814 238z', bw, { rw: 8 }); ink('M846 248v14', 5); ink('M850 470v2M852 540v2', 8); ink('M914 540h56v22h-56zM916 344C930 336 944 334 956 338', 4, .8); B.fill('M918 342L928 328L936 338L950 326L956 340z', '#FFFDF8'); ink('M966 470C962 440 958 410 956 388M984 640C986 632 1010 636 1034 628', 4, .7);
+      W('M978 648C974 676 962 700 966 712C978 724 992 716 1000 702C1010 684 1010 662 1012 650z', sk, { rw: 10 }); ink('M978 648C974 676 962 700 966 712C978 724 992 716 1000 702C1010 684 1010 662 1012 650M984 712C982 700 988 686 990 678', 3.6, .85); B.fill('M978 636h38v14h-38z', '#FFFDF8'); ink('M978 650H1014', 3, .6);
+      // her: the veil falls behind the gown
+      const ve = 'M540 182C500 200 470 250 440 330C410 410 360 520 306 640C316 660 336 676 350 690C300 820 210 960 60 1110C40 1124 44 1140 70 1140C130 1120 200 1090 260 1040L560 640L560 260z'; x.save(); x.globalAlpha = .80; W(ve, light(dr, .4), { to: mix(dr, '#B9B7BE', .45), g: [560, 200, 200, 1000], rw: 34 }); x.restore(); ink('M540 182C500 200 470 250 440 330C410 410 360 520 306 640C316 660 336 676 350 690C300 820 210 960 60 1110', 4, .75); ink('M512 260C470 400 420 560 350 690M530 300C500 440 470 580 420 720C380 830 300 940 200 1060M306 640C350 628 400 616 440 616', 3, .42); for (let i = 0; i < 9; i++) { const t = i / 8; B.at(lerp(440, 330, t) - 4, lerp(330, 590, t), 1, 0, () => B.fill(O(0, 0, 4), C.gold, .55)); }
+      // the gown
+      const gw = 'M560 506C540 560 470 690 380 830C290 960 170 1080 44 1150C90 1180 130 1190 180 1196C250 1230 300 1216 340 1232C400 1216 450 1212 500 1204C560 1196 620 1226 660 1224C700 1204 730 1190 800 1178C770 1000 740 780 690 560L668 500z'; W(gw, dr, { to: sh, g: [500, 700, 250, 1400], rw: 46, pig: .6 }); ink(gw, 5.2); x.save(); x.clip(new Path2D(gw)); [['M530 600C470 760 330 980 180 1150L300 1200C420 1040 520 820 548 620z', .16], ['M600 560C590 800 540 1040 480 1210L560 1204C620 1010 640 780 624 560z', .13], ['M680 600C690 820 700 1020 690 1200L750 1180C740 980 716 780 692 610z', .16]].forEach(([p, a]) => B.fill(p, '#9B8375', a)); x.restore();
+      ink('M526 590C470 730 360 900 160 1108M544 780C500 900 440 1000 372 1130M556 870C520 1000 470 1120 410 1200M620 800C590 960 540 1100 492 1200M662 640C664 820 670 1010 690 1172M700 860C716 980 744 1080 776 1166M340 1060C290 1120 220 1150 170 1180', 3.4, .55);
+      // lace at the hem, the waist and the sleeves
+      let la = ''; for (let i = 0; i < 26; i++) { const t = i / 25, X = lerp(96, 786, t), Y = 1158 + 42 * Math.sin(t * PI * .96) * (1 - t * .35) + 6 * Math.sin(i * 1.3) - 14; la += O(X, Y, 8, 7) + `M${X - 13} ${Y + 12}Q${X} ${Y - 18} ${X + 13} ${Y + 12}`; } B.ink(la, mix(C.gold, dr, .25), 3, .6);
+      const bd = 'M512 320C530 312 556 300 572 282L640 284C650 300 668 312 686 322C694 370 690 420 668 500C640 510 590 512 562 506C556 450 546 400 540 372z'; W(bd, light(dr, .25), { rw: 18, pig: .5 }); ink(bd, 4.6); let l2 = ''; for (let i = 0; i < 22; i++) { const X = 556 + (i % 6) * 22 + (i % 2) * 8, Y = 318 + Math.floor(i / 6) * 44; l2 += `M${X} ${Y}q7 -12 14 0q-7 12 -14 0M${X + 7} ${Y + 6}v12`; } B.ink(l2, mix(C.gold, dr, .3), 2.6, .5); B.ink('M562 502C600 512 640 510 668 498', C.gold, 8, .85); ink('M562 494C600 504 640 502 668 490M562 512C600 522 640 520 668 508', 2.8, .6);
+      W('M574 284C582 262 582 240 576 222L630 226C626 250 632 270 642 284C622 300 594 300 574 284z', mix(sk, '#A4623A', .10), { rw: 12 }); ink('M576 226C582 246 580 266 572 282M630 240C628 258 632 272 642 284', 3.6, .8); B.ink('M572 284C592 300 624 300 642 286', C.gold, 4, .8);
+      // her face, hair gathered low with a spray of flowers
+      const ff = 'M610 148C630 136 652 146 658 166C660 178 660 186 662 194C668 204 672 210 668 216C662 218 660 220 662 226C660 232 662 238 658 246C652 256 636 256 622 252C606 246 596 232 594 214z'; W(ff, sk, { rw: 12 }); ink('M656 158C660 176 660 186 662 194C668 204 672 210 668 216C662 218 660 220 662 226C660 232 662 238 658 246C652 256 636 256 622 252C612 248 604 242 600 234', 4.2); ink('M634 184C642 178 650 178 656 182', 3.6, .85).ink('M636 198C643 203 651 202 655 198M638 201l-5 4', L, 3.4, .9).ink('M650 232C654 234 658 233 661 230', '#B0483C', 4.6, .9); B.fill(O(636, 218, 15, 11), '#E8927A', .28);
+      const hf = 'M656 160C646 122 600 108 566 130C540 146 532 180 544 206C520 214 514 244 534 262C556 278 588 266 592 240C606 232 606 216 602 204C612 186 632 168 656 160z'; W(hf, hr, { rw: 18 }); ink(hf, 4.4); ink('M648 152C610 150 576 176 548 206M630 136C596 140 566 160 548 190M544 206C560 200 584 206 596 220M534 226C550 214 576 220 586 238M532 246C548 236 566 244 574 256', 3, .55); B.ink('M590 128C612 124 634 132 644 144', light(hr, .4), 5, .5); [[560, 190, 13], [548, 204, 11], [574, 180, 10], [586, 170, 8]].forEach(([X, Y, s], i) => B.at(X, Y, 1, i, () => A.rose(B, s * 1.35, i % 2 ? C.rose2 : C.rose)));  B.fill(O(612, 226, 5), '#FFF', .95).ink(O(612, 226, 5), C.gold, 2, .9);
+      // her far arm on his, his hand over hers; a bouquet in the near hand
+      W('M692 448C708 430 736 424 750 432C758 446 748 464 736 466C720 470 704 466 692 460z', sk, { rw: 8 }); ink('M700 440C716 428 738 424 750 432C758 446 748 464 736 466C720 470 706 466 696 462M716 442C728 438 740 440 746 446', 3.6, .85);
+      const ar = 'M692 470C700 520 726 544 762 556C786 562 800 552 806 540L800 500C776 494 756 480 742 462C722 474 704 474 692 466z'; W(ar, mix(su, '#FFFFFF', .05), { rw: 16 }); ink(ar, 4.8); B.fill('M792 500l16 4l-4 44l-16 -4z', '#FFFDF8'); ink('M792 500l16 4l-4 44l-16 -4z', 3.4, .7); W('M806 506C824 492 856 492 866 504C870 520 862 540 846 548C828 554 812 550 804 544z', sk, { rw: 10 }); ink('M806 506C824 492 856 492 866 504C870 520 862 540 846 548C828 554 812 550 804 544M836 510C848 508 858 512 864 518M834 524C846 524 854 528 858 534', 3.6, .85);
+      const al = 'M512 320C494 350 486 420 488 506C500 560 530 590 548 618C556 632 566 644 574 650L604 632C596 610 576 576 552 540C546 520 544 500 546 470C548 440 546 400 544 372z'; W(al, light(dr, .2), { rw: 14, pig: .5 }); ink(al, 4.6); let l3 = ''; for (let i = 0; i < 9; i++) { const t = i / 8; l3 += `M${lerp(508, 566, t * t)} ${lerp(350, 628, t)}q8 -12 16 0q-8 12 -16 0`; } B.ink(l3, mix(C.gold, dr, .3), 2.6, .6);
+      W('M574 650C570 670 578 690 592 700C604 704 612 690 610 668L604 634z', sk, { rw: 8 }); ink('M574 650C570 670 578 690 592 700C604 704 612 690 610 668L604 634', 3.6, .85); x.save(); A.bunch(B, C, 604, 690, 62, 56, 13, { turn: 2, leaves: 15, buds: 4 }); B.ink('M590 742C586 790 596 830 586 872M606 744C610 790 604 820 616 860', C.gold, 5, .85); x.restore();
+    });
+  }, { lip: 2.6 });
+
+  // ---------- ribbon, seal ----------
+  function banner(C, c, k) {
+    return sheet([168, 338, 552, 502], 101, k, (B, x) => { const ba = light(C.stone, .55), bk = mix(C.stone2, C.gold, .30), ln = C.ink;
+      B.both(() => { const t = 'M232 398C214 400 198 406 176 410L206 436L188 490C216 470 240 468 262 464V420z'; B.wash(t, light(C.stone, .25), { to: mix(C.stone2, C.gold, .2), g: [190, 0, 290, 0], rw: 8, ps: .5 }).ink(t, ln, 1.1, .65).ink('M190 414L213 436L199 476', C.gold, 1.2, .85); const f = 'M228 450C232 466 250 470 262 464C272 458 268 448 258 446L236 440z'; B.wash(f, bk, { rw: 6, rim: 1.6 }).ink(f, ln, 1.1, .7); B.ink('M234 446C240 458 252 462 262 458M238 443C246 452 256 454 264 452', ln, .8, .5); });
+      const p = 'M220 380C260 366 306 358 360 358C414 358 460 366 500 380C508 398 496 428 492 448C450 434 408 428 360 428C312 428 270 434 228 448C224 428 212 398 220 380z'; B.drop(() => B.wash(p, ba, { rw: 10, pig: .5, ps: .8 }), 6, .4); x.save(); x.clip(new Path2D(p)); x.fillStyle = grad(x, [214, 0, 506, 0], [[0, rgba(bk, .85)], [.09, rgba(bk, 0)], [.91, rgba(bk, 0)], [1, rgba(bk, .85)]]); x.fillRect(200, 340, 320, 120); x.restore(); B.ink(p, ln, 1.2, .7); B.ink('M226 385C264 371 308 363.500 360 363.500C412 363.500 456 371 494 385M232 442C272 428.500 314 422.500 360 422.500C406 422.500 448 428.500 488 442', C.gold, 1.2, .9); let q = ''; for (let i = 0; i < 5; i++) q += `M${222 + i * 4} ${388 + i * 3}q${4 + i} 14 ${4 + i} ${34 - i * 5}M${498 - i * 4} ${388 + i * 3}q${-4 - i} 14 ${-4 - i} ${34 - i * 5}`; B.ink(q, ln, .7, .35);
+      const N = c.names || [], ar = /[؀-ۿ]/.test(N.join('')); A.words(B, N.join(ar ? ' و' : ' & '), { f: c.f, s: 47, x: 360, y: 397, max: 222, c: C.name || C.gold, gold: 1, k: 9, span: 270 }); }, { lip: 3.2 });
+  }
+  // wax: a height map (a soft blob, a pressed disc, a drawn flower) lit from the upper right
+  function seal(C, c, N = 320) {
+    const cv = document.createElement('canvas'); cv.width = cv.height = N; const x = cv.getContext('2d', { willReadFrequently: true }), s = N / 100, H = new Float32Array(N * N), r = rng(17), ph = [0, 0, 0, 0].map(() => r() * 6); x.setTransform(s, 0, 0, s, N / 2, N / 2); x.fillStyle = '#000'; x.fillRect(-50, -50, 100, 100); x.filter = `blur(${.45 * s}px)`; x.strokeStyle = x.fillStyle = '#fff'; x.lineCap = 'round'; x.lineJoin = 'round';
+    if (c && c.ini && c.ini.length) { x.lineWidth = 1; x.font = `${c.ini.length > 1 ? 26 : 34}px "${c.f}", "Amiri", serif`; x.textAlign = 'center'; x.textBaseline = 'alphabetic'; const t = c.ini.join(c.ini.length > 1 ? ' & ' : ''), m = x.measureText(t), q = Math.min(1, 42 / m.width); x.save(); x.scale(q, q); x.fillText(t, 0, (m.actualBoundingBoxAscent - m.actualBoundingBoxDescent) / 2 - 2); x.restore(); for (let i = -1; i < 2; i += 2) { x.lineWidth = 1.5; x.stroke(new Path2D(`M${i * 3} 21C${i * 10} 21 ${i * 17} 17 ${i * 21} 10`)); for (let j = 0; j < 4; j++) { const a = (90 - i * (22 + j * 14)) * RAD; x.save(); x.translate(Math.cos(a) * 22.5, Math.sin(a) * 21); x.rotate(a + i * .9); x.fill(new Path2D('M0 0C2 -2.500 6 -2.500 8 0C6 2 2 2 0 0z')); x.restore(); } } }
+    else { x.lineWidth = 1.7; x.stroke(new Path2D('M0 22C1 8 -1 0 0 -8M0 12C-8 8 -12 2 -14 -6M1 8C8 6 12 0 14 -8M-1 16C-7 16 -12 13 -16 9M1 15C7 15 12 12 16 8')); [[0, -13, 6.500], [-15, -10, 4.500], [15, -12, 4.500]].forEach(([X, Y, q]) => { for (let i = 0; i < 5; i++) { const a = i / 5 * TAU - PI / 2; x.beginPath(); x.arc(X + Math.cos(a) * q * .62, Y + Math.sin(a) * q * .62, q * .46, 0, TAU); x.fill(); } }); }
+    x.filter = 'none'; const D = x.getImageData(0, 0, N, N).data; const sm = (a, b, v) => { v = Math.min(1, Math.max(0, (v - a) / (b - a))); return v * v * (3 - 2 * v); };
+    for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) { const X = (i + .5) / s - 50, Y = (j + .5) / s - 50, a = Math.atan2(Y, X), d = Math.hypot(X, Y), R0 = 41 + 2.6 * Math.sin(a * 3 + ph[0]) + 1.6 * Math.sin(a * 5 + ph[1]) + 1.2 * Math.sin(a * 8 + ph[2]), e = d / R0; H[j * N + i] = e >= 1 ? -1 : 7 * Math.pow(1 - Math.pow(e, 5), .5) - 3.1 * (1 - sm(27.5, 31.5, d + .6 * Math.sin(a * 4 + ph[3]))) + 1.15 * D[(j * N + i) * 4] / 255 - .8 * (sm(25, 26, d) - sm(26.5, 27.5, d)) * .6; }
+    const I = x.createImageData(N, N), o = I.data, w = hex(C.wax || '#6E1F2A').map(v => Math.pow(v / 255, 2.2)), L = [.42, -.56, .71], at = (i, j) => Math.max(0, H[Math.min(N - 1, Math.max(0, j)) * N + Math.min(N - 1, Math.max(0, i))]);
+    for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) { const k = j * N + i, h = H[k]; if (h < 0) continue; const gx = (at(i + 1, j) - at(i - 1, j)) * s / 2, gy = (at(i, j + 1) - at(i, j - 1)) * s / 2, m = Math.hypot(gx, gy, 1), n = [-gx / m, -gy / m, 1 / m], dl = Math.max(0, n[0] * L[0] + n[1] * L[1] + n[2] * L[2]), hz = n[0] * .25 - n[1] * .33 + n[2] * .91, sp = Math.pow(Math.max(0, hz), 60) * .34 + Math.pow(Math.max(0, hz), 9) * .05, df = .25 + 1.05 * dl; for (let q = 0; q < 3; q++) o[k * 4 + q] = 255 * Math.pow(Math.min(1, w[q] * df + sp * (q ? .85 : 1)), 1 / 2.2); o[k * 4 + 3] = 255 * Math.min(1, h * 1.6); }
+    x.setTransform(1, 0, 0, 1, 0, 0); x.putImageData(I, 0, 0); return { c: cv, box: [-50, -50, 50, 50] };
+  }
+  // words pressed into the wall: above the niche and under it
+  const wall = (C, L, box, k) => sheet(box, 7, k, B => L.forEach(o => A.words(B, o.t, o)), { lip: 0 });
+
+  // the first page: plain paper that fills the niche, a gold line, two sprigs round the place of the seal, the names under it
+  const cover = (C, c, k) => sheet([56, 84, 664, 1192], 3, k, (B, x) => { const pa = light(C.wall, .42), N = c.names || [], ar = /[\u0600-\u06FF]/.test(N.join('')), F = d => `M${63 + d} ${1185 - d}V389A${297 - d} ${297 - d} 0 0 1 ${657 - d} 389V${1185 - d}z`; B.fill(R(56, 84, 608, 1108), pa); B.ink(F(26), C.gold, 1.6, .9).ink(F(33), C.gold, .8, .7);
+    B.both(() => { for (let i = 0; i < 13; i++) { const t = (100 + i * 12.5) * RAD, X = 360 + Math.cos(t) * 112, Y = 560 + Math.sin(t) * 112; [-1, 1].forEach(s => B.at(X, Y, .62 - i * .012, t + PI / 2 + s * .62, () => { B.drop(() => A.leaf(B, 40, 9.5, mix(C.leaf, i % 2 ? '#FFFFFF' : C.gold, .25)), 3, .2); })); if (i % 4 === 2) B.at(360 + Math.cos(t) * 124, 560 + Math.sin(t) * 124, 1, i, () => A.rose(B, 13, i % 8 === 2 ? C.rose2 : C.rose)); } let p = ''; for (let i = 0; i <= 13; i++) { const t = (96 + i * 12.5) * RAD; p += (i ? 'L' : 'M') + (360 + Math.cos(t) * 112) + ' ' + (560 + Math.sin(t) * 112); } B.gold(p, 1.4, C.gold); B.at(360, 1120, .9, 0, () => A.acanthus(B, 1.8, C.gold)); B.at(360, 300, .7, 0, () => A.acanthus(B, 2, C.gold)); B.at(348, 682, 1, -2.5, () => A.rose(B, 15, C.rose)); });
+    A.words(B, N.join(ar ? ' و' : ' & '), { f: c.f, s: 66, x: 360, y: 790, max: 400, c: C.gold, gold: 1 }); if (c.date) A.words(B, c.date, { f: 'Amiri', w: 700, s: 30, x: 360, y: 868, max: 300, c: C.word || dark(C, C.gold, .35) }); }, { lip: 0 });
+
+  // ---------- behind the door (0 is the middle and the floor) ----------
+  const opening = (hw, top, bot = 60) => archP(0, hw, top, bot);
+  const ringP = (a, b, top) => `M${-b} 40V${top + a}A${b} ${b} 0 0 1 ${b} ${top + a}V40H${a}V${top + a}A${a} ${a} 0 0 0 ${-a} ${top + a}V40z`;
+  const cut = (B, p) => { const x = B.x; x.save(); x.globalCompositeOperation = 'destination-out'; x.fillStyle = '#000'; x.fill(new Path2D(p)); x.restore(); };
+  function wallOf(B, C, w, h, c) { B.wash(R(-w, -h, w * 2, h + 40), c, { to: mix(c, C.stone2, .5), g: [0, -h * .6, 0, 40], ps: 1.1, pig: .8, rim: 0 }); A.band(B, C, -w, w, -h + 24, 20, { teeth: 1 }); A.band(B, C, -w, w, -78, 8); B.gold(`M${-w} ${-h + 30}H${w}`, 1.6, C.gold); A.band(B, C, -w, w, -16, 18); }
+  function column(B, C, X, top, w) { const st = light(C.stone, .25); B.drop(() => B.wash(`M${X - w} -30L${X - w * .86} ${top + 40}H${X + w * .86}L${X + w} -30z`, st, { rw: 14, rim: 1.5, ps: .7 }), 8, .4); let p = ''; for (let i = -2; i <= 2; i++) p += `M${X + i * w * .36} -34L${X + i * w * .31} ${top + 44}`; B.ink(p, dark(C, C.stone2, .35), 1.3, .5).ink(`M${X - w} -30L${X - w * .86} ${top + 40}M${X + w} -30L${X + w * .86} ${top + 40}`, C.ink, 1, .6); B.drop(() => B.wash(`M${X - w * 1.35} ${top}h${w * 2.7}l${-w * .25} 14C${X + w * 1.2} ${top + 30} ${X + w} ${top + 40} ${X + w * .9} ${top + 44}H${X - w * .9}C${X - w} ${top + 40} ${X - w * 1.2} ${top + 30} ${X - w * 1.1} ${top + 14}z`, st, { rw: 6 }), 6, .4); [-1, 1].forEach(s => B.gold(`M${X} ${top + 40}C${X + s * w * .2} ${top + 18} ${X + s * w} ${top + 10} ${X + s * w * 1.1} ${top + 24}C${X + s * w * 1.1} ${top + 34} ${X + s * w * .8} ${top + 32} ${X + s * w * .84} ${top + 24}`, 1.8, C.gold)); B.drop(() => B.wash(R(X - w * 1.35, -34, w * 2.7, 40), st, { rw: 6 }), 6, .35).ink(R(X - w * 1.35, -34, w * 2.7, 40), C.ink, 1, .55); B.gold(`M${X - w * 1.3} -26H${X + w * 1.3}`, 1.4, C.gold); }
+  const arcAt = (hw, top, bot) => t => { const a = PI * hw, s = -(top + hw) + bot, L = a + 2 * s, d = t * L; return d < s ? [-hw, bot - d] : d > s + a ? [hw, top + hw + (d - s - a)] : [-Math.cos((d - s) / hw) * hw, top + hw - Math.sin((d - s) / hw) * hw]; };
+  // the hall: an arch with curtains
+  const hall1 = (C, k) => sheet([-330, -640, 330, 30], 111, k, (B, x) => { wallOf(B, C, 330, 640, C.stone); const hw = 168, top = -486; B.drop(() => B.wash(ringP(hw, hw + 26, top), light(C.stone, .3), { rw: 8 }), 8, .4).ink(ringP(hw, hw + 26, top), C.ink, 1, .55).ink(ringP(hw + 5, hw + 20, top), C.gold, 1.3, .85); B.both(() => { B.at(0, top - 34, 1.5, -.02, () => A.acanthus(B, 1.8, C.gold)); column(B, C, 246, -560, 25); }, 0); B.drop(() => B.wash(`M-20 ${top - 34}H20L14 ${top + 8}H-14z`, light(C.stone, .4), { rw: 4 }), 6, .4).ink(`M-20 ${top - 34}H20L14 ${top + 8}H-14z`, C.ink, 1, .6); cut(B, opening(hw, top));
+    B.both(() => { const dr = C.drape, p = `M0 ${top - 2}C70 ${top - 4} 168 ${top + 60} 170 ${top + 170}V30H112C120 -60 140 -140 168 -190C110 -260 60 -380 0 ${top - 2}z`; const q = `M0 ${top - 2}C70 ${top - 4} 168 ${top + 60} 170 ${top + 170}V-190H164C110 -262 40 -370 0 ${top - 2}zM166 -190C134 -130 112 -60 104 30H170V-190z`; B.drop(() => B.wash(q, dr, { to: mix(dr, C.wood, .35), g: [0, -300, 180, 0], rw: 12, rim: 1.6, ps: .7, pig: 1 }), 9, .42); B.ink(q, mix(dr, '#3A1A14', .6), 1.1, .7); let f = ''; for (let i = 1; i < 7; i++) f += `M${12 * i} ${top + 6 * i * i * .5}C${50 + i * 16} ${-380 + i * 4} ${120 + i * 6} ${-270 + i * 8} 166 ${-196}M166 -186C${140 + i * 4} -130 ${108 + i * 9} -60 ${106 + i * 9} 28`; B.ink(f, mix(dr, '#3A1A14', .5), 1.3, .38); B.ink(f, light(dr, .5), .7, .25); B.gold('M170 -198C160 -202 154 -190 160 -182C164 -176 170 -178 170 -178M160 -186C150 -160 154 -140 152 -120M152 -120l-5 22h10z', 3, C.gold); B.gold(`M2 ${top + 4}C50 ${top + 70} 110 -268 164 -192`, 1.4, C.gold); }, 0);
+  }, { lip: 3.4 });
+  const hall2 = (C, k) => sheet([-330, -640, 330, 30], 113, k, (B, x) => { wallOf(B, C, 330, 640, light(C.stone, .1)); const hw = 158, top = -448; B.drop(() => B.wash(ringP(hw, hw + 30, top), light(C.stone, .35), { rw: 8 }), 8, .4).ink(ringP(hw, hw + 30, top), C.ink, 1, .55).ink(ringP(hw + 8, hw + 22, top), C.gold, 1.2, .8); B.both(() => { A.panel(B, C, 222, -520, 84, 420, { gold: 1 }); A.panel(B, C, 236, -506, 56, 392); const g = x; g.fillStyle = rad(g, 264, -330, 2, 90, [[0, rgba('#FFE7B0', .9)], [1, rgba('#FFE0A0', 0)]]); g.fillRect(170, -430, 190, 200); B.gold('M264 -250C264 -280 246 -282 242 -300M264 -250C264 -280 282 -282 286 -300M264 -240V-312M256 -240h16M264 -240C258 -230 258 -222 264 -214C270 -222 270 -230 264 -240', 3, C.gold); [[242, -300], [264, -312], [286, -300]].forEach(([X, Y]) => { B.wash(R(X - 3.5, Y - 26, 7, 26), '#FFFDF6', { rw: 2 }); B.fill(`M${X} ${Y - 46}C${X - 6} ${Y - 34} ${X - 4} ${Y - 27} ${X} ${Y - 27}C${X + 4} ${Y - 27} ${X + 6} ${Y - 34} ${X} ${Y - 46}z`, '#FFE9A8').ink(`M${X - 5} ${Y}h10`, C.gold, 2.4, 1); }); }, 0); cut(B, opening(hw, top)); A.garland(B, C, arcAt(hw + 12, top - 12, 20), 34, 23, {}); A.bunch(B, C, 0, top - 14, 78, 46, 11, { turn: 1, leaves: 20, buds: 6 }); }, { lip: 3.2 });
+  const hall3 = (C, k) => sheet([-330, -640, 330, 30], 115, k, (B, x) => { wallOf(B, C, 330, 640, light(C.stone, .05)); const hw = 116, top = -432; B.drop(() => B.wash(ringP(hw, hw + 24, top), C.wood, { rw: 8, ps: .5 }), 8, .4).ink(ringP(hw, hw + 24, top), C.ink, 1.2, .7).ink(ringP(hw + 7, hw + 17, top), C.gold, 1.3, .8); B.both(() => { const w = archP(244, 52, -430, -90); B.drop(() => B.wash(archP(244, 66, -446, -80), light(C.stone, .3), { rw: 6 }), 6, .4).ink(archP(244, 66, -446, -80), C.ink, 1, .55).ink(archP(244, 59, -438, -85), C.gold, 1.2, .85); B.wash(w, mix(C.glass, C.sky2, .5), { to: C.glow, g: [0, -430, 0, -60] }); let p = 'M244 -430V-90'; for (let i = 1; i < 6; i++) p += `M192 ${-90 - i * 56}h104`; B.ink(p, '#FFF8EC', 3, .95).ink(w, C.ink, 1.4, .7); }, 0); cut(B, opening(hw, top)); A.bunch(B, C, 0, top - 22, 60, 34, 7, { turn: 3, leaves: 16, buds: 4 }); }, { lip: 3.2 });
+  const chandelier = (C, k) => sheet([-150, -260, 150, 96], 117, k, (B, x) => { const g = C.gold; x.fillStyle = rad(x, 0, -10, 6, 148, [[0, rgba('#FFE8B4', .0)], [1, rgba('#FFE8B4', 0)]]); B.gold('M0 -260V-96', 2.4, g); B.gold('M0 -96C-14 -84 -14 -66 0 -56C14 -66 14 -84 0 -96M0 -56C-20 -40 -22 0 0 30C22 0 20 -40 0 -56M0 30C-10 40 -10 54 0 62C10 54 10 40 0 30', 4, g); B.fill('M0 -54C-16 -38 -18 0 0 26C18 0 16 -38 0 -54z', mix(g, '#FFFFFF', .25)); B.both(() => { [[46, -14, -44], [88, -26, -58], [126, -40, -74]].forEach(([X, Y, Z], i) => { B.gold(`M4 ${14 - i * 14}C${X * .4} ${48 - i * 10} ${X} ${40 - i * 8} ${X} ${Y}`, 3.6 - i * .5, g); B.gold(`M${X - 9} ${Y}h18M${X - 6} ${Y + 4}h12`, 3, g); B.wash(R(X - 3.6, Y - 24, 7.2, 24), '#FFFDF6', { rw: 2 }); B.fill(`M${X} ${Y - 46}C${X - 7} ${Y - 33} ${X - 4} ${Y - 25} ${X} ${Y - 25}C${X + 4} ${Y - 25} ${X + 7} ${Y - 33} ${X} ${Y - 46}z`, '#FFEDB0'); for (let j = 1; j < 5; j++) B.fill(O(X, Y + 6 + j * 7, 2.6, 3), '#FFFFFF', .95).ink(O(X, Y + 6 + j * 7, 2.6, 3), g, .7, .8); }); for (let j = 0; j < 12; j++) { const t = j / 11, X = lerp(4, 126, t), Y = -70 + 4 * t * 60 * (1 - t) + t * 44; B.fill(O(X, Y, 3), '#FFFFFF').ink(O(X, Y, 3), mix(g, '#FFFFFF', .3), .8, .9); } }, 0); for (let j = 0; j < 4; j++) B.fill(O(0, 66 + j * 8, 3 + (j === 3) * 2), '#FFFFFF', .95).ink(O(0, 66 + j * 8, 3 + (j === 3) * 2), g, .8, .9); }, { lip: 1.6 });
+  // the garden: an arch of roses, lamps, cypresses, a bough with lanterns
+  const trellis = (C, k) => sheet([-250, -600, 250, 12], 121, k, (B, x) => { const wt = light(C.stone, .35); const hw = 150, top = -470; B.drop(() => B.wash(ringP(hw, hw + 46, top).replace(/40/g, '8'), rgba(wt, .001), { pig: 0, rim: 0 }), 0, 0); let p = `M${-hw} 6V${top + hw}A${hw} ${hw} 0 0 1 ${hw} ${top + hw}V6`, q = `M${-hw - 44} 6V${top + hw}A${hw + 44} ${hw + 44} 0 0 1 ${hw + 44} ${top + hw}V6`, l = ''; const a = arcAt(hw, top, 0), b = arcAt(hw + 44, top - 44, 0); for (let i = 0; i < 30; i++) { const u = a(i / 30), v = b((i + 1) / 30), m = a((i + 1) / 30), n = b(i / 30); l += `M${u}L${v}M${n}L${m}`; } B.ink(l, C.ink, 6, .5).ink(l, wt, 4.4, 1); [p, q].forEach(e => B.ink(e, C.ink, 12, .6).ink(e, wt, 10, 1).ink(e, '#FFFFFF', 2, .6)); A.garland(B, C, arcAt(hw + 22, top - 22, -6), 44, 25, { hang: 1 }); A.bunch(B, C, 0, top - 30, 96, 52, 13, { turn: 2, leaves: 24, buds: 8 }); B.both(() => A.bunch(B, C, 172, -300, 46, 60, 7, { turn: 4, leaves: 14, buds: 4 }), 0); }, { lip: 3 });
+  const lamp = (C, k) => sheet([-44, -330, 44, 8], 123, k, (B, x) => { const ir = mix(C.ink, '#2A2422', .35); B.wash('M-16 4H16L10 -10H5L4 -220H-4L-5 -10H-10z', ir, { rw: 4 }); B.gold('M-7 -40H7M-6 -120H6M-8 -216H8', 2.4, C.gold); B.ink('M0 -196C-18 -196 -26 -210 -20 -220M0 -196C18 -196 26 -210 20 -220', ir, 3, 1); x.fillStyle = rad(x, 0, -256, 2, 40, [[0, '#FFF6D8'], [.5, C.glow], [1, mix(C.glow, C.tree, .6)]]); x.fill(new Path2D('M-16 -222L-24 -284H24L16 -222z')); B.ink('M-16 -222L-24 -284H24L16 -222zM0 -222V-284', ir, 3, 1); B.wash('M-30 -284H30L12 -308H-12z', ir, { rw: 4 }); B.gold('M0 -308V-322M-27 -286H27', 3, C.gold); }, { lip: 2.6 });
+  const cyp = (C, k) => sheet([-64, -420, 64, 8], 125, k, B => { B.wash('M-6 6V-30H6V6z', C.wood, { rw: 3 }); B.at(0, -14, 1, 0, () => A.cypress(B, C, 396, mix(C.leaf, C.ink, .28))); B.at(-5, -14, .84, 0, () => A.cypress(B, C, 380, mix(C.leaf, '#FFFFFF', .05))); }, { lip: 3.4 });
+  const bough = (C, k) => sheet([-40, -20, 330, 360], 127, k, (B, x) => { const tk = mix(C.tree, '#5A3420', .6), r = B.r; B.ink('M340 -20C260 40 160 40 30 70M240 20C200 70 160 110 90 130M300 10C280 80 250 140 200 180M200 44C170 30 130 20 90 24', tk, 9, 1).ink('M340 -20C260 40 160 40 30 70M240 20C200 70 160 110 90 130M300 10C280 80 250 140 200 180', light(tk, .25), 2.4, .6); const P = [[30, 70], [60, 50], [90, 130], [120, 110], [90, 24], [130, 30], [150, 56], [200, 180], [215, 150], [170, 100], [250, 120], [200, 30], [260, 20], [300, 80], [310, 30], [280, 160], [240, 70], [110, 80], [320, 130]]; P.forEach(([X, Y], i) => { for (let j = 0; j < 9; j++) { const a = r() * TAU, q = 8 + r() * 26; B.drop(() => B.at(X + Math.cos(a) * q, Y + Math.sin(a) * q * .8, 1, a, () => A.leaf(B, 26 + r() * 14, 8 + r() * 3, mix(C.tree, ['#FFE3B8', '#8E4F2A', C.leaf][Math.floor(r() * 3)], .35 * r() + .05))), 4, .28); } }); [[70, 130, 74], [182, 190, 110], [262, 150, 60]].forEach(([X, Y, L]) => { B.gold(`M${X} ${Y - 60}V${Y + L - 34}`, 1.6, C.gold); B.at(X, Y + L, 1, 0, () => { x.fillStyle = rad(x, 0, 4, 2, 30, [[0, '#FFF8DE'], [.55, C.glow], [1, mix(C.glow, C.tree, .55)]]); x.fill(new Path2D('M-15 -20H15L20 24H-20z')); B.ink('M-15 -20H15L20 24H-20zM0 -20V24M-18 2H18', mix(C.gold, '#4A2E12', .3), 2, .95); B.wash('M-19 -20H19L7 -36H-7z', C.gold, { rw: 3 }); B.ink('M-19 -20H19L7 -36H-7zM-22 24H22', mix(C.gold, '#4A2E12', .5), 1.6, .9); }); }); }, { lip: 2.6 });
+  const hills = (C, k) => sheet([-700, -210, 700, 30], 129, k, (B, x) => { const a = C.hill; B.wash('M-720 40V-90C-560 -190 -440 -130 -330 -100C-200 -170 -60 -200 60 -120C200 -190 360 -180 470 -110C560 -150 640 -140 720 -100V40z', light(a, .25), { ps: 1.4, rw: 14 }); B.ink('M-720 -90C-560 -190 -440 -130 -330 -100C-200 -170 -60 -200 60 -120C200 -190 360 -180 470 -110C560 -150 640 -140 720 -100', C.ink, 1.1, .4); [-520, -470, -300, -270, 230, 262, 420, 530].forEach((X, i) => B.at(X, -70 - (i % 3) * 12, 1, 0, () => A.cypress(B, C, 70 + (i % 3) * 24, mix(C.leaf, a, .35)))); B.drop(() => B.wash('M-720 40V-40C-500 -90 -340 -20 -160 -60C40 -100 200 -30 380 -66C520 -90 640 -50 720 -56V40z', a, { ps: 1.2, rw: 12 }), 10, .25); B.ink('M-720 -40C-500 -90 -340 -20 -160 -60C40 -100 200 -30 380 -66C520 -90 640 -50 720 -56', C.ink, 1, .4); }, { lip: 3 });
+  const cloudS = (C, k, seed) => sheet([-230, -110, 230, 34], seed, k, B => { cloud(B, C, 0, 0, 400, 84, C.cloud); B.x.globalCompositeOperation = 'destination-over'; cloud(B, C, 10, 4, 420, 92, light(C.cloud, .55)); }, { lip: 3 });
+  const swan = (C, k) => sheet([-136, -128, 100, 14], 131, k, (B, x) => { const w = C.dress, sh = mix(w, '#A99A96', .3), L = C.ink; const b = 'M-58 -34C-70 -60 -62 -96 -84 -112C-100 -122 -116 -108 -110 -94C-120 -96 -120 -82 -108 -80C-98 -78 -92 -88 -90 -98C-84 -86 -92 -58 -84 -32C-78 -6 -40 6 0 6C48 6 82 -8 94 -44C80 -38 70 -40 62 -46C40 -62 -10 -62 -30 -38C-40 -28 -52 -24 -58 -34z'; B.wash(b, w, { to: sh, g: [0, -60, 0, 20], rw: 12, ps: .6, pig: .6 }).ink(b, L, 1.5, .75); for (let i = 0; i < 4; i++) { const p = `M-34 ${-30 + i * 5}C-14 ${-62 + i * 7} 40 ${-72 + i * 12} ${88 - i * 10} ${-58 + i * 14}C${70 - i * 8} ${-34 + i * 8} 30 ${-12 + i * 3} -10 ${-10 + i}C-26 -12 -36 -20 -34 ${-30 + i * 5}z`; B.drop(() => B.wash(p, light(w, .2), { to: sh, g: [-30, 0, 100, 0], rw: 7, ps: .5, pig: .5 }), 4, .22).ink(p, L, 1.1, .5); } let f = ''; for (let i = 0; i < 9; i++) f += `M${-14 + i * 10} ${-16 - i * 1.6}q10 -10 20 -10`; B.ink(f, L, .9, .4); B.wash('M-110 -100C-122 -98 -128 -88 -126 -82C-118 -80 -110 -84 -106 -90z', '#D98A4E', { rw: 3 }).ink('M-110 -100C-122 -98 -128 -88 -126 -82C-118 -80 -110 -84 -106 -90', L, 1.2, .8); B.fill(O(-100, -102, 1.5), '#2A1B14'); B.fill('M-113 -101L-104 -104L-106 -96z', '#3A2A24', .8); B.gold('M-86 -70C-80 -66 -74 -66 -70 -70', 2.4, C.gold); }, { lip: 3 });
+  const reeds = (C, k) => sheet([-130, -190, 130, 10], 133, k, (B, x) => { const r = B.r; for (let i = 0; i < 26; i++) { const X = -105 + i * 8.4, h = 70 + r() * 90, l = (r() - .5) * 60, c = mix(C.leaf, i % 3 ? C.tree : '#FFFFFF', r() * .35), p = `M${X - 4} 8C${X - 3} ${-h * .5} ${X + l * .4} ${-h * .8} ${X + l} ${-h}C${X + l * .5} ${-h * .7} ${X + 5} ${-h * .4} ${X + 5} 8z`; B.drop(() => B.wash(p, c, { rw: 3, ps: .4 }), 3, .22).ink(p, dark(C, c, .5), .8, .4); if (i % 5 === 2) B.at(X + l * .3, -h - 16, 1, l * .006, () => { B.ink('M0 34V0', dark(C, c, .3), 2, .9); B.wash('M-4.500 0C-5 -22 5 -22 4.500 0z', C.wood, { rw: 3 }); }); } A.bunch(B, C, -60, -14, 44, 26, 5, { half: 1, leaves: 12, buds: 3 }); A.bunch(B, C, 52, -10, 36, 22, 4, { half: 1, leaves: 10, buds: 3, turn: 2 }); }, { lip: 2.6 });
+  // the rotunda: what stands behind the two, and what stands in front
+  const rotB = (C, k) => sheet([-180, -400, 180, 16], 141, k, (B, x) => { const st = mix(C.stone, C.stone2, .35); x.fillStyle = rad(x, 0, -190, 10, 210, C.dark ? [[0, rgba(light(C.glow, .25), .95)], [1, rgba(mix(C.glow, C.sky, .45), .75)]] : [[0, rgba(light(C.cloud, .72), .9)], [1, rgba(light(C.cloud, .4), .5)]]); x.fillRect(-150, -390, 300, 392); [-92, 92].forEach(X => { B.drop(() => B.wash(R(X - 11, -372, 22, 366), st, { rw: 7 }), 5, .3).ink(R(X - 11, -372, 22, 366), C.ink, .9, .5).ink(`M${X - 4} -366V-10M${X + 4} -366V-10`, C.ink, .7, .3); }); for (let X = -78; X < 80; X += 22) A.baluster(B, C, X, -58, 46); B.drop(() => B.wash(R(-96, -68, 192, 11), st, { rw: 3 }), 4, .3).ink(R(-96, -68, 192, 11), C.ink, .9, .5); B.wash(R(-160, -392, 320, 26), st, { rw: 5 }).ink('M-160 -368H160', C.ink, .9, .5); A.garland(B, C, t => [lerp(-88, 88, t), -362 + 150 * t * (1 - t)], 13, 13, {}); }, { lip: 2.4 });
+  const rotF = (C, k) => sheet([-240, -700, 240, 50], 143, k, (B, x) => { const st = C.stone, li = light(st, .3), dome = 'M-178 -452C-176 -560 -96 -628 0 -632C96 -628 176 -560 178 -452z'; B.wash(dome, C.roof, { to: mix(C.roof, '#2E3038', .25), g: [-100, 0, 190, 0], rw: 12, ps: .7 }); let p = ''; for (let i = -3; i <= 3; i++) p += `M0 -632C${i * 26} -624 ${i * 50} -560 ${i * 52} -452`; B.ink(p, light(C.roof, .45), 3, .8).ink(p, C.ink, 1, .4).ink(dome, C.ink, 1.3, .7); B.gold('M-170 -470C-60 -456 60 -456 170 -470', 2, C.gold); B.drop(() => B.wash('M-26 -628H26L20 -648H-20z', li, { rw: 4 }), 4, .3).ink('M-26 -628H26L20 -648H-20z', C.ink, 1, .6); B.gold('M0 -648V-690M-7 -664a7 7 0 1 0 14 0a7 7 0 1 0 -14 0M0 -690l-5 9h10z', 2.6, C.gold);
+    A.band(B, C, -196, 196, -456, 18, { teeth: 1 }); B.drop(() => B.wash(R(-186, -434, 372, 34), li, { rw: 6 }), 6, .35).ink(R(-186, -434, 372, 34), C.ink, 1, .55); [-1, 1].forEach(s => { B.at(0, -416, .9, 0, () => A.acanthus(B, 1.8, C.gold), s < 0); B.at(s * 92, -416, .8, 0, () => A.acanthus(B, 2, C.gold), s < 0); }); A.band(B, C, -190, 190, -402, 10); [-164, 164].forEach(X => column(B, C, X, -392, 15)); B.drop(() => B.wash('M-204 -4H204V12H-204zM-222 12H222V30H-222zM-240 30H240V50H-240z', li, { rw: 5 }), 6, .35).ink('M-204 -4H204V12H-204zM-222 12H222V30H-222zM-240 30H240V50H-240z', C.ink, 1, .55); B.gold('M-200 2H200', 1.4, C.gold);
+    B.both(() => A.garland(B, C, t => [lerp(0, 156, t), -392 + 130 * t * (1 - t) * 1.3], 12, 15, {}), 0); A.bunch(B, C, 0, -392, 50, 32, 8, { leaves: 16, buds: 4 }); B.both(() => { A.bunch(B, C, 164, -360, 34, 40, 6, { leaves: 12, buds: 3, turn: 2 }); A.garland(B, C, t => [164 + 13 * Math.sin(t * 13), -340 + t * 290], 15, 10, {}); A.bunch(B, C, 178, -6, 48, 30, 7, { half: 1, leaves: 14, buds: 4 }); }, 0); }, { lip: 3 });
+  const balu = (C, k) => sheet([0, -84, 144, 4], 145, k, (B, x) => { for (let X = 12; X < 144; X += 24) A.baluster(B, C, X, -66, 58); B.wash(R(0, -80, 144, 14), light(C.stone, .35), { rw: 3 }).ink('M0 -80H144M0 -76H144M0 -66H144', C.ink, 1, .5); B.wash(R(0, -10, 144, 14), light(C.stone, .2), { rw: 3 }).ink('M0 -10H144', C.ink, 1, .5); B.gold('M0 -71H144', 1.2, C.gold); }, { lip: 0 });
+  // what one walks on, seen from above: x across, y along the way
+  const floorH = (C, k) => sheet([-260, 0, 260, 520], 151, k, (B, x) => { const a = light(C.stone, .25), b = mix(C.stone2, C.cloud, .25); B.fill(R(-260, 0, 520, 520), a); const s = 65; for (let j = 0; j < 8; j++) for (let i = -4; i < 4; i++) { const X = i * s, Y = j * s; B.wash(`M${X + s / 2} ${Y}L${X + s} ${Y + s / 2}L${X + s / 2} ${Y + s}L${X} ${Y + s / 2}z`, (i + j) % 2 ? b : mix(a, b, .35), { rw: 4, ps: .8 }).ink(`M${X + s / 2} ${Y}L${X + s} ${Y + s / 2}L${X + s / 2} ${Y + s}L${X} ${Y + s / 2}z`, C.ink, .8, .35); } const d = C.drape; B.drop(() => B.wash(R(-78, -10, 156, 540), d, { rw: 10, rim: 1.3, ps: .8 }), 8, .4, 0, 0); B.ink('M-70 0V520M70 0V520', C.gold, 2.4, .95).ink('M-64 0V520M64 0V520', C.gold, 1, .9); for (let j = 0; j < 4; j++) [1, -1].forEach(s => B.at(0, 65 + j * 130, .72, 0, () => A.acanthus(B, 2, C.gold), s < 0)); }, { lip: 0 });
+  const floorG = (C, k) => sheet([-260, 0, 260, 520], 153, k, (B, x) => { const g = mix(C.hill, C.leaf, .3), r = B.r; B.wash(R(-270, -10, 540, 540), g, { ps: 1.2, rim: 0 }); let p = ''; for (let i = 0; i < 260; i++) { const X = (r() - .5) * 520, Y = r() * 520; p += `M${X} ${Y}l${(r() - .5) * 6} ${-6 - r() * 8}`; } B.ink(p, mix(g, C.ink, .4), 1, .35); B.wash('M-86 -10H86V530H-86z', mix(C.stone, C.cloud, .15), { rw: 10, ps: .8 }); for (let j = 0; j < 9; j++) for (let i = 0; i < 3; i++) { const X = -78 + i * 52 + (j % 2) * 10 + r() * 4, Y = j * 58 + r() * 5 + 4, w = 40 + r() * 8, h = 46 + r() * 6; if (Y + h > 520) continue; const s = `M${X + 6} ${Y}L${X + w} ${Y + 3}L${X + w + 2} ${Y + h - 6}L${X + w - 8} ${Y + h}L${X} ${Y + h - 4}L${X + 1} ${Y + 8}z`; B.drop(() => B.wash(s, light(mix(C.stone, C.stone2, r() * .6), .15), { rw: 4, ps: .5 }), 3, .3).ink(s, C.ink, .9, .4); } for (let i = 0; i < 34; i++) { const X = (r() - .5) * 230, Y = r() * 500 + 10; B.drop(() => B.at(X, Y, 1, r() * 6, () => B.fill('M0 0C3 -6 11 -6 13 0C10 4 4 5 0 0z', i % 2 ? C.rose2 : C.rose)), 2, .3); } [-1, 1].forEach(s => { for (let j = 0; j < 9; j++) B.at(s * (102 + r() * 10), 30 + j * 56, 1, r() * 6, () => { for (let q = 0; q < 3; q++) B.at(0, 0, 1, q * 2.1, () => A.leaf(B, 20, 6, C.leaf)); A.rose(B, 9 + r() * 4, j % 2 ? C.rose : C.rose2); }); }); }, { lip: 0 });
+  const deck = (C, k) => sheet([-140, 0, 140, 280], 155, k, (B, x) => { B.wash(R(-145, -5, 290, 290), light(C.stone, .1), { ps: .8, rim: 0 }); const r = B.r; for (let j = 0; j < 7; j++) for (let i = 0; i < 4; i++) { const X = -140 + i * 80 - (j % 2) * 40, s = R(X + 1.5, j * 40 + 1.5, 77, 37); B.wash(s, mix(light(C.stone, .25), C.stone2, r() * .5), { rw: 5, ps: .5 }).ink(s, C.ink, .9, .4); } for (let i = 0; i < 12; i++) B.drop(() => B.at((r() - .5) * 220, r() * 270, 1, r() * 6, () => B.fill('M0 0C3 -6 11 -6 13 0C10 4 4 5 0 0z', i % 2 ? C.rose2 : C.rose)), 2, .3); }, { lip: 0 });
+  const water = (C, k) => sheet([-260, 0, 260, 520], 157, k, (B, x) => { const w = C.water, r = B.r; B.wash(R(-270, -10, 540, 540), w, { ps: 1.8, rim: 0 }); for (let i = 0; i < 16; i++) { const Y = i * 33 + 8, a = 5 + r() * 5, o = r() * 6; let p = `M-265 ${Y}`; for (let X = -265; X < 265; X += 53) p += `q13 ${-a} 26.500 0t26.500 0`; B.ink(p, light(w, .7), 5, .5).ink(p, mix(w, C.ink, .4), 1, .35); } for (let i = 0; i < 9; i++) { const X = (r() - .5) * 480, Y = r() * 480 + 20, s = 60 + r() * 60; B.fill(O(X, Y, s, 8), light(C.cloud, .35), .28); } }, { lip: 0 });
+  const heaven = (C, k) => sheet([-360, -760, 360, 60], 159, k, (B, x) => { B.wash(R(-370, -770, 740, 840), C.sky, { to: light(C.cloud, .25), g: [0, -420, 0, 40], ps: 2.2, pig: .5, rim: 0 });
+    // at night: stars and a full moon of paper beside the rotunda
+    if (C.dark) { const r = A.rng(77); for (let i = 0; i < 150; i++) { x.globalAlpha = .25 + r() * .6; x.fillStyle = '#FFF3DA'; x.beginPath(); x.arc((r() - .5) * 720, -60 - r() * 690, .5 + r() * r() * 1.3, 0, 7); x.fill(); } x.globalAlpha = 1;
+      x.fillStyle = rad(x, 76, -212, 28, 150, [[0, rgba('#FFE9C2', .55)], [.4, rgba('#C9D0F0', .16)], [1, rgba('#C9D0F0', 0)]]); x.fillRect(-360, -560, 720, 620); B.drop(() => B.fill(O(76, -212, 33), '#FFF1D6'), 5, .3); [[-10, -8, 8], [9, 5, 10], [-5, 13, 5], [13, -13, 4.5]].forEach(([a, b, s]) => { x.globalAlpha = .16; B.fill(O(76 + a, -212 + b, s), '#B79B74'); }); x.globalAlpha = 1; return; }
+    x.fillStyle = rad(x, 0, -170, 6, 330, [[0, '#FFF6F0'], [.50, '#FFEADB'], [.515, rgba(light(C.cloud, .55), .75)], [1, rgba(light(C.cloud, .6), 0)]]); x.fillRect(-360, -560, 720, 620); for (let i = 0; i < 3; i++) B.ink(O(0, -170, 170 + i * 34), light(C.cloud, .3), 1.2, .5 - i * .14); }, { lip: 0 });
+
+  window.WaadWaraqSheets = { cover, hall1, hall2, hall3, chandelier, trellis, lamp, cyp, bough, hills, cloudS, swan, reeds, rotB, rotF, balu, floorH, floorG, deck, water, heaven, cloud, slate, bricks, grad, rad, light, dark, sky, wing, block, door, tree, terr, stairs, rail, vase, base, couple, banner, seal, wall };
+})();
+
+</script>
+<script>
+/* Waad — the live scene of «waraq»: a palace of cut paper in an arched niche. Every sheet (waraq-sheets.js) stands at its own depth, with
+   its cut edge, its grain and a soft shadow on what is behind it; the doors turn on hinges, the stairs are real steps, the pearls, the
+   ring box and the rings are modelled. Behind the door the paper goes on: a hall, a garden, a lake with a rotunda, and the camera only
+   ever walks forward. Plain WebGL2 on the stage of scene3d.js with the film layer of cine3d.js. All drawn and modelled here in code. */
+(function () {
+  'use strict';
+  const SC = window.WaadScene, CN = window.WaadCine, AR = window.WaadWaraqArt, SH = window.WaadWaraqSheets, { rbox } = SC, { lin } = SC.m, { lerp, clamp } = SC, PI = Math.PI, TAU = PI * 2;
+  const D = 7, YF = -.65, NW = .825, NS = .697, NB = -1.514, ND = .34; // the eye of the first picture, the floor behind the door, the niche: half width, where its arch starts, its foot, its depth
+  const Z = { hall1: -1.5, chand: -3.1, hall2: -3.5, hall3: -4.7, trellis: -7.2, gate: -10.2, shore: -10.6, rot: -17.2, far: -24 };
+  const back = u => { u = clamp(u, 0, 1); return u >= 1 ? 1 : 1 - Math.pow(1 - u, 3) * (1 + 2.1 * u * 1.6) * Math.cos(u * PI * .9) / 1; }, E = (u, a, b) => { const t = clamp((u - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); };
+  const COM = `#version 300 es
+  precision highp float; uniform vec3 uCP; uniform vec2 uF, uSh; uniform float uT;
+  ` + CN.PICK, PROJ = `vec4 proj(vec3 w){ vec3 v = w - uCP; float d = -v.z; return vec4(v.x * uF.x + uSh.x * d, v.y * uF.y + uSh.y * d, d * 1.0025 - .06, d); }
+  `, LIT = `uniform vec3 uL, uKey; uniform vec4 uFc, uRl;
+  vec4 fin(vec3 c, float a){
+  #ifdef CINE
+    return vec4(c, a);
+  #else
+    c *= 1.04; c = c / (1. + max(c - .8, 0.) * .5); return vec4(pow(clamp(c, 0., 1.), vec3(1. / 2.2)), a);
+  #endif
+  }
+  float h2(vec2 p){ p = fract(p * vec2(123.34, 345.45)); p += dot(p, p + 34.345); return fract(p.x * p.y); }
+  float ns(vec2 p){ vec2 i = floor(p), f = fract(p); f = f * f * (3. - 2. * f); return mix(mix(h2(i), h2(i + vec2(1., 0.)), f.x), mix(h2(i + vec2(0., 1.)), h2(i + 1.), f.x), f.y); }
+  // the niche: below zero inside
+  float niche(vec2 p){ return p.y > ${NS} ? length(p - vec2(0., ${NS})) - ${NW} : max(abs(p.x) - ${NW}, ${NB} - p.y); }
+  // the light comes from the upper right; what lies deep in the niche gets the shadow of its edge, and of the sheet that rolls down
+  float inNiche(vec3 w){ float k = max(-w.z, 0.); float s = niche(w.xy + uL.xy / uL.z * k * 1.15); float e = niche(w.xy); return (1. - .24 * smoothstep(-.02 - k * .50, .03 + k * .30, s)) * (1. - .08 * smoothstep(-.20, .0, e)); }
+  float roll(vec2 p){ float d = p.y - uRl.x; return 1. - uRl.y * exp(-d * d * (d < 0. ? 9. : 60.)) * smoothstep(1.25, .6, abs(p.x)); }
+  `;
+  // a sheet: the paper with its print
+  const PAPER = `uniform sampler2D uTx; uniform vec4 uFg, uMt; uniform vec3 uTn;
+  // uMt: in the niche, light of its own, relief, is it an additive light
+  vec4 paper(vec2 uv, vec3 W, float d){ vec2 sz = vec2(textureSize(uTx, 0)); float bl = max(uFc.x * abs(1. / d - 1. / uFc.y) - .8, 0.), lo = log2(1. + bl); vec2 dx = dFdx(uv), dy = dFdy(uv); vec4 t;
+    if (bl > .6) { t = vec4(0.); float a = h2(floor(gl_FragCoord.xy)) * .8; for (int i = 0; i < 6; i++) { float r = sqrt((float(i) + .4) / 6.) * bl * .75, q = float(i) * 2.4 + a * .3; t += texture(uTx, uv + dx * r * cos(q) + dy * r * sin(q), lo + .15); } t /= 6.; } else t = texture(uTx, uv, -.55);
+    if (t.a < .004) discard; vec3 c = pow(t.rgb / t.a, vec3(2.2)) * uTn; float lum = dot(c, vec3(.3, .6, .1));
+    float sh = 1.; if (uMt.z > 0.) { float px = max(length(dx * sz), 1.); vec2 e = 2.2 * px / sz; float lv = log2(px) + .6; vec2 g = vec2(textureLod(uTx, uv + vec2(e.x, 0.), lv).a - textureLod(uTx, uv - vec2(e.x, 0.), lv).a, textureLod(uTx, uv + vec2(0., e.y), lv).a - textureLod(uTx, uv - vec2(0., e.y), lv).a); sh += uMt.z * dot(-g, normalize(uL.xy)) * step(.5, t.a); }
+    vec2 gp = W.xy * 190. + W.z * 50.; float gr = ns(gp) * .6 + ns(gp * 2.3) * .4; sh *= .975 + .05 * gr; if (uMt.x > 0.) sh *= inNiche(W) * roll(W.xy);
+    sh *= 1.03 - .05 * length((W.xy - uCP.xy) / max(d, 1.) * 4. - vec2(.5, .8)) * .35; float em = uMt.y * smoothstep(.10, .34, c.r - c.b) * smoothstep(.30, .62, lum); c *= uKey * mix(sh, 1., min(em, 1.)); c += c * em * vec3(.36, .22, .06); c = mix(c, uFg.rgb, uFg.a); return vec4(c, t.a); }
+  `;
+  const QUAD = `uniform vec3 uO, uU, uV; uniform vec4 uE; out vec2 v; out vec3 vW; void main(){ vec2 c = vec2(gl_VertexID & 1, gl_VertexID >> 1), p = mix(-uE.xy, 1. + uE.zw, c); v = p; vW = uO + uU * p.x + uV * p.y; gl_Position = proj(vW); }`;
+  const NR = `layout(location=0) in vec3 p; layout(location=1) in vec3 n; `;
+  const SRC = {
+    ly: [COM + PROJ + QUAD, COM + LIT + PAPER + `in vec2 v; in vec3 vW; uniform vec2 uRp; out vec4 o; void main(){ if (uMt.x > 0. && niche(vW.xy) > .0) discard; vec2 uv = v; if (uRp.x > 0.) uv *= uRp; else { vec2 e = 1. / vec2(textureSize(uTx, 0)); uv = clamp(v, e, 1. - e); } o = paper(uv, vW, uCP.z - vW.z); o = fin(o.rgb * (uMt.w > 0. ? o.a : 1.), o.a * (1. + min(uMt.w, 0.))); }`],
+    // the steps: the painted sheet thrown on them from the eye of the first picture
+    pj: [COM + PROJ + `layout(location=0) in vec3 p; uniform vec3 uO; out vec3 vP, vW; void main(){ vP = p; vW = p + uO; gl_Position = proj(vW); }`, COM + LIT + PAPER + `in vec3 vP, vW; uniform vec4 uBx; out vec4 o; void main(){ if (niche(vW.xy) > .0 && vW.z < 0.) discard; vec2 q = vP.xy * ${D}. / (${D}. - vP.z) * 360.; q = vec2(q.x + 360., 640. - q.y); vec2 uv = (q - uBx.xy) / (uBx.zw - uBx.xy); uv.y = 1. - uv.y; o = paper(uv, vW, uCP.z - vW.z); o = fin(o.rgb, 1.); }`],
+    // the shadow of a sheet
+    sh: [COM + PROJ + QUAD, COM + LIT + `in vec2 v; in vec3 vW; uniform sampler2D uTx; uniform vec4 uSk; uniform vec3 uSc; out vec4 o; void main(){ if (uSk.z > 0. && niche(vW.xy) > 0.) discard; float a = 0.; vec2 m = uSk.xy; for (int i = 0; i < 6; i++) { float r = sqrt((float(i) + .5) / 6.), q = float(i) * 2.39996 + h2(floor(gl_FragCoord.xy)) * 1.2; vec2 u = v + m * r * vec2(cos(q), sin(q)); vec2 b = smoothstep(-m * .5, m * .5, u) * smoothstep(1. + m * .5, 1. - m * .5, u); a += textureLod(uTx, clamp(u, 0., 1.), uFc.w + uSk.w).a * b.x * b.y; } a /= 6.; o = vec4(mix(vec3(1.), uSc, a * uFc.z), 1.); }`],
+    // a soft round shadow
+    bl: [COM + PROJ + QUAD, COM + `in vec2 v; in vec3 vW; uniform vec3 uSc; uniform vec4 uFc; out vec4 o; void main(){ vec2 q = v * 2. - 1.; float a = pow(max(0., 1. - dot(q, q)), 1.5); o = vec4(mix(vec3(1.), uSc, a * uFc.z), 1.); }`],
+    // the wall with its arched hole
+    wl: [COM + PROJ + QUAD, COM + LIT + `in vec2 v; in vec3 vW; uniform vec3 uCl; uniform float uWd; out vec4 o;
+      float box(vec2 p, vec2 b, float r){ vec2 q = abs(p) - b + r; return length(max(q, 0.)) + min(max(q.x, q.y), 0.) - r; }
+      float mould(float d){ return .020 * exp(-d * d * 3200.) + .012 * exp(-(d + .045) * (d + .045) * 9000.); }
+      float hgt(vec2 p){ float h = .0007 * ns(p * 34.) + .0005 * ns(p * 95. + 7.) + .006 * ns(p * 4.); if (uWd > 0.) { vec2 q = vec2(abs(p.x) - 2.02, p.y + .02); h += mould(box(q, vec2(.78, 1.50), .05)) + .8 * mould(box(q, vec2(.64, 1.36), .22)); } return h; }
+      void main(){ float d = niche(vW.xy), w = fwidth(d); float a = smoothstep(-w * .5, w * .5, d); if (a < .003) discard; vec2 p = vW.xy; float e = .004; float h = hgt(p); vec3 n = normalize(vec3(-(hgt(p + vec2(e, 0.)) - h) / e, -(hgt(p + vec2(0., e)) - h) / e, 1.)); vec2 g = vec2(niche(p + vec2(e, 0.)) - d, niche(p + vec2(0., e)) - d) / e; float b = smoothstep(.016, .0, d); n = normalize(n + vec3(-g * b * .9, 0.));
+        float l = dot(n, uL) / uL.z; vec3 c = uCl * uKey * (.45 + .55 * l); c *= vec3(1.0, 1.015, 1.05) * (1.07 - .035 * length(p - vec2(.9, 1.3))); c *= mix(vec3(1.), vec3(1.05, 1.02, .97), exp(-d * 9.)); c = mix(c, vec3(1., .95, .86) * .95, smoothstep(.007 + w, .002, d) * .55 * smoothstep(-.5, .8, dot(-g, vec2(-.5, -.6)) + .35)); c *= roll(p); o = fin(c, a); }`],
+    // the inner side of the niche
+    rv: [COM + PROJ + `layout(location=0) in vec4 p; out vec4 q; void main(){ q = vec4(p.z, p.w, p.xy); gl_Position = proj(vec3(p.xy, p.z)); }`, COM + LIT + `in vec4 q; uniform vec3 uCl; out vec4 o; void main(){ vec2 n = vec2(cos(q.y), sin(q.y)); float l = dot(-n, normalize(uL.xy)), k = -q.x / ${ND}; vec3 c = uCl * uKey * (.97 + .12 * l) * mix(1.04, .92, smoothstep(0., 1., k)); c *= mix(vec3(1.), vec3(1.08, .96, .84), k * .9); c *= roll(q.zw); o = fin(c, 1.); }`],
+    // the first page while it rolls down: flat below the line, a scroll above it
+    rl: [COM + PROJ + `layout(location=0) in vec2 p; uniform vec4 uC; out vec2 s; out vec3 vN, vW; void main(){ float x = p.x * ${NW + .004}, y = mix(${NB - .004}, ${NS + NW + .004}, p.y), c = uC.x + uC.y * (1. - p.x * p.x), a = max(y - c, 0.), r = uC.z * (1. + uC.w * .25 * p.x * p.x), th = a / r, R = r * (1. - .010 * min(th, 30.)); vec3 w = vec3(x, min(y, c), .004); vN = vec3(0., 0., 1.); if (a > 0.) { w.y = c + R * sin(th); w.z = .004 + r - R * cos(th); vN = vec3(0., -sin(th), cos(th)); } s = vec2(x, y); vW = w; gl_Position = proj(w); }`, COM + LIT + PAPER + `in vec2 s; in vec3 vN, vW; uniform vec4 uBx; out vec4 o; void main(){ float d = niche(s) + .004; if (d > 0.) discard; vec3 n = normalize(vN); bool f = gl_FrontFacing; if (!f) n = -n; vec2 q = vec2(s.x * 360. + 360., 640. - s.y * 360.), uv = (q - uBx.xy) / (uBx.zw - uBx.xy); uv.y = 1. - uv.y; vec3 c = f ? paper(uv, vec3(s, 0.), uCP.z - vW.z).rgb / uTn : uTn * uKey * (.97 + .05 * ns(s * 190.)); float l = clamp(dot(n, normalize(vec3(uL.x, uL.y * .9, uL.z))) / uL.z, 0., 1.3); c *= .42 + .58 * l; c = mix(c, vec3(1., .96, .9), smoothstep(-.010, -.002, d) * .35); o = fin(c, 1.); }`],
+    // modelled things: 0 velvet, 1 gold, 2 paper
+    ms: [COM + PROJ + NR + `uniform mat3 uR; uniform vec3 uO; uniform float uS; out vec3 vN, vW; void main(){ vN = uR * n; vW = uR * (p * uS) + uO; gl_Position = proj(vW); }`, COM + LIT + `in vec3 vN, vW; uniform vec3 uCl; uniform float uTy; out vec4 o;
+      vec3 room(vec3 r){ float a = smoothstep(-.2, .9, r.y), s = smoothstep(.80, .95, dot(r, normalize(vec3(.55, .6, .6)))), w = smoothstep(.12, .0, abs(r.x + .45)) * smoothstep(-.2, .4, r.z); return max(mix(vec3(.34, .25, .17), vec3(1.0, .93, .82), a * .8) + s * 1.9 + w * .2 - .10 * smoothstep(.22, .03, abs(r.y + .12)), .08); }
+      void main(){ vec3 n = normalize(vN), V = normalize(uCP - vW), r = reflect(-V, n); float nv = max(dot(n, V), 0.), l = dot(n, uL); vec3 c; if (uTy > .5 && uTy < 1.5) { vec3 f = uCl + (1. - uCl) * pow(1. - nv, 5.); c = room(r) * f * 1.1; } else { float w = clamp((l + .45) / 1.45, 0., 1.); c = uCl * uKey * (.30 + .78 * w * w) ; c += uCl * .22 * pow(1. - nv, 2.5); c *= .985 + .03 * ns(vW.xy * 260.); } c *= inNiche(vW * vec3(1., 1., step(vW.z, 0.))); o = fin(c, 1.); }`],
+    pl: [COM + PROJ + `layout(location=0) in vec3 p; layout(location=1) in vec4 i; out vec3 vN, vW; void main(){ vN = p; vW = p * i.w + i.xyz; gl_Position = proj(vW); }`, COM + LIT + `in vec3 vN, vW; uniform vec3 uCl; out vec4 o; void main(){ vec3 n = normalize(vN), V = normalize(uCP - vW); float nv = max(dot(n, V), 0.), l = clamp((dot(n, uL) + .5) / 1.5, 0., 1.); vec3 h = normalize(uL + V); vec3 c = uCl * uKey * (.26 + .80 * l * l); c = mix(c, c * vec3(1.06, .93, .90), smoothstep(.9, .3, nv)); c += vec3(1., .95, .88) * (pow(max(dot(n, h), 0.), 90.) * 1.1 + pow(max(dot(n, h), 0.), 14.) * .14); c += vec3(.95, .80, .66) * pow(1. - nv, 2.) * .22 * smoothstep(.4, -.6, n.y); o = fin(c, 1.); }`],
+    // loose petals and leaves of paper
+    pt: [COM + PROJ + `layout(location=0) in vec4 A; layout(location=1) in vec4 B; out vec2 v; out vec3 n; flat out float k; out float d; void main(){ v = vec2(gl_VertexID & 1, gl_VertexID >> 1) * 2. - 1.; float a = B.x, b = B.y, c = B.z; vec3 q = vec3(v.x * .62, v.y, .25 * v.x * v.x); mat3 X = mat3(1., 0., 0., 0., cos(a), sin(a), 0., -sin(a), cos(a)), Y = mat3(cos(b), 0., -sin(b), 0., 1., 0., sin(b), 0., cos(b)), W = mat3(cos(c), sin(c), 0., -sin(c), cos(c), 0., 0., 0., 1.); mat3 M = W * Y * X; n = M * vec3(0., 0., 1.); k = B.w; vec3 w = A.xyz + M * q * A.w; d = uCP.z - w.z; gl_Position = proj(w); }`, COM + LIT + `in vec2 v; in vec3 n; flat in float k; in float d; uniform vec3 uPc[3]; out vec4 o; void main(){ float r = length(v * vec2(1. + .35 * v.y, 1.)); float w = fwidth(r) + max(uFc.x * abs(1. / d - 1. / uFc.y) - .8, 0.) * .02, a = 1. - smoothstep(1. - w * 1.6, 1., r + w * .4); if (a < .01) discard; vec3 N = normalize(n); if (N.z < 0.) N = -N; vec3 c = uPc[int(k + .5)] * uKey * (.55 + .5 * clamp(dot(N, uL), 0., 1.)); c *= 1. - .25 * smoothstep(.05, .0, abs(v.x)) * step(v.y, .6); c = mix(c, vec3(1., .96, .9) * .95, smoothstep(.80, .95, r) * .6); o = fin(c, a * smoothstep(.25, .9, d)); }`],
+    gl: [COM + PROJ + `layout(location=0) in vec4 iP; layout(location=1) in vec4 iC; out vec2 v; out vec3 c; void main(){ v = vec2(gl_VertexID & 1, gl_VertexID >> 1) * 2. - 1.; vec4 q = proj(iP.xyz); q.xy += v * iP.w * uF; c = iC.rgb * iC.a; gl_Position = q; }`, `#version 300 es
+      precision highp float; in vec2 v; in vec3 c; out vec4 o; void main(){ float r = length(v), a = pow(max(0., 1. - r), 2.4); if (a < .004 || r > 1.) discard; o = vec4(c * a, 0.); }`]
+  };
+
+  // ---------- shapes ----------
+  const tube = (r0, r, a0, a1, n, m, sq = 1) => { const v = [], ix = []; for (let i = 0; i <= n; i++) { const a = lerp(a0, a1, i / n), c = Math.cos(a), s = Math.sin(a); for (let j = 0; j <= m; j++) { const b = j / m * TAU, x = Math.cos(b), y = Math.sin(b); v.push((r0 + r * x) * c, (r0 + r * x) * s, r * y * sq, x * c, x * s, y / sq); if (i < n && j < m) { const k = i * (m + 1) + j; ix.push(k, k + m + 1, k + 1, k + 1, k + m + 1, k + m + 2); } } } return { v, ix }; };
+  const ball = (n, m) => { const v = [], ix = []; for (let i = 0; i <= n; i++) for (let j = 0; j <= m; j++) { const a = i / n * PI, b = j / m * TAU; v.push(Math.sin(a) * Math.cos(b), Math.cos(a), Math.sin(a) * Math.sin(b)); if (i < n && j < m) { const k = i * (m + 1) + j; ix.push(k, k + 1, k + m + 1, k + 1, k + m + 2, k + m + 1); } } return { v, ix }; };
+  const px = (x, y, z) => { const f = (D - z) / D; return [(x - 360) / 360 * f, (640 - y) / 360 * f, z]; }; // a place of the first picture, at depth z
+  // the steps, and how the eye of the first picture sees them
+  const STEP = (() => { const N = 9, st = [], see = (Y, z) => 640 - Y * 360 * D / (D - z), hw = i => 138 + i * 6.8; for (let i = 0; i < N; i++) { const z = -.15 + i * .045, Y = -.66 - i * .062; st.push({ z, zb: i ? z - .045 : -.19, Y, Yb: Y - .062, w: hw(i), wb: i ? hw(i - 1) + 2 : 136 }); } const Y = -.66 - N * .062; st.push({ z: .33, zb: -.15 + (N - 1) * .045, Y, Yb: Y - .055, w: 268, wb: 258 });
+    const v = [], ix = [], q = (a, b, c, d) => { const k = v.length / 3; v.push(...a, ...b, ...c, ...d); ix.push(k, k + 1, k + 2, k + 2, k + 1, k + 3); }; st.forEach(s => { const x = s.w / 360 * (D - s.z) / D, xb = s.wb / 360 * (D - s.zb) / D; q([-xb, s.Y, s.zb], [xb, s.Y, s.zb], [-x, s.Y, s.z], [x, s.Y, s.z]); q([-x, s.Y, s.z], [x, s.Y, s.z], [-x, s.Yb, s.z], [x, s.Yb, s.z]); });
+    return { box: [84, 856, 636, 1112], steps: st.map(s => [see(s.Y, s.z), see(s.Yb, s.z), s.w, see(s.Y, s.zb), s.wb]), g: { v, ix }, foot: Y }; })();
+
+  function theme(tpl) { const q = (tpl.lux && tpl.lux.waraq) || {}, c = Object.assign({}, AR.PAL, q); return { c, id: tpl.id || 'x', key: lin(q.key || '#FFF5EC').map(x => x * (q.sun || .98)), shade: lin(q.shade || '#8E6A55').map(x => x * .9), glow: lin(c.glow), sky: lin(c.sky2), wall: lin(c.wall), paper: lin(AR.mix(c.wall, '#FFFFFF', .45)), box: lin(q.box || '#FBF3EA'), pearl: lin(q.pearl || '#F3E6DA'), gold: lin(q.metal || '#E9B873'), pet: [c.rose, c.rose2, c.tree].flatMap(lin), dark: !!q.dark }; }
+  const CACHE = new Map(); // what the opening has painted, the page takes over
+
+  function create(host, o) {
+    const th = o.theme, C = th.c, W0 = o.words || {}, small = matchMedia('(pointer:coarse)').matches || innerWidth < 600, asp0 = Math.max(.3, host.clientWidth / Math.max(1, host.clientHeight)), q = small ? 1.4 : 1.8, key = th.id + JSON.stringify(W0) + q + (asp0 > .8);
+    const KEYS = ['block', 'wing', 'terr', 'tree', 'door', 'stairs', 'rail', 'couple', 'v1', 'v2', 'banner', 'seal', 'pearl', 'box', 'lid', 'ring', 'words'], S = { cam: null, a: Object.fromEntries(KEYS.map(k => [k, 1])), roll: 1, seal0: 0, s: 0, two: -.2, calm: 0, E: 0, joy() { S.E = 1; } };
+    let gl, PR, RG = null, T = {}, G = {}, queue = [], last = 0;
+    const V0 = [0, 0, 0, 0], top0 = Math.max(1.79, .925 / asp0), words = W0.f ? [W0.to && { t: W0.to, y: 0, s: 26 }, ...(W0.hl || []).map((t, i) => ({ t, y: 1, s: 29 }))].filter(Boolean) : [];
+    const small2 = { f: 'Amiri', w: 700, c: C.word || AR.mix(C.gold, C.ink, .62), hi: th.dark ? '#10162E' : '#FFFFFF', x: 360 };
+    // words on the wall over the niche and under it
+    const wallTop = () => { const room = (top0 - 1.79) * 360 + 78, L = words, n = L.length, g = Math.min(38, room / Math.max(1, n + .35)), b = 80 - (room - n * g) * .42; return SH.wall(C, L.map((w, i) => Object.assign({}, small2, { t: w.t, s: Math.min(w.s, g * .80), y: b - (n - 1 - i) * g - g * .28, max: 610 })), [20, 92 - room - 14, 700, 92], 2); };
+    const wallBot = () => { const L = W0.at || [], g = 36; return SH.wall(C, L.map((t, i) => Object.assign({}, small2, { t, s: 27, y: 1216 + i * g, max: 610 })), [20, 1190, 700, 1190 + 20 + g * Math.max(1, L.length)], 2); };
+    const endW = (L, s) => () => SH.wall(C, L.map((t, i) => Object.assign({}, small2, { f: 'Amiri', t, s, x: 0, y: i * s * 1.4, max: 420, c: C.word || AR.mix(C.ink, '#2A1710', .25) })), [-230, -s, 230, Math.max(1, L.length) * s * 1.4], 2);
+    const MAKE = { sky: () => SH.sky(C, { k: .8, hole: 1 }), wing: () => SH.wing(C, q), block: () => SH.block(C, W0, q * 1.1), door: () => SH.door(C, q), tree: () => SH.tree(C, q * .8), terr: () => SH.terr(C, q), stairs: () => SH.stairs(C, STEP, q), rail: () => SH.rail(C, q), base: () => SH.base(C, q), couple: () => SH.couple(C, small ? 2.6 : 3.2), v1: () => SH.vase(C, q * 1.2, 3, 15), v2: () => SH.vase(C, q * 1.4, 8, 21, true), banner: () => SH.banner(C, W0, q * 1.5), seal: () => SH.seal(C, null), top: wallTop, bot: wallBot },
+      DEEP = { hall1: () => SH.hall1(C, q * .85), hall2: () => SH.hall2(C, q), hall3: () => SH.hall3(C, q * .85), chand: () => SH.chandelier(C, q), floorH: () => SH.floorH(C, q * .8), heaven: () => SH.heaven(C, .8), floorG: () => SH.floorG(C, q * .9), trellis: () => SH.trellis(C, q), lamp: () => SH.lamp(C, q), cyp: () => SH.cyp(C, q * .8), bough: () => SH.bough(C, q * 1.1), hills: () => SH.hills(C, .9), cloud: () => SH.cloudS(C, 1.1, 23), swan: () => SH.swan(C, q * 1.2), reeds: () => SH.reeds(C, q), rotB: () => SH.rotB(C, q), rotF: () => SH.rotF(C, q * 1.1), balu: () => SH.balu(C, q), deck: () => SH.deck(C, q * .8), water: () => SH.water(C, q * .8), end1: endW([W0.closing || ''], 30), end2: endW(W0.end || [], 27) };
+    if (o.only) { MAKE.cover = () => SH.cover(C, W0, q); MAKE.skyf = () => SH.sky(C, { k: .8 }); }
+    const paint1 = k => { const id = key + k; if (CACHE.has(id)) { const s = CACHE.get(id); if (!o.only) CACHE.delete(id); return s; } const s = (MAKE[k] || DEEP[k])(); if (o.only) CACHE.set(id, s); return s; };
+    function load(k) {
+      if (T[k]) return; const s = paint1(k), c = s.c, t = gl.createTexture(), rep = /^floor|deck|water|balu/.test(k); gl.activeTexture(gl.TEXTURE7); gl.bindTexture(gl.TEXTURE_2D, t); gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true); gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, c); gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false); gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false); gl.generateMipmap(gl.TEXTURE_2D); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR); [gl.TEXTURE_WRAP_S, gl.TEXTURE_WRAP_T].forEach(w => gl.texParameteri(gl.TEXTURE_2D, w, rep ? gl.MIRRORED_REPEAT : gl.CLAMP_TO_EDGE)); const a = rep && gl.getExtension('EXT_texture_filter_anisotropic'); if (a) gl.texParameterf(gl.TEXTURE_2D, a.TEXTURE_MAX_ANISOTROPY_EXT, small ? 4 : 8); gl.activeTexture(gl.TEXTURE0); T[k] = { t, b: s.box, w: c.width, h: c.height };
+    }
+    const inst = (n, sizes) => { const va = gl.createVertexArray(), b = gl.createBuffer(), st = sizes.reduce((x, y) => x + y, 0); gl.bindVertexArray(va); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, n * st * 4, gl.DYNAMIC_DRAW); let at = 0; sizes.forEach((z, i) => { gl.enableVertexAttribArray(i); gl.vertexAttribPointer(i, z, gl.FLOAT, false, st * 4, at); gl.vertexAttribDivisor(i, 1); at += z * 4; }); gl.bindVertexArray(null); return { va, b, n, a: new Float32Array(n * st), st }; };
+    function init(g, programs) {
+      gl = g; PR = programs; RG = o.plain ? null : CN.rig(gl, SRC); T = {}; G = { none: gl.createVertexArray() };
+      Object.keys(MAKE).forEach(load); if (o.all) Object.keys(DEEP).forEach(load); else { ['floorH', 'hall1', 'hall2'].forEach(load); queue = Object.keys(DEEP).filter(k => !T[k]); }
+      G.steps = SC.upload(gl, STEP.g, [3]); G.base = SC.upload(gl, rbox(.172, .078, .115, .030), [3, 3]); G.cush = SC.upload(gl, rbox(.150, .03, .095, .022), [3, 3]); G.lid = SC.upload(gl, rbox(.172, .140, .045, .034), [3, 3]); G.ring = SC.upload(gl, tube(.058, .0082, 0, TAU, 60, 14, 1.5), [3, 3]);
+      { // the lid's frame: an outline swept round, so that its inside is hollow
+        const v = [], ix = [], n = 72, P = (t, r, hx, hy) => { const a = t * TAU, c = Math.cos(a), s = Math.sin(a), m = Math.pow(Math.pow(Math.abs(c), 7) + Math.pow(Math.abs(s), 7), -1 / 7); return [c * m * (hx - r), s * m * (hy - r), c * m, s * m]; }, prof = [[.000, -.045, .9, -.4], [.000, .020, 1, .0], [.006, .040, .6, .8], [.014, .045, 0, 1], [.022, .040, -.6, .8], [.028, .020, -1, .1], [.030, -.030, -1, .2]]; for (let i = 0; i <= n; i++) prof.forEach(([r, z, nr, nz]) => { const [x, y, a, b] = P(i / n, r, .172, .140), l = Math.hypot(a, b); v.push(x, y, z, a / l * nr, b / l * nr, nz); }); const m = prof.length; for (let i = 0; i < n; i++) for (let j = 0; j < m - 1; j++) { const k = i * m + j; ix.push(k, k + m, k + 1, k + 1, k + m, k + m + 1); } G.frame = SC.upload(gl, { v, ix }, [3, 3]); }
+      { const v = [], ix = [], P = []; P.push([NW, NB, 0], [NW, NS, 0]); for (let i = 1; i < 48; i++) { const a = i / 48 * PI; P.push([Math.cos(a) * NW, NS + Math.sin(a) * NW, a]); } P.push([-NW, NS, PI], [-NW, NB, PI], [-NW, NB, -PI / 2], [NW, NB, -PI / 2]); P.forEach(([x, y, a]) => v.push(x, y, 0, a, x, y, -ND, a)); for (let i = 0; i < P.length - 1; i++) ix.push(i * 2, i * 2 + 1, i * 2 + 2, i * 2 + 2, i * 2 + 1, i * 2 + 3); G.rev = SC.upload(gl, { v, ix }, [4]); }
+      if (o.only) { const v = [], ix = [], n = 12, m = 260; for (let j = 0; j <= m; j++) for (let i = 0; i <= n; i++) { v.push(i / n * 2 - 1, j / m); if (i < n && j < m) { const k = j * (n + 1) + i; ix.push(k, k + 1, k + n + 1, k + 1, k + n + 2, k + n + 1); } } G.roll = SC.upload(gl, { v, ix }, [2]); }
+      { const b = ball(10, 14); G.pl = SC.upload(gl, b, [3]); G.plb = gl.createBuffer(); gl.bindVertexArray(G.pl.va); gl.bindBuffer(gl.ARRAY_BUFFER, G.plb); gl.bufferData(gl.ARRAY_BUFFER, 260 * 16, gl.DYNAMIC_DRAW); gl.enableVertexAttribArray(1); gl.vertexAttribPointer(1, 4, gl.FLOAT, false, 16, 0); gl.vertexAttribDivisor(1, 1); gl.bindVertexArray(null); G.pla = new Float32Array(260 * 4); }
+      G.gl = inst(120, [4, 4]); G.pt = inst(48, [4, 4]);
+    }
+    function draw(now, v) { if (queue.length && !(o.hold && o.hold())) load(queue.shift()); if (!(RG && RG.state < 2 && RG.ready())) return paint(now, v, false); if (RG.fresh) { paint(now, v, false); RG.keep(v.W, v.H); } paint(now, v, true); }
+
+    function paint(now, v, film) {
+      const { px: mx, py: my, rm } = v; let { W, H } = v; if (film) { const z = RG.size(W, H, 1.45e6); if (!z) return paint(now, v, false); [W, H] = z; }
+      const t = rm ? 5 : now / 1000, dt = Math.min(.05, last ? now / 1000 - last : .016), asp = W / H; last = now / 1000; S.E = Math.max(0, S.E - dt * .36); if (o.tick) o.tick(S, now, { asp, dt, px: mx, py: my });
+      const c = S.cam, a = S.a, fy = 1 / c.hv, F = [fy / asp, fy], sw = c.sway == null ? .11 : c.sway, CP = [c.x + (mx * 1.0 + .35 * Math.sin(t * .37)) * sw, c.y - (my * .7 + .25 * Math.sin(t * .29)) * sw, c.z], shf = [(CP[0] - c.x) * F[0] / c.f, (CP[1] - c.y) * F[1] / c.f], L = (l => { const m = Math.hypot(...l); return l.map(x => x / m); })([.42, .50, .76]), LX = L[0] / L[2], LY = L[1] / L[2];
+      const blurA = (c.ap || .02) * H * fy * .5 + S.calm * H * .004; let cur = null, u = null; const U = {};
+      const use = k => { if (cur === k) return u; cur = k; const { p, u: w } = film && RG.PR[k] || PR[k]; u = w; gl.useProgram(p); if (U[k]) return u; U[k] = 1; gl.uniform3fv(u.uCP, CP); gl.uniform2fv(u.uF, F); gl.uniform2fv(u.uSh, shf); if (u.uT) gl.uniform1f(u.uT, t); if (u.uL) gl.uniform3fv(u.uL, L); if (u.uKey) gl.uniform3fv(u.uKey, th.key); if (u.uFc) gl.uniform4f(u.uFc, blurA, c.f, 0, 0); if (u.uRl) gl.uniform4f(u.uRl, S.ry || 0, S.rk || 0, 0, 0); if (u.uTx) gl.uniform1i(u.uTx, 7); if (u.uSc) gl.uniform3fv(u.uSc, th.shade); return u; };
+      const see = z => z < CP[2] - .13, tex = k => { gl.activeTexture(gl.TEXTURE7); gl.bindTexture(gl.TEXTURE_2D, T[k].t); gl.activeTexture(gl.TEXTURE0); }, alpha = () => film ? gl.blendFuncSeparate(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA, gl.ZERO, gl.ONE) : gl.blendFuncSeparate(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA, gl.ONE, gl.ONE), dark = () => gl.blendFuncSeparate(gl.ZERO, gl.SRC_COLOR, gl.ZERO, gl.ONE), quad = () => gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+      // one sheet: O its lower left corner, X and Y its sides. p: drop (height over what is behind), niche, glow, fog, tint, ext
+      const sheet = (k, O, X, Y, p = {}) => {
+        if (!T[k]) return; gl.bindVertexArray(G.none); tex(k);
+        if (p.drop) { const h = p.drop, lx = Math.hypot(...X), ly = Math.hypot(...Y), r = (.012 + h * .42) * (p.soft || 1), m = [r / lx, r / ly]; use('sh'); dark(); gl.uniform3f(u.uO, O[0] - LX * h, O[1] - LY * h, O[2] - h * .9); gl.uniform3fv(u.uU, X); gl.uniform3fv(u.uV, Y); gl.uniform4f(u.uE, m[0], m[1], m[0], m[1]); gl.uniform4f(u.uSk, m[0], m[1], p.ni && !p.out ? 1 : 0, clamp(Math.log2(m[0] * T[k].w * .55), 0, 6)); gl.uniform4f(u.uFc, 0, 1, p.dk || .62, 0); quad(); }
+        use('ly'); alpha(); gl.uniform3fv(u.uO, O); gl.uniform3fv(u.uU, X); gl.uniform3fv(u.uV, Y); gl.uniform4fv(u.uE, p.ext || V0); gl.uniform4f(u.uMt, p.ni ? 1 : 0, p.em || 0, p.flat ? 0 : .42, -(p.fade || 0)); gl.uniform4fv(u.uFg, p.fog || V0); gl.uniform3fv(u.uTn, p.tn || [1, 1, 1]); gl.uniform2fv(u.uRp, p.rep || [0, 0]); quad();
+      };
+      // a sheet of the first picture, where its eye wants it; lean: how far it lies down on its foot
+      const at = (k, z, p = {}) => { if (!T[k] || !see(z)) return; const b = T[k].b, s = p.s || 1, f = (D - z) / D / 360, fl = p.flip, x = p.x == null ? 0 : p.x, y = p.y == null ? 0 : p.y, x0 = x + b[0] * s, x1 = x + b[2] * s, w = (x1 - x0) * f, h = (b[3] - b[1]) * s * f, A = p.lean || 0, foot = p.foot == null ? b[3] : p.foot; let X = fl ? 720 - x0 : x0; const ox = (X - 360) * f + (p.dx || 0) * (fl ? -1 : 1), oy = (640 - y - foot * s) * f + (p.dy || 0), dn = (b[3] - foot) * s * f, ca = Math.cos(A), sa = Math.sin(A), tl = p.tilt || 0; sheet(k, [ox + dn * tl, oy - dn * ca, z - dn * sa], [fl ? -w : w, 0, 0], [-h * tl, h * ca, h * sa], p); };
+      // a sheet of the worlds behind: on the floor at x, z
+      const on = (k, x, z, p = {}) => { if (!T[k] || !see(z)) return; if (p.lean) { p.fade = 1 - E(p.lean, -1.4, -.85); if (p.fade >= 1) return; if (p.fade) p.drop = 0; } const b = T[k].b, s = (p.s || 1) / 360, fl = p.flip ? -1 : 1, w = (b[2] - b[0]) * s, h = (b[3] - b[1]) * s, A = p.lean || 0, dn = b[3] * s, tl = p.tilt || 0, y = (p.y == null ? YF : p.y); if (!p.raw && p.y == null && b[3] > 0 && dn < h * .5) p.ext = [p.ext ? p.ext[0] : 0, -b[3] / (b[3] - b[1]), p.ext ? p.ext[2] : 0, p.ext ? p.ext[3] : 0]; sheet(k, [x + fl * b[0] * s + dn * tl, y - dn * Math.cos(A), z - dn * Math.sin(A)], [fl * w, 0, 0], [-h * tl, h * Math.cos(A), h * Math.sin(A)], p); };
+      const spot = (x, y, z, rx, ry, k, floor) => { if (!see(z)) return; gl.bindVertexArray(G.none); use('bl'); dark(); gl.uniform3fv(u.uO, floor ? [x - rx, y, z + ry] : [x - rx, y - ry, z]); gl.uniform3f(u.uU, rx * 2, 0, 0); gl.uniform3fv(u.uV, floor ? [0, 0, -ry * 2] : [0, ry * 2, 0]); gl.uniform4fv(u.uE, V0); gl.uniform4f(u.uFc, 0, 1, k, 0); quad(); };
+      const mist = (z, col, k) => [...col, clamp((CP[2] - z - 2.2) / 15, 0, 1) * k];
+      // a floor between two depths, seen from above
+      const ground = (k, z0, z1, hw, p = {}) => { if (z1 > CP[2] - .05 || !T[k]) return; const zn = z0, b = T[k].b, l = (b[3] - b[1]) / 360 * (p.s || 1), w1 = (b[2] - b[0]) / 360 * (p.s || 1); hw = w1 * (Math.max(0, Math.round(hw / w1 - .5)) + .5); use('ly'); gl.bindVertexArray(G.none); tex(k); alpha(); const wx = (b[2] - b[0]) / 360 * (p.s || 1); gl.uniform3f(u.uO, (p.x || 0) - hw, p.y == null ? YF : p.y, zn); gl.uniform3f(u.uU, hw * 2, 0, 0); gl.uniform3f(u.uV, 0, 0, z1 - zn); gl.uniform4fv(u.uE, V0); gl.uniform4f(u.uMt, 0, 0, 0, 0); gl.uniform4fv(u.uFg, p.fog || V0); gl.uniform3fv(u.uTn, [1, 1, 1]); gl.uniform2f(u.uRp, hw * 2 / wx, (z0 - z1) / l); gl.uniform4f(u.uE, 0, (z0 - zn) / (zn - z1) * 0, 0, 0); gl.uniform3f(u.uO, (p.x || 0) - hw, p.y == null ? YF : p.y, zn); quad(); };
+      const rise = (z, R, w = 1.5) => rm ? 0 : (1 - back(clamp((R - (CP[2] - z)) / w, 0, 1))) * -1.5; // lying on its face until one comes near
+
+      if (film) RG.open(); else { gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.viewport(0, 0, W, H); }
+      gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT); gl.disable(gl.DEPTH_TEST); gl.disable(gl.CULL_FACE); gl.enable(gl.BLEND);
+      const hero = CP[2] > -.15; let seen = true;
+      if (hero) { // only the open door shows what is behind it
+        const P = (x, y, z) => { const d = CP[2] - z; return [((x - CP[0]) * F[0] / d + shf[0]) * .5 + .5, ((y - CP[1]) * F[1] / d + shf[1]) * .5 + .5]; }; if (CP[2] > .3) { const [x0, y0] = P(-.24, -.70, -.22), [x1, y1] = P(.24, .20, -.22), X = Math.max(0, Math.floor(x0 * W)), Y = Math.max(0, Math.floor(y0 * H)); gl.enable(gl.SCISSOR_TEST); gl.scissor(X, Y, Math.max(1, Math.min(W, Math.ceil(x1 * W)) - X), Math.max(1, Math.min(H, Math.ceil(y1 * H)) - Y)); seen = a.door > 0; }
+      }
+      if (seen) beyond(); gl.disable(gl.SCISSOR_TEST); if (hero) palace();
+      loose();
+
+      // ---------- behind the door ----------
+      function two(z) { if (S.two > z && S.two <= z + 900) return; }
+      function beyond() {
+        const cz = CP[2], gar = cz < -1.2 || !hero, gk = th.glow.map((x, i) => lerp(x, [.95, .80, .62][i], .45)), L2 = []; const add = (z, f) => { if (see(z)) L2.push([z, f]); };
+        if (gar && T.heaven) { // the open air
+          add(Z.far, () => on('heaven', 0, Z.far, { s: 8, y: YF - .2, ext: [2, .4, 2, .8], flat: 1 })); const dr = rm ? 0 : t * .02; [[-4.6, 3.6, -23, 4.4], [4.4, 5.2, -23, 4], [.6, 7.2, -22.6, 3], [-2.2, 2.2, -22, 2.4], [3.1, 1.9, -22, 2.6]].forEach(([x, y, z, s], i) => add(z, () => on('cloud', x + Math.sin(dr + i) * .5, z, { y, s, flip: i % 2, fog: [...th.sky, .18], drop: .12, dk: .22 })));
+          add(-21.6, () => on('hills', 0, -21.6, { s: 3, y: YF - .05, ext: [.5, .3, .5, 0], fog: [...th.sky, .42] })); add(-19.6, () => on('hills', .7, -19.6, { s: 2, flip: 1, y: YF - .1, ext: [1, .4, 1, 0], fog: [...th.sky, .2], drop: .2, dk: .25 }));
+          add(-19.4, () => ground('water', Z.shore + .1, -19.5, 9, { y: YF - .12, s: 1.6, fog: mist(-15, th.sky, .35) })); add(-19.3, () => { ground('deck', Z.shore + .2, Z.rot + .3, .36, {}); });
+          [[-2.2, -16.4], [2.3, -16.9], [-3.4, -17.6], [3.3, -18.1], [-1.45, -17.9], [1.55, -18.2]].forEach(([x, z], i) => add(z, () => { const l = rise(z, 8.2 + i * .12); on(i % 3 ? 'cyp' : 'tree', x, z, { s: i % 3 ? 1.2 : 1.35, lean: l, y: YF - .08, flip: i % 2, fog: mist(z, th.sky, .5) }); }));
+          const lr = rise(Z.rot, 7.6, 1.6), bo = rm ? 0 : Math.sin(t * 1.1) * .004; add(Z.rot - .28, () => { if (lr > -1.2) spot(0, YF - .1, Z.rot, 1.1, .5, .5, 1); on('rotB', 0, Z.rot - .28, { s: 1.22, y: YF + .12, lean: lr, raw: 1 }); }); add(Z.rot, () => on('rotF', 0, Z.rot, { s: 1.22, y: YF + .12, raw: 1, lean: lr, drop: lr > -.2 ? .12 : 0, dk: .4 }));
+          [[-.80, -16.7, 0, .72], [.80, -16.7, 1, .72]].forEach(([x, z, fl, s], i) => add(z, () => { const X = x + Math.sin(t * .3 + i * 3) * .03; spot(X, YF - .115, z, .36, .12, .45, 1); on('swan', X, z, { y: YF - .12 + bo * (i ? 1 : -1), s, flip: !fl, tilt: bo * 2 }); }));
+          const rail = (x, z0, z1) => { if (z1 > cz - .1 || !T.balu) return; const zn = Math.min(z0, cz - .1); gl.bindVertexArray(G.none); use('ly'); tex('balu'); alpha(); gl.uniform3f(u.uO, x, YF - .01, zn); gl.uniform3f(u.uU, 0, 0, z1 - zn); gl.uniform3f(u.uV, 0, .245, 0); gl.uniform4fv(u.uE, V0); gl.uniform4f(u.uMt, 0, 0, .3, 0); gl.uniform4fv(u.uFg, mist((zn + z1) / 2, th.sky, .4)); gl.uniform3fv(u.uTn, x < 0 ? [1, 1, 1] : [.86, .83, .80]); gl.uniform2f(u.uRp, (zn - z1) / .4, 1); quad(); }; add(-14.9, () => { rail(-.37, Z.shore, -16.6); rail(.37, Z.shore, -16.6); });
+          [[-1.0, -11.3], [1.05, -11.5], [-1.7, -12.6], [1.75, -12.9], [-2.6, -14], [2.7, -14.2]].forEach(([x, z], i) => add(z, () => on('reeds', x, z, { y: YF - .14, s: 1.1, flip: i % 2, tilt: rm ? 0 : Math.sin(t * .8 + i) * .02, fog: mist(z, th.sky, .4) })));
+          add(-10.55, () => ground('floorG', Z.hall3 - .02, Z.shore, 7, { s: 1, fog: mist(-9, th.sky, .25) }));
+          [[-.62, 0], [.62, 1]].forEach(([x, fl]) => add(Z.gate, () => { const g = E(-cz, 6.2, 7.6); on('bough', x * .2 + (fl ? 1 : -1) * (1 - g) * 1.2, Z.gate, { y: YF + 1.39 + .012 * Math.sin(t * .7 + fl * 2), s: 1.05, flip: !fl, em: 1.2, tilt: rm ? 0 : .012 * Math.sin(t * .6 + fl) }); }));
+          const pair = (k, x, z, s, R, p = {}) => [-1, 1].forEach(m => add(z, () => { const l = rise(z, R + (m > 0 ? .25 : 0)); if (l > -1.3) spot(m * x - .04, YF + .003, z - .02, .22 * s, .08, .4, 1); on(k, m * x, z, Object.assign({ s, lean: l, flip: m > 0, raw: k === 'v2', y: k === 'v2' ? YF + 98 / 360 * s : YF, fog: mist(z, th.sky, .45) }, p)); }));
+          pair('lamp', .36, -9.5, .95, 4.4, { em: 1.4 }); pair('v2', .40, -10.0, .55, 4.2, {}); pair('tree', 1.15, -9.4, 1.25, 4.8); pair('cyp', .60, -9.0, 1.05, 4.6); pair('lamp', .42, -8.2, 1.05, 4.2, { em: 1.4 }); pair('tree', 1.15, -7.7, 1.3, 4.6); pair('v1', .36, -7.0, .66, 3.8); pair('cyp', .95, -6.8, 1.1, 4.4); pair('v2', .62, -6.1, .8, 3.8); pair('tree', 1.45, -6.0, 1.4, 4.4);
+          add(Z.trellis, () => on('trellis', 0, Z.trellis, { s: .95, lean: rise(Z.trellis, 4.3), drop: .05, dk: .3 }));
+        }
+        const wallZ = (k, z, p) => add(z, () => on(k, 0, z, Object.assign({ ext: [9, .4, 9, 9], drop: .05, dk: .4, fog: mist(z, gk, .62) }, p)));
+        if (T.floorH) add(Z.hall3 - .01, () => { if (!gar) { on('heaven', 0, Z.hall3 - 1, { s: 2.2, y: YF - .1, ext: [2, .4, 2, 1], flat: 1 }); } ground('floorH', -.2, Z.hall3, 3, { fog: mist(-4, gk, .4) }); });
+        if (gar) wallZ('hall3', Z.hall3, { em: 1 }); wallZ('hall2', Z.hall2, { em: 1.2 }); add(Z.chand, () => on('chand', 0, Z.chand, { y: YF + 1.31, s: .80, raw: 1, em: 1.6, tilt: rm ? 0 : .012 * Math.sin(t * .9), drop: .1, dk: .25, fog: mist(Z.chand, gk, .4) })); wallZ('hall1', Z.hall1, {});
+        // the two go on ahead
+        const z = S.two; if (z < -.24) add(z, () => { const w = S.walk || 0, sw2 = rm ? 0 : Math.sin(t * 5.2) * .016 * w; spot(.0, YF + .004, z, .30, .07, .5, 1); on('couple', 0, z, { s: .94, tilt: sw2, y: YF + Math.abs(sw2) * .5 + (S.step || 0), drop: .03, dk: .35 }); });
+        L2.sort((x, y) => x[0] - y[0]).forEach(q => q[1]());
+        if (T.end1 && T.rotF && S.end > .01) { const e = E(S.end, 0, 1), z = -16.1, d = cz - z, hh = c.hv * d, y = k => c.y + hh * k, w = hh * asp * .92, sc = Math.min(1.0, w / .58); on('banner', -sc * 1, z, { y: y(.74) + (1 - back(S.end)) * 1.6 + 1.17 * sc, s: sc, drop: .09, dk: .4, tilt: 0 }); const a1 = { flat: 1 }; on('end1', 0, z, { y: y(.90) + (1 - e) * .9, s: sc * .95, flat: 1 }); on('end2', 0, z + .3, { y: c.y - c.hv * (cz - z - .3) * .80 - (1 - e) * .9, s: sc * .95, flat: 1 }); }
+      }
+
+      // ---------- the first picture ----------
+      function palace() {
+        const dip = (k, d) => (1 - back(a[k])) * d, pop = k => (1 - back(a[k])) * -1.45, cz = CP[2];
+        if (see(-ND)) { at(a.door > 0 || !T.skyf ? 'sky' : 'skyf', -ND, { ni: 1 }); } const mesh = (k, g) => { gl.bindVertexArray(g.va); gl.drawElements(gl.TRIANGLES, g.n, gl.UNSIGNED_SHORT, 0); };
+        if (cz > .2) { use('rv'); alpha(); gl.uniform3fv(u.uCl, th.wall); mesh('rv', G.rev); }
+        if (a.wing > 0) [0, 1].forEach(f => at('wing', -.28, { flip: f, dy: dip('wing', -1.7), ni: 1, drop: .12, em: 1 }));
+        if (a.tree > 0) [0, 1].forEach(f => at('tree', -.23, { x: 90, y: 802, s: .49, flip: f, dx: (1 - back(a.tree)) * -.45, ni: 1, drop: .09, tilt: rm ? 0 : .006 * Math.sin(t * .9 + f * 2) }));
+        if (a.terr > 0) [0, 1].forEach(f => at('terr', -.20, { flip: f, dy: dip('terr', -1.1), ni: 1, drop: .10 }));
+        if (a.block > 0) at('block', -.18, { dy: dip('block', -2.1), ni: 1, drop: .17, dk: .72, em: 1 });
+        // the doors: shut at 0, wide open at 1
+        if (a.block > 0) { const dy = dip('block', -2.1), o1 = back(a.door) * 2.22, z = -.168, b = T.door.b, f = (D - z) / D / 360, w = 72 * f * 1.02, h = (b[3] - b[1]) * f, oy = (640 - b[3]) * f + dy, x0 = 73 * f; if (a.door > .02 && see(z)) light(0, -.12, z + .02, .62, .62, E(a.door, 0, .8) * .34); if (see(z + .2)) [-1, 1].forEach(m => { const cs = Math.cos(o1), sn = Math.sin(o1), k = 76 / 72, X = [-m * w * cs * k, 0, w * sn * k], O = [m * x0 + m * w * cs * .028, oy, z - w * sn * .028], lit = m > 0 ? 1 - .34 * sn : 1 - .10 * sn; sheet('door', O, X, [0, h, 0], { ni: 1, drop: .02 + .07 * Math.max(sn, 0), dk: .6, tn: [lit, lit * .97, lit * .94] }); }); }
+        if (a.stairs > 0 && cz > .5) { use('pj'); alpha(); tex('stairs'); gl.uniform3f(u.uO, 0, (1 - back(a.stairs)) * -.95, 0); gl.uniform4f(u.uMt, cz > .5 ? 1 : 0, 0, 0, 0); gl.uniform4f(u.uFg, 0, 0, 0, 0); gl.uniform3f(u.uTn, 1, 1, 1); gl.uniform4fv(u.uBx, STEP.box); gl.enable(gl.DEPTH_TEST); mesh('pj', G.steps); gl.disable(gl.DEPTH_TEST); }
+        if (a.stairs > 0) at('base', -.02, { dy: (1 - back(a.stairs)) * -.5, ni: 1, drop: .03, dk: .4 });
+        if (a.couple > 0 && S.two >= -.24 && see(S.two)) { const p = pop('couple'); if (p > -1) spot(-.02, YF - .02, -.11, .33, .035, .55 * a.couple); at('couple', -.11, { x: 360, y: 874, s: .94, foot: 0, lean: p, drop: .07, dk: .45, ni: 1 }); }
+        if (cz > .13) { use('wl'); alpha(); gl.bindVertexArray(G.none); gl.uniform3f(u.uO, -9, -7, 0); gl.uniform3f(u.uU, 18, 0, 0); gl.uniform3f(u.uV, 0, 14, 0); gl.uniform4fv(u.uE, V0); gl.uniform3fv(u.uCl, th.wall); gl.uniform1f(u.uWd, asp > 1.05 ? 1 : 0); quad(); if (a.words > 0) { const tn = [1, 1, 1]; at('top', .001, { flat: 1, tn }); at('bot', .001, { flat: 1, tn }); } if (asp > 1.05 && a.v2 > 0) [-1, 1].forEach(m => { const l = pop('v2'); spot(m * 2.02 - .06, -1.36, .02, .5, .10, .4); on('v2', m * 2.02, .10, { y: -1.30, s: 1.55, flip: m > 0, lean: l, drop: .10, dk: .5 }); }); }
+        if (a.rail > 0) [0, 1].forEach(f => at('rail', .0, { flip: f, dy: dip('rail', -.95), ni: 1, drop: .10 }));
+        if (a.v1 > 0) [0, 1].forEach(f => at('v1', .03, { x: 206, y: 851, s: .62, foot: 0, flip: f, lean: pop('v1'), drop: .10 }));
+        if (a.v2 > 0) [0, 1].forEach(f => { if (a.v2 > .6) spot(px(f ? 580 : 140, 1128, .1)[0] - .05, px(0, 1126, .1)[1], .1, .16, .035, .5); at('v2', .12, { x: 140, y: 1036, s: .86, foot: 98, flip: f, lean: pop('v2'), drop: .13, dk: .58 }); });
+        if (a.banner > 0 && cz > .4) { const dy = (1 - back(a.banner)) * 1.9, g = t => [t, 0], r = .0135; at('banner', .07, { dy, drop: .10, dk: .6, tilt: rm ? 0 : (1 - a.banner) * .1 * Math.sin(t * 9) });
+          pearls(dy); if (a.seal > 0) { const k = a.seal, s = .66 * (1 + (1 - E(k, 0, .8)) * 1.3), y = 449; at('seal', .10, { x: 506, y, s, dy: (1 - E(k, 0, .75)) * .55, drop: .03 + (1 - E(k, 0, .8)) * .25, dk: .65, flat: 1 }); } }
+        if (a.box > 0 && cz > .9) box();
+        if (S.roll < 1 && G.roll) { const r = S.roll, hgt = NS + NW - NB, cy = NS + NW + .01 - E(r, .02, .80) * (hgt + .02), y2 = E(r, .80, 1); use('rl'); alpha(); tex('cover'); gl.uniform4fv(u.uBx, T.cover.b); gl.uniform4f(u.uMt, 0, 0, 0, 0); gl.uniform4f(u.uFg, 0, 0, 0, 0); gl.uniform3fv(u.uTn, th.paper); gl.uniform4f(u.uC, cy - y2 * 2.2, .10 * Math.sin(clamp(r * 2.4, 0, 1) * PI), lerp(.46, .105, E(r, 0, .42)), 1); gl.enable(gl.DEPTH_TEST); gl.clear(gl.DEPTH_BUFFER_BIT); mesh('rl', G.roll); gl.disable(gl.DEPTH_TEST); }
+        if (S.seal0 > 0 || S.roll === 0) { const k = S.seal0, e = k * k; at('seal', .05 + e * 1.4, { x: 360, y: 560 + 900 * e * k - 120 * Math.sin(k * PI), s: 1.2 * (1 + (rm || k ? 0 : .02 * Math.sin(t * 2.2))), drop: .03 + e * .3, dk: .6, flat: 1, tilt: k * .5 }); }
+      }
+      function light(x, y, z, rx, ry, k) { const A = G.gl.a; A.set([x, y, z, Math.max(rx, ry), ...th.glow, k], 0); gl.blendFuncSeparate(gl.ONE, gl.ONE, gl.ZERO, gl.ONE); use('gl'); gl.bindBuffer(gl.ARRAY_BUFFER, G.gl.b); gl.bufferSubData(gl.ARRAY_BUFFER, 0, A.subarray(0, 8)); gl.bindVertexArray(G.gl.va); gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, 4, 1); }
+      function beads(L) { const A = G.pla; let n = 0; L.forEach(q => { if (n < 260) A.set(q, n++ * 4); }); if (!n) return; gl.bindBuffer(gl.ARRAY_BUFFER, G.plb); gl.bufferSubData(gl.ARRAY_BUFFER, 0, A.subarray(0, n * 4)); gl.disable(gl.BLEND); gl.enable(gl.DEPTH_TEST); gl.clear(gl.DEPTH_BUFFER_BIT); use('pl'); gl.uniform3fv(u.uCl, th.pearl); gl.bindVertexArray(G.pl.va); if (film) gl.colorMask(true, true, true, false); gl.drawElementsInstanced(gl.TRIANGLES, G.pl.n, gl.UNSIGNED_SHORT, 0, n); gl.colorMask(true, true, true, true); gl.disable(gl.DEPTH_TEST); gl.enable(gl.BLEND); }
+      function pearls(dy) { // strings from the ends of the ribbon to the edge of the niche, and two short drops under the seal
+        const L = [], r = .0145, go = a.pearl, str = (A, B, sag, f, k) => { const n = Math.round(Math.hypot(A[0] - B[0], A[1] - B[1]) * 1.06 / (r * 2)), m = n * E(go, k * .15, .7 + k * .15); for (let i = 0; i <= m; i++) { const q = i / n, wob = rm ? 0 : .004 * Math.sin(t * 1.1 + q * 4 + k) * Math.sin(q * PI), p = [lerp(A[0], B[0], q), lerp(A[1], B[1], q) - sag * 4 * q * (1 - q) + wob + dy * (1 - q), lerp(.05, .012, q)]; L.push([p[0], p[1], p[2], r]); } };
+        if (go <= 0) return; [-1, 1].forEach(m => { const P = (x, y) => { const q = px(x, y, 0); return [m * q[0], q[1]]; }; str(P(536, 410), P(626, 262), .055, 0, 0); str(P(540, 418), P(650, 322), .062, 0, 1); str(P(536, 402), P(596, 206), .045, 0, 2); });
+        if (a.seal >= 1) [[498, 478, 5, 0], [514, 476, 6, 1]].forEach(([x, y, n, k]) => { for (let i = 0; i < n * E(go, .5, 1); i++) { const q = px(x, y + i * 10.5, .08), w = rm ? 0 : .003 * i * Math.sin(t * 1.3 + k); L.push([q[0] + w, q[1], q[2], r * (i === n - 1 ? 1.25 : .95)]); } });
+        gl.bindVertexArray(G.none); if (L.length) { L.forEach((q, i) => { if (i % 2 === 0) spot(q[0] - .03, q[1] - .04, q[2], r * 2.6, r * 2.6, .30); }); beads(L); }
+      }
+      function box() { // the ring box on the lowest step, with its ring of pearls
+        const k = back(a.box), y = STEP.foot + (1 - k) * -.9, O = [.005, y + .080, .33], sc = 1; const L = [], n = 34; spot(-.05, y + .02, .30, .33, .10, .5 * clamp(k, 0, 1));
+        for (let i = 0; i < n * a.ring; i++) { const q = (i / n + .25) * TAU; L.push([.005 + Math.cos(q) * .285, y - .012 + Math.sin(q) * .078, .30 + (Math.sin(q) < 0 ? .13 : -.06), .0172]); } const bk = L.filter(p => p[2] < .3), fr = L.filter(p => p[2] >= .3); if (a.ring > 0) { L.forEach((p, i) => { if (i % 2) spot(p[0] - .012, p[1] - .016, p[2], .030, .018, .4); }); beads(bk); }
+        gl.enable(gl.DEPTH_TEST); gl.clear(gl.DEPTH_BUFFER_BIT); gl.disable(gl.BLEND); if (film) gl.colorMask(true, true, true, false); use('ms'); const put = (g, p, ax, col, ty, s = 1, yw = 0) => { const ca = Math.cos(ax), sa = Math.sin(ax), cy = Math.cos(yw), sy = Math.sin(yw); gl.uniformMatrix3fv(u.uR, false, [cy, sa * sy, -ca * sy, 0, ca, sa, sy, -sa * cy, ca * cy]); gl.uniform3fv(u.uO, p); gl.uniform1f(u.uS, s); gl.uniform3fv(u.uCl, col); gl.uniform1f(u.uTy, ty); gl.bindVertexArray(g.va); gl.drawElements(gl.TRIANGLES, g.n, gl.UNSIGNED_SHORT, 0); };
+        const V = th.box, In = V.map((x, i) => x * [.90, .84, .76][i]), op = back(a.lid), tl = lerp(1.50, -.20, op), hy = O[1] + .075, hz = O[2] - .10; put(G.base, O, .16, V, 0); if (op > .05) { put(G.cush, [O[0], O[1] + .078, O[2] + .012], .30, V.map(x => Math.min(1, x * 1.03)), 0); }
+        const cp = [O[0], hy + Math.cos(tl) * .142, hz + Math.sin(tl) * .142]; put(G.frame, cp, tl, V, 0); put(G.lid, [cp[0], cp[1] + Math.sin(tl) * .055, cp[2] - Math.cos(tl) * .055], tl, op > .3 ? In : V, 0, .985);
+        if (op > .35) { const g = th.gold, ry = hy + .050; put(G.ring, [O[0] - .030, ry, O[2] + .030], -.20, g, 1, 1, .30); put(G.ring, [O[0] + .032, ry + .003, O[2] + .046], -.16, g, 1, 1.08, -.34); }
+        gl.colorMask(true, true, true, true); gl.disable(gl.DEPTH_TEST); gl.enable(gl.BLEND); if (a.ring > 0) beads(fr);
+      }
+      // petals in the air, dust in the light, and a shower of both for the great moments
+      function loose() {
+        if (rm) return; const A = G.pt.a, N = 22, ex = S.E > 0 ? 26 : 0; let n = 0; const z0 = hero ? Math.min(CP[2] - 1.5, .9) : CP[2] - 1.0, far = hero ? .9 : 3.6, half = c.hv; for (let i = 0; i < N + ex && n < 48; i++) { const e = i >= N, h = (i * .618) % 1, g = (i * .377) % 1, z = z0 - g * far, d = CP[2] - z, w = half * d; let p = (t * (.035 + .02 * h) * (e ? 4 : 1) + i * .271) % 1; const x = CP[0] + ((h * 2 - 1) * 1.05 + .12 * Math.sin(t * .5 + i * 2)) * w * Math.min(asp, 1.5), y = CP[1] + (1.1 - 2.2 * p) * w; const s = (e ? .016 : .0125) * (.8 + .5 * g) * (hero ? d / 6.4 : 1); if (e && S.E < .02) continue; A.set([x, y, z, s * (e ? Math.min(1, S.E * 3) : 1) * (S.roll < 1 ? 0 : 1), t * (.9 + h) + i, t * (.7 + g) + i * 2, i + .5 * Math.sin(t + i), i % 5 === 4 ? 2 : i % 2], n++ * 8); }
+        use('pt'); alpha(); gl.uniform3fv(u.uPc, th.pet); gl.bindBuffer(gl.ARRAY_BUFFER, G.pt.b); gl.bufferSubData(gl.ARRAY_BUFFER, 0, A); gl.bindVertexArray(G.pt.va); gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, 4, n);
+        const B = G.gl.a; let m = 0; const gw = (x, y, z, s, k) => { if (k > .004 && m < 120) B.set([x, y, z, s, 1, .80, .50, k], m++ * 8); }; if (hero && a.door > .5 && CP[2] > .6) for (let i = 0; i < 14; i++) { const p = (t * .06 + i * .618) % 1; gw(-.16 + .32 * ((i * .381) % 1) + .02 * Math.sin(t + i), -.6 + p * .72, -.2, .008 + .004 * (i % 3), .5 * Math.sin(p * PI) * (.5 + .5 * Math.sin(t * 2 + i * 3))); }
+        if (S.E > .01) for (let i = 0; i < 60; i++) { const p = (t * .35 + i * .618) % 1, q = i * 2.399, d = c.f * .9, R = c.hv * d * (.25 + .7 * ((i * .381) % 1)); gw(CP[0] + Math.cos(q) * R * Math.min(asp, 1), CP[1] + Math.sin(q) * R + p * .15 * d * c.hv, CP[2] - d, d * c.hv * (.012 + .010 * (i % 3)), S.E * Math.sin(p * PI) * .9); }
+        if (!m) return; gl.blendFuncSeparate(gl.ONE, gl.ONE, gl.ZERO, gl.ONE); use('gl'); gl.bindBuffer(gl.ARRAY_BUFFER, G.gl.b); gl.bufferSubData(gl.ARRAY_BUFFER, 0, B); gl.bindVertexArray(G.gl.va); gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, 4, m);
+      }
+      gl.bindVertexArray(null); gl.disable(gl.BLEND); gl.enable(gl.DEPTH_TEST); if (film) RG.close({ focus: c.f, blur: 0, most: 0, bloom: .10, from: .92, vig: .12, knee: .80, split: true, contrast: .05 });
+    }
+    const st = SC.stage(host, Object.assign({ film: () => RG }, o), SRC, init, draw); if (st.ok) { st.state = S; st.film = () => !!(RG && RG.live); st.ready = () => !queue.length; } return st;
+  }
+
+  // ---------- the way: 0 the palace, 1 the hall, 2 the garden, 3 the gate to the lake, 4 the rotunda ----------
+  const WAY = [[D, -.17], [-.95, -3.25], [-4.75, -7.1], [-8.1, -11.0], [-11.5, -17.2 - .12]], HV = .42;
+  const eye = asp => ({ x: 0, y: 0, z: D, hv: Math.max(1.79, .925 / asp) / D, f: D + .2, ap: .02, sway: .16 });
+  function way(S, s, asp) {
+    const i = Math.min(3, Math.floor(s)), f = s - i, A = WAY[i], B = WAY[i + 1], g = lerp(f, E(f, 0, 1), .6), e = eye(asp), k = i ? 1 : E(f, .1, .95), c = { x: 0, y: lerp(0, YF + .53, i ? 1 : E(f, 0, .6)), z: lerp(A[0], B[0], i ? g : 1 - Math.pow(1 - f, 1.5) * (1 - .25 * Math.sin(f * PI)) ), hv: lerp(e.hv, HV, k), sway: lerp(.16, .055, k), ap: lerp(.02, .016, k) * (i === 3 ? lerp(1, .5, f) : 1) };
+    const go = i ? E(f, .04, .92) : E(f, .02, .85), z = lerp(A[1], B[1], go); S.walk = clamp(Math.abs(z - (S.two || 0)) * 40, 0, 1); S.two = z; S.step = i === 3 ? .115 * E(f, .85, .95) : 0; c.f = Math.max(1.2, c.z - z); S.end = E(s, 3.55, 3.97); S.s = s; return c;
+  }
+  // the opening, u seconds after the tap: the seal lifts, the page rolls down, the palace stands up piece by piece
+  function opening(S, u, asp) {
+    const a = S.a, L = (x, y) => clamp((u - x) / (y - x), 0, 1), r = L(.30, 1.75); S.roll = r; S.seal0 = L(0, .62); S.ry = NS + NW - E(r, .02, .80) * (NS + NW - NB); S.rk = r > 0 && r < 1 ? .46 * E(r, 0, .12) * (1 - E(r, .86, 1)) : 0;
+    a.block = L(1.45, 2.75); a.wing = L(1.62, 2.95); a.terr = L(2.5, 3.4); a.tree = L(2.75, 3.6); a.door = L(3.0, 4.3); a.stairs = L(3.2, 4.2); a.rail = L(3.5, 4.4); a.couple = L(4.2, 5.2); a.v1 = L(4.6, 5.5); a.v2 = L(4.85, 5.8); a.banner = L(5.4, 6.5); a.pearl = L(6.2, 7.5); a.seal = L(6.5, 7.1); a.box = L(6.5, 7.4); a.lid = L(7.2, 8.0); a.ring = L(7.2, 8.4); a.words = u > 0 || S.roll >= 1 ? 1 : 1;
+    const e = eye(asp), k = E(u, .2, 8.6); e.z = D - .55 * (1 - k); e.hv *= 1; e.f = e.z + .2; e.sway *= .7; S.two = -.2; S.cam = e; if (u > 7.9 && !S.was) { S.was = 1; S.joy(); } return u > 8.9;
+  }
+  window.WaadWaraq3D = { create, theme, way, eye, opening, E };
+})();
+
+</script>
+<script>
+/* Waad — «waraq»: a palace of cut paper in an arched niche (waraq3d.js, waraq-sheets.js, waraq-art.js). The first page rolls down, the
+   palace stands up piece by piece, the doors open on the two of them. Scrolling walks forward: up the stairs, through the hall, the
+   garden and over the lake to a rotunda, where the names hang on their ribbon again. The words of the sections stand on the calm
+   picture, with no cards. Also the «niche» opening. */
+(function () {
+  'use strict';
+  const SC = window.WaadScene, B3 = window.WaadWaraq3D, E = SC.ease, PI = Math.PI, mixp = (a, b, t) => { const o = {}; for (const k in a) o[k] = SC.lerp(a[k], b[k] == null ? a[k] : b[k], t); return o; };
+  const CSS = `
+  .wi.wi.st-waraq{overflow:clip;--rim:var(--ln3,#D9A184);--hl:color-mix(in srgb,var(--rim) 55%,transparent);--glass:color-mix(in srgb,var(--card) 94%,transparent)}
+  .st-waraq .wq-stage{position:sticky;top:0;height:100vh;height:100lvh;margin-bottom:-100vh;margin-bottom:-100lvh;z-index:0;overflow:hidden;background:var(--bg) var(--poster) 50% 50%/cover no-repeat;pointer-events:none}
+  /* the still picture behind the live one, for the moment before it is ready and for devices without WebGL */
+  @media(min-aspect-ratio:11/20){.st-waraq .wq-stage{background:var(--bg)}.st-waraq .wq-stage:before{content:"";position:absolute;top:0;bottom:0;left:50%;translate:-50% 0;width:50vh;background:var(--poster) 50% 50%/100% 100% no-repeat;-webkit-mask:linear-gradient(90deg,transparent,#000 14% 86%,transparent);mask:linear-gradient(90deg,transparent,#000 14% 86%,transparent)}}
+  .st-waraq .wq-stage canvas{opacity:0;transition:opacity .5s}.st-waraq .wq-stage canvas[data-ready]{opacity:1}
+  .st-waraq>:not(.wq-stage,.mus,.wlang){position:relative;z-index:1}
+  .wi.wi.st-waraq section{padding:44px 0 30px;background:none}
+  .wi.wi.st-waraq h2.sc{font-family:var(--fs);font-weight:400;font-size:clamp(30px,9cqi,42px)}
+  /* the whole picture goes calm while there is something to read */
+  .st-waraq .wq-veil{position:absolute;inset:0;background:var(--bg);opacity:0;z-index:2;pointer-events:none}
+  /* a section: only its words */
+  .wi.wi.st-waraq section:not(.wq-free)>.wrap,.wi.wi.st-waraq .wq-ev{position:relative;width:calc(100% - 36px);box-sizing:border-box;max-width:490px;margin-inline:auto;padding:26px 14px 34px;border:0;background:none;box-shadow:none}
+  .wi.wi.st-waraq :is(section,.wq-end){text-shadow:0 0 12px var(--bg)}.wi.wi.st-waraq :is(p.m,.lead,.lx-card p){color:var(--ink)}
+  .wi.wi.st-waraq .lx-pill{border:0;background:none;box-shadow:none;color:var(--ac)}
+  .wi.wi.st-waraq .lx-card:before,.wi.wi.st-waraq .lx-card:after{display:none}
+  .wi.st-waraq .lx-card{border:0;background:none;box-shadow:none;padding:6px 0 0;margin:0}.wi.st-waraq .lx-card .lx-notch{display:none}
+  .wi.wi.st-waraq .lx-card:has(>.lx-pill){margin-top:30px;padding-top:38px}
+  .wi.wi.st-waraq .b{border-radius:99px}
+  /* hero: the words stand on the wall over the niche and under it, the names on the ribbon */
+  .wi.wi.st-waraq .st-hero,.wi.wi.st-waraq .wq-end{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-start;align-items:center;padding:3.2svh 20px 0!important;box-sizing:border-box;background:none;text-align:center;touch-action:manipulation}
+  .wi.in-frame.in-frame.st-waraq .st-hero{min-height:590px;padding-top:14px!important}.wi.in-frame.st-waraq :is(.wq-hl,.wq-end .sc,.lx-to){font-size:14.500px;line-height:1.4}
+  .st-waraq .st-hero .lx-to{margin:0 0 2px;padding:0;background:none;border:0;box-shadow:none;color:var(--ink);font-weight:500;text-shadow:0 0 4px var(--bg),0 0 12px var(--bg),0 0 22px var(--bg);font-size:16px}
+  .st-waraq .wq-hl,.wi.st-waraq .wq-end .sc{margin:0;font-family:var(--fb);font-size:18px;line-height:1.6;max-width:min(86cqi,22em);text-wrap:balance;color:var(--ink);font-weight:500;text-shadow:0 0 4px var(--bg),0 0 12px var(--bg),0 0 22px var(--bg)}
+  .st-waraq .names,.wi.st-waraq .wq-end .nm{position:absolute;top:31.800svh;left:50%;translate:-50% -50%;width:60cqi;max-width:420px;font-family:var(--fs);font-size:clamp(24px,7cqi,40px);line-height:1.25;margin:0;color:var(--ac);transition:opacity .4s}
+  .wi.in-frame.st-waraq :is(.names,.wq-end .nm){top:188px}
+  .st-waraq .names i{font-style:normal;font-size:.5em;padding:0 .18em;vertical-align:.16em}
+  .st-waraq .wq-dt,.wi.st-waraq .wq-end .wq-at{position:absolute;top:90.500svh;inset-inline:0;margin:0 auto;max-width:20em;text-wrap:balance;font-size:18px;line-height:1.6;color:var(--ink);font-weight:500;text-shadow:0 0 4px var(--bg),0 0 12px var(--bg),0 0 22px var(--bg)}.st-waraq .wq-dt b{font-weight:500}
+  .wi.in-frame.st-waraq :is(.wq-dt,.wq-end .wq-at){top:532px}
+  .st-waraq .wq-tap{position:absolute;bottom:max(1.2svh,8px);left:50%;translate:-50% 0;display:flex;align-items:center;gap:8px;width:max-content;color:var(--ink);font-weight:500;text-shadow:0 0 4px var(--bg),0 0 12px var(--bg);font-size:13px}
+  .wi.in-frame.st-waraq .wq-tap{bottom:4px}.st-waraq .wq-tap svg{width:15px;height:15px;color:var(--ac)}
+  .st-waraq .wq-gap{height:180svh;touch-action:manipulation}.wi.in-frame.st-waraq .wq-gap{height:960px}
+  .st-waraq .wq-ph{position:relative;margin:0 auto 26px;padding:11px;max-width:320px;border-radius:18px;background:var(--card);box-shadow:0 14px 24px -16px var(--shade),0 1px 3px var(--shade)}
+  .st-waraq :is(.wq-ph,.wq-gal figure):after{content:"";position:absolute;inset:4px;border:1.5px solid var(--rim);border-radius:14px;pointer-events:none}
+  .st-waraq .wq-ph img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:10px;box-sizing:border-box}
+  .st-waraq .wq-band{width:calc(100% - 44px);max-width:470px;margin:0 auto}.st-waraq .wq-band .wq-ph{margin:0}
+  /* countdown: four numbers */
+  .wi.wi.st-waraq .lx-cd{gap:8px;margin:14px 0 12px;background:none;border:0;box-shadow:none}.wi.wi.st-waraq .lx-cd em{display:none}
+  .wi.wi.st-waraq .lx-cd div{flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 0;border:0;border-radius:0;background:none;box-shadow:none;-webkit-mask:none}.wi.wi.st-waraq .lx-cd div:is(:before,:after){display:none}
+  .wi.wi.st-waraq .lx-cd div b{font-size:clamp(32px,10.5cqi,46px);line-height:1.1;font-weight:500;color:var(--ac)}.wi.wi.st-waraq .lx-cd div span{font-size:14px;color:var(--ink)}
+  .wi.wi.st-waraq h2.wq-h{margin:0 auto 6px;padding:0;border:0;background:none;box-shadow:none}
+  .wi.wi.st-waraq section.wq-free>.wrap{padding:0}
+  .wi.wi.st-waraq .wq-ev{margin-top:6px;padding:18px 10px 26px}
+  .st-waraq .wq-ev h3{font-family:var(--fs);font-weight:400;font-size:clamp(28px,8.4cqi,36px);margin:4px 0 6px}
+  .st-waraq .wq-ch{display:block;width:88px;margin:0 auto 4px;overflow:visible}.st-waraq .wq-ch+p{margin-top:2px}.st-waraq .wq-ln{display:block;width:1px;height:30px;margin:10px auto 6px;background:linear-gradient(transparent,var(--rim) 25%,var(--rim) 75%,transparent);position:relative}.st-waraq .wq-ln:after{content:"";position:absolute;top:50%;left:50%;width:8px;height:8px;translate:-50% -50%;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff 10%,#F3E6DA 45%,#C9AE96)}
+  .st-waraq .wq-ev p.d{font-size:19px;color:var(--ink)}
+  .st-waraq .wq-ev p{margin:4px 0}.st-waraq .wq-ev p.m{color:var(--mu);font-size:14.5px}
+  /* photos: arched windows in a row, the middle one in front */
+  .st-waraq .wq-gal{position:relative;width:min(62cqi,300px);aspect-ratio:3/4;margin:22px auto 26px;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
+  .st-waraq .wq-gal figure{position:absolute;inset:0;margin:0;padding:11px;border-radius:18px;background:var(--card);box-shadow:0 16px 24px -16px var(--shade);transform:translateX(calc(var(--o)*74%)) scale(calc(1 - var(--a)*.34)) rotate(calc(var(--o)*9deg));opacity:calc(1.9 - var(--a));transition:transform .7s cubic-bezier(.3,.9,.35,1),opacity .5s;pointer-events:none}
+  .st-waraq .wq-gal.drag figure{transition:none}
+  .st-waraq .wq-gal img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 30%;border-radius:10px;box-sizing:border-box;pointer-events:none}
+  .wi.wi.st-waraq section>.wrap.wq-pan{overflow-x:clip;overflow-y:visible}
+  .st-waraq .wq-nav{position:relative;display:flex;justify-content:center;align-items:center;gap:14px;direction:ltr;z-index:30}
+  .st-waraq .wq-nav button{width:48px;height:48px;border:1px solid var(--hl);border-radius:50%;background:var(--card);color:var(--ink);cursor:pointer;display:grid;place-items:center}
+  .st-waraq .wq-nav button[disabled]{opacity:.4;cursor:default}
+  .st-waraq .wq-nav svg{width:20px;height:20px}.st-waraq .wq-nav span{min-width:64px;text-align:center;color:var(--ink);font-size:15px}
+  /* closing */
+  .wi.wi.st-waraq .wq-end{margin-top:112svh}
+  .wi.in-frame.in-frame.st-waraq .wq-end{min-height:588px;margin-top:640px;padding-top:72px!important}
+  .wi.st-waraq .wq-end .wrap{padding:0;position:static}
+  /* once the live picture is up, the words of both cards are printed in it; the written ones stay for readers */
+  .wi.wi.st-waraq.b3 :is(.lx-to,.wq-hl,.names,.wq-dt,.wq-end .sc,.wq-end .nm,.wq-at){opacity:0!important}
+  .wi.st-waraq .wq-end .by{position:absolute;bottom:max(2.6svh,20px);left:50%;translate:-50% 0;width:max-content;margin:0;color:var(--ink);font-weight:500;text-shadow:0 0 4px var(--bg),0 0 12px var(--bg),0 0 22px var(--bg);font-size:13px}.wi.st-waraq .wq-end .by a{color:inherit}
+  .wi.in-frame.st-waraq .wq-end .by{bottom:14px}
+  @media(prefers-reduced-motion:no-preference){.st-waraq .wq-tap svg{animation:wqTap 1.9s ease-in-out infinite}}
+  @media(prefers-reduced-motion:reduce){.st-waraq .wq-gal figure{transition:none}}
+  @keyframes wqTap{50%{transform:translateY(3px)}}
+  @media(max-aspect-ratio:1/2){.wi.wi.wi.st-waraq:not(.in-frame) :is(.st-hero,.wq-end){padding-top:4svh!important}}
+  @media(orientation:landscape) and (min-height:521px){.wi.wi.wi.st-waraq:not(.in-frame) :is(.st-hero,.wq-end){padding-top:3svh!important}.wi.wi.wi.st-waraq:not(.in-frame) :is(.wq-hl,.wq-end .sc){max-width:min(46svh,21em)}.wi.wi.wi.st-waraq:not(.in-frame) :is(.wq-dt,.wq-end .wq-at){max-width:44svh}}
+  @media(orientation:landscape) and (max-height:520px){.wi.wi.wi.st-waraq:not(.in-frame) :is(.wq-hl,.wq-dt,.wq-end .sc,.wq-end .wq-at,.lx-to){font-size:12.500px;line-height:1.35;max-width:48svh;margin-bottom:0}.wi.wi.wi.st-waraq:not(.in-frame) .wq-tap{display:none}.wi.wi.wi.st-waraq:not(.in-frame) .names{font-size:30px}}
+  @container (min-width:1000px){
+    W.st-waraq .lx-to{font-size:20px}W.st-waraq :is(.wq-hl,.wq-dt,.wq-end .wq-at,.wq-end .sc){font-size:clamp(18px,2.5svh,28px)}
+    W.st-waraq section:not(.wq-free)>.wrap{max-width:860px;padding:30px 60px 50px}
+    W.st-waraq [data-s=rsvp] .lx-card{padding:0}
+    W.st-waraq [data-s=letter]>.wrap:has(.wq-ph){max-width:980px;display:grid;grid-template-columns:350px 1fr;gap:0 58px;align-items:center;padding:40px 58px 54px}
+    W.st-waraq .wq-ph{margin:0}W.st-waraq .wq-band{max-width:470px}
+    W.st-waraq [data-s=events]>.wrap{max-width:1000px;align-items:stretch}W.st-waraq [data-s=events]>.wrap>.wq-h{flex:0 0 auto;margin-inline:30%}
+    W.st-waraq [data-s=events]>.wrap>.wq-ev{flex:0 1 calc(50% - 26px);max-width:450px;min-width:0;margin-inline:0;padding:34px 40px 46px}
+    W.st-waraq .lx-cd{justify-content:center;gap:22px}W.st-waraq .lx-cd div{flex:0 1 126px}W.st-waraq .lx-cd div b{font-size:42px}W.st-waraq .lx-cd div span{font-size:16px}
+    W.st-waraq .wq-gal{width:320px}
+  }`.replace(/\bW(?=\.)/g, '.wi.wi.wi');
+  let done = false;
+  function ensureCss() { if (done) return; done = true; const s = document.createElement('style'); s.id = 'waad-waraq-css'; s.textContent = CSS; document.head.appendChild(s); }
+  const poster = (tpl, small) => `img/art/waraq${tpl.va ? '-' + tpl.va : ''}${small ? '-t' : ''}.webp`;
+  function vars(tpl) { const L = tpl.lux; return { '--poster': `url(${poster(tpl)})`, '--ln3': L.line || '#D2A35C', '--shade': tpl.dark ? 'rgba(4,8,28,.8)' : 'rgba(90,55,30,.42)' }; }
+
+  // three small jewels: the day, the hour, the place — gold lines with pearls
+  let uid = 0;
+  const jewel = kind => { const g = 'wqg' + (++uid), pr = (x, y, r) => `<circle cx="${x}" cy="${y}" r="${r}" fill="url(#${g}p)" stroke="none"/>`, ring = (cx, cy, R, n, r) => Array.from({ length: n }, (_, i) => pr((cx + R * Math.cos(i / n * 2 * PI)).toFixed(1), (cy + R * Math.sin(i / n * 2 * PI)).toFixed(1), r)).join('');
+    const art = { day: `<path d="M15 20h34v31a3 3 0 0 1-3 3H18a3 3 0 0 1-3-3zM15 29h34"/><path d="M24 14v10M40 14v10" stroke-width="2.600"/><path d="M32 47.500c-6-4-7.500-6.600-7.500-9 0-4 5.500-4.700 7.500-1 2-3.700 7.500-3 7.500 1 0 2.400-1.500 5-7.500 9z" fill="url(#${g})" stroke="none"/>${pr(24, 13, 2.600)}${pr(40, 13, 2.600)}${pr(15, 54, 1.900)}${pr(49, 54, 1.900)}`,
+      hour: `<circle cx="32" cy="34" r="17"/><circle cx="32" cy="34" r="13.500" stroke-width=".8"/><path d="M32 25v9l6 4.500" stroke-width="2.200"/>${ring(32, 34, 20.500, 24, 1.500)}${pr(32, 34, 2)}`,
+      place: `<path d="M32 56C21 43 16 36 16 28a16 16 0 0 1 32 0c0 8-5 15-16 28z"/><path d="M25 35v-7a7 7 0 0 1 14 0v7M22.500 35h19M28.500 35v-6.500a3.500 3.500 0 0 1 7 0V35" stroke-width="1.500"/>${pr(32, 10.500, 2.600)}${pr(32, 57, 2.200)}${pr(15.500, 28, 1.700)}${pr(48.500, 28, 1.700)}` }[kind];
+    return `<svg class="wq-ch" viewBox="0 6 64 54" fill="none" stroke="url(#${g})" stroke-width="1.900" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><defs><linearGradient id="${g}" gradientUnits="userSpaceOnUse" x1="14" y1="12" x2="50" y2="56"><stop stop-color="#E9C88E"/><stop offset=".45" stop-color="#B07A38"/><stop offset=".62" stop-color="#F0D6A2"/><stop offset="1" stop-color="#9A6428"/></linearGradient><radialGradient id="${g}p" cx=".35" cy=".3" r=".8"><stop offset=".1" stop-color="#fff"/><stop offset=".5" stop-color="#F4E8DC"/><stop offset="1" stop-color="#BFA38A"/></radialGradient></defs>${art}</svg>`; };
+
+  function patch(S, c) {
+    const { tpl, d, g, esc, nl, fmt, NM, events, photos, cover, T, h } = c;
+    if (tpl.st !== 'waraq') return;
+    ensureCss();
+    const { nwords, evBtns, pair, day, where } = h;
+    const gap = n => `<div class="wq-gap" data-sea="${n}" aria-hidden="true"></div>`;
+    const print = (src, alt) => `<div class="wq-ph" data-rv><img src="${esc(src)}" alt="${alt}" loading="lazy"></div>`;
+    const ar = p => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${p}"/></svg>`;
+    const last = events.slice().sort((a, b) => String(a.date || '').localeCompare(String(b.date || ''))).pop() || {}, dt = /^\d{4}-\d\d-\d\d/.test(last.date || '') ? last.date.slice(0, 10).split('-').reverse().join(' . ') : '', lt = last.date ? fmt(last.date, last.time, d.months) : null;
+    const cd = { to: g ? `إلى ${g.name}` : '', hl: d.headline || 'ندعوكم لحضور حفل زفافنا', names: NM(d, '\u0001', x => x).split('\u0001').map(x => x.trim()).filter(Boolean), date: dt.replace(/ /g, ''), at: [day ? `${day.day}، ${day.greg}` : '', where || ''].filter(Boolean), closing: d.closing || 'نتمنى أن نراكم', end: lt ? [`${lt.day}، ${lt.greg}`, `الساعة ${lt.time}`] : [] };
+    S.hero = `<header class="lx-hero st-hero" data-card="${esc(JSON.stringify(cd))}">${g ? `<div class="lx-to" data-rv>إلى ${esc(g.name)}</div>` : ''}<p class="wq-hl" data-rv>${esc(d.headline || 'ندعوكم لحضور حفل زفافنا')}</p>
+      <div class="names" data-rv role="heading" aria-level="1">${nwords(d, NM, esc, pair ? '&amp;' : '')}</div>${day ? `<p class="wq-dt" data-rv="2"><b>${esc(day.day)}، ${esc(day.greg)}</b>${where ? `<br>${esc(where)}` : ''}</p>` : ''}<div class="wq-tap" aria-hidden="true"><span>مرّروا للدخول</span>${ar('M6 9l6 6 6-6')}</div></header>`;
+    S.letter = `<section><div class="wrap">${cover ? print(cover, pair ? 'صورة العروسين' : 'صورة') : ''}<div><h2 class="sc" data-rv>${T('letter', esc(d.greeting || 'أحبّاءنا الأعزاء'))}</h2>${d.hosts || d.intro ? `<p class="lead" data-rv="1">${esc(d.hosts || '')} ${esc(d.intro || '')}</p>` : ''}${d.welcome ? `<p class="lead" data-rv="2" data-read>${nl(d.welcome)}</p>` : ''}</div></div></section>`;
+    if (S.countdown) S.countdown = S.countdown.replace('<section>', `<section>${gap(1)}`);
+    if (events.length) S.events = `<section class="wq-free"><div class="wrap"><h2 class="sc wq-h" data-rv>${T('events', 'المناسبات')}</h2>${events.map((e, i) => { const x = fmt(e.date, e.time, d.months); return `<article class="wq-ev" data-rv="${i % 2}"><h3>${esc(e.name)}</h3>${jewel('day')}<p class="d">${esc(x.day)}، ${esc(x.greg)}</p><p class="m">${esc(x.hijri)}</p><i class="wq-ln"></i>${jewel('hour')}<p class="d">الساعة ${esc(x.time)}</p><i class="wq-ln"></i>${jewel('place')}<p class="d"><b>${esc(e.venue)}</b></p>${e.address ? `<p class="m">${esc(e.address)}</p>` : ''}${evBtns(e)}</article>`; }).join('')}</div></section>`;
+    const verse = d.showVerse && d.verse;
+    S.band1 = verse ? `<section>${gap(2)}<div class="wrap"><p class="lead" data-rv style="font-family:'Amiri',serif;margin:0 auto">﴿ ${esc(d.verse)} ﴾</p></div></section>` : photos[1] ? `<section class="wq-free">${gap(2)}<div class="wq-band">${print(photos[1], 'صورة')}</div></section>` : '';
+    S.band2 = '';
+    if (d.story) S.story = `<section>${S.band1 ? '' : gap(2)}<div class="wrap"><h2 class="sc" data-rv>${T('story', 'ومن هنا تبدأ حكايتنا')}</h2><p class="lead" data-read>${esc(d.story).replace(/\n/g, '<br>')}</p></div></section>`;
+    const gp = photos.slice(verse ? 1 : 2), N = gp.length;
+    S.gallery = N ? `<section>${gap(3)}<div class="wrap wq-pan"><h2 class="sc" data-rv>${T('gallery', 'من قصتنا')}</h2><div class="wq-gal" role="group" aria-label="صور">${gp.map((u, i) => `<figure style="--o:${i};--a:${i}"${i ? ' aria-hidden="true"' : ''}><img src="${esc(u)}" alt="صورة ${i + 1}" loading="lazy" draggable="false"></figure>`).join('')}</div>${N > 1 ? `<div class="wq-nav"><button type="button" data-go="-1" aria-label="السابق">${ar('M15 5l-7 7 7 7')}</button><span aria-live="polite" dir="ltr">1 / ${N}</span><button type="button" data-go="1" aria-label="التالي">${ar('M9 5l7 7-7 7')}</button></div>` : ''}</div></section>` : '';
+    S.closing = `<footer class="lx-close wq-end"><div class="wrap"><p class="sc" data-rv>${esc(d.closing || 'نتمنى أن نراكم')}</p><p class="nm" data-rv="1">${NM(d, ' و', esc)}</p>${lt ? `<p class="wq-at" data-rv="2">${esc(lt.day)}، ${esc(lt.greg)}<br>الساعة ${esc(lt.time)}</p>` : ''}</div><p class="by">صُنعت بحب مع <b>وعد</b></p></footer>`;
+  }
+
+  // the words of the card, as they stand on the page (so that they are translated too)
+  const wordsOf = (el, font) => { let c = null; try { c = JSON.parse(el.dataset.card); } catch (e) {} c = c || {}; const wi = el.closest && el.closest('.wi') || el, tx = q => { const e = wi.querySelector(q); return e ? [...e.childNodes].map(n => n.textContent.trim()).filter(Boolean) : []; }, o = { f: font, names: c.names || [], date: (c.date || '').replace(/\./g, ' · '), to: c.to, hl: [c.hl], at: c.at || [], closing: c.closing, end: c.end || [] };
+    if (c.names) { const a = tx('.wq-dt'), b = tx('.wq-at'), h = tx('.wq-hl').join(' '), z = tx('.wq-end .sc').join(' '), t = tx('.lx-to').join(' '); if (t) o.to = t; if (h) o.hl = [h]; if (a.length) o.at = a; if (b.length) o.end = b; if (z) o.closing = z; } o.hl = o.hl.filter(Boolean).flatMap(split); return o; };
+  const split = t => { if (t.length < 40) return [t]; const w = t.split(' '); let a = ''; while (w.length && (a + w[0]).length < t.length / 2 + 2) a += (a ? ' ' : '') + w.shift(); return w.length ? [a, w.join(' ')] : [a]; };
+  const fontOf = wi => (getComputedStyle(wi).getPropertyValue('--fs') || '').split(',')[0].replace(/["']/g, '').trim() || 'Aref Ruqaa';
+  const ready = (font, c) => { const t = JSON.stringify(c) + '0123456789.&'; return Promise.race([Promise.all([document.fonts.load(`40px "${font}"`, t), document.fonts.load('700 40px "Noto Naskh Arabic"', t), document.fonts.load('400 40px "Amiri"', t)]), new Promise(r => setTimeout(r, 2200))]).catch(() => {}); };
+
+  function mount(wi, frame, tpl, scroller) {
+    if (tpl.st !== 'waraq') return;
+    Object.entries(vars(tpl)).forEach(([k, v]) => wi.style.setProperty(k, v));
+    const stage = document.createElement('div'); stage.className = 'wq-stage'; wi.prepend(stage); const veil = document.createElement('div'); veil.className = 'wq-veil';
+    if (frame) { const x = scroller.clientHeight || 588; stage.style.height = x + 'px'; stage.style.marginBottom = -x + 'px'; }
+    const latin = wi.dir === 'ltr', dir = latin ? -1 : 1, rm = SC.RM(), gaps = [...wi.querySelectorAll('.wq-gap')], end = wi.querySelector('.wq-end'), hero = wi.querySelector('.st-hero');
+    let first = true, last = null, vh = 0, s = 0, sc = null, met = 0, up = false;
+    // the way follows the page from its first line to its last; an open stretch for the hall, the garden and the lake, and the last one ends at the rotunda
+    const story = ft => { const top = wi.getBoundingClientRect().top, t = ft - top, at = e => e.getBoundingClientRect().top - top, K = [[0, 0]]; gaps.forEach(g => { const n = +g.dataset.sea, y = at(g); K.push([y - vh * .8, n - .3], [y + g.offsetHeight - vh * .3, n + .3]); }); const z = end ? at(end) : wi.offsetHeight - vh; K.push([z - vh * 1.3, 3.2], [z, 4]);
+      let a = K[0]; for (let i = 1; i < K.length; i++) { const b = [Math.max(K[i][0], a[0] + 1), Math.max(K[i][1], a[1])]; if (t <= b[0]) return SC.lerp(a[1], b[1], SC.clamp((t - a[0]) / (b[0] - a[0]), 0, 1)); a = b; } return 4; };
+    // how much of the view is words: 0 at the open stretches, 1 in a section
+    const open = [hero, ...gaps, end].filter(Boolean), words = ft => { let c = 0; open.forEach(g => { const r = g.getBoundingClientRect(), top = r.top - ft - (g === end ? vh : 0); c += Math.max(0, Math.min(r.bottom - ft, vh) - Math.max(top, 0)) / vh; }); return 1 - E(c, .3, .8); };
+    gallery(wi, dir);
+    const font = fontOf(wi), words0 = wordsOf(hero || wi, font), th = B3.theme(tpl);
+    ready(font, words0).then(() => { if (!stage.isConnected) return; stage.append(veil); sc = B3.create(stage, {
+      theme: th, words: wordsOf(hero || wi, font),
+      skip: () => !!(frame || document).querySelector('.op:not(.gone)'),
+      tick(S, now, v) {
+        const ft = frame ? scroller.getBoundingClientRect().top : 0, t = ft - wi.getBoundingClientRect().top; vh = stage.clientHeight;
+        const d = last == null ? 0 : t - last, snap = first || rm || Math.abs(d) > vh * 1.6, q = story(ft); first = false;
+        s = snap ? q : SC.lerp(s, q, .09); if (Math.abs(s - q) < .0006) s = q; if (rm) s = Math.round(s);
+        S.cam = B3.way(S, s, v.asp); const w = words(ft); S.calm = snap ? w : SC.lerp(S.calm, w, .12); veil.style.opacity = (S.calm * .76).toFixed(3); const k = s > 3.97 ? 2 : 0; if (k && k !== met && !rm && !snap) S.joy(1); met = k;
+        if (d && sc && sc.touch) sc.touch(); last = t; if (!up) { up = true; requestAnimationFrame(() => wi.classList.add('b3')); }
+      }
+    }); });
+    // a tap on the open stretches: petals and gold dust
+    [hero, end, ...gaps].forEach(e => e && e.addEventListener('click', ev => { if (!ev.target.closest('a,button') && sc && sc.state && !rm) sc.state.joy(1); }));
+  }
+
+  // the photos: swipe or use the buttons; the pictures slide by
+  function gallery(wi, dir) {
+    wi.querySelectorAll('.wq-gal').forEach(el => {
+      const F = [...el.children], nav = el.nextElementSibling, n = F.length, has = nav && nav.matches('.wq-nav'); let i = 0, x0 = null, dx = 0;
+      const lay = f => F.forEach((e, j) => { const o = j - i + f, a = Math.min(3, Math.abs(o)); e.style.setProperty('--o', (o < -3 ? -3 : o > 3 ? 3 : o) * -dir); e.style.setProperty('--a', a); e.style.zIndex = 20 - Math.round(a * 5); });
+      const show = k => { i = SC.clamp(k, 0, n - 1); lay(0); F.forEach((e, j) => e.toggleAttribute('aria-hidden', j !== i)); if (has) { nav.children[1].textContent = `${i + 1} / ${n}`; nav.children[dir > 0 ? 2 : 0].disabled = !i; nav.children[dir > 0 ? 0 : 2].disabled = i === n - 1; } };
+      if (has) nav.addEventListener('click', e => { const b = e.target.closest('[data-go]'); if (b) show(i - b.dataset.go * dir); }); // in Arabic the next one waits on the left
+      el.addEventListener('pointerdown', e => { x0 = e.clientX; dx = 0; el.classList.add('drag'); });
+      el.addEventListener('pointermove', e => { if (x0 == null) return; dx = e.clientX - x0; lay(-dx * dir / el.clientWidth); });
+      const up = e => { if (x0 == null) return; x0 = null; el.classList.remove('drag'); if (e.type === 'pointerup' && Math.abs(dx) < 6) return show(i === n - 1 ? 0 : i + 1); show(Math.abs(dx) > 36 ? i + Math.sign(dx) * dir : i); };
+      ['pointerup', 'pointercancel', 'pointerleave'].forEach(t => el.addEventListener(t, up)); show(0);
+    });
+  }
+
+  // the «niche» opening: the first page with its seal; a tap starts it
+  const OPEN_CSS = `.op-niche .vgl{position:absolute;inset:0;background-position:center;background-size:cover}
+  @media(min-aspect-ratio:11/20){.op-niche .vgl{background-size:auto 100%;background-repeat:no-repeat}}
+  .op-niche:not(.gl3) .vgl-n{inset:29% 0 auto;font-size:21px}.op-niche:not(.gl3) .vgl-n small{display:none}.op-niche:not(.gl3)>.hint{bottom:3%}
+  .op-niche .vgl-n{position:absolute;inset:34% 0 auto;text-align:center;font-size:34px}.op-niche.gl3 .vgl-n,.op-niche.gl3>.to{width:1px!important;height:1px;overflow:hidden;clip-path:inset(50%);inset:0!important}
+  .op-niche>.to,.op-niche>.hint{left:12%!important;right:12%!important;width:auto;margin:0 auto;translate:none;transform:none;box-sizing:border-box;text-align:center;text-wrap:balance;background:none;border:0;box-shadow:none;padding:0;color:var(--pi)!important;font-weight:600;text-shadow:0 0 6px var(--pc),0 0 14px var(--pc);line-height:1.5}
+  .op-niche>.to{top:6%;bottom:auto}.op-niche>.hint{top:auto;bottom:21%}`;
+  const scene = (p, o) => ({
+    wait: SC.RM() ? 50 : SC.supported() ? 9100 : 700,
+    html: `<div class="vgl"></div><div class="vgl-n" style="color:${p.ink}">${o.nm}<small>${o.date || ''}</small></div>`,
+    after(d) {
+      if (!document.getElementById('waad-niche-css')) { const s = document.createElement('style'); s.id = 'waad-niche-css'; s.textContent = OPEN_CSS; document.head.appendChild(s); }
+      const own = o.tpl && o.tpl.lux && o.tpl.lux.waraq, tpl = own ? o.tpl : window.WaadTemplates.resolve('waraq', [], null);
+      d.style.setProperty('--pc', tpl.p.card); d.style.setProperty('--pi', tpl.p.ink);
+      const host = d.querySelector('.vgl'), nm = d.querySelector('.vgl-n .nm'), font = fontOf(nm || d);
+      if (!SC.supported()) { host.style.backgroundImage = `url(${poster(tpl)})`; return; } d.classList.add('gl3');
+      const read = () => { const src = (d.parentNode && d.parentNode.querySelector && d.parentNode.querySelector('[data-card]')) || document.querySelector('.wi [data-card]'), c = wordsOf(src || d, font); if (!src) { c.names = (nm ? nm.textContent : '').replace(/\s+/g, ' ').split(/ ?& ?/).map(x => x.trim()).filter(Boolean); c.at = [o.date || '']; } return c; };
+      let t0 = 0; ready(font, read()).then(() => { if (!host.isConnected) return;
+        B3.create(host, { theme: B3.theme(tpl), only: true, words: read(), tick(S, now, v) {
+          if (d.classList.contains('go') && !t0) t0 = now; const u = SC.RM() ? (t0 ? 99 : 0) : t0 ? (now - t0) / 1000 : 0; B3.opening(S, u, v.asp);
+        } }); });
+    }
+  });
+
+  window.WaadWaraq = { patch, mount, ensureCss, vars, poster, scene };
+})();
+
+</script>
+<script>
 /* Waad — the real-time scene of «layla»: a tall pearl gate wreathed in white and pink roses, open on a wedding hall with crystal
    chandeliers, candle-lit tables and a long rose-coloured aisle; in front of it the first letters of the two names in gold, one
    passing through the other, with two rings and a small crystal heart. Plain WebGL2 on the stage of scene3d.js; every part is
@@ -13992,7 +14773,7 @@ var qrcode = function() {
     'شكراً لكل من شاركنا فرحتنا، ودعواتكم كانت أجمل هدية.': 'Thank you for sharing our joy. Your prayers were the most beautiful gift.',
     'برنامج الحفل': 'Programme', 'برنامج اليوم': 'The day\'s programme', 'المناسبات': 'Events', 'موعدنا': 'Save the date',
     'أضف للتقويم': 'Add to calendar', 'الخريطة': 'Map', 'الموقع على الخريطة': 'Open in maps', 'افتح الخريطة': 'Open the map', 'الموقع': 'Location',
-    'قبل ما تجون': 'Good to know', 'اللباس': 'Dress code', 'الرجال:': 'Men:', 'السيدات:': 'Women:', 'من قصتنا': 'Our moments', 'المسوا الماء': 'Touch the water', 'المسوا القماش': 'Touch the cloth', 'المسوا الماء': 'Touch the water', 'المسوا الورد': 'Touch the roses', 'المسوا البوابة': 'Touch the gate', 'المسوا المجسّم': 'Touch the model', 'عن المشروع': 'About the project', 'فريق المشروع': 'The project team', 'الفريق': 'Team', 'المشرف': 'Supervisor', 'لجنة المناقشة': 'Defence committee', 'الفكرة': 'The idea', 'البحث': 'The research', 'التنفيذ': 'The making', 'النتيجة': 'The result', 'صور المشروع': 'Project photos', 'صور من المشروع': 'Photos of the project', 'باقي على المناقشة': 'Until the defence', 'مناقشة مشروع تخرّج': 'Graduation project defence', 'رسالة لفريق المشروع': 'A note for the team', 'رسالة لفريق المشروع (اختياري)': 'A note for the team (optional)', 'بكل الحب والفرح': 'With love and joy', 'ندعوكم لمشاركتنا ليلة العمر': 'we invite you to share the night of our lives', 'المسوا القلب': 'Touch the heart', 'المسوا المنطاد': 'Touch the balloon', 'المسوا البجعتين': 'Touch the swans', 'المسوا الكرة': 'Touch the globe', 'المسوا الساعة': 'Touch the watch', 'ومن هنا تبدأ حكايتنا': 'Our story',
+    'قبل ما تجون': 'Good to know', 'اللباس': 'Dress code', 'الرجال:': 'Men:', 'السيدات:': 'Women:', 'من قصتنا': 'Our moments', 'المسوا الماء': 'Touch the water', 'المسوا القماش': 'Touch the cloth', 'مرّروا للدخول': 'Scroll to come in', 'المسوا الماء': 'Touch the water', 'المسوا الورد': 'Touch the roses', 'المسوا البوابة': 'Touch the gate', 'المسوا المجسّم': 'Touch the model', 'عن المشروع': 'About the project', 'فريق المشروع': 'The project team', 'الفريق': 'Team', 'المشرف': 'Supervisor', 'لجنة المناقشة': 'Defence committee', 'الفكرة': 'The idea', 'البحث': 'The research', 'التنفيذ': 'The making', 'النتيجة': 'The result', 'صور المشروع': 'Project photos', 'صور من المشروع': 'Photos of the project', 'باقي على المناقشة': 'Until the defence', 'مناقشة مشروع تخرّج': 'Graduation project defence', 'رسالة لفريق المشروع': 'A note for the team', 'رسالة لفريق المشروع (اختياري)': 'A note for the team (optional)', 'بكل الحب والفرح': 'With love and joy', 'ندعوكم لمشاركتنا ليلة العمر': 'we invite you to share the night of our lives', 'المسوا القلب': 'Touch the heart', 'المسوا المنطاد': 'Touch the balloon', 'المسوا البجعتين': 'Touch the swans', 'المسوا الكرة': 'Touch the globe', 'المسوا الساعة': 'Touch the watch', 'ومن هنا تبدأ حكايتنا': 'Our story',
     'تأكيد الحضور': 'RSVP', 'نرجو تأكيد الحضور': 'Kindly confirm your attendance', 'هل ستحضرون؟': 'Will you attend?',
     'نعم، بكل سرور': 'Joyfully accept', 'بكل سرور': 'Joyfully accept', 'للأسف، لن أستطيع': 'Regretfully decline', 'نعتذر': 'Regretfully decline', 'نعم': 'Yes', 'لا': 'No',
     'أي المناسبات ستحضرون؟': 'Which events will you attend?', 'اسمكم': 'Your name', 'الاسم': 'Name', 'عدد الحضور': 'Number of guests',
@@ -14484,6 +15265,7 @@ const fl = d.showFlora === false ? null : window.WaadTemplates.flora(tpl);
     if (luxe && window.WaadRiwaq) window.WaadRiwaq.mount(wi, frame, tpl, root);
     if (luxe && window.WaadHikaya) window.WaadHikaya.mount(wi, frame, tpl, root);
     if (luxe && window.WaadInjaz) window.WaadInjaz.mount(wi, frame, tpl, root, d);
+    if (luxe && window.WaadWaraq) window.WaadWaraq.mount(wi, frame, tpl, root);
     if (luxe && window.WaadTiraz) window.WaadTiraz.mount(wi, frame, tpl, root);
     if (luxe && window.WaadRawda) window.WaadRawda.mount(wi, frame, tpl, root);
     if (luxe && window.WaadBahw) window.WaadBahw.mount(wi, frame, tpl, root);
@@ -15577,11 +16359,10 @@ const fl = d.showFlora === false ? null : window.WaadTemplates.flora(tpl);
         <ol class="cz-steps" role="tablist">${STEPS.map(([k, l], i) => `<li><button type="button" role="tab" data-go="${i}"><b>${i + 1}</b><span>${l}</span></button></li>`).join('')}</ol>
         <div class="cz-bar"><i></i></div>
         <form class="cz-form form" novalidate autocomplete="on"></form>
-        <div class="cz-nav"><button type="button" class="btn" data-prev>السابق</button><button type="button" class="btn pri" data-next>التالي</button></div>
+        <div class="cz-nav"><button type="button" class="btn" data-prev>السابق</button><button type="button" class="cz-fab btn" data-fs>معاينة دعوتي</button><button type="button" class="btn pri" data-next>التالي</button></div>
       </div>
       <aside class="cz-side"><div class="cz-sticky"><div id="czPhone"></div><div class="acts"><button type="button" class="btn sm" data-replay>شاهدوا الافتتاحية</button></div><p class="note" data-demo-note></p></div></aside>
     </div></section>
-    <button type="button" class="cz-fab btn pri" data-fs>معاينة دعوتي</button>
     <div class="cz-full" hidden><div class="cz-fbar"><span>معاينة دعوتكم</span><button type="button" class="btn sm" data-fsclose>رجوع للتعديل</button></div><div class="inv-root"></div></div>` + W.FOOT();
     W.revealSite(app);
 
@@ -15610,7 +16391,7 @@ const fl = d.showFlora === false ? null : window.WaadTemplates.flora(tpl);
       lastPl = payload(); markPhotos(box);
       INV.render(box.querySelector('.inv-root'), lastPl, tpl(), { preview: true, onRsvp: async a => { W.toast('هذه معاينة: الرد لا يُحفظ'); return { rsvp: a }; }, onWish: async () => { W.toast('هذه معاينة'); } });
     }
-    function closeFull() { const box = $('.cz-full'); box.hidden = true; box.querySelector('.inv-root').innerHTML = ''; document.body.classList.remove('cz-lock'); }
+    function closeFull() { const box = $('.cz-full'); box.hidden = true; box.querySelector('.inv-root').innerHTML = ''; window.WaadFX.closeOpening(); document.body.classList.remove('cz-lock'); }
 
     function roleOf(i) { return TP.photoRole(W.tplOf(id), i, cur).replace('(تظهر مع ملاحظة لباس الرجال)', '(اكتبوه في «الكلمات» لتظهر)').replace('(تظهر مع ملاحظة لباس السيدات)', '(اكتبوه في «الكلمات» لتظهر)'); }
 
@@ -15923,7 +16704,7 @@ const fl = d.showFlora === false ? null : window.WaadTemplates.flora(tpl);
   const OCC_FIT = { henna: ['red', 'gold', 'green', 'pink', 'purple'], graduation: ['blue', 'dark', 'gold', 'neutral', 'green', 'purple'], baby: ['pink', 'blue', 'neutral', 'purple', 'green'], project: ['blue', 'dark', 'neutral', 'green'] };
   // a design made for certain occasions shows only for them, and opens with the first one
   const homeOcc = id => (tplOf(id).occ || [])[0] || '';
-  const LOVE = ['tiraz', 'rawda', 'bahw', 'layla', 'ahd', 'wisal', 'almas', 'hikaya', 'ufuq', 'fusul']; // scenes about a couple: rings, swans, a love lock, two figures
+  const LOVE = ['waraq', 'tiraz', 'rawda', 'bahw', 'layla', 'ahd', 'wisal', 'almas', 'hikaya', 'ufuq', 'fusul']; // scenes about a couple: rings, swans, a love lock, two figures
   const fitsOcc = (id, occ) => occ === 'project' && (LOVE.includes(tplOf(id).st) || ['hearts', 'doves'].includes(id)) ? false : tplOf(id).occ ? tplOf(id).occ.includes(occ) : !OCC_FIT[occ] || OCC_FIT[occ].includes(colorFam(tplOf(id)));
   const occNames = occ => { const o = Core.OCC[occ]; return o && !o.pair ? [o.name, ''] : ['لين', 'كريم']; };
   // sample photos per template (Unsplash License, see img/demo/CREDITS.txt): the cover comes first,
@@ -15931,6 +16712,7 @@ const fl = d.showFlora === false ? null : window.WaadTemplates.flora(tpl);
   const DEMO = { olive: [1, 2, 3, 4, 5, 6], champagne: [7, 12, 3, 2, 5, 13], blush: [11, 13, 2, 12, 5, 3], sage: [9, 12, 3, 4, 2, 13], midnight: [10, 13, 2, 12, 5, 3],
     bustan: [11, 12, 3, 9, 5, 13], qamaria: [1, 8, 3, 12, 7, 13], lilac: [8, 2, 12, 3, 9, 13], ghusn: [9, 3, 12, 1, 5, 13], nada: [1, 12, 2, 3, 9, 13], qurtuba: [11, 8, 2, 3, 12, 13], kanoon: [7, 12, 8, 3, 9, 13],
     almas: [12, 1, 2, 3, 8, 13, 9], almasnight: [7, 12, 2, 8, 3, 13, 9], almasgreen: [9, 1, 2, 3, 12, 13, 8],
+    waraq: [12, 1, 8, 3, 11, 13, 2], waraqsage: [1, 12, 8, 11, 3, 13, 2], waraqnight: [8, 12, 1, 3, 11, 13, 2],
     tiraz: [8, 1, 12, 3, 11, 13, 2], tirazsage: [1, 8, 12, 11, 3, 13, 2], tiraznight: [12, 1, 8, 3, 11, 13, 2],
     rawda: [1, 12, 8, 3, 11, 13, 2], rawdasage: [12, 8, 1, 11, 3, 13, 2], rawdasky: [8, 1, 3, 12, 11, 13, 2],
     bahw: [12, 1, 8, 11, 3, 13, 2], bahwrose: [1, 8, 12, 11, 3, 13, 2], bahwnight: [8, 12, 10, 1, 3, 13, 2],
@@ -16004,6 +16786,7 @@ const fl = d.showFlora === false ? null : window.WaadTemplates.flora(tpl);
       if (t.st === 'nada') return `<div class="thumb stt stn" style="background:${p.bg};color:${p.ink}"><img class="a" src="${window.WaadPainted.art(t, 'nada-t')}" alt="" loading="lazy"><img class="b" src="${window.WaadPainted.art(t, 'nada-t')}" alt="" loading="lazy"><div class="tx"><div class="nm" style="${fd}">${N}</div><div class="dt" style="color:${p.accent}">14 أيار 2027</div></div></div>`;
       if (t.st === 'qurtuba') return `<div class="thumb stt stz" style="color:${p.ink};background:url(${window.WaadPainted.art(t, 'qurtuba-t')}) 50% 0/150px;${window.WaadPainted.varStyle(t)}">${window.WaadPainted.arch('')}<div class="tx"><div class="nm" style="${fd}">${N}</div><div class="dt">14 . 05 . 2027</div></div></div>`;
       if (t.st === 'injaz') return `<div class="thumb stt sta sth" style="background:${p.bg};color:${p.ink}"><img src="${window.WaadInjaz.poster(t, true)}" alt="" loading="lazy"><div class="tx"><div class="nm" style="${fd};font-size:30px">${N}</div><div class="dt">14 أيار 2027</div></div><i class="d3">3D</i></div>`;
+      if (t.st === 'waraq') return `<div class="thumb stt sta sth" style="background:${p.bg};color:${p.ink}"><img src="${window.WaadWaraq.poster(t, true)}" alt="" loading="lazy"><div class="tx" style="inset:29.500% 0 auto"><div class="nm" style="${fd};font-size:15px;color:#5A3A22">${N}</div></div><i class="d3">3D</i></div>`;
       if (t.st === 'tiraz') return `<div class="thumb stt sta sth" style="background:${p.bg};color:${p.ink}"><img src="${window.WaadTiraz.poster(t, true)}" alt="" loading="lazy"><div class="tx" style="inset:32% 0 auto"><div class="nm" style="${fd}">${N}</div><div class="dt">14 أيار 2027</div></div><i class="d3">3D</i></div>`;
       if (t.st === 'rawda') return `<div class="thumb stt sta sth" style="background:${p.bg};color:${p.ink}"><img src="${window.WaadRawda.poster(t, true)}" alt="" loading="lazy"><div class="tx" style="inset:24% 0 auto"><div class="nm" style="${fd}">${N}</div><div class="dt">14 أيار 2027</div></div><i class="d3">3D</i></div>`;
       if (t.st === 'bahw') return `<div class="thumb stt sta sth" style="background:${p.bg};color:${p.ink}"><img src="${window.WaadBahw.poster(t, true)}" alt="" loading="lazy"><div class="tx" style="inset:39% 0 auto"><div class="nm" style="${fd}">${N}</div><div class="dt">14 أيار 2027</div></div><i class="d3">3D</i></div>`;
@@ -16044,7 +16827,7 @@ const fl = d.showFlora === false ? null : window.WaadTemplates.flora(tpl);
     fam = fam || TP.families([t])[0];
     const many = fam.members.length > 1;
     const vers = many ? `<div class="vers" role="radiogroup" aria-label="نسخ ${esc(fam.name)} اللونية">${fam.members.map(m => { const p = tplOf(m.id).p; return `<button type="button" role="radio" aria-checked="${m.id === t.id}" data-v="${esc(m.id)}" title="${esc(m.name)}" aria-label="${esc(m.name)}" style="--a:${esc(p.accent)};--b:${esc(p.bg)}"></button>`; }).join('')}</div>` : '';
-    return `<article class="tcard" data-tag="${esc(t.tag)}"><a class="tlink" href="#/demo/${esc(t.id)}${sfx ? '?o=' + sfx : ''}" aria-label="معاينة ${esc(fam.name)}" tabindex="-1">${thumb(t.id, occ ? occNames(occ) : null)}</a><div class="meta"><h3>${esc(fam.name)} <span class="chip">${esc(t.tag)}</span></h3>${many ? `<p class="vname">النسخة: <b>${esc(t.name)}</b> · ${fam.members.length} نسخ لونية</p>${vers}` : `<div class="sws" aria-label="ألوان القالب">${[x.p.bg, x.p.accent, x.p.soft, x.p.ink].map(c => `<i style="background:${esc(c)}"></i>`).join('')}</div>`}<p class="tdesc">${esc(t.desc)}</p><p class="topen" style="font-size:13px">الافتتاح: ${esc((x.opv && x.opv.for === x.opening && x.opv.label) || TP.OPENINGS[x.opening] || '')} · الحركة: ${esc(TP.AMBIENTS[x.ambient] || '')}</p><div class="acts"><a class="btn sm ghost" href="#/demo/${esc(t.id)}${sfx ? '?o=' + sfx : ''}">معاينة حيّة</a><a class="btn sm pri" href="#/customize/${esc(t.id)}${sfx ? '?o=' + sfx : ''}">اختيار</a></div></div></article>`;
+    return `<article class="tcard" data-tag="${esc(t.tag)}"><a class="tlink" href="#/demo/${esc(t.id)}${sfx ? '?o=' + sfx : ''}" aria-label="معاينة ${esc(fam.name)}" tabindex="-1">${thumb(t.id, occ ? occNames(occ) : null)}</a><div class="meta"><h3>${esc(fam.name)} <span class="chip">${esc(t.tag)}</span></h3>${many ? `<p class="vname">النسخة: <b>${esc(t.name)}</b> · ${fam.members.length} نسخ لونية</p>${vers}` : `<div class="sws" aria-label="ألوان القالب">${[x.p.bg, x.p.accent, x.p.soft, x.p.ink].map(c => `<i style="background:${esc(c)}"></i>`).join('')}</div>`}<p class="tdesc">${esc(t.desc)}</p><p class="topen" style="font-size:13px">الافتتاح: ${esc((x.opv && x.opv.for === x.opening && x.opv.label) || TP.OPENINGS[x.opening] || '')} · الحركة: ${esc(TP.AMBIENTS[x.ambient] || '')}</p><div class="acts"><a class="btn sm ghost" href="#/demo/${esc(t.id)}${sfx ? '?o=' + sfx : ''}">معاينة<span class="wd"> حيّة</span></a><a class="btn sm pri" href="#/customize/${esc(t.id)}${sfx ? '?o=' + sfx : ''}">اختيار</a></div></div></article>`;
   }
   // switching a colour version inside a card
   function bindVersions(root, getOcc) {
@@ -16085,7 +16868,7 @@ const fl = d.showFlora === false ? null : window.WaadTemplates.flora(tpl);
 
   // ---------- pages ----------
   let heroTimer = null;
-  function stopPage() { clearInterval(heroTimer); heroTimer = null; if (heroOff) { heroOff(); heroOff = null; } FX.stopAmbient(); document.title = 'وعد — دعوات أعراس رقمية'; }
+  function stopPage() { clearInterval(heroTimer); heroTimer = null; if (heroOff) { heroOff(); heroOff = null; } FX.stopAmbient(); FX.closeOpening(); document.title = 'وعد — دعوات أعراس رقمية'; }
 
   // hero motion: everything is cleaned up when the page changes (stopPage)
   let heroOff = null;
@@ -16236,19 +17019,28 @@ const fl = d.showFlora === false ? null : window.WaadTemplates.flora(tpl);
   }
 
   // home showcase: a mix of the different designs, newest first, so the gallery does not repeat one look
-  const SHOWCASE = ['tiraz', 'rawda', 'bahw', 'layla', 'ahd', 'ufuq', 'wisal', 'miqat', 'fusul', 'hikaya', 'riwaq', 'almas', 'injaz', 'nada', 'qurtuba', 'kanoon', 'bustan', 'qamaria', 'ghusn', 'lilac', 'amalfi', 'olive', 'night', 'alhambra', 'midnight', 'andalus', 'blush', 'royal'];
+  const SHOWCASE = ['waraq', 'tiraz', 'rawda', 'bahw', 'layla', 'ahd', 'ufuq', 'wisal', 'miqat', 'fusul', 'hikaya', 'riwaq', 'almas', 'injaz', 'nada', 'qurtuba', 'kanoon', 'bustan', 'qamaria', 'ghusn', 'lilac', 'amalfi', 'olive', 'night', 'alhambra', 'midnight', 'andalus', 'blush', 'royal'];
   function showcase(T) { const pick = SHOWCASE.map(id => T.find(t => t.id === id)).filter(Boolean); return pick.concat(T.filter(t => !pick.includes(t))); }
 
-  function pageTemplates() {
+  // the gallery keeps its filters in the address, and coming back from a design returns to the same place
+  const GAL = 'waad-gallery';
+  const galleryBack = () => { try { return JSON.parse(sessionStorage.getItem(GAL)) || {}; } catch (e) { return {}; } };
+
+  function pageTemplates(q) {
     const T = showcase(allTemplates()), FS = TP.families(T), tags = [...new Set(T.map(t => t.tag))];
-    app.innerHTML = NAV() + `<section class="sec" style="padding-top:50px"><div class="wrap"><div class="head"><span class="eyebrow pill" data-r><i aria-hidden="true"></i>القوالب</span><h1 class="wipe" data-r="1" style="font-size:clamp(32px,5vw,52px)">${FS.length} تصميماً متحركاً</h1><p class="muted" data-r="2">لكل تصميم نسخ لونية جاهزة (${T.length} نسخة)، وتقدرون تغيّرون اللون والخط كما تحبون. اضغطوا «معاينة حيّة» لتشوفوا الافتتاح والحركة.</p></div>
+    app.innerHTML = NAV() + `<section class="sec" style="padding-top:50px"><div class="wrap"><div class="head"><span class="eyebrow pill" data-r><i aria-hidden="true"></i>القوالب</span><h1 class="wipe" data-r="1" style="font-size:clamp(32px,5vw,52px)">${FS.length} تصميماً متحركاً</h1><p class="muted" data-r="2">لكل تصميم نسخ لونية جاهزة (${T.length} نسخة)، وتقدرون تغيّرون اللون والخط كما تحبون. اضغطوا «معاينة» لتشوفوا الافتتاح والحركة.</p></div>
       <div class="filters ofil" data-r="3" role="group" aria-label="تصفية حسب المناسبة"><span class="fl-l">المناسبة</span>${Object.entries(Core.OCC).map(([k, o]) => `<button aria-pressed="${k === 'wedding'}" data-o="${k}">${esc(o.label)}</button>`).join('')}</div>
       <div class="filters" data-r="3" role="group" aria-label="تصفية حسب الطابع"><span class="fl-l">الطابع</span><button aria-pressed="true" data-f="">الكل</button>${tags.map(t => `<button aria-pressed="false" data-f="${esc(t)}">${esc(t)}</button>`).join('')}</div>
       <div class="filters cfil" data-r="3" role="group" aria-label="تصفية حسب اللون"><span class="fl-l">اللون</span><button aria-pressed="true" data-c="">كل الألوان</button>${Object.entries(FAMS).filter(([k]) => T.some(t => colorFam(tplOf(t.id)) === k)).map(([k, [n, c]]) => `<button aria-pressed="false" data-c="${k}"><i style="background:${c}"></i>${n}</button>`).join('')}</div>
       <p class="muted fcount" aria-live="polite"></p>
       <div class="grid g4" id="tgrid">${FS.map((f, i) => `<div class="tc" data-r="${i % 4}" data-fam="${esc(f.id)}" data-id="${esc(f.members[0].id)}">${tcard(f.members[0], f)}</div>`).join('')}</div></div></section>` + FOOT();
     revealSite(app);
-    const st = { f: '', c: '', o: 'wedding' };
+    const ask = k => (q && q.get(k)) || '';
+    const st = { f: tags.includes(ask('f')) ? ask('f') : '', c: FAMS[ask('c')] ? ask('c') : '', o: Core.OCC[ask('o')] ? ask('o') : 'wedding' };
+    const keep = () => {
+      const p = new URLSearchParams(); if (st.o !== 'wedding') p.set('o', st.o); if (st.f) p.set('f', st.f); if (st.c) p.set('c', st.c);
+      const s = p.toString(); history.replaceState(history.state, '', '#/templates' + (s ? '?' + s : ''));
+    };
     const fits = t => (!st.f || t.tag === st.f) && (!st.c || colorFam(tplOf(t.id)) === st.c) && fitsOcc(t.id, st.o);
     const apply = () => {
       let k = 0, n = 0;
@@ -16268,20 +17060,33 @@ const fl = d.showFlora === false ? null : window.WaadTemplates.flora(tpl);
     $$('.filters button').forEach(b => b.addEventListener('click', () => {
       const key = 'o' in b.dataset ? 'o' : 'f' in b.dataset ? 'f' : 'c';
       b.parentNode.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b));
-      st[key] = b.dataset[key]; apply();
+      st[key] = b.dataset[key]; keep(); apply();
     }));
+    if (st.f || st.c || st.o !== 'wedding') {
+      $$('.filters button').forEach(b => b.setAttribute('aria-pressed', ['o', 'f', 'c'].some(k => k in b.dataset && b.dataset[k] === st[k])));
+      $$('.filters [aria-pressed=true]').forEach(b => b.scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'instant' }));
+      apply();
+    }
+    $('#tgrid').addEventListener('click', e => {
+      if (e.target.closest('a')) try { sessionStorage.setItem(GAL, JSON.stringify({ h: location.hash, y: scrollY })); } catch (err) { /* private mode: start at the top */ }
+    });
+    const was = galleryBack();
+    if (was.y && was.h === location.hash) {
+      sessionStorage.setItem(GAL, '{}');
+      $$('[data-r]').forEach(n => n.classList.add('on')); scrollTo({ top: was.y, behavior: 'instant' });
+    }
   }
 
 
   function pageDemo(id, occ, major) {
     const t = tplOf(id); occ = Core.OCC[occ] ? occ : '';
     document.title = 'معاينة قالب ' + t.name + ' — وعد';
-    app.innerHTML = `<div class="inv-root"></div><div class="pbar"><span>معاينة «${esc(t.name)}»</span><a class="btn" href="#/templates">رجوع</a><a class="btn gold" href="#/customize/${esc(id)}${occ ? '?o=' + occ : ''}">اختيار وتخصيص</a></div>`;
+    app.innerHTML = `<div class="inv-root"></div><div class="pbar"><span>معاينة «${esc(t.name)}»</span><a class="btn" href="${esc(galleryBack().h || '#/templates')}">رجوع</a><a class="btn gold" href="#/customize/${esc(id)}${occ ? '?o=' + occ : ''}">اختيار وتخصيص</a></div>`;
     INV.render($('.inv-root'), samplePayload(id, occ, major), t, { preview: true, onRsvp: async a => { toast('هذه معاينة: الرد لا يُحفظ'); return { rsvp: a }; }, onWish: async () => { toast('هذه معاينة'); } });
   }
 
   function pageOrder(q) {
-    const T = allTemplates(); const pk = settings.packages || [];
+    const T = showcase(allTemplates()); const pk = settings.packages || [];
     app.innerHTML = NAV() + `<section class="sec" style="padding-top:50px"><div class="wrap" style="display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:40px;align-items:start" id="ordWrap">
       <form class="form" data-r novalidate><h1 class="wipe" style="font-size:34px">اطلبوا دعوتكم</h1><p class="muted">املؤوا التفاصيل ونتواصل معكم خلال يوم عمل. ما في دفع الآن.</p>
         <label class="fl" for="oO">المناسبة</label><select class="in" id="oO">${Object.entries(Core.OCC).map(([k, o]) => `<option value="${k}"${(q.get('o') || 'wedding') === k ? ' selected' : ''}>${esc(o.label)}</option>`).join('')}</select>
@@ -16355,7 +17160,7 @@ const fl = d.showFlora === false ? null : window.WaadTemplates.flora(tpl);
     scrollTo(0, 0);
     if (raw === 'invite' || raw === 'dashboard') { location.replace('#/demo/waad'); return; }
     const [a, b, c] = parts;
-    if (a === 'templates') return pageTemplates();
+    if (a === 'templates') return pageTemplates(q);
     if (a === 'demo') return pageDemo(b || 'garden', q.get('o'), q.get('m'));
     if (a === 'order') return pageOrder(q);
     if (a === 'customize' && b) return window.WaadCustomize.page(app, b, q);
