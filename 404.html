@@ -17,7 +17,7 @@
 <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNTYgMjU2IiB3aWR0aD0iMjU2IiBoZWlnaHQ9IjI1NiI+PHRpdGxlPldhYWQgbG9nbzwvdGl0bGU+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoLTI5LjMxIC0yNi44NSkgc2NhbGUoMS4yMjkpIj48cGF0aCBmaWxsPSIjMUUxQzFBIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiIGQ9Ik0yOCAxMjZhNjYgNjYgMCAxIDAgMTMyIDBhNjYgNjYgMCAxIDAgLTEzMiAwWk0xMjggNjkuNDNBNjYgNjYgMCAwIDEgMTI4IDE4Mi41N0E2NiA2NiAwIDAgMSAxMjggNjkuNDNaIi8+PHBhdGggZmlsbD0iI0M5QTU2QSIgZmlsbC1ydWxlPSJldmVub2RkIiBkPSJNOTYgMTI2YTY2IDY2IDAgMSAwIDEzMiAwYTY2IDY2IDAgMSAwIC0xMzIgMFpNMTI4IDY5LjQzQTY2IDY2IDAgMCAxIDEyOCAxODIuNTdBNjYgNjYgMCAwIDEgMTI4IDY5LjQzWiIvPjwvZz48L3N2Zz4=" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Aref+Ruqaa:wght@400;700&family=Gulzar&family=Changa:wght@500;600;700&family=El+Messiri:wght@500;700&family=Marhey:wght@500;600&family=Reem+Kufi:wght@500;600&family=Tajawal:wght@400;500;700&family=Jost:wght@500&family=Ruwudu:wght@400;600&family=Noto+Naskh+Arabic:wght@400;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Aref+Ruqaa:wght@400;700&family=Allura&family=Gulzar&family=Changa:wght@500;600;700&family=El+Messiri:wght@500;700&family=Marhey:wght@500;600&family=Reem+Kufi:wght@500;600&family=Tajawal:wght@400;500;700&family=Jost:wght@500&family=Ruwudu:wght@400;600&family=Noto+Naskh+Arabic:wght@400;600&display=swap">
 <style>
 /* Waad site + dashboards */
 :root{--ink:#1E1C1A;--ivory:#F4EFE6;--paper:#FFFDF8;--gold:#C9A56A;--goldt:#7A5C26;--line:#E3D9C8;--mu:#5C544A;--ok:#2E7D4F;--bad:#B3261E;--r:18px;
@@ -3650,6 +3650,11 @@ var qrcode = function() {
       lux: { btn: '#A01F3A', dark: '#431722', leaf: ['#A01F3A', '#E8A07E', '#D7A04E'], ring: '#D9A04A', line: '#DBA670', lock: { enamel: ['#7E0A22', '#E5263F'],
         a: { sky: ['#FFC9A6', '#F9BDB8', '#E6B4CC'], hill: '#A66F86', sun: '#FFD9A0', key: [.82, .64, .52], amb: [.5, .43, .47] },
         b: { sky: ['#EE8F72', '#8E5590', '#3A2B66'], hill: '#4A2F5C', sun: '#FFB878', key: [.34, .25, .28], amb: [.25, .21, .33], star: .8, night: .95 } } } },
+    // ---- «wamid»: a theatre under glitter, two who dance on a stage of light, real-time 3D (wamid3d.js, wamid-models.js, wamid.js) ----
+    { id: 'wamid', name: 'وَميض', tag: 'ملكي', layout: 'luxe', st: 'wamid', theme: 'none', flora: false, desc: 'دعوة مخبأة تحت البريق: ينفخ الضيف على الهاتف أو يمسح بإصبعه فيتطاير البريق الأحمر، وتنفتح ستارة مخمل على مسرح بحلقة من الضوء يرقص عليه العروسان، ويُكتب اسماكما بخط من نور. وتحت المسرح ساتان أحمر يحمل تفاصيل الدعوة، وفي النهاية يضيء قلب من النيون حولهما.',
+      p: { bg: '#140405', card: '#2A0A0D', ink: '#FBE9E4', accent: '#FFB4A2', soft: '#3A1014', light: '#FFD9CE', muted: '#E6BFB6' },
+      f: { d: 'Aref Ruqaa', b: 'Tajawal', s: 'Aref Ruqaa' }, opening: 'breath', opv: { for: 'breath', hint: 'انفخوا على البريق' }, ambient: 'none', orn: 'line', hero: 'plain', dark: true,
+      lux: { btn: '#FFB4A2', dark: '#140405', leaf: ['#E0120E', '#FFB09C', '#FBE9E4'], ring: '#FFB4A2', line: '#C97F72', wamid: {} } },
     // ---- «hadil»: two doves fly from a marble terrace to the card, real-time 3D (hadil3d.js, hadil-models.js, hadil.js) ----
     { id: 'hadil', name: 'هَديل', tag: 'ملكي', layout: 'luxe', st: 'hadil', theme: 'none', flora: false, desc: 'شرفة رخام عند الغروب: يطلق العروسان حمامتين من تحت قوس الورد، فتتبع الكاميرا إحداهما إلى بطاقة بإطار بارز وشريط ساتان وختم وردة، وتُكتب الدعوة عليها كلمة كلمة. ومع التمرير تمشون على جسر البحيرة حتى قوس الورد، حيث ترسم الحمامتان قلباً حول الاسمين.',
       p: { bg: '#F3E3D6', card: '#FBF3EC', ink: '#4F2F1C', accent: '#84481F', soft: '#EBD5C4', light: '#FFFFFF', muted: '#6C4E3B' },
@@ -3745,7 +3750,7 @@ var qrcode = function() {
       lux: { btn: '#66724F', dark: '#3F4A33', leaf: ['#3F4A33', '#66724F', '#A3AE8C'], ring: '#66724F' } }
   ];
 
-  const OPENINGS = { dove: 'العروسان يطلقان حمامتين، وتتبعهما الكاميرا إلى البطاقة', niche: 'صفحة مختومة تنطوي فيقف خلفها قصر من الورق قطعة قطعة', needle: 'إبرة تطرّز التاريخ وقلباً على الكتّان', satin: 'ظرف ساتان مطرّز باللؤلؤ يُفتح على حديقة', palace: 'باب قصر يُفتح ويجتمع الورد حول اسميكما', projectfolder: 'مجلّد مشروع يُفتح ويرتفع منه المخطط', weddinggate: 'بوابة مورّدة تُفتح على قاعة الزفاف', lovelock: 'نصفا قلب يجتمعان ويُقفلان بمفتاح', balloon: 'منطاد عليه اسماكما يُقلع', swans: 'بجعتان يرسم عنقاهما قلباً', pocketwatch: 'ساعة جيب محفور عليها اسماكما', snowglobe: 'كرة زجاجية محفور عليها اسماكما', popbook: 'كتاب منبثق بأسماء العروسين', portal: 'باب منقوش يُفتح على البحر', ringbox: 'علبة خاتم ثلاثية الأبعاد', env2: 'ظرف فاخر بختم مشكّل', clock: 'ساعة تدور حتى موعد الفرح', bouquet: 'باقات مائية تنفرج', riad: 'باب خشبي بقوس أندلسي', frost: 'زجاج متجمّد يذوب', shutters: 'شبّاك بدرفتين ينفتح', postcard: 'بطاقة بريدية', gates: 'بوابة تنفتح', bloom: 'زهرة تتفتّح', giftbox: 'صندوق هدية', sky: 'سماء الليل', lantern: 'فانوس يضيء', sand: 'كثبان الصحراء', shell: 'صدفة ولؤلؤة', leaves: 'أوراق الخريف', scroll: 'لفافة رقّ', book: 'كتاب يُفتح', trifold: 'بطاقة ثلاثية', ribbon: 'شريطة ساتان', velvet: 'ستارة مسرح مخملية', letter: 'ظرف فاخر بختم شمع', wreath: 'إكليل زهور', envelope: 'ظرف يُفتح', seal: 'ختم شمع', curtain: 'ستارة', arch: 'باب قوس', circles: 'دائرتا وعد', fade: 'ميدالية ذهبية بأول حرفين', none: 'بدون' };
+  const OPENINGS = { breath: 'بريق يغطي الشاشة، يطير بالنفخ أو بالإصبع فتنفتح ستارة المسرح', dove: 'العروسان يطلقان حمامتين، وتتبعهما الكاميرا إلى البطاقة', niche: 'صفحة مختومة تنطوي فيقف خلفها قصر من الورق قطعة قطعة', needle: 'إبرة تطرّز التاريخ وقلباً على الكتّان', satin: 'ظرف ساتان مطرّز باللؤلؤ يُفتح على حديقة', palace: 'باب قصر يُفتح ويجتمع الورد حول اسميكما', projectfolder: 'مجلّد مشروع يُفتح ويرتفع منه المخطط', weddinggate: 'بوابة مورّدة تُفتح على قاعة الزفاف', lovelock: 'نصفا قلب يجتمعان ويُقفلان بمفتاح', balloon: 'منطاد عليه اسماكما يُقلع', swans: 'بجعتان يرسم عنقاهما قلباً', pocketwatch: 'ساعة جيب محفور عليها اسماكما', snowglobe: 'كرة زجاجية محفور عليها اسماكما', popbook: 'كتاب منبثق بأسماء العروسين', portal: 'باب منقوش يُفتح على البحر', ringbox: 'علبة خاتم ثلاثية الأبعاد', env2: 'ظرف فاخر بختم مشكّل', clock: 'ساعة تدور حتى موعد الفرح', bouquet: 'باقات مائية تنفرج', riad: 'باب خشبي بقوس أندلسي', frost: 'زجاج متجمّد يذوب', shutters: 'شبّاك بدرفتين ينفتح', postcard: 'بطاقة بريدية', gates: 'بوابة تنفتح', bloom: 'زهرة تتفتّح', giftbox: 'صندوق هدية', sky: 'سماء الليل', lantern: 'فانوس يضيء', sand: 'كثبان الصحراء', shell: 'صدفة ولؤلؤة', leaves: 'أوراق الخريف', scroll: 'لفافة رقّ', book: 'كتاب يُفتح', trifold: 'بطاقة ثلاثية', ribbon: 'شريطة ساتان', velvet: 'ستارة مسرح مخملية', letter: 'ظرف فاخر بختم شمع', wreath: 'إكليل زهور', envelope: 'ظرف يُفتح', seal: 'ختم شمع', curtain: 'ستارة', arch: 'باب قوس', circles: 'دائرتا وعد', fade: 'ميدالية ذهبية بأول حرفين', none: 'بدون' };
   const AMBIENTS = { none: 'بدون', birds: 'عصافير تطير', doves: 'حمام', butterflies: 'فراشات', petals: 'بتلات ورد', jasmine: 'ياسمين', leaves: 'أوراق خريف', hearts: 'قلوب', lanterns: 'فوانيس', stars: 'نجوم وشهب', gold: 'غبار ذهبي', sand: 'رمل', bubbles: 'فقاعات', snow: 'ثلج ناعم' };
   const ORNS = { floral: 'زهري', geometric: 'هندسي', line: 'خطوط ناعمة', stars: 'نجوم' };
   const HEROS = { frame: 'إطار', arch: 'قوس', circle: 'دائرة', plain: 'بسيط' };
@@ -3762,6 +3767,10 @@ var qrcode = function() {
       p: { bg: '#F5DDD9', card: '#FFFBF9', ink: '#4E2830', accent: '#9B4453', soft: '#FBEDEA', light: '#FFFFFF', muted: '#7F5C62' }, lux: { btn: '#9B4453', dark: '#4E2830', leaf: ['#9B4453', '#E5A98E', '#A9B79A'], ring: '#DE9C80', line: '#E0AC96', gate: { c: { gold: '#EDAA88', wall: '#F4D8D3', wall2: '#FBEAE5', door: '#F9E4DF', hall: '#F6DFD0', aisle: '#FBF1EA', aisle2: '#F3B9BC', drape: '#FCEBE6', sofa: '#F3C9C8', floor: '#F0DDD6' }, rose: ['#FFFFFF', '#FFF1EE', '#FAD3D3', '#E88D9C', '#FFE3DE'] } } }],
     ['layla', { id: 'laylaemerald', name: 'ليلة العمر الملكية', va: 'emerald', dark: true, desc: 'بوابة خضراء زمردية بنقوش ذهبية في ليلة الزفاف، والضوء الدافئ يخرج من القاعة على الورد الأبيض، وحرفا اسميكما بالذهب في المقدمة.',
       p: { bg: '#12352E', card: '#143A32', ink: '#FAF1DE', accent: '#EBC27C', soft: '#1F4A40', light: '#A8D2C2', muted: '#C9D6C8' }, lux: { btn: '#EBC27C', dark: '#0B2620', leaf: ['#EBC27C', '#FAF1DE', '#7FAF93'], ring: '#EBC27C', line: '#C7A260', gate: { c: { wall: '#154A3D', wall2: '#1F5A4A', door: '#1A5445', hall: '#F0DDB8', aisle: '#B2394F', aisle2: '#E9C9B4', sofa: '#1F5D4D', floor: '#4C625A', leaf: '#86A878' }, key: [.56, .54, .48], amb: [.6, .59, .56], warm: [1.22, .82, .44], rose: ['#FFFDF6', '#FFF6EA', '#FBE3DC', '#FFFFFF', '#F3C0BE'] } } }],
+    ['wamid', { id: 'wamidemerald', name: 'وَميض زمردي', va: 'emerald', dark: true, desc: 'المسرح نفسه بستارة زمردية وبريق أخضر وذهبي، وضوء دافئ بلون الشمع حول العروسين.',
+      p: { bg: '#04100C', card: '#0A241B', ink: '#FBF1DD', accent: '#F2CE8C', soft: '#10342A', light: '#F6E2B8', muted: '#D6CDB2' }, lux: { btn: '#F2CE8C', dark: '#04100C', leaf: ['#0E8A5C', '#F2CE8C', '#FBF1DD'], ring: '#F2CE8C', line: '#BFA067', words: '#FFF6E2', halo: 'rgba(255,196,104,.7)', wamid: { velvet: '#0A9A62', dark: '#0B1F18', smoke: '#B98F55', light: '#FFCF8E', satin: '#067A4C', spark: '#FFEFC8', satinS: '#1C231D', step: '#E9DCC0' } } }],
+    ['wamid', { id: 'wamidnight', name: 'وَميض ليلي', va: 'night', dark: true, desc: 'ستارة بلون الياقوت الأزرق وبريق فضي، وضوء وردي بارد على المسرح كأنه ليلة مقمرة.',
+      p: { bg: '#060818', card: '#10163A', ink: '#EEF0FF', accent: '#D9C2FF', soft: '#1A2150', light: '#DCE2FF', muted: '#C3C8E8' }, lux: { btn: '#D9C2FF', dark: '#060818', leaf: ['#2B49D8', '#D9C2FF', '#EEF0FF'], ring: '#D9C2FF', line: '#8E90CC', words: '#F2F3FF', halo: 'rgba(160,140,255,.8)', wamid: { velvet: '#1C3FE0', dark: '#101534', smoke: '#7F78C8', light: '#D3BEFF', satin: '#1B2FA8', spark: '#EAF0FF', satinS: '#191B2C', step: '#CFCDEB' } } }],
     ['hadil', { id: 'hadilrose', name: 'هَديل وردي', va: 'rose', desc: 'الشرفة نفسها في صباح وردي: ورد زهري ورخام أبيض وشريط وردي، وسماء صافية فوق البحيرة.',
       p: { bg: '#F6E6E6', card: '#FDF5F4', ink: '#56262F', accent: '#8F3A4B', soft: '#EFD6D7', light: '#FFFFFF', muted: '#74474F' }, lux: { btn: '#8F3A4B', dark: '#56262F', leaf: ['#7F9468', '#F3C6CA', '#D98E99'], ring: '#D3A08E', line: '#DBA6A6', hadil: { c: { stone: '#F3E9E4', stone2: '#E8DAD4', floor: '#E9DAD4', petal: '#F6C9CB', ribbon: '#EBB9BD', seal: '#A5616A', paper: '#FFF1EE', ink: '#6E2C39', leaf: '#4C6236', leaf2: '#8BA062', veil: '#FFF8F6' }, a: { top: '#86A2C4', mid: '#C3CAD8', hz: '#F2CDC4', key: '#FFF0E6', sun: .92, amb: '#CBC9D2', fill: .64, gnd: '#B89A90', warm: '#FFC9B0', glow: .55, hill: '#93A0AE', hill2: '#586A62' }, b: { top: '#93A0C8', mid: '#DDBFC9', hz: '#F8C3B4', glow: .7 }, gold: '#8A2F44', sh: '#FFF3F0' } } }],
     ['hadil', { id: 'hadilnight', name: 'هَديل ليلي', va: 'night', dark: true, desc: 'الشرفة تحت القمر: نجوم وفوانيس مضاءة على الجسر، وحمامتان بيضاوان فوق بحيرة هادئة.',
@@ -3947,6 +3956,7 @@ var qrcode = function() {
   const FAMILIES = [
     { id: 'almas', name: 'ألماس', members: ['almas', 'almasnight', 'almasgreen'] },
     { id: 'injaz', name: 'إنجاز', members: ['injaz', 'injazivory', 'injazneon'] },
+    { id: 'wamid', name: 'وَميض', members: ['wamid', 'wamidemerald', 'wamidnight'] },
     { id: 'hadil', name: 'هَديل', members: ['hadil', 'hadilrose', 'hadilnight'] },
     { id: 'waraq', name: 'وَرَق', members: ['waraq', 'waraqsage', 'waraqnight'] },
     { id: 'tiraz', name: 'طِراز', members: ['tiraz', 'tirazsage', 'tiraznight'] },
@@ -4594,6 +4604,7 @@ var qrcode = function() {
   // 22) portal: carved doors open on the arches of «riwaq» in real 3D (riwaq.js, riwaq3d.js)
   SC.projectfolder = (p, o) => window.WaadInjaz.scene(p, Object.assign({}, o, { nm: names(o) })); // 30) project folder: it opens and the blueprint rises (injaz.js)
   SC.dove = (p, o) => window.WaadHadil.scene(p, Object.assign({}, o, { nm: names(o) })); // 35) dove: the two of them let two doves fly to the card (hadil.js)
+  SC.breath = (p, o) => window.WaadWamid.scene(p, o); // 36) breath: glitter that a breath or a finger takes away, and a curtain behind it (wamid.js)
   SC.niche = (p, o) => window.WaadWaraq.scene(p, Object.assign({}, o, { nm: names(o) })); // 34) niche: the first page rolls down and a paper palace stands up (waraq.js)
   SC.needle = (p, o) => window.WaadTiraz.scene(p, Object.assign({}, o, { nm: names(o) })); // 33) needle: a sewing machine embroiders the date, then the whole card is seen (tiraz.js)
   SC.satin = (p, o) => window.WaadRawda.scene(p, Object.assign({}, o, { nm: names(o) })); // 32) satin: the embroidered envelope opens on a garden and the names are written in gold (rawda.js)
@@ -6348,6 +6359,7 @@ var qrcode = function() {
     if (window.WaadHikaya) window.WaadHikaya.patch(S, more);
     if (window.WaadInjaz) window.WaadInjaz.patch(S, more);
     if (window.WaadHadil) window.WaadHadil.patch(S, more);
+    if (window.WaadWamid) window.WaadWamid.patch(S, more);
     if (window.WaadWaraq) window.WaadWaraq.patch(S, more);
     if (window.WaadTiraz) window.WaadTiraz.patch(S, more);
     if (window.WaadRawda) window.WaadRawda.patch(S, more);
@@ -13336,11 +13348,11 @@ var qrcode = function() {
   // the head looks towards -z before it is turned
   function head(K, o, yaw, pitch, c, man) {
     const P = p => add(turn(nod(p.map(x => x * HK), pitch), yaw), o), el = (d, k = 1) => [d[0] * .073 * k, d[1] * .104 * k, d[2] * .089 * k], bump = (x, y, a, b, r) => Math.exp(-((x / a) ** 2 + (y / b) ** 2)) * r;
-    K.surf((u, w) => { const a = u * PI, b = w * TAU, d = [Math.sin(a) * Math.sin(b), Math.cos(a), -Math.sin(a) * Math.cos(b)], f = Math.max(0, -d[2]), x = d[0], y = d[1]; const p = el(d), jaw = sm(-.1, -.95, y) * (1 - f * .55) * .22; p[0] *= 1 - jaw; p[2] *= 1 - jaw * 1.5; if (d[2] < 0) p[2] -= bump(x, y + .16, .16, .17, .021) + bump(x, y + .62, .34, .12, .007) + bump(x, y + .42, .24, .07, .007) - bump(x - .4, y - .1, .2, .12, .006) - bump(x + .4, y - .1, .2, .12, .006) + bump(x, y - .30, .7, .12, .004); return P(p); }, 30, 30, c.skin, 20, 1);
+    K.surf((u, w) => { const a = u * PI, b = w * TAU, d = [Math.sin(a) * Math.sin(b), Math.cos(a), -Math.sin(a) * Math.cos(b)], f = Math.max(0, -d[2]), x = d[0], y = d[1]; const p = el(d), jaw = sm(-.1, -.95, y) * (1 - f * .55) * .22; p[0] *= 1 - jaw; p[2] *= 1 - jaw * 1.5; if (d[2] < 0) p[2] -= bump(x, y + .16, .16, .17, .021) + bump(x, y + .62, .34, .12, .007) + bump(x, y + .42, .24, .07, .007) - bump(x - .4, y - .1, .2, .12, .006) - bump(x + .4, y - .1, .2, .12, .006) + bump(x, y - .30, .7, .12, .004); return P(p); }, c.face ? 44 : 30, c.face ? 60 : 30, c.face || c.skin, 20, 1);
     [-1, 1].forEach(s => { K.surf((u, w) => { const a = w * TAU, r = (man ? .0165 : .0130) * Math.sin(u * PI * .62) / .93, h = (man ? .003 : .0) + .0075 * Math.sin(Math.min(1, u * 1.35) * PI); return P([s * (.069 + h), -.008 + r * 1.6 * Math.sin(a) * (1 - .12 * Math.sin(a)), .010 + r * Math.cos(a)]); }, 9, 16, u => mix(lin(c.skin), [.40, .15, .09], .10 * sm(.35, 0, u)), 20, s < 0); });
     const ax = nor(man ? [0, .70, .71] : [0, .42, .91]), ex = [1, 0, 0], ey = nor([0, ax[2], -ax[1]]), max = man ? 1.80 : 1.80;
     K.surf((u, w) => { const a = u * max, b = w * TAU, s = Math.sin(a), d = [0, 1, 2].map(k => ax[k] * Math.cos(a) + s * (ex[k] * Math.cos(b) + ey[k] * Math.sin(b))); const front = Math.max(0, Math.sin(b)), side = Math.abs(Math.cos(b)), cut = man ? (1 - .17 * side * sm(.6, 1, u) + .030 * Math.sin(b * 9 + 1) * sm(.5, 1, u)) : 1 - .10 * front * u; const e = [0, 1, 2].map(k => ax[k] * Math.cos(a * cut) + Math.sin(a * cut) * (ex[k] * Math.cos(b) + ey[k] * Math.sin(b))); const wv = man ? .05 * Math.sin(b * 5 + u * 13) * Math.sin(u * 9 + 1) + .035 * Math.sin(b * 11 + u * 22) : .022 * Math.sin(b * 16 + u * 3 + 2 * Math.sin(u * 5)); const k = lerp(man ? 1.25 : 1.17, 1.01, Math.pow(u, man ? 4 : 2.5)) + wv * Math.sin(Math.min(1, u * 1.2) * PI); return P(el(e, k)); }, 26, 48, (u, w) => mix(lin(c.hair), lin(c.hair2), .5 + .5 * Math.sin(w * 60 + u * 7)), 21);
-    if (!man) { K.surf((u, w) => { const a = u * PI, b = w * TAU, r = 1 + .07 * Math.sin(b * 3 + u * 9) + .03 * Math.sin(b * 9 - u * 14); return P([.056 * r * Math.sin(a) * Math.cos(b), -.006 + .050 * r * Math.sin(a) * Math.sin(b), .104 + .043 * r * Math.cos(a)]); }, 18, 30, (u, w) => mix(lin(c.hair), lin(c.hair2), .5 + .5 * Math.sin(w * 40 + u * 20)), 21); }
+    if (!man && !c.loose) { K.surf((u, w) => { const a = u * PI, b = w * TAU, r = 1 + .07 * Math.sin(b * 3 + u * 9) + .03 * Math.sin(b * 9 - u * 14); return P([.056 * r * Math.sin(a) * Math.cos(b), -.006 + .050 * r * Math.sin(a) * Math.sin(b), .104 + .043 * r * Math.cos(a)]); }, 18, 30, (u, w) => mix(lin(c.hair), lin(c.hair2), .5 + .5 * Math.sin(w * 40 + u * 20)), 21); }
   }
   function hand(K, w, e, up, c, s) { // from the wrist w towards e, palm up
     const d = nor(e.map((x, i) => x - w[i])), side = nor([d[2], 0, -d[0]]), n = up, at = (a, b, h) => w.map((x, i) => x + d[i] * a + side[i] * b + n[i] * h); K.surf((u, q) => { const a = u * PI, b = q * TAU; return at(.034 - .038 * Math.cos(a), .0265 * Math.sin(a) * Math.cos(b), .0115 * Math.sin(a) * Math.sin(b)); }, 10, 12, c.skin, 20, 1);
@@ -13410,7 +13422,7 @@ var qrcode = function() {
   }
   // the flowers in her hair, where the veil begins
   const hair = B => { const r = B.r; for (let i = 0; i < 30; i++) { const a = r() * TAU, q = Math.sqrt(r()), p = [.060 * q * Math.cos(a) + .012, -.030 + .058 * q * Math.sin(a), .150 - .035 * q * q + .006 * r()], w = add(turn(nod(p.map(x => x * HK), .16), .95), [BX + .012, 1.482, -.012]), n = turn(nod([p[0] * 7 + (r() - .5) * .5, (p[1] + .03) * 7 + (r() - .5) * .5, 1], .16), .95); B.face(r() < .7 ? 'daisy' : 'gyp', w, n, r() < .5 ? .021 : .027); if (i % 4 === 0) B.leaves(w, 1, .02, .034); } };
-  window.WaadHadilModels = { hair, dove, bride, groom, veil, drape, ribbon, seal, flowers, bed, along, strip, BX, HB, HG };
+  window.WaadHadilModels = { head, hand, rings, hair, dove, bride, groom, veil, drape, ribbon, seal, flowers, bed, along, strip, BX, HB, HG };
 })();
 
 </script>
@@ -13945,6 +13957,487 @@ var qrcode = function() {
   });
 
   window.WaadHadil = { patch, mount, ensureCss, vars, poster, scene };
+})();
+
+</script>
+<script>
+/* Waad — the models of «wamid» (wamid3d.js), made here in code: the bride and the groom in the hold of a slow waltz, the round stage
+   with its steps, the frame of light tubes and a heart of neon. Head, hands and body rings come from hadil-models.js.
+   Units: metres; the stage floor is y = 0 and the two turn round the y axis.
+   Materials: 14 pearl, 20 skin, 21 hair, 22 bodice, 23 skirt, 24 suit, 25 linen, 40 step, 42 light tube, 43 neon heart */
+(function () {
+  'use strict';
+  const { part, table, sm, nor } = window.WaadRawda3D.M, { head, hand, rings, along } = window.WaadHadilModels, SC = window.WaadScene, { lin } = SC.m, { lerp } = SC, PI = Math.PI, TAU = PI * 2;
+  const mix = (a, b, t) => a.map((x, i) => lerp(x, b[i], t)), gs = (x, y, a, b) => Math.exp(-((x / a) ** 2 + (y / b) ** 2));
+  const HOLD = [.56, 1.40, .0]; // where the two hands meet
+
+  // a face painted on the skull: brows, eyes, lips, and his beard
+  const face = (c, man) => { const S = lin(c.skin), H = lin(c.hair), L = man ? mix(S, [.35, .08, .07], .35) : [.50, .05, .06]; return (u, w) => { const a = u * PI, b = w * TAU, x = Math.sin(a) * Math.sin(b), y = Math.cos(a), f = Math.sin(a) * Math.cos(b), ax = Math.abs(x); if (f < -.1) return S; let k = S;
+    if (man) k = mix(k, H, .86 * sm(-.34, -.52, y + .10 * sm(.25, .75, ax) * -1) * sm(-.1, .2, f) + .5 * gs(x, y + .37, .20, .045)); else k = mix(k, [.75, .22, .20], .22 * gs(ax - .42, y + .22, .2, .16));
+    k = mix(k, H, .85 * gs(ax - .36, y - .22 + .10 * (ax - .36), .17, .035)); k = mix(k, [.02, .012, .01], .95 * Math.min(1, 1.5 * gs(ax - .35, y - .085, .105, .040))); return mix(k, L, .9 * Math.min(1, 1.4 * gs(x, y + .455, .17, .038))); }; };
+
+  function bride(c) {
+    const C = Object.assign({}, c, { face: face(c, false), loose: 1 }), o = [0, 0, .17], sk = c.skin;
+    return part(K => {
+      rings(K, o, 0, [[1.470, 0, .010, .046, .054], [1.440, 0, .012, .0455, .053], [1.410, 0, .013, .0415, .048], [1.370, 0, .013, .0375, .042], [1.335, 0, .013, .0385, .043], [1.310, 0, .014, .050, .048], [1.288, 0, .014, .080, .052], [1.266, 0, .012, .122, .060], [1.235, 0, .008, .146, .070], [1.19, 0, .002, .142, .080]], 20, sk, 28, 30);
+      rings(K, o, 0, [[1.222, 0, 0, .139, .086], [1.185, 0, -.002, .145, .094], [1.14, 0, 0, .134, .089], [1.08, 0, 0, .114, .079], [1.030, 0, 0, .104, .074], [1.012, 0, 0, .107, .077]], 22, (u, w) => mix(lin(c.dress), [1, 1, 1], .1), 22, 36);
+      // the skirt: full behind, flatter towards him
+      const F = (q, u) => (1 + sm(.05, .9, u) * (.050 * Math.sin(q * 15 + 1.3 * Math.sin(u * 2.4)) + .030 * Math.sin(q * 8 + 2))) * (1 - .42 * sm(.05, .6, u) * Math.max(0, -Math.cos(q)));
+      rings(K, o, 0, [[1.021, 0, 0, .105, .075], [.975, 0, .012, .165, .135], [.88, 0, .03, .265, .235], [.68, 0, .06, .405, .375], [.44, 0, .09, .545, .520], [.18, 0, .13, .675, .665], [.004, 0, .17, .760, .780]], 23, c.dress, 30, 126, F);
+      rings(K, o, 0, [[1.034, 0, 0, .1065, .077], [1.026, 0, 0, .1095, .080], [1.014, 0, 0, .1095, .080], [1.006, 0, 0, .107, .077]], 14, '#FFE9DC', 4, 36);
+      const arm = (P, r, e, up, s) => { K.ball([P[0][0], P[0][1] + .004, P[0][2]], [r * 1.12, r * 1.1, r * 1.1], sk, 20, 10); K.tube(along(P), u => r * lerp(1.06, .62, u) * (1 + .10 * Math.sin(u * PI)), 24, 12, sk, 20); hand(K, P[P.length - 1], e, up, c, s); };
+      arm([[.137, 1.248, .178], [.205, 1.205, .150], [.330, 1.235, .085], [.445, 1.330, .035], [.520, 1.395, .010]], .037, [.62, 1.45, -.02], [0, .4, 1], 1);
+      arm([[-.137, 1.248, .178], [-.205, 1.262, .150], [-.285, 1.345, .035], [-.275, 1.425, -.060], [-.235, 1.475, -.120]], .037, [-.17, 1.49, -.22], [0, 1, 0], -1);
+      // long hair down her back, and a small crown of pearls
+      rings(K, o, 0, [[1.555, 0, .040, .088, .070], [1.48, 0, .055, .092, .062], [1.38, 0, .078, .094, .050], [1.26, 0, .100, .104, .042], [1.13, 0, .104, .100, .038], [1.02, 0, .098, .078, .030], [.95, 0, .090, .026, .014]], 21, (u, w) => mix(lin(c.hair), lin(c.hair2), .5 + .5 * Math.sin(w * 60 + u * 7)), 30, 54, (q, u) => 1 + .055 * Math.sin(q * 13 + u * 11) + .03 * Math.sin(q * 29 + u * 17));
+      for (let i = 0; i < 15; i++) { const t = i / 14 * 2 - 1, r = .0065 + .0055 * (1 - t * t); K.ball([.088 * Math.sin(t * 1.5), 1.574 + .016 * (1 - t * t), .17 + .012 - .055 * Math.cos(t * 1.5)], [r, r * 1.25, r], '#FFF1E6', 14, 5); }
+      for (let i = 0; i < 9; i++) { const a = i * 2.4, r = .020 * Math.sqrt(i); K.ball([.082 + .3 * r, 1.515 + r * Math.sin(a), .20 + r * Math.cos(a)], [.010, .012, .012], '#FFF4EA', 14, 5); }
+      head(K, [0, 1.482, .165], .10, .13, C, false);
+    });
+  }
+
+  function groom(c) {
+    const C = Object.assign({}, c, { face: face(c, true) }), o = [0, 0, -.21], y = PI, oz = o[2];
+    return part(K => {
+      rings(K, o, y, [[1.690, 0, .004, .058, .066], [1.650, 0, .006, .060, .068], [1.615, 0, .008, .058, .065], [1.575, 0, .009, .054, .060], [1.50, 0, .012, .060, .062]], 20, c.skin, 18, 28); rings(K, o, y, [[1.538, 0, .008, .0585, .0625], [1.510, 0, .012, .063, .067], [1.488, 0, .014, .070, .072]], 25, '#FFFFFF', 5, 26);
+      const lap = (u, w) => { const q = w * TAU, yy = table([1.512, 1.488, 1.455, 1.41, 1.33, 1.20, 1.06, .94, .80, .78], u), x = Math.abs(Math.sin(q)), f = -Math.cos(q), v = .34 * sm(1.14, 1.50, yy); return f > 0 && x < v ? [.86, .80, .76] : f > 0 && x < v + .13 * sm(1.12, 1.3, yy) ? lin(c.satin) : lin(c.suit); };
+      rings(K, o, y, [[1.512, 0, .016, .066, .070], [1.488, 0, .016, .115, .082], [1.455, 0, .014, .176, .096], [1.41, 0, .010, .206, .108], [1.33, 0, .006, .208, .120], [1.20, 0, 0, .188, .120], [1.06, 0, 0, .170, .110], [.94, 0, 0, .170, .110], [.80, 0, 0, .171, .112], [.78, 0, 0, .167, .106]], 24, lap, 48, 84, (q, u) => 1 + .010 * Math.sin(q * 5 + u * 14));
+      [-1, 1].forEach(s => { K.ball([s * .026, 1.487, oz + .080], [.026, .0165, .011], '#0B0808', 24, 8); const z = s > 0 ? -.02 : .05; rings(K, [s * .088, 0, oz], y, [[.84, 0, 0, .080, .092], [.5, 0, z * .5, .076, .084], [.1, 0, z, .064, .074], [.05, 0, z, .066, .078]], 24, c.suit, 10, 20); K.ball([s * .088, .042, oz + (s > 0 ? .075 : .005)], [.046, .042, .125], '#0E0909', 24, 8); }); K.ball([0, 1.487, oz + .088], [.009, .012, .010], '#0B0808', 24, 6);
+      const arm = (P, r, e, up, s) => { const Q = along(P); K.tube(Q, u => r * lerp(1.10, .66, u) * (1 + .03 * Math.sin(u * 40) * sm(.3, .5, u) * sm(.75, .55, u)), 30, 14, c.suit, 24); const w = P[P.length - 1], b = Q(.94), d = nor(w.map((x, i) => x - b[i])); K.tube(u => w.map((x, i) => x + d[i] * (.016 * u - .004)), r * .62, 2, 14, '#FFFFFF', 25); K.ball(w, [r * .58, r * .58, r * .58], c.skin, 20, 8); hand(K, w.map((x, i) => x + d[i] * .010), e, up, c, s); };
+      arm([[.165, 1.420, oz + .0], [.260, 1.350, oz + .04], [.390, 1.285, -.115], [.470, 1.325, -.050], [.525, 1.375, -.018]], .057, [.62, 1.44, .02], [0, -.4, 1], -1);
+      arm([[-.165, 1.420, oz + .0], [-.262, 1.350, oz + .035], [-.352, 1.235, .000], [-.330, 1.160, .170], [-.225, 1.150, .290]], .057, [-.10, 1.160, .352], [0, 0, 1], 1);
+      head(K, [0, 1.680, oz + .015], PI - .12, -.16, C, true);
+    });
+  }
+
+  // the stage: two round steps; its floor is drawn by its own shader
+  const R0 = 1.5, R1 = 1.86, Y1 = -.17, Y2 = -.36;
+  const steps = c => part(K => { [[R0, 0, Y1], [R1, Y1, Y2]].forEach(([r, a, b]) => K.surf((u, w) => { const q = w * TAU, k = u < .12 ? r - .012 * (1 - u / .12) ** 2 : r; return [k * Math.sin(q), lerp(a, b, u), k * Math.cos(q)]; }, 10, 120, c.step, 40)); K.surf((u, w) => { const q = w * TAU, r = lerp(R0 - .01, R1, u); return [r * Math.sin(q), Y1, r * Math.cos(q)]; }, 2, 120, c.step, 40, 0); });
+  const disc = () => part(K => K.surf((u, w) => { const q = w * TAU; return [u * R0 * Math.sin(q), 0, u * R0 * Math.cos(q)]; }, 4, 96, [1, 1, 1], 41));
+  // flat bars of light, always facing the hall: [from, to, width]
+  const bars = () => part(K => { [[[-2.15, 5.5, -1.3], [1.34, .42, -1.3], .155], [[-1.40, .0, -.75], [-1.22, 2.42, -1.1], .070], [[1.34, .42, -1.25], [1.46, .0, -.8], .050], [[-1.22, 2.42, -1.1], [-2.6, 4.4, -1.6], .045]].forEach(([a, b, w]) => { const d = nor([b[0] - a[0], b[1] - a[1], 0]), s = [-d[1], d[0], 0]; K.surf((u, v) => a.map((x, i) => lerp(x, b[i], u) + s[i] * (v - .5) * w), 1, 1, [1, 1, 1], 42); }); });
+  const hp = t => [16 * Math.sin(t) ** 3 / 17, (13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t) + 2.5) / 17];
+  const heart = () => part(K => { [1, .90].forEach((k, j) => K.tube(u => { const p = hp(PI + u * TAU); return [p[0] * 1.34 * k, 1.76 + p[1] * 1.34 * k, -.85 - j * .03]; }, j ? .006 : .017, 150, 7, [1, 1, 1], 43)); });
+  window.WaadWamidModels = { bride, groom, steps, disc, bars, heart, HOLD, R0, R1, Y1, Y2 };
+})();
+
+</script>
+<script>
+/* Waad — the real-time theatre of «wamid»: the screen is covered with glitter; a breath or a finger takes it away and uncovers a
+   velvet curtain, which opens on a round stage with a ring of light where the bride and the groom turn in a slow waltz. When the page
+   scrolls the stage moves up with it and satin takes its place; the stage comes back once in the middle and once at the end, with a
+   heart of neon. Plain WebGL2 on the stage of scene3d.js with the film camera of cine3d.js; the figures come from wamid-models.js.
+   Units: metres; the stage floor is y = 0, the curtain hangs at z = ZC. */
+(function () {
+  'use strict';
+  const SC = window.WaadScene, CN = window.WaadCine, M = window.WaadWamidModels, { kit, rnd } = window.WaadRawda3D.M, { lin, ry, rz } = SC.m, { clamp, lerp, ease } = SC, TAU = Math.PI * 2;
+  const ZC = 1.62, RR = 1.34, LP = [-2.6, 6.2, 6.4], GW = 44, GH = 88;
+
+  // ---------- shaders ----------
+  const COM = `#version 300 es
+  precision highp float;
+  uniform vec3 uCP, uVel, uDk, uSmk, uLit, uSat, uSpk; uniform mat3 uCR; uniform vec2 uF, uSh; uniform float uT, uMir, uRing;
+  vec4 proj(vec3 W){ vec3 q = (W - uCP) * uCR; return vec4(q.x * uF.x - uSh.x * q.z, q.y * uF.y - uSh.y * q.z, -1.0005 * q.z - .10002, -q.z); }
+  vec3 outc(vec3 c){ vec3 h = .7 + .3 * (1. - exp(-(c - .7) / .3)); c = mix(c, h, step(.7, c)); return pow(max(c, 0.), vec3(1. / 2.2)); }
+  float hash(vec2 p){ p = fract(p * vec2(123.34, 345.45)); p += dot(p, p + 34.345); return fract(p.x * p.y); }
+  float noise(vec2 p){ vec2 i = floor(p), f = fract(p); f = f * f * (3. - 2. * f); return mix(mix(hash(i), hash(i + vec2(1, 0)), f.x), mix(hash(i + vec2(0, 1)), hash(i + vec2(1, 1)), f.x), f.y); }
+  float fbm(vec2 p){ float s = 0., a = .5; for (int i = 0; i < 4; i++) { s += a * noise(p); p = mat2(.8, -.6, .6, .8) * p * 2.07 + 3.1; a *= .5; } return s; }
+  ` + CN.PICK + CN.LIGHT;
+  const DARK = CN.SHADE + `
+  float dark(vec3 W, vec3 n){
+  #ifdef CINE
+    return shade(W, n);
+  #else
+    return 1.;
+  #endif
+  }`;
+  const FULL = `#version 300 es
+    out vec2 v; void main(){ v = vec2(gl_VertexID == 1 ? 3. : -1., gl_VertexID == 2 ? 3. : -1.); gl_Position = vec4(v, .999999, 1.); }`;
+  const MESHV = `layout(location=0) in vec3 p; layout(location=1) in vec3 n; layout(location=2) in vec3 c; layout(location=3) in float m; layout(location=4) in vec2 uv; uniform mat3 uR; uniform vec3 uO; out vec3 W, N, C, L; out vec2 U; flat out float Mt;
+  void main(){ vec3 q = p; if (m > 22.5 && m < 23.5) { float k = smoothstep(.1, 1., uv.x); q.xz += k * .022 * vec2(sin(uT * 1.1 + p.z * 5.), cos(uT * .9 + p.x * 5.)); } L = p; C = c; Mt = m; U = uv; W = uR * q + uO; N = uR * n; W.y *= uMir; gl_Position = proj(W); }`;
+  const SRC = {
+    // smoke in front of a dark hall, lit from the floor; strings of crystal hang from above
+    bg: [FULL, COM + `in vec2 v; out vec4 o;
+    void main(){ vec3 d = normalize(uCR * vec3((v - uSh) / uF, -1.)); float t = (uCP.z + 3.2) / max(-d.z, .05); vec2 p = uCP.xy + d.xy * t; float tm = uT * .035;
+      vec2 q = p * vec2(.62, .80); float w = fbm(q + vec2(tm, -tm * .6)), n = fbm(q * 1.25 + vec2(w * 1.5 - tm, w * .9 + 4.)), e = fbm(q * 1.25 + vec2(w * 1.5 - tm, w * .9 + 4.) + vec2(.10, .13));
+      float low = smoothstep(3.1, .1, p.y + (n - .5) * 3.4), L = exp(-length((p - vec2(-.9, .5)) * vec2(.42, .40))) + .35 * exp(-length((p - vec2(1.5, .2)) * vec2(.5, .7)));
+      vec3 c = uDk * (.5 + .9 * n); c = mix(c, uSmk * (.16 + .80 * L) * max(.45 + 2.6 * (n - e + .08), .1), low * smoothstep(.10, .85, L + .30 * n));
+      float cl = smoothstep(.46, .66, n) * smoothstep(1.6, 2.6, p.y) * smoothstep(5.2, 3.4, p.y); c = mix(c, uSmk * (.12 + 2.4 * max(n - e, 0.)) * .8, cl * .6);
+      // the strings
+      float x = p.x * 17. + .25 * sin(p.y * 1.3), id = floor(x), h = hash(vec2(id, 3.)), y0 = 3.15 + 1.5 * h * h + .5 * sin(id * .22), s = smoothstep(.16, .02, abs(fract(x) - .5)) * smoothstep(y0 - .05, y0 + .4, p.y), b = .5 + .5 * sin(p.y * 70. + h * 40.); c += uSmk * s * (.16 + .30 * b * hash(vec2(id, floor(p.y * 11.)))) * (.5 + .5 * sin(uT * .7 + h * 30.)) * 1.2;
+      vec2 g = p * 5.5, i = floor(g); float k = hash(i + 7.); c += uSpk * step(.90, k) * smoothstep(.10, .0, length(fract(g) - .5 - .6 * (vec2(hash(i), hash(i + 2.)) - .5))) * pow(.5 + .5 * sin(uT * .9 + k * 300.), 3.) * .8;
+      c *= smoothstep(-1.6, .2, p.y); c += (hash(v * 517. + .5) - .5) * .004; o = Q(vec4(outc(c), 1.), vec4(clamp(c, 0., 12.), 12.5)); }`],
+    mesh: [COM + MESHV, COM + DARK + `in vec3 W, N, C, L; in vec2 U; flat in float Mt; out vec4 o; uniform float uDraw;
+    vec3 glass(float v){ return uLit * v; }
+    void main(){ vec3 V = uCP - W; float dz = length(V); V /= dz; float y = W.y * uMir; if (uMir < 0.) { vec3 h = uCP + (W - uCP) * uCP.y / (uCP.y - W.y); if (length(h.xz) > ${(M.R0 - .01).toFixed(3)} || y < .003) discard; }
+      vec3 n = normalize(N); n.y *= uMir; vec3 V0 = vec3(V.x, V.y * uMir, V.z), P = vec3(W.x, y, W.z); if (dot(n, V0) < 0.) n = -n; vec3 A = C; float ro = .55, sp = .6, wr = .3, sh = 0.;
+      if (Mt > 41.5) { float e = abs(U.y - .5) * 2.; vec3 c; if (Mt < 42.5) { c = uLit * (.035 + .08 * noise(W.xy * vec2(9., 7.)) + .95 * smoothstep(.80, .97, e) * (.55 + .45 * noise(vec2(U.x * 26., uT * .4)))) * uRing; } else { float q = min(U.x, 1. - U.x) * 2.; if (q > uDraw) discard; c = mix(uLit, vec3(1.), .25) * (Q(1.2, 2.6) + 2. * smoothstep(.05, 0., uDraw - q) * step(uDraw, .995)); } o = Q(vec4(outc(c), 1.), vec4(c, dz)); return; }
+      if (Mt < 14.5) { ro = .15; sp = 2.4; wr = .5; }
+      else if (Mt < 20.5) { wr = .8; ro = .46; sp = .5; }
+      else if (Mt < 21.5) { float h = noise(vec2(U.y * 150., U.x * 4.)), g = noise(vec2(U.y * 46., U.x * 5. + 3.)); A *= .65 + .5 * h * g + .3 * g; n = normalize(n + normalize(cross(n, vec3(0., 1., .2))) * (h - .5) * .5); ro = .42; sp = .55; sh = .25; }
+      else if (Mt < 22.5) { float l = noise(L.xy * 85. + L.z * 40.) * .6 + noise(L.xy * 190.) * .4; n = normalize(n + vec3(l - .5, noise(L.yx * 95.) - .5, 0.) * .8); A *= .80 + .35 * l; ro = .30; sp = 1.5; }
+      else if (Mt < 23.5) { // tulle over satin: fine long folds, lace that fades downwards, and grains that flash
+        float a = U.y * 6.2832, f = sin(a * 46. + 5. * noise(vec2(a * 3., U.x * 3.))) * .5 + sin(a * 91. + U.x * 4.) * .3; n = normalize(n + normalize(cross(n, vec3(0., 1., 0.))) * f * .62 * smoothstep(.04, .4, U.x)); float lc = smoothstep(.42, .72, noise(vec2(a * 26., U.x * 30.)) * .6 + noise(vec2(a * 53., U.x * 64.)) * .5) * smoothstep(.62, .05, U.x); A *= .86 + .20 * lc; ro = .5; sp = .7; wr = .55; sh = .35;
+        vec2 g = vec2(a * 34., U.x * 92.), i = floor(g); float h = hash(i); A += step(.93, h) * smoothstep(.35, .1, length(fract(g) - .5)) * pow(.5 + .5 * sin(uT * 1.6 + h * 400. + dot(V0, vec3(60., 20., 30.))), 8.) * 5. * smoothstep(.95, .3, U.x); }
+      else if (Mt < 24.5) { A *= .9 + .12 * noise(L.xy * 260.); ro = .6; sp = .35; sh = .05; } else if (Mt < 25.5) { wr = .5; }
+      else if (Mt < 40.5) { float a = atan(P.x, P.z), sm = smoothstep(.0035, .001, abs(fract(a * 2.2 + .31) - .5) / 2.2); A *= .62 + .25 * noise(vec2(a * 30., P.y * 14.)) - .3 * sm; ro = .35; wr = .5; }
+      vec3 l = uLP - P; float ld = length(l); l /= ld; float nl = dot(n, l), dk = uMir > 0. ? dark(P, n) : 1., nv = abs(dot(n, V0)); if (Mt > 19.5 && Mt < 20.5) dk = mix(.45, 1., dk);
+      // three lights: one lamp from the front, the ring from below and all round, the bright smoke behind
+      float up = exp(-y * 1.05), r = length(P.xz); vec3 rd = normalize(vec3(P.x / max(r, .2), -.75, P.z / max(r, .2))); vec3 key = mix(uLit, vec3(1., .93, .88), .30) * .58;
+      vec3 c = A * (key * clamp((nl + wr) / (1. + wr), 0., 1.) * mix(.22, 1., dk) + uLit * uRing * (up * (.62 * clamp(dot(n, rd) * .7 + .3, 0., 1.)) + .05) + uSmk * (.24 - .20 * n.x) * smoothstep(-1., .6, n.y + .4) + uLit * uRing * .55 * pow(1. - nv, 3.) * (.35 + sh + .5 * max(-n.z, 0.)));
+      if (Mt > 39.5) { float f = smoothstep(${M.Y2.toFixed(2)}, 0., P.y); c = A * uLit * (.05 + .26 * f * f) * (.4 + .6 * clamp(n.z, 0., 1.)) * (.35 + .65 * uRing); if (n.y > .7) c = A * uLit * (.10 + .5 * exp(-(length(P.xz) - ${M.R0.toFixed(2)}) * 9.) * uRing); }
+  #ifdef CINE
+      if (uMir > 0.) c += min(key * sp * dk * ggx(n, V0, l, ro, vec3(.05)), vec3(1.5));
+  #endif
+      o = Q(vec4(outc(c), 1.), vec4(clamp(c, 0., 12.), dz)); }`],
+    disc: [COM + MESHV, COM + DARK + `in vec3 W, N, C, L; in vec2 U; flat in float Mt; out vec4 o;
+    void main(){ vec3 V = uCP - W; float dz = length(V); V /= dz; float r = length(W.xz), a = atan(W.x, W.z), q = abs(r - ${RR.toFixed(2)}), fw = fwidth(r), dk = dark(W, vec3(0., 1., 0.)), under = smoothstep(.35, 1.25, r); float b = .82 + .18 * noise(W.xz * 5.) + .10 * noise(W.xz * 19.); vec3 A = vec3(.80, .74, .72) * b;
+      float fl = .72 + .5 * pow(.5 + .5 * cos(a + 1.1), 4.) + .25 * noise(vec2(a * 5., uT * .5)); vec3 c = A * (mix(uLit, vec3(1.), .2) * .42 * mix(.30, 1., dk) + uLit * uRing * (.85 * exp(-q * 3.1) + .9 * exp(-q * 12.)) * fl * mix(.45, 1., under));
+      float ln = smoothstep(.013 + fw * .7, .006, q); c = mix(c, mix(uLit, vec3(1.), .55) * (Q(1.05, 2.5) * fl + .5), ln * min(uRing, 1.)); c += uLit * uRing * .35 * pow(1. - max(V.y, 0.), 6.); o = Q(vec4(outc(c), 1.), vec4(clamp(c, 0., 12.), dz)); }`],
+    // the velvet: each half hangs from a rail, its inner edge is drawn aside and the hem follows a little later
+    velvet: [COM + `layout(location=0) in vec3 p; uniform vec4 uCu; uniform vec3 uTp; out vec3 W, N; out vec2 U; out float H;
+    // uCu: side, width, inner edge at the rail, at the hem; uTp: top, hem, seconds of movement
+    vec3 at(vec2 q, out float h){ float u = q.y, w = q.x, e = mix(uCu.z, uCu.w, pow(u, 1.25)), k = (uCu.y - e * .45) / uCu.y, m = w * uCu.y, ph = m * 31. + 1.5 * sin(m * 4.1 + uCu.x) + .7 * sin(m * 9.3); h = sin(ph) * .74 + .26 * sin(ph * 2. + 1.2 + u * .8 + uCu.x) * sin(m * 5.); float A = (.026 + .022 * u) * (1. + 1.5 * (1. - k)); float sw = uTp.z * .03 * sin(u * 2.6 - uT * 1.4 + m * .8) * u; return vec3(uCu.x * (e + (uCu.y + .2 - e * .45) * w + sw + .012 * cos(ph) * u), mix(uTp.x, uTp.y, u) + .012 * h * smoothstep(.97, 1., u), ${ZC.toFixed(2)} + A * h + sw * .6); }
+    void main(){ float h, t; vec2 q = p.xy; W = at(q, h); H = h; vec3 a = at(q + vec2(.0006, 0.), t) - at(q - vec2(.0006, 0.), t), b = at(q + vec2(0., .004), t) - at(q - vec2(0., .004), t); N = normalize(cross(a, b)); U = q; gl_Position = proj(W); }`, COM + `in vec3 W, N; in vec2 U; in float H; out vec4 o; uniform vec4 uCu; uniform float uGap;
+    void main(){ vec3 V = uCP - W; float dz = length(V); V /= dz; vec3 n = normalize(N); if (n.z < 0.) n = -n; float nv = max(dot(n, V), 0.), g = noise(W.xy * vec2(260., 90.)) * .5 + noise(W.xy * 37.) * .5; vec3 l = normalize(vec3(.55, .25, .8)); float df = max(dot(n, l) * .85 + .15, 0.), oc = smoothstep(-1.05, .75, H); oc *= oc;
+      float lx = .22 + .50 * smoothstep(-1.5, 1.4, W.x) , ly = mix(.16, 1., smoothstep(4.9, 2.3, W.y)) * mix(.62, 1., smoothstep(-.1, 1.1, W.y)); vec3 c = uVel * (.05 + 1.05 * df * df * oc * lx * ly) * (.80 + .4 * g); c += uVel * mix(vec3(1.), uLit, .25) * pow(1. - nv, 2.4) * oc * .50 * lx * ly;
+      float gl = exp(-U.x * uCu.y * 5.) * uGap * (.12 + .88 * oc); c += uVel * uLit * gl * (.62 * smoothstep(.2, -.8, n.x * uCu.x) + .16) * smoothstep(5., 1., W.y); c += uLit * uVel * uGap * .9 * exp(-(W.y + .15) * 7.) * exp(-U.x * 5.);
+      c *= 1. - .6 * smoothstep(.985, .997, U.y); o = Q(vec4(outc(c), 1.), vec4(clamp(c, 0., 12.), dz)); }`],
+    // satin between the scenes of the page
+    satin: [FULL, COM + `in vec2 v; out vec4 o; uniform vec4 uBd; uniform float uAs;
+    float H(vec2 p){ float w = noise(p * .55 + 3.), x = p.x * 1.15 + p.y * .75 + 2.3 * w, y = sin(x * 2.4 + 1.6 * noise(p * .9 + 9.)) * .5 + .5; float z = sin((p.x * .8 - p.y * 1.5) * 1.5 + 4. * noise(p * .42 + 20.)) * .5 + .5; return pow(y, 1.7) * .62 + pow(z, 2.6) * .55 + .05 * sin(x * 7.5 + 5. * w); }
+    void main(){ float a = max(uBd.x < -5. ? 0. : smoothstep(uBd.x, uBd.x - uBd.z * 1.25, v.y), uBd.y > 5. ? 0. : smoothstep(uBd.y, uBd.y + uBd.z * 1.25, v.y)); if (a < .003) discard; vec2 p = vec2(v.x * uAs, v.y + uBd.w * 1.5) * 1.30; p += .05 * vec2(sin(uT * .22 + p.y), cos(uT * .19 + p.x)); float e = .012, h = H(p), hx = H(p + vec2(e, 0.)) - h, hy = H(p + vec2(0., e)) - h; vec3 n = normalize(vec3(-hx / e * .62, -hy / e * .62, 1.)); vec3 l = normalize(vec3(-.42, .62, .66)), V = vec3(0., 0., 1.), hv = normalize(l + V); float nh = max(dot(n, hv), 0.), d = max(dot(n, l), 0.);
+      float s1 = pow(nh, 26.), s2 = pow(max(dot(n, normalize(vec3(.75, -.20, .62) + V)), 0.), 34.); vec3 c = uSat * (.05 + .30 * d * d * (.35 + .65 * h)) + uSat * (1.35 * s1 + .55 * s2) + mix(uSat, uLit, .55) * (.55 * pow(nh, 120.) + .25 * s2 * s2); c *= .72 + .28 * smoothstep(0., .5, h); c += (hash(v * 517. + .5) - .5) * .004; o = vec4(Q(outc(c), c) * a, a); }`],
+    // the glitter over the whole screen; uMk: how much of it is left at each place
+    glit: [FULL, COM + `in vec2 v; out vec4 o; uniform sampler2D uMk; uniform vec2 uRes; uniform float uAs;
+    void main(){ vec2 q = vec2(v.x * uAs, v.y); float m = texture(uMk, v * .5 + .5).r; m = clamp(m + (noise(q * 9.) - .5) * .22 * step(.004, m) * step(m, .985), 0., 1.); if (m < .004) discard; m *= smoothstep(-.96, -.86, v.y + .03 * noise(q * 14.)); float lt = .05 + 1.0 * exp(-length((v - vec2(.72, .02)) * vec2(.85, .72)) * 1.15) + .12 * noise(q * 2.2); lt *= smoothstep(1.05, .55, v.y) * .8 + .2; float B = smoothstep(.50, 1., m); vec3 c = uVel * .13 * lt * B; float a = B * .97;
+      for (int i = 0; i < 7; i++) { float f = float(i), k = 88. - f * 7.5; vec2 p = mat2(cos(f * 1.3), sin(f * 1.3), -sin(f * 1.3), cos(f * 1.3)) * q * k + f * 17.3, id = floor(p); float h = hash(id + f * 3.1), h2 = hash(id + 11.7 + f), h3 = hash(id + 23.1 + f); vec2 j = (vec2(h2, h3) - .5) * .5; float R = .22 + .20 * h3, d = length(fract(p) - .5 - j), on = step(h, m * 1.02) * smoothstep(R, R * .55, d); float tw = .55 + .45 * sin(uT * (1. + 2. * h2) + h * 60. + q.x * 9.); vec3 g = uVel * lt * (.05 + 2.6 * h2 * h2 * h2 * tw + .30 * h3); c = mix(c, g, on); a = mix(a, 1., on); }
+      for (int i = 0; i < 3; i++) { float f = float(i), k = 15. + f * 8.; vec2 p = q * k + f * 7.7, id = floor(p); float h = hash(id + f * 5.3 + 1.), h2 = hash(id + 3.3 + f), h3 = hash(id + 9.9); vec2 j = (vec2(h2, h3) - .5) * .8; float d = length(fract(p) - .5 - j) / k * uRes.y * .5, R = uRes.y * (.0011 + .0021 * h3 * h3), on = step(.50, h) * step(h2, m * 1.1) * smoothstep(R, R * .4, d); vec3 g = uSpk * (.35 + 1.5 * pow(.5 + .5 * sin(uT * (1.2 + h3 * 2.) + h * 90.), 2.)); c = mix(c, g, on); a = mix(a, 1., on); }
+      o = vec4(Q(outc(c), c) * a, a); }`],
+    // loose sparks: places on the screen
+    spark: [COM + `layout(location=0) in vec4 iP; uniform float uAs; out vec2 q; out float b; void main(){ q = vec2(gl_VertexID & 1, gl_VertexID >> 1) * 2. - 1.; b = iP.w; gl_Position = vec4(iP.xy + q * iP.z * vec2(1. / uAs, 1.), 0., 1.); }`, COM + `in vec2 q; in float b; out vec4 o; void main(){ float r = length(q); if (r > 1. || abs(b) < .004) discard; float a = smoothstep(.62, .38, r) + .22 * pow(1. - r, 2.); o = vec4((b < 0. ? uVel * 1.5 : uSpk) * abs(b) * a, 0.); }`]
+  };
+
+  function theme(tpl) {
+    const L = tpl.lux && tpl.lux.wamid || {}, c = Object.assign({ velvet: '#E0120E', dark: '#2A0B0C', smoke: '#C8635C', light: '#FFB09C', satin: '#A3071C', spark: '#FFE4DA', skin: '#E0AE92', hair: '#160C0A', hair2: '#3A2018', dress: '#FFF4EC', suit: '#15100F', satinS: '#241A19', step: '#E8C9C4' }, L), o = { c }; ['velvet', 'dark', 'smoke', 'light', 'satin', 'spark'].forEach(k => { o[k] = lin(c[k]); }); o.dark = o.dark.map(x => x * .8); return o;
+  }
+
+  // the glitter: how much is left, and the grains that fly. Places: x and y from 0 to 1, y downwards
+  function glitter() {
+    const m = new Float32Array(GW * GH).fill(1), px = new Uint8Array(GW * GH).fill(255), N = 900, P = []; let left = 1, dirty = true, seq = 0;
+    const r = rnd(31), off = Array.from({ length: GW * GH }, () => r());
+    const fly = (x, y, vx, vy, big) => { const q = { x, y, vx: vx + (Math.random() - .5) * .25, vy: vy + (Math.random() - .5) * .25, s: big ? .0048 + .003 * Math.random() : .0026 + .0026 * Math.random(), a: 1, l: 2.2 + 3 * Math.random(), red: Math.random() < .5, p: Math.random() * 9 }; P[seq++ % N] = q; };
+    const G = {
+      P, px, get left() { return left; }, get dirty() { return dirty; }, clean() { dirty = false; },
+      // take(x, y, radius, how much, wind)
+      take(x, y, R, k, wx, wy, asp) { for (let j = 0; j < GH; j++) for (let i = 0; i < GW; i++) { const c = j * GW + i; if (m[c] <= 0) continue; const X = (i + .5) / GW, Y = (j + .5) / GH, d = Math.hypot((X - x) * asp, Y - y) / R; if (d > 1.15) continue; const e = k * clamp((1.15 - d) * 1.6, 0, 1) * (.55 + .9 * off[c]), b = m[c]; m[c] = Math.max(0, b - e); if (Math.random() < (b - m[c]) * .55) fly(X, Y, wx + (X - x) * .5, wy + (Y - y) * .3 - .05, Math.random() < .25); } dirty = true; G.sum(); },
+      // everything that is left falls away
+      fall(k) { for (let j = 0; j < GH; j++) for (let i = 0; i < GW; i++) { const c = j * GW + i; if (m[c] <= 0) continue; const b = m[c]; m[c] = Math.max(0, b - k * (.5 + 1.1 * off[c])); if (Math.random() < (b - m[c]) * .30) fly((i + .5) / GW, (j + .5) / GH, .06, .10, Math.random() < .25); } dirty = true; G.sum(); },
+      sum() { let s = 0; for (let i = 0; i < m.length; i++) s += m[i]; left = s / m.length; },
+      clear() { m.fill(0); left = 0; dirty = true; }, pix() { for (let j = 0; j < GH; j++) for (let i = 0; i < GW; i++) px[(GH - 1 - j) * GW + i] = m[j * GW + i] * 255; return px; },
+      step(dt, t) { for (const q of P) { if (!q || q.l <= 0) continue; q.l -= dt; q.vx += (Math.sin(q.y * 9 + t * 1.3 + q.p) * .10 - q.vx * .9) * dt; q.vy += (.085 + Math.cos(q.x * 11 + t + q.p) * .06 - q.vy * .9) * dt; q.x += q.vx * dt; q.y += q.vy * dt; } }
+    }; return G;
+  }
+
+  // the figures are made once for the opening and the page
+  let MC = null; const models = c => { const k = JSON.stringify(c); if (!MC || MC.k !== k) MC = { k, m: { bride: M.bride(c), groom: M.groom(c), steps: M.steps(c), disc: M.disc(), bars: M.bars(), heart: M.heart() } }; return MC.m; };
+
+  // create(host, { theme, tick }). o.tick(S, now, { asp, dt }) sets: S.win (0 the hall, 1 a closer view, 2 the end, -1 only satin), S.top and S.bot
+  // (edges of the scene in parts of the screen from above), S.pos (how far the page has gone, in screens), S.op (0..1 curtain), S.ring, S.fin (0..1 heart), S.G (glitter)
+  function create(host, o) {
+    const th = o.theme, S = { win: 0, top: 0, bot: 1, pos: 0, op: 1, ring: 1, fin: 0, G: null, mv: 0, E: 0, joy() { S.E = 1; } }, ID = rz(0), small = matchMedia('(pointer:coarse)').matches || innerWidth < 600, r = rnd(19), DU = Array.from({ length: 150 }, () => [r(), r(), r(), r(), r()]);
+    let gl, PR, G, TX = {}, last = 0, RG = null, SP;
+    function init(g, programs) {
+      gl = g; PR = programs; last = 0; RG = o.plain ? null : CN.rig(gl, SRC, { map: 1024 }); const c = Object.assign({}, th.c, { satin: th.c.satinS }), m = models(c); G = {}; Object.keys(m).forEach(k => { G[k] = SC.upload(gl, m[k], [3, 3, 3, 1, 2]); });
+      // the cloth of one half of the curtain: a net of places only
+      const nu = 22, nw = 420, v = [], ix = []; for (let i = 0; i <= nu; i++) for (let j = 0; j <= nw; j++) { v.push(j / nw, i / nu, 0); if (i < nu && j < nw) { const k = i * (nw + 1) + j; ix.push(k, k + 1, k + nw + 1, k + 1, k + nw + 2, k + nw + 1); } } G.cloth = SC.upload(gl, { v, ix }, [3]);
+      TX.mk = gl.createTexture(); gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, TX.mk); gl.pixelStorei(gl.UNPACK_ALIGNMENT, 1); gl.texImage2D(gl.TEXTURE_2D, 0, gl.R8, GW, GH, 0, gl.RED, gl.UNSIGNED_BYTE, new Uint8Array(GW * GH).fill(255)); [gl.TEXTURE_MIN_FILTER, gl.TEXTURE_MAG_FILTER].forEach(k => gl.texParameteri(gl.TEXTURE_2D, k, gl.LINEAR)); [gl.TEXTURE_WRAP_S, gl.TEXTURE_WRAP_T].forEach(k => gl.texParameteri(gl.TEXTURE_2D, k, gl.CLAMP_TO_EDGE)); TX.up = 1;
+      const va = gl.createVertexArray(), b = gl.createBuffer(), n = 1100; gl.bindVertexArray(va); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, n * 16, gl.DYNAMIC_DRAW); gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 4, gl.FLOAT, false, 16, 0); gl.vertexAttribDivisor(0, 1); gl.bindVertexArray(null); SP = { va, b, n, a: new Float32Array(n * 4) };
+    }
+    function draw(now, v) { if (!(RG && RG.state < 2 && RG.ready())) return paint(now, v, false); if (RG.fresh) { paint(now, v, false); RG.keep(v.W, v.H); } paint(now, v, true, RG.fresh); }
+    function paint(now, v, film) {
+      const { px, py, rm } = v; let { W, H } = v; if (film) { const z = RG.size(W, H); if (!z) return paint(now, v, false); [W, H] = z; }
+      const t = rm ? 4.6 : now / 1000, dt = Math.min(.05, last ? now / 1000 - last : .016), asp = W / H; last = now / 1000; if (o.tick) o.tick(S, now, { asp, dt }); S.E = Math.max(0, S.E - dt * .22); if (S.G) S.G.step(dt, t);
+      const c = view(S, asp), CP = [c.x + px * .10, c.y - py * .03, c.z], CR = ry(px * .011), fy = 1 / c.hv, on = S.win >= 0, sy = c.sy - S.top * 2;
+      // sparks on the screen: dust that floats, grains of the glitter, a shower at the end
+      const A = SP.a; let n = 0; const put = (x, y, s, b) => { if (n < SP.n && Math.abs(b) > .004 && x > -.05 && x < 1.05 && y > -.05 && y < 1.05) A.set([x * 2 - 1, 1 - y * 2, s, b], n++ * 4); };
+      const rain = Math.max(S.E, S.win === 2 ? ease(S.fin, .5, 1) * .8 : 0), dn = Math.round(DU.length * (on ? .62 + .38 * rain : .28)); for (let i = 0; i < dn; i++) { const q = DU[i], sp = .008 + .02 * q[3] + (i % 3 ? 0 : .05 * rain), y = (q[1] + t * sp - S.pos * (.4 + .6 * q[3]) + 400) % 1, x = (q[0] + .02 * Math.sin(t * .4 + i) + 1) % 1; put(x, y, .0022 + .0034 * q[4] * q[4], (on ? .9 : .5) * Math.pow(.5 + .5 * Math.sin(t * (.8 + q[2]) + i * 3), 2) * Math.min(1, Math.min(y, 1 - y) * 9)); }
+      if (S.G) for (const q of S.G.P) if (q && q.l > 0) put(q.x, q.y, q.s, (q.red ? -1.3 : 1) * Math.min(1, q.l) * (.45 + .55 * Math.sin(t * 5 + q.p * 7) ** 2));
+      gl.bindBuffer(gl.ARRAY_BUFFER, SP.b); gl.bufferSubData(gl.ARRAY_BUFFER, 0, A.subarray(0, n * 4));
+      if (S.G && (S.G.dirty || TX.up)) { gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, TX.mk); gl.pixelStorei(gl.UNPACK_ALIGNMENT, 1); gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, 0, GW, GH, gl.RED, gl.UNSIGNED_BYTE, S.G.pix()); S.G.clean(); TX.up = 0; }
+
+      const use = (k, mir = 1) => { const { p, u } = film && RG.PR[k] || PR[k]; gl.useProgram(p); const f3 = (q, x) => u[q] && gl.uniform3fv(u[q], x), f1 = (q, x) => u[q] && gl.uniform1f(u[q], x); f3('uCP', CP); if (u.uCR) gl.uniformMatrix3fv(u.uCR, false, CR); if (u.uF) gl.uniform2f(u.uF, fy / asp, fy); if (u.uSh) gl.uniform2f(u.uSh, 0, sy); f1('uT', t % 4000); f1('uMir', mir); f1('uRing', S.ring); f1('uAs', asp); f3('uVel', th.velvet); f3('uDk', th.dark); f3('uSmk', th.smoke); f3('uLit', th.light); f3('uSat', th.satin); f3('uSpk', th.spark); f1('uDraw', S.fin >= 1 ? 1.1 : ease(S.fin, 0, .8) * 1.04); if (u.uRes) gl.uniform2f(u.uRes, W, H); if (film) RG.uniforms(u); f3('uLP', LP); return u; };
+      const one = (u, k, R = ID, O = [0, 0, 0]) => { const g = G[k]; gl.uniformMatrix3fv(u.uR, false, R); gl.uniform3fv(u.uO, O); gl.bindVertexArray(g.va); gl.vertexAttrib4f(5, 0, 0, 0, 1); gl.vertexAttrib4f(6, 0, 0, 0, 0); gl.drawElements(gl.TRIANGLES, g.n, gl.UNSIGNED_SHORT, 0); }, full = () => { gl.bindVertexArray(null); gl.drawArrays(gl.TRIANGLES, 0, 3); };
+      // the waltz: they turn, rise a little and lean into the turn
+      const w = t * .42, R = ry(c.turn + w + .10 * Math.sin(w * 3)), O = [.05 * Math.sin(w * .5), .012 * (1 + Math.sin(t * 2.1)) * .5, .05 * Math.cos(w * .5)], pair = u => { one(u, 'groom', R, O); one(u, 'bride', R, O); };
+      const vis = on && S.top < 1 && S.bot > 0, ed = c.edge, cl = S.win === 1 ? 1 : S.op, shut = cl < .004;
+      [0, 1, 2].forEach(i => { gl.activeTexture(gl.TEXTURE0 + i); gl.bindTexture(gl.TEXTURE_2D, null); }); gl.activeTexture(gl.TEXTURE0);
+      if (film) { RG.light({ at: LP, to: [0, .8, 0], tan: .235, near: 4, far: 14, size: .5 }); if (vis && !shut) RG.shadow(() => { const { p, u } = RG.PR.cast || PR.cast; gl.useProgram(p); RG.uniforms(u); pair(u); }); else RG.shadow(() => {}, 'none'); RG.open(); }
+      let u; if (vis) {
+        if (!shut) {
+          u = use('mesh', -1); pair(u); one(u, 'bars'); u = use('disc'); gl.enable(gl.BLEND); gl.blendColor(0, 0, 0, film ? .16 : .22); gl.blendFuncSeparate(gl.ONE, gl.CONSTANT_ALPHA, gl.ONE, gl.ZERO); one(u, 'disc'); gl.disable(gl.BLEND);
+          u = use('mesh'); pair(u); if (S.win === 2 && S.fin > .002) one(u, 'heart'); }
+        else u = use('mesh'); one(u, 'steps');
+        if (S.win !== 1) { u = use('velvet'); const g = G.cloth; gl.bindVertexArray(g.va); [-1, 1].forEach(s => { const a = s > 0 ? ease(cl, .0, .92) : ease(cl, .03, .86), b = s > 0 ? ease(cl, .10, 1) : ease(cl, .05, .90), wd = c.half + .75; gl.uniform4f(u.uCu, s, wd, ed * a - .012 * (1 - a) + .02 * Math.min(1, cl * 12), ed * b - .03 * (1 - Math.min(1, cl * 5)) * (cl > 0 ? 1 : 1)); gl.uniform3f(u.uTp, c.topY, -.165, .25 + S.mv); gl.uniform1f(u.uGap, S.ring * Math.min(1, cl * 4)); gl.drawElements(gl.TRIANGLES, g.n, gl.UNSIGNED_SHORT, 0); }); }
+        use('bg'); gl.depthMask(false); full(); gl.depthMask(true);
+      }
+      gl.enable(gl.BLEND); gl.depthMask(false); const over = () => film ? gl.blendFuncSeparate(gl.ONE, gl.ONE_MINUS_SRC_ALPHA, gl.ZERO, gl.ONE) : gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA), plus = () => film ? gl.blendFuncSeparate(gl.ONE, gl.ONE, gl.ZERO, gl.ONE) : gl.blendFunc(gl.ONE, gl.ONE);
+      if (vis && !shut) { plus(); u = use('mesh'); one(u, 'bars'); } gl.disable(gl.DEPTH_TEST);
+      if (!vis || S.top > 0 || S.bot < 1) { over(); u = use('satin'); gl.uniform4f(u.uBd, vis ? 1 - S.bot * 2 : 9, vis ? 1 - S.top * 2 : 9, .17, -S.pos); full(); }
+      if (S.G && S.G.left > .0005) { over(); u = use('glit'); gl.activeTexture(gl.TEXTURE7); gl.bindTexture(gl.TEXTURE_2D, TX.mk); gl.uniform1i(u.uMk, 7); gl.activeTexture(gl.TEXTURE0); full(); }
+      if (n) { plus(); use('spark'); gl.bindVertexArray(SP.va); gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, 4, n); } gl.disable(gl.BLEND); gl.depthMask(true); gl.enable(gl.DEPTH_TEST); gl.bindVertexArray(null);
+      if (film) RG.close({ focus: vis ? c.foc : 90, blur: vis ? c.bl : 0, most: .007, bloom: .17, from: .95, vig: .16, knee: .78, split: true, contrast: .12 });
+    }
+    SRC.cast = CN.CAST; const st = SC.stage(host, Object.assign({ film: () => RG }, o), SRC, init, draw); if (st.ok) { st.state = S; st.film = () => !!(RG && RG.live); } return st;
+  }
+
+  // where the camera stands: the hall from the middle of the seats, or a closer look at the two
+  function view(S, asp) {
+    const D = 9, hv = S.win === 1 ? Math.max(.20, .11 / asp) : Math.max(.355, .150 / asp), half = (D - ZC) * hv * asp, up = S.win === 1 ? 1.02 : 2.0, push = S.win === 1 ? 0 : .5 * ease(S.op, .2, 1);
+    return { x: 0, y: S.win === 1 ? 1.75 : up, z: D - push, hv, sy: S.win === 1 ? (1.75 - 1.12) / (D * hv) : lerp(-.05, -.03, S.op), half, edge: Math.min(half * .84, 2.05), topY: 2 + (D - ZC) * (1.15) * hv + .7, foc: S.op < .5 && S.win !== 1 ? D - ZC : D - push, bl: S.win === 1 ? .006 : .0035, turn: 2.45 };
+  }
+  window.WaadWamid3D = { create, theme, glitter, view };
+})();
+
+</script>
+<script>
+/* Waad — «wamid»: a theatre under a layer of glitter (wamid3d.js, wamid-models.js). A breath into the phone or a finger takes the
+   glitter away, the velvet curtain opens and the two dance on a round stage while their names are written in light. The stage moves up
+   with the page, satin carries the words of the sections, and the stage returns in the middle and at the end. Also the «breath» opening. */
+(function () {
+  'use strict';
+  const SC = window.WaadScene, B3 = window.WaadWamid3D, E = SC.ease, PI = Math.PI;
+  const CSS = `
+  .wi.wi.st-wamid{overflow:clip;--rim:var(--ln3,#D2A98A);--hl:color-mix(in srgb,var(--rim) 55%,transparent);--glass:color-mix(in srgb,var(--card) 94%,transparent)}
+  .st-wamid .wm-stage{position:sticky;top:0;height:100vh;height:100lvh;margin-bottom:-100vh;margin-bottom:-100lvh;z-index:0;overflow:hidden;background:var(--bg) var(--poster) 50% 50%/cover no-repeat;pointer-events:none}
+  /* the still picture behind the live one, for the moment before it is ready and for devices without WebGL */
+  @media(min-aspect-ratio:11/20){.st-wamid .wm-stage{background:var(--bg)}.st-wamid .wm-stage:before{content:"";position:absolute;top:0;bottom:0;left:50%;translate:-50% 0;width:50vh;background:var(--poster) 50% 50%/100% 100% no-repeat;-webkit-mask:linear-gradient(90deg,transparent,#000 14% 86%,transparent);mask:linear-gradient(90deg,transparent,#000 14% 86%,transparent)}}
+  .st-wamid .wm-stage canvas{opacity:0;transition:opacity .5s}.st-wamid .wm-stage canvas[data-ready]{opacity:1}
+  .st-wamid>:not(.wm-stage,.mus,.wlang){position:relative;z-index:1}
+  .wi.wi.st-wamid section{padding:44px 0 30px;background:none}
+  .wi.wi.st-wamid h2.sc{font-family:var(--fs);font-weight:400;font-size:clamp(30px,9cqi,42px)}
+  /* the whole picture goes calm while there is something to read */
+  .st-wamid .wm-veil{position:absolute;inset:0;background:var(--bg);opacity:0;z-index:2;pointer-events:none}
+  /* a section: only its words */
+  .wi.wi.st-wamid section:not(.wm-free)>.wrap,.wi.wi.st-wamid .wm-ev{position:relative;width:calc(100% - 36px);box-sizing:border-box;max-width:490px;margin-inline:auto;padding:26px 14px 34px;border:0;background:none;box-shadow:none}
+  .wi.wi.st-wamid :is(section,.wm-end){text-shadow:0 0 12px var(--bg)}.wi.wi.st-wamid :is(p.m,.lead,.lx-card p){color:var(--ink)}
+  .wi.wi.st-wamid .lx-pill{border:0;background:none;box-shadow:none;color:var(--ac)}
+  .wi.wi.st-wamid .lx-card:before,.wi.wi.st-wamid .lx-card:after{display:none}
+  .wi.st-wamid .lx-card{border:0;background:none;box-shadow:none;padding:6px 0 0;margin:0}.wi.st-wamid .lx-card .lx-notch{display:none}
+  .wi.wi.st-wamid .lx-card:has(>.lx-pill){margin-top:30px;padding-top:38px}
+  .wi.wi.st-wamid .b{border-radius:99px}
+  /* hero: the words stand in the dark over the two; the opening writes the same words in the same place */
+  .wi.wi.st-wamid .st-hero,.wi.wi.st-wamid .wm-end{position:relative;min-height:100svh;padding:0!important;box-sizing:border-box;background:none;text-align:center;touch-action:manipulation}
+  .wi.in-frame.in-frame.st-wamid .st-hero{min-height:590px}
+  .wm-card{position:absolute;top:8.5svh;left:50%;translate:-50% 0;width:min(88cqi,560px);display:flex;flex-direction:column;align-items:center;color:var(--wl);text-align:center;text-shadow:0 0 2px var(--wd),0 0 10px var(--wd),0 0 22px var(--wd)}
+  .in-frame .wm-card,.wm-card.in-frame{top:44px}
+  .wm-card :is(.lx-to,.wm-hl,.wm-wh){margin:0;padding:0;background:none;border:0;box-shadow:none;color:inherit;font-family:'Amiri',serif;font-size:clamp(16px,2.15svh,21px);line-height:1.5;font-weight:400;text-wrap:balance}
+  .wm-card .names{display:flex;flex-direction:column;align-items:center;font-family:var(--fs);font-size:clamp(42px,7.4svh,74px);line-height:1.22;margin:.1em 0 .12em;color:#fff;font-weight:400;text-shadow:0 0 1px #fff,0 0 12px var(--wg),0 0 30px var(--wg),0 0 4px var(--wd)}
+  .wm-card .names i{font-style:normal;font-size:.46em;line-height:1.1;font-family:'Amiri',serif}
+  /* names in Latin letters are written in a joined hand too */
+  .wi.wi[dir=ltr] .wm-card .names>span,.wm-card[dir=ltr] .names>span,.wi.wi.wi.st-wamid[dir=ltr] .wm-end .nm{font-family:'Allura','Aref Ruqaa',cursive;font-size:1.28em;line-height:1.05;padding-inline:.12em}.wi.wi.wi.st-wamid[dir=ltr] .wm-end .nm{font-size:clamp(46px,7.4svh,78px)}
+  .in-frame .wm-card .names{font-size:40px}.in-frame .wm-card :is(.lx-to,.wm-hl,.wm-wh){font-size:13.5px}
+  .wm-card .wm-dt{margin:.35em 0 .1em;font-family:var(--fb,inherit);font-size:clamp(15px,2svh,19px);letter-spacing:.32em;text-indent:.32em;color:inherit;direction:ltr}.in-frame .wm-card .wm-dt{font-size:13px}
+  /* the pen: each line appears from where its writing begins */
+  .wm-write>*,.wm-write .names>*{--m:270deg;-webkit-mask:linear-gradient(var(--m),#000 44%,transparent 56%) 0 0/240% 100% no-repeat;mask:linear-gradient(var(--m),#000 44%,transparent 56%) 0 0/240% 100% no-repeat;animation:wmPen var(--t,1.1s) var(--w,0s) cubic-bezier(.45,.1,.5,1) both}.wm-write>.names{-webkit-mask:none;mask:none;animation:none}
+  .wm-write[dir=ltr]>*,.wm-write[dir=ltr] .names>*{--m:90deg;animation-name:wmPenL}.wm-write[dir=ltr]>.names{animation:none}
+  @keyframes wmPen{from{-webkit-mask-position:0 0;mask-position:0 0}to{-webkit-mask-position:100% 0;mask-position:100% 0}}@keyframes wmPenL{from{-webkit-mask-position:100% 0;mask-position:100% 0}to{-webkit-mask-position:0 0;mask-position:0 0}}
+  .st-wamid .wm-tap{position:absolute;bottom:max(1.6svh,10px);left:50%;translate:-50% 0;display:flex;align-items:center;gap:8px;width:max-content;color:var(--ink);font-weight:500;text-shadow:0 0 4px var(--bg),0 0 12px var(--bg);font-size:14px}
+  .wi.in-frame.st-wamid .wm-tap{bottom:6px}.st-wamid .wm-tap svg{width:15px;height:15px;color:var(--ac)}
+  .st-wamid .wm-gap{height:100svh;margin-bottom:24px;touch-action:manipulation}.wi.in-frame.st-wamid .wm-gap{height:588px}
+  .st-wamid .wm-ph{position:relative;margin:0 auto 26px;padding:11px;max-width:320px;border-radius:18px;background:var(--card);box-shadow:0 14px 24px -16px var(--shade),0 1px 3px var(--shade)}
+  .st-wamid :is(.wm-ph,.wm-gal figure):after{content:"";position:absolute;inset:4px;border:1.5px solid var(--rim);border-radius:14px;pointer-events:none}
+  .st-wamid .wm-ph img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:10px;box-sizing:border-box}
+  .st-wamid .wm-band{width:calc(100% - 44px);max-width:470px;margin:0 auto}.st-wamid .wm-band .wm-ph{margin:0}
+  /* countdown: four numbers */
+  .wi.wi.st-wamid .lx-cd{gap:8px;margin:14px 0 12px;background:none;border:0;box-shadow:none}.wi.wi.st-wamid .lx-cd em{display:none}
+  .wi.wi.st-wamid .lx-cd div{flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 0;border:0;border-radius:0;background:none;box-shadow:none;-webkit-mask:none}.wi.wi.st-wamid .lx-cd div:is(:before,:after){display:none}
+  .wi.wi.st-wamid .lx-cd div b{font-size:clamp(32px,10.5cqi,46px);line-height:1.1;font-weight:500;color:var(--ac)}.wi.wi.st-wamid .lx-cd div span{font-size:14px;color:var(--ink)}
+  .wi.wi.st-wamid h2.wm-h{margin:0 auto 6px;padding:0;border:0;background:none;box-shadow:none}
+  .wi.wi.st-wamid section.wm-free>.wrap{padding:0}
+  .wi.wi.st-wamid .wm-ev{margin-top:6px;padding:18px 10px 26px}
+  .st-wamid .wm-ev h3{font-family:var(--fs);font-weight:400;font-size:clamp(28px,8.4cqi,36px);margin:4px 0 6px}
+  .st-wamid .wm-ch{display:block;width:88px;margin:0 auto 4px;overflow:visible}.st-wamid .wm-ch+p{margin-top:2px}.st-wamid .wm-ln{display:block;width:1px;height:30px;margin:10px auto 6px;background:linear-gradient(transparent,var(--rim) 25%,var(--rim) 75%,transparent);position:relative}.st-wamid .wm-ln:after{content:"";position:absolute;top:50%;left:50%;width:8px;height:8px;translate:-50% -50%;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff 10%,#F3E6DA 45%,#C9AE96)}
+  .st-wamid .wm-ev p.d{font-size:19px;color:var(--ink)}
+  .st-wamid .wm-ev p{margin:4px 0}.st-wamid .wm-ev p.m{color:var(--mu);font-size:14.5px}
+  /* photos: arched windows in a row, the middle one in front */
+  .st-wamid .wm-gal{position:relative;width:min(62cqi,300px);aspect-ratio:3/4;margin:22px auto 26px;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
+  .st-wamid .wm-gal figure{position:absolute;inset:0;margin:0;padding:11px;border-radius:18px;background:var(--card);box-shadow:0 16px 24px -16px var(--shade);transform:translateX(calc(var(--o)*74%)) scale(calc(1 - var(--a)*.34)) rotate(calc(var(--o)*9deg));opacity:calc(1.9 - var(--a));transition:transform .7s cubic-bezier(.3,.9,.35,1),opacity .5s;pointer-events:none}
+  .st-wamid .wm-gal.drag figure{transition:none}
+  .st-wamid .wm-gal img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 30%;border-radius:10px;box-sizing:border-box;pointer-events:none}
+  .wi.wi.st-wamid section>.wrap.wm-pan{overflow-x:clip;overflow-y:visible}
+  .st-wamid .wm-nav{position:relative;display:flex;justify-content:center;align-items:center;gap:14px;direction:ltr;z-index:30}
+  .st-wamid .wm-nav button{width:48px;height:48px;border:1px solid var(--hl);border-radius:50%;background:var(--card);color:var(--ink);cursor:pointer;display:grid;place-items:center}
+  .st-wamid .wm-nav button[disabled]{opacity:.4;cursor:default}
+  .st-wamid .wm-nav svg{width:20px;height:20px}.st-wamid .wm-nav span{min-width:64px;text-align:center;color:var(--ink);font-size:15px}
+  /* closing: the names over the heart of light, the last words under the stage */
+  .wi.wi.st-wamid .wm-end{margin-top:34svh}.wi.in-frame.in-frame.st-wamid .wm-end{min-height:588px;margin-top:200px}
+  .wi.wi.wi.st-wamid .wm-end .wrap{position:absolute;inset:8.5svh 0 auto;padding:0 20px;width:100%;box-sizing:border-box;max-width:none;margin:0;display:block}.wi.in-frame.in-frame.st-wamid .wm-end .wrap{top:40px}
+  .wi.st-wamid .wm-end :is(.sc,.nm,.wm-at,.by){color:var(--wl);text-shadow:0 0 3px var(--bg),0 0 10px var(--bg),0 0 22px var(--bg)}
+  .wi.st-wamid .wm-end .sc{margin:0 auto;font-family:'Amiri',serif;font-size:19px;line-height:1.5;max-width:min(86cqi,24em);text-wrap:balance}
+  .wi.st-wamid .wm-end .nm{font-family:var(--fs);font-weight:400;font-size:clamp(34px,5.8svh,62px);line-height:1.3;margin:2px 0;color:#fff;text-shadow:0 0 1px #fff,0 0 12px var(--wg),0 0 30px var(--wg)}.in-frame.st-wamid .wm-end .nm{font-size:32px}
+  .wi.st-wamid .wm-end .wm-at{margin:2px 0 0;font-size:16px;line-height:1.5}
+  .wi.st-wamid .wm-end .by{position:absolute;bottom:max(1.6svh,12px);left:50%;translate:-50% 0;width:max-content;margin:0;font-weight:500;font-size:13px}.wi.st-wamid .wm-end .by a{color:inherit}
+  @media(prefers-reduced-motion:no-preference){.st-wamid .wm-tap svg{animation:wmTap 1.9s ease-in-out infinite}}
+  @media(prefers-reduced-motion:reduce){.st-wamid .wm-gal figure{transition:none}}
+  @keyframes wmTap{50%{transform:translateY(3px)}}
+  @media(orientation:landscape) and (max-height:520px){.wm-card:not(.in-frame *){top:3svh;left:auto;right:3%;translate:none;width:38%}.wm-card:not(.in-frame *) .names{font-size:30px}.wm-card:not(.in-frame *) :is(.lx-to,.wm-hl,.wm-wh,.wm-dt){font-size:12px}.wi.wi.wi.st-wamid:not(.in-frame) .wm-tap{display:none}.wi.wi.wi.st-wamid:not(.in-frame) .wm-end .wrap{inset:6svh 3% auto auto;width:36%}.wi.st-wamid:not(.in-frame) .wm-end :is(.sc,.wm-at){font-size:13px}}
+  @container (min-width:1000px){
+W.st-wamid .wm-end :is(.sc,.wm-at){font-size:clamp(18px,2.2svh,24px)}
+    W.st-wamid section:not(.wm-free)>.wrap{max-width:860px;padding:30px 60px 50px}
+    W.st-wamid [data-s=rsvp] .lx-card{padding:0}
+    W.st-wamid [data-s=letter]>.wrap:has(.wm-ph){max-width:980px;display:grid;grid-template-columns:350px 1fr;gap:0 58px;align-items:center;padding:40px 58px 54px}
+    W.st-wamid .wm-ph{margin:0}W.st-wamid .wm-band{max-width:470px}
+    W.st-wamid [data-s=events]>.wrap{max-width:1000px;align-items:stretch}W.st-wamid [data-s=events]>.wrap>.wm-h{flex:0 0 auto;margin-inline:30%}
+    W.st-wamid [data-s=events]>.wrap>.wm-ev{flex:0 1 calc(50% - 26px);max-width:450px;min-width:0;margin-inline:0;padding:34px 40px 46px}
+    W.st-wamid .lx-cd{justify-content:center;gap:22px}W.st-wamid .lx-cd div{flex:0 1 126px}W.st-wamid .lx-cd div b{font-size:42px}W.st-wamid .lx-cd div span{font-size:16px}
+    W.st-wamid .wm-gal{width:320px}
+  }`.replace(/\bW(?=\.)/g, '.wi.wi.wi');
+  let done = false;
+  function ensureCss() { if (done) return; done = true; const s = document.createElement('style'); s.id = 'waad-wamid-css'; s.textContent = CSS; document.head.appendChild(s); }
+  const poster = (tpl, small) => `img/art/wamid${tpl.va ? '-' + tpl.va : ''}${small ? '-t' : ''}.webp`;
+  function vars(tpl) { const L = tpl.lux; return { '--poster': `url(${poster(tpl)})`, '--ln3': L.line || '#D88A7C', '--shade': 'rgba(0,0,0,.6)', ...glow(tpl) }; }
+
+  const glow = tpl => ({ '--wl': tpl.lux.words || '#FFF1EC', '--wg': tpl.lux.halo || 'rgba(255,120,104,.75)', '--wd': tpl.p.bg });
+
+  // three small jewels: the day, the hour, the place — gold lines with pearls
+  let uid = 0;
+  const jewel = kind => { const g = 'wmg' + (++uid), pr = (x, y, r) => `<circle cx="${x}" cy="${y}" r="${r}" fill="url(#${g}p)" stroke="none"/>`, ring = (cx, cy, R, n, r) => Array.from({ length: n }, (_, i) => pr((cx + R * Math.cos(i / n * 2 * PI)).toFixed(1), (cy + R * Math.sin(i / n * 2 * PI)).toFixed(1), r)).join('');
+    const art = { day: `<path d="M15 20h34v31a3 3 0 0 1-3 3H18a3 3 0 0 1-3-3zM15 29h34"/><path d="M24 14v10M40 14v10" stroke-width="2.600"/><path d="M32 47.500c-6-4-7.500-6.600-7.500-9 0-4 5.500-4.700 7.500-1 2-3.700 7.500-3 7.500 1 0 2.400-1.500 5-7.500 9z" fill="url(#${g})" stroke="none"/>${pr(24, 13, 2.600)}${pr(40, 13, 2.600)}${pr(15, 54, 1.900)}${pr(49, 54, 1.900)}`,
+      hour: `<circle cx="32" cy="34" r="17"/><circle cx="32" cy="34" r="13.500" stroke-width=".8"/><path d="M32 25v9l6 4.500" stroke-width="2.200"/>${ring(32, 34, 20.500, 24, 1.500)}${pr(32, 34, 2)}`,
+      place: `<path d="M32 56C21 43 16 36 16 28a16 16 0 0 1 32 0c0 8-5 15-16 28z"/><path d="M25 35v-7a7 7 0 0 1 14 0v7M22.500 35h19M28.500 35v-6.500a3.500 3.500 0 0 1 7 0V35" stroke-width="1.500"/>${pr(32, 10.500, 2.600)}${pr(32, 57, 2.200)}${pr(15.500, 28, 1.700)}${pr(48.500, 28, 1.700)}` }[kind];
+    return `<svg class="wm-ch" viewBox="0 6 64 54" fill="none" stroke="url(#${g})" stroke-width="1.900" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><defs><linearGradient id="${g}" gradientUnits="userSpaceOnUse" x1="14" y1="12" x2="50" y2="56"><stop stop-color="#E9C88E"/><stop offset=".45" stop-color="#B07A38"/><stop offset=".62" stop-color="#F0D6A2"/><stop offset="1" stop-color="#9A6428"/></linearGradient><radialGradient id="${g}p" cx=".35" cy=".3" r=".8"><stop offset=".1" stop-color="#fff"/><stop offset=".5" stop-color="#F4E8DC"/><stop offset="1" stop-color="#BFA38A"/></radialGradient></defs>${art}</svg>`; };
+
+  // the words of the hero, for the page and for the opening
+  const card = (w, esc) => `${w.to ? `<div class="lx-to">${esc(w.to)}</div>` : ''}${w.hl ? `<p class="wm-hl">${esc(w.hl)}</p>` : ''}<div class="names" role="heading" aria-level="1">${w.names.map(x => `<span>${esc(x)}</span>`).join(`<i>${/[A-Za-z]/.test(w.names.join('')) ? '&amp;' : 'و'}</i>`)}</div>${w.say ? `<p class="wm-hl wm-say">${esc(w.say)}</p>` : ''}${w.date ? `<p class="wm-dt">${esc(w.date)}</p>` : ''}${w.where ? `<p class="wm-wh">${esc(w.where)}</p>` : ''}`;
+
+  function patch(S, c) {
+    const { tpl, d, g, esc, nl, fmt, NM, events, photos, cover, T, h } = c;
+    if (tpl.st !== 'wamid') return;
+    ensureCss();
+    const { evBtns, pair, where } = h;
+    const gap = () => `<div class="wm-gap" aria-hidden="true"></div>`;
+    const print = (src, alt) => `<div class="wm-ph" data-rv><img src="${esc(src)}" alt="${alt}" loading="lazy"></div>`;
+    const ar = p => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${p}"/></svg>`;
+    const last = events.slice().sort((a, b) => String(a.date || '').localeCompare(String(b.date || ''))).pop() || {}, lt = last.date ? fmt(last.date, last.time, d.months) : null, mn = c.main || events[0] || {}, date = /^\d{4}-\d\d-\d\d/.test(mn.date || '') ? mn.date.slice(0, 10).split('-').reverse().join(' ') : '', N2 = NM(d, '\u0001', x => x).split('\u0001').map(x => x.trim()).filter(Boolean);
+    S.hero = `<header class="lx-hero st-hero"><div class="wm-card">${card({ to: g ? `إلى ${g.name}` : '', hl: d.hosts || 'بكل الحب والفرح', names: N2, say: d.headline || 'نتشرف بدعوتكم لحضور حفل زفافنا', date, where: where || '' }, esc)}</div><div class="wm-tap" aria-hidden="true"><span>مرّروا للأسفل</span>${ar('M6 9l6 6 6-6')}</div></header>`;
+    S.letter = `<section><div class="wrap">${cover ? print(cover, pair ? 'صورة العروسين' : 'صورة') : ''}<div><h2 class="sc" data-rv>${T('letter', esc(d.greeting || 'أحبّاءنا الأعزاء'))}</h2>${d.hosts || d.intro ? `<p class="lead" data-rv="1">${esc(d.hosts || '')} ${esc(d.intro || '')}</p>` : ''}${d.welcome ? `<p class="lead" data-rv="2" data-read>${nl(d.welcome)}</p>` : ''}</div></div></section>`;
+    if (events.length) S.events = `<section class="wm-free"><div class="wrap"><h2 class="sc wm-h" data-rv>${T('events', 'المناسبات')}</h2>${events.map((e, i) => { const x = fmt(e.date, e.time, d.months); return `<article class="wm-ev" data-rv="${i % 2}"><h3>${esc(e.name)}</h3>${jewel('day')}<p class="d">${esc(x.day)}، ${esc(x.greg)}</p><p class="m">${esc(x.hijri)}</p><i class="wm-ln"></i>${jewel('hour')}<p class="d">الساعة ${esc(x.time)}</p><i class="wm-ln"></i>${jewel('place')}<p class="d"><b>${esc(e.venue)}</b></p>${e.address ? `<p class="m">${esc(e.address)}</p>` : ''}${evBtns(e)}</article>`; }).join('')}</div></section>`;
+    const verse = d.showVerse && d.verse;
+    S.band1 = verse ? `<section>${gap()}<div class="wrap"><p class="lead" data-rv style="font-family:'Amiri',serif;margin:0 auto">﴿ ${esc(d.verse)} ﴾</p></div></section>` : photos[1] ? `<section class="wm-free">${gap()}<div class="wm-band">${print(photos[1], 'صورة')}</div></section>` : '';
+    S.band2 = '';
+    if (d.story) S.story = `<section>${S.band1 ? '' : gap()}<div class="wrap"><h2 class="sc" data-rv>${T('story', 'ومن هنا تبدأ حكايتنا')}</h2><p class="lead" data-read>${esc(d.story).replace(/\n/g, '<br>')}</p></div></section>`;
+    const gp = photos.slice(verse ? 1 : 2), N = gp.length;
+    S.gallery = N ? `<section><div class="wrap wm-pan"><h2 class="sc" data-rv>${T('gallery', 'من قصتنا')}</h2><div class="wm-gal" role="group" aria-label="صور">${gp.map((u, i) => `<figure style="--o:${i};--a:${i}"${i ? ' aria-hidden="true"' : ''}><img src="${esc(u)}" alt="صورة ${i + 1}" loading="lazy" draggable="false"></figure>`).join('')}</div>${N > 1 ? `<div class="wm-nav"><button type="button" data-go="-1" aria-label="السابق">${ar('M15 5l-7 7 7 7')}</button><span aria-live="polite" dir="ltr">1 / ${N}</span><button type="button" data-go="1" aria-label="التالي">${ar('M9 5l7 7-7 7')}</button></div>` : ''}</div></section>` : '';
+    S.closing = `<footer class="lx-close wm-end"><div class="wrap"><p class="sc" data-rv>${esc(d.closing || 'نتمنى أن نراكم')}</p><p class="nm" data-rv="1">${NM(d, ' و', esc)}</p>${lt ? `<p class="wm-at" data-rv="2">${esc(lt.day)}، ${esc(lt.greg)}<br>الساعة ${esc(lt.time)}</p>` : ''}</div><p class="by">صُنعت بحب مع <b>وعد</b></p></footer>`;
+  }
+
+  const fontOf = wi => (getComputedStyle(wi).getPropertyValue('--fs') || '').split(',')[0].replace(/["']/g, '').trim() || 'Aref Ruqaa';
+  const ready = (font, t) => Promise.race([Promise.all([document.fonts.load(`40px "${font}"`, t), document.fonts.load('400 40px "Amiri"', t)]), new Promise(r => setTimeout(r, 2200))]).catch(() => {});
+
+  function mount(wi, frame, tpl, scroller) {
+    if (tpl.st !== 'wamid') return;
+    Object.entries(vars(tpl)).forEach(([k, v]) => wi.style.setProperty(k, v));
+    const stage = document.createElement('div'); stage.className = 'wm-stage'; wi.prepend(stage); const veil = document.createElement('div'); veil.className = 'wm-veil';
+    if (frame) { const x = scroller.clientHeight || 588; stage.style.height = x + 'px'; stage.style.marginBottom = -x + 'px'; }
+    const dir = wi.dir === 'ltr' ? -1 : 1, rm = SC.RM(), gaps = [...wi.querySelectorAll('.wm-gap')], end = wi.querySelector('.wm-end'), hero = wi.querySelector('.st-hero'), WN = [[hero, 0], ...gaps.map(e => [e, 1]), [end, 2]].filter(x => x[0]);
+    let last = null, sc = null, t1 = 0; gallery(wi, dir);
+    sc = B3.create(stage, {
+      theme: B3.theme(tpl), skip: () => !!(frame || document).querySelector('.op:not(.gone)'),
+      tick(S, now, v) {
+        const ft = frame ? scroller.getBoundingClientRect().top : 0, vh = stage.clientHeight || 1, y = ft - wi.getBoundingClientRect().top; let best = null;
+        // the scene that can be seen goes up and down with the page; between two scenes there is only satin
+        WN.forEach(([e, k]) => { const r = e.getBoundingClientRect(), a = (r.top - ft) / vh, b = (r.bottom - ft) / vh, s = Math.min(b, 1) - Math.max(a, 0); if (s > 0 && (!best || s > best[0])) best = [s, k, a, b]; });
+        S.win = best ? best[1] : -1; if (best) { S.top = best[2]; S.bot = best[3]; } S.pos = y / vh; const hit = best && best[1] === 2 ? best[0] : 0;
+        // at the end the curtain opens once more and the heart lights up
+        if (S.win === 2) { t1 = rm ? 9 : hit > .55 || t1 > 0 ? t1 + v.dt : 0; S.op = E(t1, .2, 3.2); S.fin = SC.clamp((t1 - 2.4) / 3.6, 0, 1); S.ring = .25 + .75 * E(t1, .2, 1.6); if (t1 > 5 && t1 - v.dt <= 5 && !rm) S.joy(); } else { if (!best) t1 = 0; S.op = 1; S.fin = 0; S.ring = 1; }
+        const w = best ? 1 - best[0] : 1; S.calm = S.calm == null || rm ? w : SC.lerp(S.calm, w, .12); veil.style.opacity = (E(S.calm, .4, 1) * .40).toFixed(3);
+        if (last != null && y !== last && sc && sc.touch) sc.touch(); last = y;
+      }
+    }); stage.append(veil);
+    // a tap on the open stretches: a shower of sparks
+    [hero, end, ...gaps].forEach(e => e && e.addEventListener('click', ev => { if (!ev.target.closest('a,button') && sc && sc.state && !rm) sc.state.joy(); }));
+  }
+
+  // the photos: swipe or use the buttons; the pictures slide by
+  function gallery(wi, dir) {
+    wi.querySelectorAll('.wm-gal').forEach(el => {
+      const F = [...el.children], nav = el.nextElementSibling, n = F.length, has = nav && nav.matches('.wm-nav'); let i = 0, x0 = null, dx = 0;
+      const lay = f => F.forEach((e, j) => { const o = j - i + f, a = Math.min(3, Math.abs(o)); e.style.setProperty('--o', (o < -3 ? -3 : o > 3 ? 3 : o) * -dir); e.style.setProperty('--a', a); e.style.zIndex = 20 - Math.round(a * 5); });
+      const show = k => { i = SC.clamp(k, 0, n - 1); lay(0); F.forEach((e, j) => e.toggleAttribute('aria-hidden', j !== i)); if (has) { nav.children[1].textContent = `${i + 1} / ${n}`; nav.children[dir > 0 ? 2 : 0].disabled = !i; nav.children[dir > 0 ? 0 : 2].disabled = i === n - 1; } };
+      if (has) nav.addEventListener('click', e => { const b = e.target.closest('[data-go]'); if (b) show(i - b.dataset.go * dir); }); // in Arabic the next one waits on the left
+      el.addEventListener('pointerdown', e => { x0 = e.clientX; dx = 0; el.classList.add('drag'); });
+      el.addEventListener('pointermove', e => { if (x0 == null) return; dx = e.clientX - x0; lay(-dx * dir / el.clientWidth); });
+      const up = e => { if (x0 == null) return; x0 = null; el.classList.remove('drag'); if (e.type === 'pointerup' && Math.abs(dx) < 6) return show(i === n - 1 ? 0 : i + 1); show(Math.abs(dx) > 36 ? i + Math.sign(dx) * dir : i); };
+      ['pointerup', 'pointercancel', 'pointerleave'].forEach(t => el.addEventListener(t, up)); show(0);
+    });
+  }
+
+  // the «breath» opening: glitter over the whole screen. It goes by a finger, by one tap, or by a breath into the microphone —
+  // which is only asked for when the guest touches the words for it, is never recorded, and is closed as soon as the curtain opens
+  const OPEN_CSS = `.op-breath{touch-action:none;container-type:inline-size;user-select:none;-webkit-user-select:none;overflow:hidden}.op-breath .vgl{position:absolute;inset:0;background-position:center;background-size:cover}
+  @media(min-aspect-ratio:11/20){.op-breath .vgl{background-size:auto 100%;background-repeat:no-repeat}}
+  .op-breath>.to{position:absolute;top:13%;bottom:auto;left:8%!important;right:8%!important;width:auto;margin:0;translate:none;transform:none;background:none;border:0;box-shadow:none;padding:0;text-align:center}
+  .op-breath :is(.to,.wm-a,.wm-b){color:var(--wl)!important;font-family:'Amiri',serif;text-shadow:0 0 3px #000,0 0 10px #000,0 0 20px #000,0 0 34px #000;transition:opacity .7s}
+  .op-breath>.to{font-size:20px}.op-breath .wm-a{position:absolute;top:17.5%;left:8%;right:8%;text-align:center;font-size:19px;line-height:1.6}.op-breath .wm-a b{display:block;font-weight:400;letter-spacing:.3em;font-size:15px}
+  .op-breath .wm-b{position:absolute;bottom:13%;left:4%;right:4%;display:flex;flex-direction:column;align-items:center;gap:2px;text-align:center;font-size:18px;line-height:1.5}
+  .op-breath .wm-b button{display:flex;flex-direction:column;align-items:center;gap:6px;min-height:48px;padding:6px 14px;border:0;background:none;color:#fff;font-family:var(--fs);font-size:clamp(36px,11cqi,54px);line-height:1.35;cursor:pointer;text-shadow:0 0 3px #000,0 0 14px #000,0 0 24px #000,0 0 12px var(--wg)}
+  .op-breath .wm-b button span{display:inline-flex;align-items:center;gap:7px;font:400 15px/1.4 'Tajawal',sans-serif}.op-breath .wm-b svg{width:20px;height:20px}.op-breath .wm-b button:focus-visible{outline:2px solid var(--wl);outline-offset:2px;border-radius:12px}
+  .op-breath.hear .wm-b svg{animation:wmHear 1s ease-in-out infinite}@keyframes wmHear{50%{scale:1.3}}
+  .op-breath>.hint{display:none}.op-breath.off :is(.to,.wm-a,.wm-b){opacity:0;pointer-events:none}.op-breath:not(.off) .wm-card{visibility:hidden}
+  .op-breath.flat .wm-card{visibility:visible}.op-breath.flat .wm-a{display:none}.op-breath.flat>.to{display:none}.op-breath.flat .wm-b{bottom:3%}
+  @media(max-height:520px){.op-breath>.to{top:3%}.op-breath .wm-a{top:14%}.op-breath .wm-b{bottom:2%}.op-breath .wm-b button{font-size:32px}}`;
+  const MIC = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.500 11a6.500 6.500 0 0 0 13 0M12 17.500V21"/></svg>';
+  // listen(on): waits for a breath — loud, steady and toneless, so talk and music in the room do not count — and calls on(strength) while it lasts
+  async function listen(on) {
+    const st = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false } }), ctx = new (window.AudioContext || window.webkitAudioContext)(), an = ctx.createAnalyser(); an.fftSize = 2048; an.smoothingTimeConstant = .6; ctx.createMediaStreamSource(st).connect(an); if (ctx.state === 'suspended') ctx.resume().catch(() => {});
+    const f = new Float32Array(an.frequencyBinCount), w = new Float32Array(2048), bin = Math.max(6, Math.round(500 / (ctx.sampleRate / 2048))); let calm = 0, n = 0, long = 0;
+    const id = setInterval(() => {
+      an.getFloatTimeDomainData(w); an.getFloatFrequencyData(f); let e = 0; for (const x of w) e += x * x; e = Math.sqrt(e / w.length); if (n++ < 6) { calm = Math.max(calm, Math.min(e, .04)); return; }
+      // how even the sound is inside each 500 Hz: near 1 for air, near 0 for a voice
+      let even = 0; for (let b = 0; b < 6; b++) { let g = 0, s = 0; for (let i = 0; i < bin; i++) { const d = Math.max(-140, f[4 + b * bin + i]); g += d; s += Math.pow(10, d / 10); } even += Math.pow(10, g / bin / 10) / (s / bin + 1e-14) / 6; }
+      const loud = e > Math.max(.035, calm * 3) && even > .42; long = loud ? long + 1 : Math.max(0, long - 2); if (long > 4) on(Math.min(1, .35 + e * 3));
+    }, 45);
+    return () => { clearInterval(id); st.getTracks().forEach(t => t.stop()); ctx.close().catch(() => {}); };
+  }
+  const scene = (p, o) => ({
+    wait: SC.RM() ? 50 : SC.supported() ? 9000 : 900,
+    html: `<div class="vgl"></div>`,
+    after(d) {
+      if (!document.getElementById('waad-breath-css')) { const s = document.createElement('style'); s.id = 'waad-breath-css'; s.textContent = OPEN_CSS; document.head.appendChild(s); } ensureCss();
+      const own = o.tpl && o.tpl.lux && o.tpl.lux.wamid, tpl = own ? o.tpl : window.WaadTemplates.resolve('wamid', [], null), rm = SC.RM(), host = d.querySelector('.vgl'); Object.entries(glow(tpl)).forEach(([k, v]) => d.style.setProperty(k, v)); d.style.background = tpl.p.bg;
+      const tmp = document.createElement('div'); tmp.innerHTML = o.names || ''; const nm = tmp.textContent.split('&').map(x => x.trim()).filter(Boolean), ini = nm.map(x => [...x][0]).join(' & '), E2 = s => String(s).replace(/[&<>"]/g, c => `&#${c.charCodeAt(0)};`);
+      const page = d.parentNode && d.parentNode.querySelector && d.parentNode.querySelector('.wi') || document.querySelector('.wi'), en = !!page && page.dir === 'ltr', I = window.WaadI18n, T = s => en && I && I.tr(s) || s;
+      const box = document.createElement('div'); box.className = 'wm-ov'; box.dir = en ? 'ltr' : 'rtl'; box.innerHTML = `<div class="wm-a">${T('دعوة مخبأة تحت البريق')}<b dir="auto">${E2(ini)}</b></div><div class="wm-b"><button type="button">${T('انفخوا على البريق')}<span>${MIC}<em style="font-style:normal">${T('المسوا هنا لتشغيل النفخ')}</em></span></button><small style="font-size:16px">${T('أو امسحوه بإصبعكم')}</small></div>`; d.append(box);
+      const btn = box.querySelector('button'), say = box.querySelector('em');
+      // the same words as on the page, in the same place
+      const words = () => { const src = (d.parentNode && d.parentNode.querySelector && d.parentNode.querySelector('.wi .wm-card')) || document.querySelector('.wi .wm-card'), c = document.createElement('div'); c.className = 'wm-card'; c.innerHTML = src ? src.innerHTML : card({ names: nm, date: (o.date || '').replace(/[. ]+/g, ' ').trim() }, E2); c.dir = src ? getComputedStyle(src).direction : 'rtl'; if (d.closest('.phone')) c.classList.add('in-frame'); return c; };
+      const write = () => { const c = words(); let w = rm ? 0 : 2.5; c.querySelectorAll(':scope>*').forEach(e => { const L = e.matches('.names') ? [...e.children] : [e]; L.forEach(x => { const k = x.parentNode === c ? 1 : x.tagName === 'I' ? .4 : 1.35; x.style.setProperty('--w', w.toFixed(2) + 's'); x.style.setProperty('--t', k + 's'); w += k * .62; }); }); if (!rm) c.classList.add('wm-write'); d.append(c); };
+      if (!SC.supported() || rm) { if (!SC.supported()) host.style.backgroundImage = `url(${poster(tpl)})`; d.classList.add('flat'); btn.innerHTML = T('ادخلوا'); box.querySelector('small').remove(); d.append(words()); if (!SC.supported()) return; }
+      const G = B3.glitter(); let t0 = 0, stop = null, wind = 0, auto = null, pt = null, far = 0, over = false; if (rm) G.clear();
+      const quiet = () => { if (stop) { stop(); stop = null; } d.classList.remove('hear'); };
+      const open = () => { if (over) return; over = true; d.click(); }, off = () => d.classList.add('off'), place = e => { const r = d.getBoundingClientRect(); return [(e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height, r.width / r.height]; };
+      // one click of the frame around means «open»: here it only comes when the glitter is gone
+      d.addEventListener('click', e => { if (over || rm) return; if (btn.contains(e.target)) { e.stopImmediatePropagation(); if (!e.detail) { breathe([.5, .6]); return; } hear(); return; } if (e.isTrusted) { e.stopImmediatePropagation(); return; } over = true; off(); if (!auto) breathe([.45, .6]); }, true);
+      d.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { if (btn === document.activeElement && e.key === ' ') return; e.preventDefault(); e.stopImmediatePropagation(); if (rm) return d.click(); breathe([.45, .6]); } }, true);
+      const breathe = q => { if (!auto) auto = { x: q[0], y: q[1], u: 0 }; off(); };
+      const hear = () => { if (stop) return; if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) { say.textContent = T('امسحوا البريق بإصبعكم'); return; } let live = true; stop = () => { live = false; }; listen(k => { wind = Math.max(wind, k); off(); }).then(f => { if (!live || over) return f(); stop = f; const wt = setInterval(() => { if (!stop || !d.isConnected) { clearInterval(wt); quiet(); } }, 800); d.classList.add('hear'); say.textContent = T('انفخوا الآن'); }).catch(() => { stop = null; say.textContent = T('امسحوا البريق بإصبعكم'); }); };
+      d.addEventListener('pointerdown', e => { if (rm || over || btn.contains(e.target)) return; pt = place(e); far = 0; try { d.setPointerCapture(e.pointerId); } catch (x) {} });
+      d.addEventListener('pointermove', e => { if (!pt || over) return; const q = place(e), dx = q[0] - pt[0], dy = q[1] - pt[1], l = Math.hypot(dx * q[2], dy); far += l; if (far > .02) off(); const n = Math.max(1, Math.ceil(l / .03)); for (let i = 1; i <= n; i++) G.take(pt[0] + dx * i / n, pt[1] + dy * i / n, .115, .55, dx * 1.5, dy * 1.5, q[2]); pt = q; });
+      ['pointerup', 'pointercancel'].forEach(k => d.addEventListener(k, e => { if (!pt) return; if (k === 'pointerup' && far < .02) breathe(pt); pt = null; }));
+      ready(fontOf(d), nm.join('') + 'انفخوا على البريق');
+      let gone = 0; B3.create(host, { theme: B3.theme(tpl), tick(S, now, v) {
+        const dt = v.dt; S.G = G; S.win = 0; S.top = 0; S.bot = 1; S.pos = 0;
+        if (auto && auto.u < 1.7) { auto.u += dt; const k = auto.u / 1.7; G.take(auto.x, auto.y, .12 + 1.05 * k, dt * 2.6, (Math.random() - .5) * .5, -.25, v.asp); }
+        if (wind > .02) { G.take(.5 + .25 * Math.sin(now * .0013), .62 + .14 * Math.sin(now * .0021), .30 + .55 * wind, dt * 1.9 * wind, .25 * Math.sin(now * .003), -.5 * wind, v.asp); wind *= Math.pow(.05, dt); }
+        if (!rm && !over && G.left < .60) open(); if (over && G.left > 0) G.fall(dt * (auto ? .55 : .75));
+        if (d.classList.contains('go') && !t0) { t0 = now; over = true; off(); quiet(); write(); }
+        const u = rm ? 99 : t0 ? (now - t0) / 1000 : 0; if (u > 1.2 && !gone) gone = 1; S.op = E(u, .9, 6.2); S.mv = E(u, .9, 1.6) * (1 - E(u, 5, 7)); S.ring = E(u, .5, 2.2); if (!d.isConnected) quiet();
+      } }); const look = new MutationObserver(() => { if (d.classList.contains('gone')) { quiet(); look.disconnect(); } }); look.observe(d, { attributes: true, attributeFilter: ['class'] });
+    }
+  });
+
+  window.WaadWamid = { patch, mount, ensureCss, vars, poster, scene };
 })();
 
 </script>
@@ -15508,7 +16001,7 @@ var qrcode = function() {
     'شكراً لكل من شاركنا فرحتنا، ودعواتكم كانت أجمل هدية.': 'Thank you for sharing our joy. Your prayers were the most beautiful gift.',
     'برنامج الحفل': 'Programme', 'برنامج اليوم': 'The day\'s programme', 'المناسبات': 'Events', 'موعدنا': 'Save the date',
     'أضف للتقويم': 'Add to calendar', 'الخريطة': 'Map', 'الموقع على الخريطة': 'Open in maps', 'افتح الخريطة': 'Open the map', 'الموقع': 'Location',
-    'قبل ما تجون': 'Good to know', 'اللباس': 'Dress code', 'الرجال:': 'Men:', 'السيدات:': 'Women:', 'من قصتنا': 'Our moments', 'المسوا الماء': 'Touch the water', 'المسوا القماش': 'Touch the cloth', 'مرّروا للدخول': 'Scroll to come in', 'اضغطوا لإطلاق الحمام': 'Tap to let the doves fly', 'المسوا الماء': 'Touch the water', 'المسوا الورد': 'Touch the roses', 'المسوا البوابة': 'Touch the gate', 'المسوا المجسّم': 'Touch the model', 'عن المشروع': 'About the project', 'فريق المشروع': 'The project team', 'الفريق': 'Team', 'المشرف': 'Supervisor', 'لجنة المناقشة': 'Defence committee', 'الفكرة': 'The idea', 'البحث': 'The research', 'التنفيذ': 'The making', 'النتيجة': 'The result', 'صور المشروع': 'Project photos', 'صور من المشروع': 'Photos of the project', 'باقي على المناقشة': 'Until the defence', 'مناقشة مشروع تخرّج': 'Graduation project defence', 'رسالة لفريق المشروع': 'A note for the team', 'رسالة لفريق المشروع (اختياري)': 'A note for the team (optional)', 'بكل الحب والفرح': 'With love and joy', 'ندعوكم لمشاركتنا ليلة العمر': 'we invite you to share the night of our lives', 'المسوا القلب': 'Touch the heart', 'المسوا المنطاد': 'Touch the balloon', 'المسوا البجعتين': 'Touch the swans', 'المسوا الكرة': 'Touch the globe', 'المسوا الساعة': 'Touch the watch', 'ومن هنا تبدأ حكايتنا': 'Our story',
+    'قبل ما تجون': 'Good to know', 'اللباس': 'Dress code', 'الرجال:': 'Men:', 'السيدات:': 'Women:', 'من قصتنا': 'Our moments', 'المسوا الماء': 'Touch the water', 'المسوا القماش': 'Touch the cloth', 'مرّروا للدخول': 'Scroll to come in', 'دعوة مخبأة تحت البريق': 'An invitation is waiting under the glitter', 'انفخوا على البريق': 'Blow on the glitter', 'المسوا هنا لتشغيل النفخ': 'Touch here to turn on blowing', 'أو امسحوه بإصبعكم': 'or wipe it with a finger', 'امسحوا البريق بإصبعكم': 'Wipe the glitter with a finger', 'انفخوا الآن': 'Now blow', 'ادخلوا': 'Come in', 'مرّروا للأسفل': 'Scroll down', 'بكل الحب والفرح': 'With love and joy', 'اضغطوا لإطلاق الحمام': 'Tap to let the doves fly', 'المسوا الماء': 'Touch the water', 'المسوا الورد': 'Touch the roses', 'المسوا البوابة': 'Touch the gate', 'المسوا المجسّم': 'Touch the model', 'عن المشروع': 'About the project', 'فريق المشروع': 'The project team', 'الفريق': 'Team', 'المشرف': 'Supervisor', 'لجنة المناقشة': 'Defence committee', 'الفكرة': 'The idea', 'البحث': 'The research', 'التنفيذ': 'The making', 'النتيجة': 'The result', 'صور المشروع': 'Project photos', 'صور من المشروع': 'Photos of the project', 'باقي على المناقشة': 'Until the defence', 'مناقشة مشروع تخرّج': 'Graduation project defence', 'رسالة لفريق المشروع': 'A note for the team', 'رسالة لفريق المشروع (اختياري)': 'A note for the team (optional)', 'بكل الحب والفرح': 'With love and joy', 'ندعوكم لمشاركتنا ليلة العمر': 'we invite you to share the night of our lives', 'المسوا القلب': 'Touch the heart', 'المسوا المنطاد': 'Touch the balloon', 'المسوا البجعتين': 'Touch the swans', 'المسوا الكرة': 'Touch the globe', 'المسوا الساعة': 'Touch the watch', 'ومن هنا تبدأ حكايتنا': 'Our story',
     'تأكيد الحضور': 'RSVP', 'نرجو تأكيد الحضور': 'Kindly confirm your attendance', 'هل ستحضرون؟': 'Will you attend?',
     'نعم، بكل سرور': 'Joyfully accept', 'بكل سرور': 'Joyfully accept', 'للأسف، لن أستطيع': 'Regretfully decline', 'نعتذر': 'Regretfully decline', 'نعم': 'Yes', 'لا': 'No',
     'أي المناسبات ستحضرون؟': 'Which events will you attend?', 'اسمكم': 'Your name', 'الاسم': 'Name', 'عدد الحضور': 'Number of guests',
@@ -16001,6 +16494,7 @@ const fl = d.showFlora === false ? null : window.WaadTemplates.flora(tpl);
     if (luxe && window.WaadHikaya) window.WaadHikaya.mount(wi, frame, tpl, root);
     if (luxe && window.WaadInjaz) window.WaadInjaz.mount(wi, frame, tpl, root, d);
     if (luxe && window.WaadHadil) window.WaadHadil.mount(wi, frame, tpl, root);
+    if (luxe && window.WaadWamid) window.WaadWamid.mount(wi, frame, tpl, root);
     if (luxe && window.WaadWaraq) window.WaadWaraq.mount(wi, frame, tpl, root);
     if (luxe && window.WaadTiraz) window.WaadTiraz.mount(wi, frame, tpl, root);
     if (luxe && window.WaadRawda) window.WaadRawda.mount(wi, frame, tpl, root);
@@ -17440,7 +17934,7 @@ const fl = d.showFlora === false ? null : window.WaadTemplates.flora(tpl);
   const OCC_FIT = { henna: ['red', 'gold', 'green', 'pink', 'purple'], graduation: ['blue', 'dark', 'gold', 'neutral', 'green', 'purple'], baby: ['pink', 'blue', 'neutral', 'purple', 'green'], project: ['blue', 'dark', 'neutral', 'green'] };
   // a design made for certain occasions shows only for them, and opens with the first one
   const homeOcc = id => (tplOf(id).occ || [])[0] || '';
-  const LOVE = ['hadil', 'waraq', 'tiraz', 'rawda', 'bahw', 'layla', 'ahd', 'wisal', 'almas', 'hikaya', 'ufuq', 'fusul']; // scenes about a couple: rings, swans, a love lock, two figures
+  const LOVE = ['wamid', 'hadil', 'waraq', 'tiraz', 'rawda', 'bahw', 'layla', 'ahd', 'wisal', 'almas', 'hikaya', 'ufuq', 'fusul']; // scenes about a couple: rings, swans, a love lock, two figures
   const fitsOcc = (id, occ) => occ === 'project' && (LOVE.includes(tplOf(id).st) || ['hearts', 'doves'].includes(id)) ? false : tplOf(id).occ ? tplOf(id).occ.includes(occ) : !OCC_FIT[occ] || OCC_FIT[occ].includes(colorFam(tplOf(id)));
   const occNames = occ => { const o = Core.OCC[occ]; return o && !o.pair ? [o.name, ''] : ['لين', 'كريم']; };
   // sample photos per template (Unsplash License, see img/demo/CREDITS.txt): the cover comes first,
@@ -17448,6 +17942,7 @@ const fl = d.showFlora === false ? null : window.WaadTemplates.flora(tpl);
   const DEMO = { olive: [1, 2, 3, 4, 5, 6], champagne: [7, 12, 3, 2, 5, 13], blush: [11, 13, 2, 12, 5, 3], sage: [9, 12, 3, 4, 2, 13], midnight: [10, 13, 2, 12, 5, 3],
     bustan: [11, 12, 3, 9, 5, 13], qamaria: [1, 8, 3, 12, 7, 13], lilac: [8, 2, 12, 3, 9, 13], ghusn: [9, 3, 12, 1, 5, 13], nada: [1, 12, 2, 3, 9, 13], qurtuba: [11, 8, 2, 3, 12, 13], kanoon: [7, 12, 8, 3, 9, 13],
     almas: [12, 1, 2, 3, 8, 13, 9], almasnight: [7, 12, 2, 8, 3, 13, 9], almasgreen: [9, 1, 2, 3, 12, 13, 8],
+    wamid: [12, 8, 3, 1, 13, 11, 2], wamidemerald: [8, 12, 11, 1, 3, 13, 2], wamidnight: [1, 12, 8, 13, 3, 11, 2],
     hadil: [8, 12, 1, 3, 11, 13, 2], hadilrose: [1, 8, 12, 11, 3, 13, 2], hadilnight: [12, 8, 1, 3, 11, 13, 2],
     waraq: [12, 1, 8, 3, 11, 13, 2], waraqsage: [1, 12, 8, 11, 3, 13, 2], waraqnight: [8, 12, 1, 3, 11, 13, 2],
     tiraz: [8, 1, 12, 3, 11, 13, 2], tirazsage: [1, 8, 12, 11, 3, 13, 2], tiraznight: [12, 1, 8, 3, 11, 13, 2],
@@ -17523,6 +18018,7 @@ const fl = d.showFlora === false ? null : window.WaadTemplates.flora(tpl);
       if (t.st === 'nada') return `<div class="thumb stt stn" style="background:${p.bg};color:${p.ink}"><img class="a" src="${window.WaadPainted.art(t, 'nada-t')}" alt="" loading="lazy"><img class="b" src="${window.WaadPainted.art(t, 'nada-t')}" alt="" loading="lazy"><div class="tx"><div class="nm" style="${fd}">${N}</div><div class="dt" style="color:${p.accent}">14 أيار 2027</div></div></div>`;
       if (t.st === 'qurtuba') return `<div class="thumb stt stz" style="color:${p.ink};background:url(${window.WaadPainted.art(t, 'qurtuba-t')}) 50% 0/150px;${window.WaadPainted.varStyle(t)}">${window.WaadPainted.arch('')}<div class="tx"><div class="nm" style="${fd}">${N}</div><div class="dt">14 . 05 . 2027</div></div></div>`;
       if (t.st === 'injaz') return `<div class="thumb stt sta sth" style="background:${p.bg};color:${p.ink}"><img src="${window.WaadInjaz.poster(t, true)}" alt="" loading="lazy"><div class="tx"><div class="nm" style="${fd};font-size:30px">${N}</div><div class="dt">14 أيار 2027</div></div><i class="d3">3D</i></div>`;
+      if (t.st === 'wamid') return `<div class="thumb stt sta sth" style="background:${p.bg};color:${p.ink}"><img src="${window.WaadWamid.poster(t, true)}" alt="" loading="lazy"><div class="tx" style="inset:12% 0 auto"><div class="nm" style="${fd};font-size:30px;color:#fff;text-shadow:0 0 12px ${t.lux.halo || 'rgba(255,120,104,.75)'}">${N}</div><div class="dt" style="color:${p.ink}">14 أيار 2027</div></div><i class="d3">3D</i></div>`;
       if (t.st === 'hadil') return `<div class="thumb stt sta sth" style="background:${p.bg};color:${p.ink}"><img src="${window.WaadHadil.poster(t, true)}" alt="" loading="lazy"><div class="tx" style="inset:37% 0 auto"><div class="nm" style="${fd};font-size:15px;color:#6B3F24">${N}</div></div><i class="d3">3D</i></div>`;
       if (t.st === 'waraq') return `<div class="thumb stt sta sth" style="background:${p.bg};color:${p.ink}"><img src="${window.WaadWaraq.poster(t, true)}" alt="" loading="lazy"><div class="tx" style="inset:29.500% 0 auto"><div class="nm" style="${fd};font-size:15px;color:#5A3A22">${N}</div></div><i class="d3">3D</i></div>`;
       if (t.st === 'tiraz') return `<div class="thumb stt sta sth" style="background:${p.bg};color:${p.ink}"><img src="${window.WaadTiraz.poster(t, true)}" alt="" loading="lazy"><div class="tx" style="inset:32% 0 auto"><div class="nm" style="${fd}">${N}</div><div class="dt">14 أيار 2027</div></div><i class="d3">3D</i></div>`;
@@ -17757,7 +18253,7 @@ const fl = d.showFlora === false ? null : window.WaadTemplates.flora(tpl);
   }
 
   // home showcase: a mix of the different designs, newest first, so the gallery does not repeat one look
-  const SHOWCASE = ['hadil', 'waraq', 'tiraz', 'rawda', 'bahw', 'layla', 'ahd', 'ufuq', 'wisal', 'miqat', 'fusul', 'hikaya', 'riwaq', 'almas', 'injaz', 'nada', 'qurtuba', 'kanoon', 'bustan', 'qamaria', 'ghusn', 'lilac', 'amalfi', 'olive', 'night', 'alhambra', 'midnight', 'andalus', 'blush', 'royal'];
+  const SHOWCASE = ['wamid', 'hadil', 'waraq', 'tiraz', 'rawda', 'bahw', 'layla', 'ahd', 'ufuq', 'wisal', 'miqat', 'fusul', 'hikaya', 'riwaq', 'almas', 'injaz', 'nada', 'qurtuba', 'kanoon', 'bustan', 'qamaria', 'ghusn', 'lilac', 'amalfi', 'olive', 'night', 'alhambra', 'midnight', 'andalus', 'blush', 'royal'];
   function showcase(T) { const pick = SHOWCASE.map(id => T.find(t => t.id === id)).filter(Boolean); return pick.concat(T.filter(t => !pick.includes(t))); }
 
   // the gallery keeps its filters in the address, and coming back from a design returns to the same place
