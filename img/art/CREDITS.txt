@@ -57,3 +57,4 @@ js/cine3d.js (shadow, highlights, focus, glow): GLSL functions adapted from «sh
 (github.com/gokayfem/shader-skills) and «shader-dev» (github.com/MiniMax-AI/skills), both MIT licence.
 hadil*: stills of the live terrace in js/hadil3d.js; its models are made in js/hadil-models.js and its drawings in js/hadil-art.js (original work for Waad; no external models or libraries).
 wamid*: stills of the live theatre in js/wamid3d.js; its models are made in js/wamid-models.js (original work for Waad; no external models or libraries).
+manara*: stills of the live sea in js/manara3d.js; the couple comes from js/people.js, all other models are made there in code (original work for Waad; no external models or libraries).

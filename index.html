@@ -3918,6 +3918,13 @@ var qrcode = function() {
       lux: { btn: '#93384F', dark: '#4B2735', leaf: ['#A8435F', '#E9A6B2', '#E6B56A'], ring: '#D29A6A', line: '#D9A184', lake: {
         a: { sky: ['#FFB98C', '#F8BDB4', '#F6DAD6'], hill: '#A05C74', sun: '#FFD7A0', deep: '#B9798C', key: [.5, .42, .4], amb: [.5, .45, .48] },
         b: { sky: ['#F59A78', '#A85C86', '#453468'], hill: '#3C2A54', sun: '#FFC98C', deep: '#3A2A55', key: [.5, .36, .38], amb: [.3, .25, .36], star: .5 } } } },
+    // ---- «manara»: a lighthouse whose beam writes the names, a boat, a winding stair and the great lens, real-time 3D (manara3d.js, manara.js) ----
+    { id: 'manara', name: 'مَنارة', tag: 'ثلاثي الأبعاد', layout: 'luxe', st: 'manara', theme: 'none', flora: false, desc: 'منارة على صخرة وقت الغروب، تلمسونها فتضيء ويمر شعاعها على اسميكما. ومع التمرير يصل قارب العروسين إلى الشاطئ، وتصعدون الدرج الحلزوني إلى العدسة الكبيرة.',
+      p: { bg: '#F2C4B4', card: '#FFFAF5', ink: '#2B2B4A', accent: '#8E384D', soft: '#F9E5DC', light: '#FFFFFF', muted: '#5F5974' },
+      f: { d: 'Aref Ruqaa', b: 'Tajawal', s: 'Aref Ruqaa' }, opening: 'lightbeam', ambient: 'none', orn: 'line', hero: 'plain', dark: false,
+      lux: { btn: '#8E384D', dark: '#2B2B4A', leaf: ['#8E384D', '#E7A0A8', '#D9AE62'], ring: '#D2A45C', line: '#D2A45C', sea: {
+        a: { sky: ['#FFBE98', '#C97BAE', '#4A4794'], deep: '#2A2A5E', sun: '#FFB583', key: [.98, .62, .5], amb: [.3, .27, .46], star: .25 },
+        b: { sky: ['#C9789A', '#5D4C9A', '#1E2156'], deep: '#151A44', sun: '#E98A8E', key: [.44, .36, .56], amb: [.2, .2, .4], star: .9, pw: 1.15 } } } },
     // ---- «lahn»: a music box that is wound, opens, and whose porcelain couple come to life, real-time 3D (lahn3d.js, lahn.js) ----
     { id: 'lahn', name: 'لحن', tag: 'ثلاثي الأبعاد', layout: 'luxe', st: 'lahn', theme: 'none', flora: false, desc: 'صندوق موسيقى من المينا الوردية يُلف بمفتاحه فينفتح على عروسين من الخزف. ومع التمرير تدخلون قاعتهما، فيصيران حقيقيين ويرقصان الفالس.',
       p: { bg: '#F2D8D3', card: '#FFFAF7', ink: '#47202D', accent: '#9B3F5C', soft: '#F9E8E5', light: '#FFFFFF', muted: '#78575F' },
@@ -3992,7 +3999,7 @@ var qrcode = function() {
       lux: { btn: '#66724F', dark: '#3F4A33', leaf: ['#3F4A33', '#66724F', '#A3AE8C'], ring: '#66724F' } }
   ];
 
-  const OPENINGS = { tide: 'زجاجة على الشاطئ، بلمسة تطير سدادتها وتخرج الدعوة', breath: 'بريق يغطي الشاشة، يطير بالنفخ أو بالإصبع فتنفتح ستارة المسرح', dove: 'العروسان يطلقان حمامتين، وتتبعهما الكاميرا إلى البطاقة', niche: 'صفحة مختومة تنطوي فيقف خلفها قصر من الورق قطعة قطعة', needle: 'إبرة تطرّز التاريخ وقلباً على الكتّان', satin: 'ظرف ساتان مطرّز باللؤلؤ يُفتح على حديقة', palace: 'باب قصر يُفتح ويجتمع الورد حول اسميكما', projectfolder: 'مجلّد مشروع يُفتح ويرتفع منه المخطط', weddinggate: 'بوابة مورّدة تُفتح على قاعة الزفاف', lovelock: 'نصفا قلب يجتمعان ويُقفلان بمفتاح', balloon: 'منطاد عليه اسماكما يُقلع', swans: 'بجعتان يرسم عنقاهما قلباً', pocketwatch: 'ساعة جيب محفور عليها اسماكما', snowglobe: 'كرة زجاجية محفور عليها اسماكما', popbook: 'كتاب منبثق بأسماء العروسين', portal: 'باب منقوش يُفتح على البحر', ringbox: 'علبة خاتم ثلاثية الأبعاد', env2: 'ظرف فاخر بختم مشكّل', clock: 'ساعة تدور حتى موعد الفرح', bouquet: 'باقات مائية تنفرج', riad: 'باب خشبي بقوس أندلسي', frost: 'زجاج متجمّد يذوب', shutters: 'شبّاك بدرفتين ينفتح', postcard: 'بطاقة بريدية', gates: 'بوابة تنفتح', bloom: 'زهرة تتفتّح', giftbox: 'صندوق هدية', sky: 'سماء الليل', lantern: 'فانوس يضيء', sand: 'كثبان الصحراء', shell: 'صدفة ولؤلؤة', leaves: 'أوراق الخريف', scroll: 'لفافة رقّ', book: 'كتاب يُفتح', trifold: 'بطاقة ثلاثية', ribbon: 'شريطة ساتان', velvet: 'ستارة مسرح مخملية', letter: 'ظرف فاخر بختم شمع', wreath: 'إكليل زهور', envelope: 'ظرف يُفتح', seal: 'ختم شمع', curtain: 'ستارة', arch: 'باب قوس', circles: 'دائرتا وعد', fade: 'ميدالية ذهبية بأول حرفين', none: 'بدون' };
+  const OPENINGS = { lightbeam: 'منارة تضيء بلمسة، ويدور شعاعها ثم تظهر الأسماء في السماء', tide: 'زجاجة على الشاطئ، بلمسة تطير سدادتها وتخرج الدعوة', breath: 'بريق يغطي الشاشة، يطير بالنفخ أو بالإصبع فتنفتح ستارة المسرح', dove: 'العروسان يطلقان حمامتين، وتتبعهما الكاميرا إلى البطاقة', niche: 'صفحة مختومة تنطوي فيقف خلفها قصر من الورق قطعة قطعة', needle: 'إبرة تطرّز التاريخ وقلباً على الكتّان', satin: 'ظرف ساتان مطرّز باللؤلؤ يُفتح على حديقة', palace: 'باب قصر يُفتح ويجتمع الورد حول اسميكما', projectfolder: 'مجلّد مشروع يُفتح ويرتفع منه المخطط', weddinggate: 'بوابة مورّدة تُفتح على قاعة الزفاف', lovelock: 'نصفا قلب يجتمعان ويُقفلان بمفتاح', balloon: 'منطاد عليه اسماكما يُقلع', swans: 'بجعتان يرسم عنقاهما قلباً', pocketwatch: 'ساعة جيب محفور عليها اسماكما', snowglobe: 'كرة زجاجية محفور عليها اسماكما', popbook: 'كتاب منبثق بأسماء العروسين', portal: 'باب منقوش يُفتح على البحر', ringbox: 'علبة خاتم ثلاثية الأبعاد', env2: 'ظرف فاخر بختم مشكّل', clock: 'ساعة تدور حتى موعد الفرح', bouquet: 'باقات مائية تنفرج', riad: 'باب خشبي بقوس أندلسي', frost: 'زجاج متجمّد يذوب', shutters: 'شبّاك بدرفتين ينفتح', postcard: 'بطاقة بريدية', gates: 'بوابة تنفتح', bloom: 'زهرة تتفتّح', giftbox: 'صندوق هدية', sky: 'سماء الليل', lantern: 'فانوس يضيء', sand: 'كثبان الصحراء', shell: 'صدفة ولؤلؤة', leaves: 'أوراق الخريف', scroll: 'لفافة رقّ', book: 'كتاب يُفتح', trifold: 'بطاقة ثلاثية', ribbon: 'شريطة ساتان', velvet: 'ستارة مسرح مخملية', letter: 'ظرف فاخر بختم شمع', wreath: 'إكليل زهور', envelope: 'ظرف يُفتح', seal: 'ختم شمع', curtain: 'ستارة', arch: 'باب قوس', circles: 'دائرتا وعد', fade: 'ميدالية ذهبية بأول حرفين', none: 'بدون' };
   const AMBIENTS = { none: 'بدون', birds: 'عصافير تطير', doves: 'حمام', butterflies: 'فراشات', petals: 'بتلات ورد', jasmine: 'ياسمين', leaves: 'أوراق خريف', hearts: 'قلوب', lanterns: 'فوانيس', stars: 'نجوم وشهب', gold: 'غبار ذهبي', sand: 'رمل', bubbles: 'فقاعات', snow: 'ثلج ناعم' };
   const ORNS = { floral: 'زهري', geometric: 'هندسي', line: 'خطوط ناعمة', stars: 'نجوم' };
   const HEROS = { frame: 'إطار', arch: 'قوس', circle: 'دائرة', plain: 'بسيط' };
@@ -4053,6 +4060,14 @@ var qrcode = function() {
       p: { bg: '#17264A', card: '#1B2C54', ink: '#F8F1E4', accent: '#F4C483', soft: '#263B69', light: '#A9C0EE', muted: '#C3CDE6' }, lux: { btn: '#F4C483', dark: '#0E1833', leaf: ['#F4C483', '#E98A6A', '#F8F1E4'], ring: '#F4C483', line: '#C9A778', sky: { moon: 1, env: ['#C2405A', '#3C5AA8', '#FFF0D6', '#E8B45C', '#2A2350'], land: ['#B9A6B4', '#8A7893', '#6E8C82', '#8A9C8C'],
         a: { sky: ['#6C82BC', '#2F4684', '#152350'], hill: '#1C2A58', sun: '#FFF2D8', key: [.36, .42, .62], amb: [.24, .3, .48], star: .9, night: .8 },
         b: { sky: ['#4C5C9C', '#1F2E62', '#0C1636'], hill: '#131D42', sun: '#FFEBCB', key: [.28, .32, .5], amb: [.19, .23, .4], star: 1, night: 1 } } } }],
+    ['manara', { id: 'manaranight', name: 'مَنارة الليل', va: 'night', dark: true, desc: 'المنارة في ليلة صافية: شعاع ذهبي يدور فوق بحر كحلي، ونجوم، وقوارب بفوانيس تملأ الخليج.',
+      p: { bg: '#131E3F', card: '#1B2850', ink: '#F7F1E6', accent: '#F0C98A', soft: '#22315F', light: '#A9BDEB', muted: '#C2CBE4' }, lux: { btn: '#F0C98A', dark: '#0C1430', leaf: ['#F0C98A', '#9FB6E8', '#F7F1E6'], ring: '#F0C98A', line: '#C9A468', veil: '#16224A', sea: { lamp: '#FFD48C', c: { band: '#22397A', roof: '#1E3066', door: '#22356E', wall: '#EFF0F6', rock: '#4E5674', rock2: '#6C7390', boat: '#7A4B34', boat2: '#4C2E26', petal: ['#F1D9E4', '#A98FC4'] },
+        a: { sky: ['#4F6AA8', '#26397A', '#0D1640'], deep: '#0B1536', sun: '#8FA6DC', key: [.40, .48, .74], amb: [.17, .21, .40], star: 1, pw: 1.1 },
+        b: { sky: ['#33488A', '#182458', '#070D2A'], deep: '#070F2A', sun: '#7488C4', key: [.32, .39, .64], amb: [.14, .17, .34], star: 1, pw: 1.2 } } } }],
+    ['manara', { id: 'manaraday', name: 'مَنارة النهار', va: 'day', desc: 'المنارة بالأبيض والأزرق تحت شمس المتوسط: ماء فيروزي ونوارس، وبريق الشمس على العدسة بدل الشعاع.',
+      p: { bg: '#CFE6EE', card: '#FFFFFF', ink: '#17384A', accent: '#1C6686', soft: '#E8F4F7', light: '#FFFFFF', muted: '#4A6472' }, lux: { btn: '#1C6686', dark: '#17384A', leaf: ['#1C6686', '#8CC4D8', '#E3B46E'], ring: '#C99B52', line: '#C99B52', sea: { day: 1, beam: .22, lamp: '#FFF3D6', c: { band: '#2A6E98', roof: '#24648E', door: '#1F5F88', wall: '#FFFFFF', rock: '#8A8078', rock2: '#B3A898', boat: '#F1EBDD', boat2: '#3F86A8', petal: ['#F06F9A', '#B92C63'], leaf: '#4B7A3E', leaf2: '#8CB05A' },
+        a: { sky: ['#D8EFF4', '#8CCBE8', '#3E8FCB'], deep: '#0C6A8C', sun: '#FFF6E0', key: [1.02, .94, .80], amb: [.50, .60, .72], pw: .35 },
+        b: { sky: ['#FBE2C8', '#A9CDE6', '#4F8CC4'], deep: '#125F84', sun: '#FFE3B4', key: [1.0, .80, .60], amb: [.42, .50, .64], pw: .8 } } } }],
     ['madd', { id: 'maddnight', name: 'مَدّ ليلي', va: 'night', dark: true, desc: 'الشاطئ تحت البدر والنجوم: زجاجة على الرمل، وموجة فضية تترك اسميكما خلفها.',
       p: { bg: '#141F3A', card: '#1B2848', ink: '#F6F0E6', accent: '#EFC98E', soft: '#24345C', light: '#A9BDEB', muted: '#BFC8E0' }, lux: { btn: '#EFC98E', dark: '#0C1430', leaf: ['#EFC98E', '#9FC9D8', '#F6F0E6'], ring: '#EFC98E', line: '#B99B72', beach: { moon: 1,
         a: { sky: ['#5C73AC', '#283B70', '#101A40'], sun: '#FFF1D4', deep: '#0F2744', shal: '#2F6478', sand: '#B9AE9E', amb: [.24, .3, .46], key: [.42, .5, .72], star: .9 },
@@ -4158,7 +4173,7 @@ var qrcode = function() {
   }
 
   // designs that draw their countdown and events both ways: their own layout, or cards
-  const CARD_STS = ['madd', 'almas', 'layla', 'ahd', 'ufuq', 'wisal', 'miqat', 'fusul', 'hikaya', 'riwaq', 'nada', 'qurtuba', 'kanoon', 'qamaria', 'injaz', 'bustan', 'ghusn', 'lilac'];
+  const CARD_STS = ['manara', 'madd', 'almas', 'layla', 'ahd', 'ufuq', 'wisal', 'miqat', 'fusul', 'hikaya', 'riwaq', 'nada', 'qurtuba', 'kanoon', 'qamaria', 'injaz', 'bustan', 'ghusn', 'lilac'];
   const hasCards = t => CARD_STS.includes(t.st);
   // which of them open with cards: the site's default, and what the owner chose in the dashboard
   const DEFAULT_CARDS = [];
@@ -4225,6 +4240,7 @@ var qrcode = function() {
     { id: 'layla', name: 'ليلة العمر', members: ['layla', 'laylarose', 'laylaemerald'] },
     { id: 'ahd', name: 'عَهد', members: ['ahd', 'ahdpearl', 'ahdnight'] },
     { id: 'ufuq', name: 'أُفُق', members: ['ufuq', 'ufuqsunset', 'ufuqnight'] },
+    { id: 'manara', name: 'مَنارة', members: ['manara', 'manaranight', 'manaraday'] },
     { id: 'lahn', name: 'لحن', members: ['lahn', 'lahnteal', 'lahnnight'] },
     { id: 'madd', name: 'مَدّ', members: ['madd', 'maddnight', 'maddmorning'] },
     { id: 'wisal', name: 'وِصال', members: ['wisal', 'wisalnight', 'wisallilac'] },
@@ -4874,6 +4890,7 @@ var qrcode = function() {
   SC.weddinggate = (p, o) => window.WaadLayla.scene(p, Object.assign({}, o, { nm: names(o) })); // 29) wedding gate: the doors open on the lit hall (layla.js)
   SC.lovelock = (p, o) => window.WaadAhd.scene(p, Object.assign({}, o, { nm: names(o) })); // 28) love lock: two halves of a heart close and the key turns (ahd.js)
   SC.balloon = (p, o) => window.WaadUfuq.scene(p, Object.assign({}, o, { nm: names(o) })); // 27) balloon: it fills, lifts off and rises over the valley (ufuq.js)
+  SC.lightbeam = (p, o) => window.WaadManara.scene(p, Object.assign({}, o, { nm: names(o) })); // 29) lightbeam: a touch lights the lighthouse of «manara» (manara.js)
   SC.musicbox = (p, o) => window.WaadLahn.scene(p, Object.assign({}, o, { nm: names(o) })); // 28) musicbox: the key is wound and the box of «lahn» opens (lahn.js)
   SC.tide = (p, o) => window.WaadMadd.scene(p, Object.assign({}, o, { nm: names(o) })); // 27) tide: a bottle on the beach (madd.js)
   SC.swans = (p, o) => window.WaadWisal.scene(p, Object.assign({}, o, { nm: names(o) })); // 26) swans: two necks close into a heart (wisal.js)
@@ -6634,6 +6651,7 @@ var qrcode = function() {
     if (window.WaadWisal) window.WaadWisal.patch(S, more);
     if (window.WaadMadd) window.WaadMadd.patch(S, more);
     if (window.WaadMiqat) window.WaadMiqat.patch(S, more);
+    if (window.WaadManara) window.WaadManara.patch(S, more);
     if (window.WaadLahn) window.WaadLahn.patch(S, more);
     if (window.WaadFusul) window.WaadFusul.patch(S, more);
   }
@@ -15222,6 +15240,554 @@ W.st-wamid .wm-end :is(.sc,.wm-at){font-size:clamp(18px,2.2svh,24px)}
 
 </script>
 <script>
+/* Waad — the real-time sea of «manara»: a lighthouse on a rock at the last light of the day. Its beam wanders over the clouds, the
+   rock and the boats; a boat brings the couple to the shore; a winding stair leads up to the great lens, and at the end the bay is
+   full of small boats with lanterns. Plain WebGL2 on the stage of scene3d.js with the film camera of cine3d.js. The couple comes
+   from people.js; everything else is modelled here in code, no downloaded files.
+   Units: metres, the water is y = 0, the tower stands on x = z = 0. The inside of the tower is a set of its own at x = IX. */
+(function () {
+  'use strict';
+  const SC = window.WaadScene, CN = window.WaadCine, PP = window.WaadPeople, { part, table, sm, nor, rnd } = window.WaadRawda3D.M, { lin, mul, rx, ry, rz, app } = SC.m, { clamp, lerp } = SC, PI = Math.PI, TAU = PI * 2;
+  const Y0 = 2.5, YG = 12.7, LY = 13.95, IX = 200, IH = 15, IR = 2.3, KEY = nor([-.80, .36, .48]);
+  const mix = (a, b, t) => a.map((x, i) => lerp(x, b[i], t));
+  // ---------- the rock: its height over any place ----------
+  const hs = (x, y) => { const s = Math.sin(x * 127.1 + y * 311.7) * 43758.5453; return s - Math.floor(s); };
+  const ns = (x, y) => { const i = Math.floor(x), j = Math.floor(y), f = x - i, g = y - j, a = f * f * (3 - 2 * f), b = g * g * (3 - 2 * g); return lerp(lerp(hs(i, j), hs(i + 1, j), a), lerp(hs(i, j + 1), hs(i + 1, j + 1), a), b); };
+  const ridge = (x, y) => { let s = 0, k = .55, f = 1; for (let i = 0; i < 4; i++) { s += k * (1 - Math.abs(2 * ns(x * f + i * 7.3, y * f + i * 3.1) - 1)); k *= .5; f *= 2.05; } return s; };
+  const edge = a => 5.7 + .5 * Math.sin(a * 2 + .6) + .35 * Math.sin(a * 3 + 2) + .25 * Math.sin(a * 5 + 1);
+  function rockY(x, z) { const r = Math.hypot(x, z * 1.12), u = r / edge(Math.atan2(z, x)), t = sm(.36, 1.04, u); return Y0 - (Y0 + .75) * Math.pow(t, .82) + (ridge(x * .55 + 3, z * .55) - .52) * 1.35 * sm(.30, .55, u) * (1.05 - .5 * sm(.9, 1.2, u)) + (ridge(x * 1.7, z * 1.7 + 9) - .5) * .28 * sm(.28, .5, u); }
+
+  // ---------- modelling: position 3, normal 3, colour 3, material 1, place on the part 2 ----------
+  // materials: 10 plaster, 11 rock, 12 varnished wood, 13 painted iron, 14 brass, 15 petal, 16 leaf, 17 light, 18 the lens, 19 roof, 20..25 people, 27 paper lantern, 28 inner wall, 29 a window seen from inside, 30 gull, 31 step
+  const radius = y => { const u = clamp((y - Y0) / (YG - Y0), 0, 1); return 1.62 - .62 * Math.pow(u, .82); };
+  function hull(K, c, nu, nw, small) {
+    const L = 2.15, half = u => .70 * Math.pow(Math.sin(clamp(u * .985 + .0075, 0, 1) * PI), .62), rim = u => .40 + .50 * Math.pow(Math.abs(2 * u - 1), 3), keel = u => -.20 + .56 * Math.pow(Math.abs(2 * u - 1), 6);
+    const S = (u, w, k) => { const a = (w * 2 - 1) * PI / 2, h = half(u) * k, e = Math.sign(a) * Math.pow(Math.abs(Math.sin(a)), .74); return [(u * 2 - 1) * L * (k < 1 ? .975 : 1), lerp(keel(u) + (k < 1 ? .05 : 0), rim(u), 1 - Math.pow(Math.cos(a), .9)), h * e]; };
+    const pl = lin(c.boat), pd = lin(c.boat2); K.surf((u, w) => S(u, w, 1), nu, nw, (u, w) => mix(pl, pd, .55 * (Math.abs(Math.sin(w * PI * 7)) < .16 ? 1 : 0) + (Math.abs(w - .5) > .46 ? .0 : .12)), 12); K.surf((u, w) => S(u, w, .94), nu, nw, pd, 12, 1);
+    [-1, 1].forEach(s => K.tube(u => [(u * 2 - 1) * L, rim(u) + .01, s * half(u) * .985], small ? .035 : .032, small ? 14 : 30, 6, small ? pl : c.gold, small ? 12 : 14)); if (small) return;
+    [-1.05, .0, 1.15].forEach(x => { const u = x / L / 2 + .5; K.box(x - .15, x + .15, .20, .245, -half(u) * .86, half(u) * .86, pl, 12); }); K.box(-1.5, 1.5, -.06, -.03, -.36, .36, pd, 12);
+  }
+  const lampAt = [1.72, 2.02, 0];
+  function build(th) {
+    const c = th.c, G = {}, W = lin(c.wall), B = lin(c.band), gold = lin(c.gold), dk = lin(c.iron);
+    G.rock = () => part(K => K.surf((u, w) => { const a = w * TAU, r = u * 1.16 * edge(a), x = r * Math.cos(a), z = r * Math.sin(a) / 1.12; return [x, rockY(x, z), z]; }, 54, 116, (u, w) => mix(lin(c.rock), lin(c.rock2), clamp(ns(w * 40, u * 14) * 1.3 - .2, 0, 1)), 11, 1));
+    G.tower = () => part(K => {
+      K.loft([0, 0, 0], [[1.98, Y0 - .5], [1.98, Y0 + .10], [1.92, Y0 + .20], [1.74, Y0 + .26]], c.stone, 10, 12, 64);
+      const edges = [[.27, .43], [.60, .76]], cuts = [0, .27, .43, .60, .76, 1], SH = u => lerp(Y0 + .2, YG - .55, u); for (let k = 0; k < 5; k++) K.surf((u, w) => { const y = SH(lerp(cuts[k], cuts[k + 1], u)), a = w * TAU, r = radius(y); return [r * Math.sin(a), y, r * Math.cos(a)]; }, k ? 6 : 10, 56, k & 1 ? B : W, 10);
+      edges.forEach(e => e.forEach(u => { const y = lerp(Y0 + .2, YG - .55, u), r = radius(y); K.tube(w => [r * Math.sin(w * TAU), y, r * Math.cos(w * TAU)], .030, 48, 5, gold, 14); }));
+      // the crown: mouldings, brackets, the gallery with its railing
+      K.loft([0, 0, 0], [[1.0, YG - .62], [1.10, YG - .56], [1.10, YG - .50], [1.03, YG - .45], [1.08, YG - .30], [1.30, YG - .12], [1.84, YG - .04], [2.10, YG - .03]], W, 10, 22, 56); K.surf((u, w) => { const a = w * TAU, r = table([2.10, 2.15, 2.15, 2.10], u); return [r * Math.sin(a), lerp(YG - .03, YG + .06, u), r * Math.cos(a)]; }, 4, 56, c.stone, 10); K.surf((u, w) => { const a = w * TAU, r = lerp(2.10, .3, u); return [r * Math.sin(a), YG + .06, r * Math.cos(a)]; }, 2, 56, c.stone, 10);
+      for (let i = 0; i < 16; i++) { const a = (i + .5) / 16 * TAU, s = Math.sin(a), k = Math.cos(a); K.tube(u => { const r = 1.06 + .86 * Math.pow(u, 1.5), y = YG - .52 + .46 * Math.pow(u, .55); return [r * s, y, r * k]; }, u => .045 - .015 * u, 6, 5, W, 10); }
+    });
+    // the railing of the gallery: too fine to be seen in the water
+    G.rail = () => part(K => {
+      const RR = 2.02; [[.98, .028, gold, 14], [.86, .012, dk, 13], [.16, .014, dk, 13]].forEach(([h, q, col, m]) => K.tube(w => [RR * Math.sin(w * TAU), YG + .06 + h, RR * Math.cos(w * TAU)], q, 72, 5, col, m));
+      const N = 20; for (let i = 0; i < N; i++) { const a = i / N * TAU, P = (q, y) => [RR * Math.sin(a + q), YG + .06 + y, RR * Math.cos(a + q)], d = TAU / N; K.tube(u => P(0, u * .98), .017, 1, 5, dk, 13); K.ball(P(0, 1.02), [.034, .034, .034], gold, 14, 4);
+        // wrought hearts between the posts, on a small stem
+        K.tube(u => { const t = u * TAU, x = Math.pow(Math.sin(t), 3), y = (13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t)) / 16; return P(d / 2 + x * .105, .58 + y * .17); }, .010, 24, 4, gold, 14); K.tube(u => { const t = u * 5.2, r = .060 * (1 - u * .7); return P(d / 2 + .075 - r * Math.cos(t), .24 + r * Math.sin(t)); }, .008, 10, 3, dk, 13); K.tube(u => { const t = u * 5.2, r = .060 * (1 - u * .7); return P(d / 2 - .075 + r * Math.cos(t), .24 + r * Math.sin(t)); }, .008, 10, 3, dk, 13); K.tube(u => P(d / 2, .16 + u * .24), .008, 1, 4, dk, 13); K.tube(u => P(d / 2, .75 + u * .10), .008, 1, 4, dk, 13); }
+    });
+    G.head = () => part(K => {
+      // the lantern room: a low wall, mullions, a ribbed copper dome with its finial
+      K.loft([0, 0, 0], [[1.02, YG + .06], [1.02, YG + .16], [.98, YG + .19], [.98, YG + .40], [1.03, YG + .43], [1.03, YG + .50], [.95, YG + .51]], W, 10, 12, 44);
+      for (let i = 0; i < 12; i++) { const a = i / 12 * TAU; K.tube(u => [.985 * Math.sin(a), lerp(YG + .5, YG + 2.12, u), .985 * Math.cos(a)], .020, 1, 6, dk, 13); } K.tube(w => [.985 * Math.sin(w * TAU), YG + 1.62, .985 * Math.cos(w * TAU)], .013, 60, 5, dk, 13);
+      const rib = a => 1 + .018 * Math.pow(Math.abs(Math.cos(a * 6)), 14); K.loft([0, 0, 0], [[.96, YG + 2.10], [1.16, YG + 2.10], [1.18, YG + 2.16], [1.12, YG + 2.22], [1.04, YG + 2.38], [.86, YG + 2.66], [.56, YG + 2.90], [.26, YG + 3.02], [.16, YG + 3.08]], c.roof, 19, 22, 72, rib); K.surf((u, w) => { const a = w * TAU, r = lerp(1.14, .02, u); return [r * Math.sin(a), YG + 2.11 + .5 * u * u, r * Math.cos(a)]; }, 4, 36, c.cream, 19, 1);
+      K.tube(w => [1.17 * Math.sin(w * TAU), YG + 2.15, 1.17 * Math.cos(w * TAU)], .026, 60, 6, gold, 14); K.loft([0, 0, 0], [[.17, YG + 3.04], [.20, YG + 3.10], [.13, YG + 3.16], [.10, YG + 3.20], [.17, YG + 3.32], [.15, YG + 3.42], [.05, YG + 3.50], [.025, YG + 3.7], [.012, YG + 4.15]], gold, 14, 26, 12);
+    });
+    G.door = () => part(K => {
+      // the door with its arch, and the windows up the shaft
+      const on = (a, y, out, x) => { const r = radius(y) + out, q = a + x / r; return [r * Math.sin(q), y, r * Math.cos(q)]; };
+      const arch = (a, y, w, h, m, col, out) => { K.surf((u, k) => { const x = (k - .5) * 2, top = h + Math.sqrt(Math.max(0, 1 - x * x)) * w; return on(a, y + u * top, out, x * w); }, 4, 10, col, m); };
+      const frame = (a, y, w, h, q, out) => K.tube(u => { const L = 2 * h + PI * w, s = u * L; const p = s < h ? [-w, s] : s < h + PI * w ? [-w * Math.cos((s - h) / w), h + w * Math.sin((s - h) / w)] : [w, L - s]; return on(a, y + p[1], out, p[0]); }, q, 30, 5, c.stone, 10);
+      arch(-.18, Y0 + .24, .44, 1.45, 12, c.door, .16); frame(-.18, Y0 + .22, .52, 1.45, .085, .14); K.ball(on(-.18, Y0 + 1.05, .20, .27), [.035, .035, .035], gold, 14, 6); [.35, 1.35].forEach(y => K.tube(u => on(-.18, Y0 + y, .175, (u - .5) * .8), .012, 6, 4, dk, 13));
+      [[.10, 5.55], [-.42, 7.5], [.16, 9.35], [2.4, 6.6], [3.6, 8.6], [-1.5, 10.2], [1.5, 7.2]].forEach(([a, y]) => { arch(a, y, .17, .52, 17, c.win, .015); frame(a, y - .02, .205, .53, .042, .035); K.tube(u => on(a, y + u * .68, .04, 0), .011, 1, 4, dk, 13); K.tube(u => on(a, y + .36, .04, (u - .5) * .34), .011, 1, 4, dk, 13); K.box(0, 0, 0, 0, 0, 0, W, 10); });
+      // the keeper's cottage behind the shoulder of the rock
+      const hx = 2.75, hz = -.7, y0 = Y0 - .5; K.box(hx - 1.0, hx + 1.0, y0 - .8, y0 + 1.55, hz - .8, hz + .8, W, 10); [-1, 1].forEach(s => K.surf((u, w) => [lerp(hx - 1.14, hx + 1.14, w), y0 + 2.45 - u * 1.06, hz + s * u * 1.0], 8, 16, (u, w) => mix(lin(c.roof), dk, .35 * hs(Math.floor(w * 16), Math.floor(u * 8))), 19, s > 0)); [-1, 1].forEach(s => K.surf((u, w) => [hx + s * 1.0, lerp(y0 + 1.5, y0 + 2.42, u), hz + (w - .5) * 1.8 * (1 - u)], 1, 1, W, 10, s < 0));
+      K.box(hx + .35, hx + .65, y0 + 1.7, y0 + 2.75, hz - .15, hz + .15, W, 10); K.box(hx - .55, hx - .12, y0 + .55, y0 + 1.10, hz + .80, hz + .81, c.win, 17); K.box(hx + .15, hx + .55, y0 + .55, y0 + 1.10, hz + .80, hz + .81, c.win, 17); [-.335, .35].forEach(x => { K.box(hx + x - .27, hx + x + .27, y0 + .47, y0 + .53, hz + .80, hz + .90, c.stone, 10); K.box(hx + x - .012, hx + x + .012, y0 + .55, y0 + 1.1, hz + .81, hz + .83, dk, 13); });
+    });
+    // steps from the door down to the water and a small landing stage
+    G.path = () => part(K => { for (let i = 0; i < 15; i++) { const t = i / 14, x = lerp(-.42, -2.9, t) - .35 * Math.sin(t * PI), z = lerp(2.05, 4.75, t), y = lerp(Y0 + .02, .34, Math.pow(t, 1.08)), a = .35 + t * .5, w = .52 - .06 * Math.sin(i * 9), P = (p, q) => [x + p * Math.cos(a) + q * Math.sin(a) * .22, z - p * Math.sin(a) * .6 + q * .24]; K.surf((u, v) => { const [X, Z] = P((v - .5) * 2 * w, (u - .5) * 2); return [X, y, Z]; }, 1, 2, c.stone, 10, 0); K.surf((u, v) => { const [X, Z] = P((v - .5) * 2 * w, 1); return [X, y - u * .45, Z]; }, 1, 2, c.stone, 10, 0); }
+      for (let i = 0; i < 9; i++) K.box(-3.75 + i * .02, -2.35 + i * .02, .27, .32, 4.72 + i * .20, 4.89 + i * .20, i % 2 ? c.boat : c.boat2, 12); [[-3.6, 4.9], [-2.4, 4.9], [-3.5, 6.42], [-2.3, 6.42]].forEach(([x, z]) => { K.tube(u => [x, -.8 + u * 1.55, z], .055, 1, 8, c.boat2, 12); K.ball([x, .77, z], [.075, .04, .075], c.boat, 12, 5); }); });
+    // the lens: a barrel of glass whose rings are cut in the shader, held by brass
+    G.lens = () => part(K => K.surf((u, w) => { const a = w * TAU, y = (u - .5) * 1.36, r = .56 - .30 * Math.pow(Math.abs(y / .68), 2.4); return [r * Math.sin(a), y, r * Math.cos(a)]; }, 20, 72, '#FFFFFF', 18));
+    G.brass = () => part(K => { const R = y => .575 - .30 * Math.pow(Math.abs(y / .68), 2.4); for (let i = 0; i < 6; i++) { const a = i / 6 * TAU; K.tube(u => { const y = (u - .5) * 1.36, r = R(y); return [r * Math.sin(a), y, r * Math.cos(a)]; }, .017, 18, 6, gold, 14); } [-.68, .68, -.36, .36].forEach(y => K.tube(w => [R(y) * Math.sin(w * TAU), y, R(y) * Math.cos(w * TAU)], Math.abs(y) > .5 ? .032 : .012, 48, 6, gold, 14)); K.loft([0, 0, 0], [[.30, -.70], [.34, -.74], [.22, -.80], [.16, -.90], [.20, -1.02], [.30, -1.10], [.32, -1.20]], gold, 14, 24, 28); K.loft([0, 0, 0], [[.27, .69], [.24, .74], [.12, .78], [.05, .84], [.02, .92]], gold, 14, 14, 20); });
+    G.bulb = () => part(K => { K.ball([0, 0, 0], [.075, .13, .075], '#FFFFFF', 17, 9); });
+    G.glass = () => part(K => K.surf((u, w) => { const a = w * TAU; return [.985 * Math.sin(a), lerp(YG + .5, YG + 2.1, u), .985 * Math.cos(a)]; }, 1, 48, '#FFFFFF', 10));
+    // the couple's boat and the small boats of the guests
+    G.boat = () => part(K => { hull(K, c, 28, 16); K.tube(u => [1.62 + .10 * u * u, .5 + 1.62 * u, 0], .022, 10, 7, dk, 13); K.tube(u => [1.72 + .0 * u, 2.10 + .05 * Math.sin(u * PI), 0], .015, 2, 5, gold, 14); K.loft([lampAt[0], lampAt[1] - .15, 0], [[.045, -.02], [.10, 0], [.105, .02], [.09, .03]], gold, 14, 8, 12); K.loft([lampAt[0], lampAt[1] - .15, 0], [[.075, .03], [.095, .10], [.095, .20], [.075, .27]], '#FFE9C4', 27, 8, 14); K.loft([lampAt[0], lampAt[1] - .15, 0], [[.105, .26], [.11, .28], [.07, .33], [.02, .37], [.012, .42]], gold, 14, 10, 12); });
+    G.small = () => part(K => { hull(K, c, 14, 10, 1); K.loft([0, .20, 0], [[.13, 0], [.16, .10], [.16, .28], [.12, .36]], '#FFE2B4', 27, 6, 10); K.tube(u => [0, .55 + .10 * u, 0], .012, 1, 4, c.gold, 14); });
+    G.pair = () => PP.part(K => PP.duo(K, { o: [.2, 0, 0], mat: m => m, lod: .45 }, { skin: '#D8A482', suit: c.suit, dress: c.dress, hair: '#2A1C16', hair2: '#4A3022', sash: c.dress }, { look: .30, train: .18, flare: .36 }));
+    G.veil = () => part(K => K.surf((u, w) => { const q = (w - .5) * 2, f = .040 + .27 * Math.pow(u, .8); return [-.112 - .070 * sm(0, .35, u) + q * f, 1.560 - u * 1.40 + .010 * (1 - q * q) * (1 - u), .128 + .05 * u + .20 * u * u + .030 * Math.cos(q * 9) * u - .05 * q * q * (.4 + 1.6 * u)]; }, 16, 20, '#FFFFFF', 25));
+    // wild roses: cupped petals in three rounds; a leaf; a paper lantern that floats; a gull
+    G.rose = () => part(K => { const P = c.petal.map(lin); [[5, 1, .30, 0, 0], [5, .74, .75, .5, 1], [4, .46, 1.25, .2, 2]].forEach(([n, r, up, ph, k]) => { for (let i = 0; i < n; i++) { const a = (i + ph) / n * TAU, ca = Math.cos(a), sa = Math.sin(a); K.surf((u, w) => { const q = (w - .5) * 2, b = .66 * r * Math.pow(Math.sin(Math.min(1, u * .80 + .12) * PI), .62), t = u * (1.25 - up * .35), d = r * Math.sin(t) * .95 * (1 - .10 * q * q), y = up * .62 * u * r + .10 * q * q * u + .06 * k - .10 * Math.pow(u, 5) * (k ? .4 : 1); return [d * ca - q * b * sa, y, d * sa + q * b * ca]; }, 3, 2, u => mix(P[1], P[0], sm(.1, .95, u)), 15); } }); K.ball([0, .20, 0], [.10, .10, .10], c.gold, 16, 3); });
+    // for an occasion with one name: a basket of the same roses rides in the boat and stands on the gallery
+    G.posy = () => part(K => {
+      K.loft([0, 0, 0], [[.20, 0], [.23, .03], [.27, .16], [.33, .34], [.36, .40], [.34, .43]], c.boat, 12, 14, 28, (a, u) => 1 + .035 * Math.sin(a * 14) * Math.sin(u * 30)); K.tube(u => [.33 * Math.cos(u * PI), .40 + .62 * Math.sin(u * PI), 0], .016, 24, 6, c.gold, 14); const R = G.rose();
+      for (let i = 0; i < 26; i++) { const f = Math.sqrt((i + .5) / 26), a = i * 2.399, x = .33 * f * Math.cos(a), z = .33 * f * Math.sin(a), y = .44 + .24 * (1 - f * f), s = .115 + .03 * hs(i, 3), b = K.v.length / 12, T = mul(ry(-a), rz(-.95 * f)); for (let q = 0; q < R.v.length; q += 12) { const P = app(T, [R.v[q] * s, R.v[q + 1] * s, R.v[q + 2] * s]), N = app(T, [R.v[q + 3], R.v[q + 4], R.v[q + 5]]), k = .8 + .35 * hs(i, 8); K.v.push(P[0] + x, P[1] + y, P[2] + z, ...N, R.v[q + 6] * k, R.v[q + 7] * k, R.v[q + 8] * k, R.v[q + 9], R.v[q + 10], R.v[q + 11]); } R.ix.forEach(j => K.ix.push(j + b)); }
+      for (let i = 0; i < 16; i++) { const a = i * TAU / 16, ca = Math.cos(a), sa = Math.sin(a); K.surf((u, w) => { const q = (w - .5) * 2, r = .30 + .20 * u, b = .055 * Math.sin(Math.pow(u, .7) * PI); return [r * ca - q * b * sa, .44 + .06 * Math.sin(u * 2.6) - .10 * u * u, r * sa + q * b * ca]; }, 4, 2, i & 1 ? c.leaf : c.leaf2, 16); }
+    });
+    G.leaf = () => part(K => K.surf((u, w) => { const q = (w - .5) * 2; return [q * .27 * Math.sin(Math.pow(u, .72) * PI), .10 * Math.sin(u * 2.8) - .07 * Math.abs(q), u]; }, 3, 2, u => mix(lin(c.leaf), lin(c.leaf2), u), 16));
+    G.lamp = () => part(K => { K.loft([0, 0, 0], [[.21, -.05], [.23, 0], [.20, .02]], c.boat, 12, 2, 12); K.surf((u, w) => { const a = w * TAU, s = Math.pow(Math.pow(Math.abs(Math.sin(a)), 5) + Math.pow(Math.abs(Math.cos(a)), 5), -.2), r = .155 * s * (1 + .05 * Math.sin(u * PI)); return [r * Math.sin(a), .02 + u * .30, r * Math.cos(a)]; }, 3, 16, '#FFE6BE', 27); });
+    G.gull = () => part(K => { K.ball([0, 0, 0], [.055, .05, .24], '#FFFFFF', 30, 7); [-1, 1].forEach(s => K.surf((u, w) => [s * (.03 + u * .62), .02 + .10 * Math.sin(u * 2.4) , -.06 + (w - .5) * .20 * (1 - u * .82) + .16 * u * u], 6, 3, u => mix([.9, .9, .92], [.16, .17, .2], sm(.72, .95, u)), 30, s < 0)); });
+    return G;
+  }
+  function inside(th) {
+    const c = th.c, G = {}, W = lin(c.wall), gold = lin(c.gold), dk = lin(c.iron);
+    // the inside: a round wall with windows, steps that wind up round an open well, a railing
+    G.well = () => part(K => { K.surf((u, w) => { const a = w * TAU; return [IR * Math.sin(a), u * IH, IR * Math.cos(a)]; }, 24, 64, W, 28, 1); for (let i = 0; i < 4; i++) K.tube(w => [(IR - .01) * Math.sin(w * TAU), 1.2 + i * 3.6, (IR - .01) * Math.cos(w * TAU)], .035, 60, 6, gold, 14); K.surf((u, w) => { const a = w * TAU, r = u * IR; return [r * Math.sin(a), 0, r * Math.cos(a)]; }, 3, 48, c.stone, 10); K.surf((u, w) => { const a = w * TAU, r = lerp(.72, IR, u); return [r * Math.sin(a), IH, r * Math.cos(a)]; }, 3, 60, c.cream, 28, 1); K.surf((u, w) => { const a = w * TAU, r = u * .72; return [r * Math.sin(a), IH + .25 - .18 * u * u, r * Math.cos(a)]; }, 10, 48, '#FFFFFF', 32, 1); [[.72, .06], [.90, .02]].forEach(([r, q]) => K.tube(w => [r * Math.sin(w * TAU), IH - .02, r * Math.cos(w * TAU)], q, 60, 7, gold, 14));
+      WIN.forEach(([a, y]) => { const P = (x, h, o) => { const r = IR - o, q = a + x / r; return [r * Math.sin(q), y + h, r * Math.cos(q)]; }, w0 = .34, h0 = .85; K.surf((u, k) => { const x = (k - .5) * 2; return P(x * w0, u * (h0 + Math.sqrt(Math.max(0, 1 - x * x)) * w0), .015); }, 14, 14, '#FFFFFF', 29, 1); K.tube(u => { const L = 2 * h0 + PI * w0, s = u * L, p = s < h0 ? [-w0, s] : s < h0 + PI * w0 ? [-w0 * Math.cos((s - h0) / w0), h0 + w0 * Math.sin((s - h0) / w0)] : [w0, L - s]; return P(p[0], p[1], .02); }, .055, 44, 7, c.stone, 10); K.tube(u => P(0, u * 1.18, .03), .014, 1, 5, dk, 13); [.45, .85].forEach(h => K.tube(u => P((u - .5) * .66, h, .03), .012, 4, 5, dk, 13)); K.surf((u, k) => P((k - .5) * .92, -.05 + (u > .5 ? 0 : -.05), .02 + .16 * (1 - Math.abs(u - .5) * 2)), 4, 4, c.stone, 10, 1); });
+      const hx = (u, r, y) => { const a = u * STEPS * SA; return [r * Math.sin(a), u * STEPS * SR + y, r * Math.cos(a)]; }; const T = 4; for (let q = 0; q < T; q++) { K.tube(u => hx((q + u) / T, 1.12, .98), .030, 60, 6, gold, 14); K.tube(u => hx((q + u) / T, 1.12, .10), .012, 60, 3, dk, 13); K.tube(u => hx((q + u) / T, 1.085, -.10), .045, 60, 6, c.boat2, 12); K.tube(u => hx((q + u) / T, IR - .04, -.10), .05, 60, 5, c.boat2, 12); } });
+    G.step = () => part(K => { const P = (r, q, y) => [r * Math.sin(q), y, r * Math.cos(q)]; K.surf((u, w) => P(lerp(1.06, IR, u), lerp(-.05, SA + .02, w), 0), 2, 3, c.step, 31, 0); K.surf((u, w) => P(lerp(1.06, IR, u), lerp(-.05, SA + .02, w), -.055), 4, 5, c.step, 31, 1); K.surf((u, w) => P(1.06, lerp(-.05, SA + .02, w), -u * .055), 1, 3, c.gold, 14, 1); K.surf((u, w) => P(lerp(1.06, IR, u), -.05, -w * .055), 2, 1, c.gold, 14, 1); [.33, .83].forEach((k, i) => { K.tube(u => { const p = P(1.12, SA * k, u * (.96 + SR * (k - .0))); return p; }, .0095, 1, 5, dk, 13); if (i) K.ball(P(1.12, SA * k, .5), [.026, .04, .026], gold, 14, 4); }); });
+    return G;
+  }
+  // the models are made one at a time between frames, so that the page never stands still, and kept for the next scene of the
+  // same colours (the opening hands them to the invitation)
+  let kept = null; const keep = th => { const key = JSON.stringify(th.c); if (!kept || kept.key !== key) kept = { key, jobs: Object.assign(build(th), inside(th)), G: {} }; return kept; };
+  const get = (th, k) => { const q = keep(th); return q.G[k] || (q.G[k] = q.jobs[k]()); }, ROOM = ['well', 'step'];
+  function prepare(th, solo) { const q = keep(th), L = Object.keys(q.jobs).filter(k => !q.G[k] && !ROOM.includes(k) && !(solo ? k === 'pair' || k === 'veil' : k === 'posy')); return new Promise(done => { const go = () => { const t = performance.now(); while (L.length && performance.now() - t < 12) { const k = L.shift(); q.G[k] = q.G[k] || q.jobs[k](); } if (L.length) setTimeout(go, 0); else done(); }; go(); }); }
+  const SA = TAU / 22, SR = .182, STEPS = 78, WIN = [0, 1, 2, 3, 4, 5, 6].map(i => { const k = 7 + i * 10.5; return [k * SA + .15, k * SR + .85]; });
+
+  // ---------- shaders ----------
+  const COM = `#version 300 es
+  precision highp float;
+  uniform vec3 uCP, uHz, uMd, uTp, uDeep, uKey, uAmb, uSunC, uLamp, uB, uPl; uniform mat3 uCR; uniform vec2 uF, uSh; uniform float uT, uMir, uStar, uOn, uIn, uPw, uPr, uDay;
+  const vec3 LP = vec3(0., ${LY}, 0.), LD = vec3(${KEY.map(x => x.toFixed(4)).join(',')});
+  vec4 proj(vec3 W){ vec3 q = (W - uCP) * uCR; return vec4(q.x * uF.x - uSh.x * q.z, q.y * uF.y - uSh.y * q.z, -1.0005 * q.z - .20005, -q.z); }
+  vec3 outc(vec3 c){ vec3 h = .7 + .3 * (1. - exp(-(c - .7) / .3)); c = mix(c, h, step(.7, c)); return pow(max(c, 0.), vec3(1. / 2.2)); }
+  float hash(vec2 p){ p = fract(p * vec2(123.34, 345.45)); p += dot(p, p + 34.345); return fract(p.x * p.y); }
+  float noise(vec2 p){ vec2 i = floor(p), f = fract(p); f = f * f * (3. - 2. * f); return mix(mix(hash(i), hash(i + vec2(1, 0)), f.x), mix(hash(i + vec2(0, 1)), hash(i + vec2(1, 1)), f.x), f.y); }
+  vec3 grad(vec3 d){ float y = max(d.y, 0.), g = exp(-pow((atan(d.x, -d.z) + .55) * .9, 2.)); vec3 c = mix(uHz + uSunC * .16 * g, uMd, smoothstep(0., .24, y)); return mix(c, uTp, smoothstep(.13, .62, y)); }
+  // how much of the turning light falls on a place: it is a tall fan, so rock, roses and boats are touched one after the other
+  float beamAt(vec3 P){ vec2 v = P.xz; float r = length(v), a = dot(v / max(r, .01), normalize(uB.xz)); return uOn * exp(-(1. - a * a) * 34.) * smoothstep(1.2, 4., r) / (1. + r * .018); }
+  vec3 air(vec3 c, vec3 W, float d){ return mix(c, grad(normalize(vec3(W.x - uCP.x, .04 * d, W.z - uCP.z))), 1. - exp(-max(d - 26., 0.) * .0052)); }
+  vec3 rainbow(float t){ return clamp(vec3(abs(t * 6. - 3.) - 1., 2. - abs(t * 6. - 2.), 2. - abs(t * 6. - 4.)), 0., 1.); }
+  ` + CN.PICK + CN.LIGHT;
+  const MESHV = `layout(location=0) in vec3 p; layout(location=1) in vec3 n; layout(location=2) in vec3 c; layout(location=3) in float m; layout(location=4) in vec2 uv; layout(location=5) in vec4 iA; layout(location=6) in vec4 iB; layout(location=7) in vec4 iC;
+  uniform mat3 uR; uniform vec3 uO; out vec3 W, N, C, Lo; out vec2 U; flat out float Mt;
+  void main(){ vec3 q = p, k = n; float s1 = sin(iB.x), c1 = cos(iB.x), s2 = sin(iB.y), c2 = cos(iB.y), s3 = sin(iB.z), c3 = cos(iB.z);
+    if (m > 29.5 && m < 30.5) { float f = iB.w * abs(p.x) * abs(p.x) * 2.2; q.y += f; q.x *= 1. - .25 * abs(iB.w) * abs(p.x); }
+    mat3 T = mat3(c1, 0., -s1, 0., 1., 0., s1, 0., c1) * mat3(1., 0., 0., 0., c2, s2, 0., -s2, c2) * mat3(c3, s3, 0., -s3, c3, 0., 0., 0., 1.);
+    W = uR * (T * q * iA.w + iA.xyz) + uO; N = uR * (T * k); C = mix(c, c * iC.rgb, iC.a); Lo = p; Mt = m; U = uv; gl_Position = proj(vec3(W.x, W.y * uMir, W.z)); }`;
+  const FULL = `#version 300 es
+    out vec2 v; void main(){ v = vec2(gl_VertexID == 1 ? 3. : -1., gl_VertexID == 2 ? 3. : -1.); gl_Position = vec4(v, .999999, 1.); }`;
+  const WINS = WIN.map(([a, y]) => `vec3(${(Math.sin(a) * (IR - .25)).toFixed(3)},${(y + .6).toFixed(3)},${(Math.cos(a) * (IR - .25)).toFixed(3)})`).join(',');
+  const SRC = {
+    bg: [FULL, COM + `in vec2 v; out vec4 o;
+    vec2 fb(vec2 q, int N){ float s = 0., a = .5, c = 0.; for (int i = 0; i < N; i++) { s += a * noise(q); if (i == 2) c = s; q = mat2(.86, .5, -.5, .86) * q * 2.07 + 11.3; a *= .5; } return vec2(s, c); }
+    void main(){ vec3 d = normalize(uCR * vec3((v - uSh) / uF, -1.)); d.y *= uMir; float y = max(d.y, 0.), a = atan(d.x, -d.z); vec3 c = grad(d);
+      // stars, then long clouds in two heights: lit from below by the sun that has gone, and by the beam
+      vec2 sq = vec2(a, y) * 105., si = floor(sq), sf = fract(sq) - .5 - (vec2(hash(si + 7.), hash(si + 3.)) - .5) * .6; float sh = hash(si), st = step(.985, sh) * smoothstep(.09 + .14 * fract(sh * 913.), .02, length(sf)) * smoothstep(.22, .6, y); c += uStar * st * (.35 + .65 * pow(.5 + .5 * sin(uT * 1.1 + a * 900.), 2.)) * vec3(.9, .93, 1.);
+      vec2 q = vec2(a * 2.3, y * 6.2 + a * .32) + vec2(uT * .0045, 0.); float k = 0., k2 = 0.; if (y > .012 && y < 1.2) { vec2 q1 = q * vec2(1.35, 2.9) + fb(q * vec2(1., 1.7) + 3.7, 2).x * 1.5 + 6., f = fb(q1, uMir < 0. ? 3 : 5); k = f.x; if (k > .44) k2 = fb(q1 + vec2(.06, -.20), 3).y + k - f.y; } float cl = smoothstep(.47, .76, k) * smoothstep(.015, .10, y), lit = clamp(.5 + (k2 - k) * 5.5, 0., 1.);
+      vec3 cc = mix(mix(uTp, uMd, .55) * .92, mix(uSunC, uHz, .45) * 1.02, lit * (1. - .45 * smoothstep(.1, .8, y))); vec2 bd = normalize(uB.xz); float bk = uOn * (exp(-pow(abs(dot(normalize(d.xz), vec2(-bd.y, bd.x))) * 2.6, 2.)) * .8 + .12) * smoothstep(.10, .34, y) * smoothstep(1.2, .45, y); cc += uLamp * bk * (.30 + .30 * lit); c = mix(c, cc, cl * mix(.86, .78, uDay)); c += uLamp * bk * .035;
+      float s = acos(clamp(dot(d, normalize(vec3(-.52, .035, -.85))), -1., 1.)); c += uSunC * (.20 * exp(-s * 5.) + Q(.14, .22) * exp(-s * 14.)); c = mix(c, mix(uHz, uSunC, .25), .35 * smoothstep(.02, .0, y)); c += (hash(v * 517. + .5) - .5) * .006; o = Q(vec4(outc(c), 1.), vec4(clamp(c, 0., 12.), 90.)); }`],
+    mesh: [COM + MESHV, COM + CN.SHADE + `in vec3 W, N, C, Lo; in vec2 U; flat in float Mt; out vec4 o; const vec3 WN[7] = vec3[7](${WINS});
+    vec3 bump(vec3 n, vec3 P, float f, float h){ if (uMir < 0.) return n; vec3 t = normalize(abs(n.y) < .9 ? cross(n, vec3(0., 1., 0.)) : vec3(1., 0., 0.)), b = cross(n, t); vec2 q = vec2(dot(P, t), dot(P, b)) * f + P.y * f * .3; float fw = fwidth(q.x) + fwidth(q.y); if (fw > 1.4) return n; float e = .22, a = noise(q) + .5 * noise(q * 2.3 + 4.), x = noise(q + vec2(e, 0.)) + .5 * noise((q + vec2(e, 0.)) * 2.3 + 4.), y = noise(q + vec2(0., e)) + .5 * noise((q + vec2(0., e)) * 2.3 + 4.); return normalize(n - (t * (x - a) + b * (y - a)) * h / e * smoothstep(1.4, .4, fw)); }
+    float is(float a){ return step(abs(Mt - a), .5); }
+    void main(){ if (uMir < 0. && W.y < 0.) discard; vec3 cp = vec3(uCP.x, uCP.y * uMir, uCP.z), V = normalize(cp - W), n = normalize(N), c, al = C, f0 = vec3(.04); if (dot(n, V) < 0.) n = -n; float ro = .6, dz = length(cp - W), wr = 0., thin = 0.;
+      if (is(17.) > .5) { c = C * mix(1.2, Q(1.2, 2.3), uPw); c *= .85 + .15 * smoothstep(0., .5, U.x); o = Q(vec4(outc(c), 1.), vec4(c, dz)); return; }
+      if (is(27.) > .5) { float g = smoothstep(1.1, .1, U.x); c = C * vec3(1., .80, .56) * mix(.75, Q(1.25, 2.3), g) * (.9 + .1 * sin(uT * 2.3 + W.x * 5.)) * (1. - .12 * smoothstep(.06, .0, abs(fract(U.y * 4.) - .5))); c *= mix(.8, 1., uPw); o = Q(vec4(outc(c), 1.), vec4(c, dz)); return; }
+      if (is(29.) > .5) { vec2 q = vec2(U.y, U.x); vec3 s = mix(uHz + uSunC * .2, uMd, smoothstep(.12, .9, q.y)); s = mix(s, uTp, smoothstep(.5, 1.3, q.y) * .6); float k = noise(q * vec2(3., 9.) + W.y + uT * .02); s += uSunC * .22 * smoothstep(.5, .8, k); s = mix(uDeep + uHz * .3 * noise(q * vec2(6., 70.)), s, smoothstep(.26, .27, q.y)); o = Q(vec4(outc(s * 1.1), 1.), vec4(s * 1.45, dz)); return; }
+      if (is(32.) > .5) { float f = fract(U.x * 9.), e = smoothstep(.12, .10, U.x); c = uLamp * uOn * (mix(.55, 1.35, f) * (1. - .5 * U.x) + 1.6 * e) * (.92 + .08 * cos(U.y * 37.7)); c += rainbow(fract(U.x * 4.5 + U.y)) * .16 * f; o = Q(vec4(outc(c), 1.), vec4(c, dz)); return; }
+      if (is(18.) > .5) { // cut glass: rings round the bull's-eye of each of the six panels, bands of prisms above and below; colours part a little
+        float sg = floor(U.y * 6.), x = (fract(U.y * 6.) - .5) * 1.02 * .58, y = Lo.y, r = length(vec2(x, y)), band = step(.36, abs(y)); float q = mix(r * 19., abs(y) * 24., band), f = fract(q), eye = smoothstep(.052, .045, r); vec2 dr = band > .5 ? vec2(0., sign(y)) : vec2(x, y) / max(r, .001); float tl = mix((f - .25) * 1.15, 0., eye); vec3 T = normalize(cross(vec3(0., 1., 0.), n)), m = normalize(n + (T * dr.x + vec3(0., 1., 0.) * dr.y) * tl);
+        float nv = clamp(dot(m, V), 0., 1.), F = .05 + .95 * pow(1. - nv, 4.); vec3 R = reflect(-V, m), rf = grad(vec3(R.x, abs(R.y), R.z)) * 1.1, c0 = vec3(0.); vec3 to = normalize(cp - LP);
+        for (int i = 0; i < 3; i++) { vec3 g = refract(-V, m, 1. / (1.44 + .035 * float(i))); float up = g.y, l = pow(max(dot(normalize(LP - W + vec3(0., 0., 0.)), g), 0.), 3.); vec3 e = grad(vec3(g.x, abs(up) * .9, g.z)) * .55 + uLamp * uOn * (.30 + 1.25 * l * l); c0[i] = e[i]; }
+        float li = smoothstep(.06, .0, min(f, 1. - f)) * (1. - eye); c = mix(c0, rf, F); c += rainbow(fract(q * .5 + dot(V, T) * 1.3 + uT * .03)) * .30 * uPr * smoothstep(.2, .9, f) * (1. - eye); c *= 1. - .34 * li; float bl = pow(max(dot(normalize(vec3(to.x, 0., to.z)), normalize(uB)), 0.), 24.); c += uLamp * uOn * (eye * 1.6 + .5 * bl); c += uLamp * .9 * pow(max(dot(reflect(-LD, m), V), 0.), 90.); o = Q(vec4(outc(c), 1.), vec4(clamp(c, 0., 6.), dz)); return; }
+      if (is(10.) + is(28.) > .5) { n = bump(n, W, 7., .035); float g = noise(vec2(atan(W.x, W.z) * 5., W.y * .6)) * .6 + noise(vec2(atan(W.x, W.z) * 21., W.y * 1.6)) * .4; al *= .90 + .14 * g; ro = .62; if (is(28.) > .5) { float h = fract((W.y - 1.2) / 3.6) * 3.6, k = atan(W.x - 200., W.z) / 6.28318 * 14.; float pn = max(smoothstep(.030, .016, abs(abs(fract(k) - .5) - .38) * .95), smoothstep(.03, .016, min(abs(h - .35), abs(h - 3.25)))) * step(abs(fract(k) - .5), .40) * step(.32, h) * step(h, 3.28); al *= 1. - .30 * pn; } }
+      else if (is(11.) > .5) { n = bump(n, W, 3.2, .34); float g = noise(W.xz * 2.2 + W.y * 1.7) * .6 + noise(W.zy * 6. + W.x * 3.) * .4, wet = smoothstep(.75, .1, W.y); al *= .62 + .8 * g; al = mix(al, al * vec3(.62, .82, .52) * 1.25, smoothstep(.55, .9, n.y) * smoothstep(.35, .7, noise(W.xz * 1.3 + 3.)) * smoothstep(.8, 1.6, W.y) * .8); al *= mix(1., .42, wet); ro = mix(.85, .28, wet); }
+      else if (is(12.) + is(31.) > .5) { if (is(31.) > .5) al *= .80 + .4 * hash(vec2(floor(W.y / 0.182 + .4), 3.)); al *= .82 + .26 * noise(vec2(Lo.x * 3., Lo.z * 26. + Lo.y * 30.)); ro = .32; } else if (is(13.) > .5) ro = .4;
+      else if (is(14.) > .5) { f0 = C; ro = .27; } else if (is(15.) > .5) { ro = .6; wr = .3; thin = .45; } else if (is(16.) > .5) { ro = .45; wr = .1; thin = .35; } else if (is(19.) > .5) ro = .30; else if (is(20.) > .5) { ro = .5; wr = .25; al *= vec3(1.02, .98, .96); } else if (is(21.) > .5) ro = .38; else if (is(25.) + is(22.) + is(23.) > .5) { ro = .55; wr = .25; thin = .25; } else if (is(30.) > .5) thin = .4;
+      float nv = clamp(dot(n, V), 0., 1.), met = is(14.);
+      if (uIn > .5) { // inside: the lamp of the lens far above and the last light through the windows
+        vec3 P = W - vec3(${IX}., 0., 0.), T = vec3(0., ${(IH + 1.2).toFixed(2)}, 0.) - P; float d = length(T); T /= d; float s = Q(1., shade(W, n)), top = (max(dot(n, T), 0.) * .92 + .08) * s * (.62 + 8. / (3. + d)); vec3 L = uLamp * uOn * top * 1.05, w3 = vec3(0.); for (int i = 0; i < 7; i++) { vec3 e = WN[i] - P; float r2 = dot(e, e); e /= sqrt(r2); w3 += (max(dot(n, e), 0.) * .85 + .15) / (r2 + .5); }
+        L += mix(uSunC, uHz, .35) * w3 * 2.6 + uAmb * .24; c = al * L * mix(1., .25, met); vec3 R = reflect(-V, n); float sp = pow(max(dot(R, T), 0.), mix(160., 14., ro)); c += uLamp * uOn * sp * f0 * mix(3., .9, ro) * s + f0 * met * (uAmb * .8 + uHz * .35 * (R.y * .5 + .5) + uLamp * uOn * .5 * max(R.y, 0.));  o = Q(vec4(outc(c), 1.), vec4(clamp(c, 0., 12.), dz)); return; }
+      float s = Q(1., uMir < 0. ? 1. : shade(W, n)), nl = dot(n, LD), df = clamp((nl + wr) / (1. + wr), 0., 1.) * s; vec3 am = mix(uDeep * .55 + uHz * .22, uAmb, smoothstep(-.8, .8, n.y)), R = reflect(-V, n), ev = grad(vec3(R.x, abs(R.y), R.z)) * mix(.5, 1., step(0., R.y));
+      float oc = is(10.) * step(length(W.xz), 1.9) * smoothstep(1., .0, (W.y - ${Y0.toFixed(1)}) / .9) * .45 + smoothstep(.55, 0., ${(YG - .06).toFixed(2)} - W.y) * step(W.y, ${(YG - .06).toFixed(2)}) * step(length(W.xz), 1.8) * .35; am *= 1. - oc;
+      c = al * (1. - met) * (am + uKey * df + uSunC * thin * .30 * pow(max(dot(-V, LD), 0.), 1.)); c += envB(f0, nv, ro) * ev * mix(.35, 1.15, met) * mix(1., .4, ro) * (1. - oc); c += min(uKey * 2.2 * s * ggx(n, V, LD, ro, f0), vec3(2.4)); c += pow(1. - nv, 3.) * uHz * .16 * mix(.5, 1., s);
+      vec3 T = LP - W; T.y *= .25; T = normalize(T); float bm = beamAt(W); if (W.y > ${(YG - .1).toFixed(2)}) bm = 0.; c += al * uLamp * bm * (.25 + .85 * max(dot(n, T), 0.)) * 1.15;
+      vec3 e = uPl - W; float r2 = dot(e, e); c += al * uLamp * vec3(1., .82, .6) * (max(dot(n, e / sqrt(r2)), 0.) * .8 + .2) * .85 / (r2 + .55) * mix(.5, 1., uPw);
+      if (W.y > ${(YG - .05).toFixed(2)}) { vec3 g = LP - W; float d2 = dot(g, g), il = uOn * (max(dot(n, g / sqrt(d2)), 0.) * .85 + .10) / (d2 * 1.2 + .5); c += (al * (1. - met) + f0 * met * .8) * uLamp * il * 1.15; float a = atan(W.x, W.z) - atan(uB.x, uB.z), h = fract(a * .955 + W.y * .8 + .1 * sin(W.y * 7.)); c += al * rainbow(fract(h * 1.7)) * uPr * uOn * .50 * smoothstep(.0, .12, h) * smoothstep(.55, .42, h) * (.35 + .65 * max(dot(n, g / sqrt(d2)), 0.)) / (d2 * .5 + .7); }
+      c = air(c, W, dz); o = Q(vec4(outc(c), 1.), vec4(clamp(c, 0., 12.), dz)); }`],
+    glass: [COM + MESHV, COM + `in vec3 W, N, C, Lo; in vec2 U; flat in float Mt; out vec4 o; void main(){ if (uMir < 0. && W.y < 0.) discard; vec3 cp = vec3(uCP.x, uCP.y * uMir, uCP.z), V = normalize(cp - W), n = normalize(N); n *= sign(dot(n, V)); float a = floor(U.y * 12.) + .5; vec3 m = vec3(sin(a / 12. * 6.28318), 0., cos(a / 12. * 6.28318)); m *= sign(dot(m, V)); vec3 R = reflect(-V, m); float F = .05 + .95 * pow(1. - abs(dot(m, V)), 5.); vec3 c = grad(vec3(R.x, abs(R.y), R.z)) * F * 1.2 + uLamp * uOn * .035; c += uKey * .25 * smoothstep(.10, .0, abs(fract(U.y * 12.) - .30 - U.x * .25)) * .35; o = vec4(Q(outc(c) * .6, c), 0.); }`],
+    sh: CN.CAST,
+    water: [COM + `out vec3 W; void main(){ vec2 v = vec2(gl_VertexID & 1, gl_VertexID >> 1) * 2. - 1.; W = vec3(v.x * 600. + uCP.x, 0., v.y * 600. + uCP.z); gl_Position = proj(W); }`, COM + `in vec3 W; out vec4 o; uniform sampler2D uRef; uniform vec2 uRes; uniform vec4 uBt;
+    vec2 waves(vec2 p, float k){ vec2 g = vec2(0.); float s = .085; for (int i = 0; i < 6; i++) { float a = 1.25 + 1.5 * sin(float(i) * 2.4); vec2 D = vec2(cos(a), sin(a)); float x = dot(D, p) * k + uT * sqrt(k) * 1.35 + float(i) * 1.7, h = exp(sin(x) - 1.) * cos(x); g += D * h * s * smoothstep(2.4, .7, fwidth(x)); p += D * h * (.3 / k); k *= 1.52; s *= .92; } return g; }
+    float edge(float a){ return 5.7 + .5 * sin(a * 2. + .6) + .35 * sin(a * 3. + 2.) + .25 * sin(a * 5. + 1.); }
+    void main(){ vec3 V = uCP - W; float d = length(V); V /= d; vec2 g = waves(W.xz, .85) * 1.15; vec2 p = W.xz * 3.1 + uT * vec2(.12, .2); float e = .1, n0 = noise(p); g += .10 * smoothstep(1.3, .3, fwidth(p.x) + fwidth(p.y)) * vec2(noise(p + vec2(e, 0.)) - n0, noise(p + vec2(0., e)) - n0) / e;
+      vec2 b = W.xz - uBt.xy, f = uBt.zw, l = vec2(dot(b, f), dot(b, vec2(-f.y, f.x))); float back = -l.x - .6, vv = abs(l.y) - back * .30, bw = smoothstep(0., .7, back) * exp(-max(back, 0.) * .28); g += normalize(vec2(-f.y, f.x) * sign(l.y) + .3 * f) * sin(vv * 13.) * exp(-abs(vv) * 5.) * bw * .26; float dk = smoothstep(1.35, .7, length(l / vec2(2.3, .85)));
+      vec3 n = normalize(vec3(-g.x, 1., -g.y)); float nv = max(dot(n, V), 0.), F = .035 + .965 * pow(1. - nv, 4.); vec2 uv = gl_FragCoord.xy / uRes, of = vec2(dot(g, uCR[0].xz), -dot(g, normalize(uCR[2].xz + 1e-4)) * mix(1.9, .6, V.y)) * .42 * clamp(9. / d, .14, 1.); vec3 r = vec3(0.); for (int i = 0; i < 3; i++) { vec3 t = texture(uRef, clamp(uv + of * (.55 + .6 * float(i)), .002, .998)).rgb; r += Q(pow(t, vec3(2.2)), t); } r /= 3.;
+      vec3 c = mix(uDeep * (1. + 1.6 * g.x), r, clamp(F * .90 + .10, 0., 1.)); vec3 R = reflect(-V, n); R.y = abs(R.y); c += uSunC * .30 * pow(max(dot(R, normalize(vec3(-.52, .07, -.85))), 0.), 180.);
+      float bm = beamAt(W); c += uLamp * bm * (.05 + .75 * pow(clamp(g.x * 2.2 + g.y * 2.2 + .28, 0., 1.), 3.)); vec2 q = uPl.xz - W.xz; float r2 = dot(q, q) + uPl.y * uPl.y; c += uLamp * vec3(1., .7, .42) * .05 / (r2 * .25 + .4);
+      // foam where the sea breathes against the rock
+      float a = atan(W.z * 1.12, W.x), rr = length(vec2(W.x, W.z * 1.12)) / edge(a), br = .035 * sin(uT * .8 + a * 3.), fm = noise(W.xz * 3.4 + uT * .10) * .6 + noise(W.xz * 9. - uT * .16) * .4, ring = smoothstep(1.20 + br * 1.4 + .10 * noise(vec2(a * 6., uT * .12)), .98, rr); c = mix(c, (uAmb * 1.1 + uKey * .55 + uHz * .25), clamp(smoothstep(.56, .92, fm * .75 + ring * .36), 0., 1.) * clamp(ring, 0., 1.) * .8); c = mix(c, c * .45, dk * .75);
+      vec3 far = grad(vec3(-V.x, .012, -V.z)); c = mix(c, far * .93, (1. - exp(-max(d - 40., 0.) * .0062)) * .86); o = Q(vec4(outc(c), 1.), vec4(clamp(c, 0., 12.), d)); }`],
+    // the beam: the light gathered along the line of sight past a cone, worked out in one step; its depth lets the tower hide it
+    beam: [FULL, COM + `in vec2 v; out vec4 o; uniform float uSg, uCa; void main(){ vec3 d = normalize(uCR * vec3((v - uSh) / uF, -1.)), P0 = vec3(uCP.x, uCP.y, uCP.z), B = uB * uSg, L = LP; if (uMir < 0.) { B.y = -B.y; L.y = -L.y; } vec3 w = P0 - L; float b = dot(d, B), e = dot(d, w), f = dot(B, w), k = max(1. - b * b, 1e-4), t = (b * f - e) / k, s = (f - b * e) / k; if (t < .3) t = .3; s = dot(P0 + d * t - L, B); if (s < 0.) { s = 0.; t = max(.3, -e); } vec3 X = P0 + d * t; float r = length(X - (L + B * s)), wd = .20 + s * .072, q = r / wd; if (q > 2.0) discard; float a = exp(-q * q * 1.9) * (1. - exp(-s * 1.7)); a *= .62 * exp(-s * .030) / (1. + s * .045) * mix(1.4, .8, smoothstep(0., 9., s)) * min(1. / sqrt(k), 2.2); float m = noise(X.xz * .32 + vec2(uT * .11, X.y * .4)) * .6 + noise(X.xy * .9 - uT * .13) * .4; a *= .72 + .56 * m; a *= smoothstep(.35, 3., t) * uOn; /* towards the eye it is a soft veil, never a flash, and it stays quiet behind the words */ a *= mix(1., .16, smoothstep(.62, .96, b * b)) * mix(1., .30, uCa * smoothstep(.26, .50, v.y * uMir)); if (a < .002) discard;
+      vec4 p = proj(X); gl_FragDepth = clamp(p.z / p.w * .5 + .5, 0., .99999); vec3 c = uLamp * a * (1. + .5 * exp(-q * q * 9.)); o = vec4(Q(outc(c) * .75, c), 0.); }`],
+    glow: [COM + `layout(location=0) in vec4 iP; layout(location=1) in vec4 iC; out vec2 v; out vec3 c; void main(){ v = vec2(gl_VertexID & 1, gl_VertexID >> 1) * 2. - 1.; vec4 q = proj(vec3(iP.x, iP.y * uMir, iP.z)); q.xy += v * iP.w * uF; c = iC.rgb * iC.a; q.z -= .02 * q.w * step(.5, iP.w) * 0.; gl_Position = q; }`, `#version 300 es
+    precision highp float; in vec2 v; in vec3 c; out vec4 o; void main(){ float r = length(v), a = pow(max(0., 1. - r), 2.6); if (a < .003) discard; o = vec4(c * a, 0.); }`],
+    veil: [FULL, `#version 300 es
+    precision highp float; uniform vec4 uC; out vec4 o; void main(){ o = uC; }`]
+  };
+
+  // two hours of the same evening: «a» at the start of the page, «b» at its end
+  function theme(tpl) {
+    const L = tpl.lux.sea, h = q => ({ hz: lin(q.sky[0]), md: lin(q.sky[1]), tp: lin(q.sky[2]), deep: lin(q.deep), sun: lin(q.sun), key: q.key, amb: q.amb, star: q.star || 0, pw: q.pw == null ? 1 : q.pw });
+    return { c: Object.assign({ wall: '#F7F1EA', band: '#8E2F45', gold: '#D9AE62', iron: '#2B2430', stone: '#D9CDC2', cream: '#F4E6D2', roof: '#7E2A3D', door: '#6B2438', win: '#FFD793', rock: '#6A5A62', rock2: '#8C7A7C', boat: '#A9653A', boat2: '#6E3A22', petal: ['#F3B2BE', '#C9566F'], leaf: '#3F5B3C', leaf2: '#7C9458', suit: '#20202C', dress: '#FFF8F2', step: '#C9AE94' }, L.c), a: h(L.a), b: h(L.b), lamp: lin(L.lamp || '#FFE3B0'), day: L.day ? 1 : 0, beam: L.beam == null ? 1 : L.beam };
+  }
+
+  // create(host, {theme, tick}) draws the sea.
+  // o.tick(S, now, {asp}) sets S.cam { x, y, z, yaw, pitch, hv, sx, sy }, S.set (0 outside, 1 inside the tower), S.on (the lamp),
+  // S.day (0..1 between the two hours), S.boat (0 far out, 1 at the landing), S.at ('boat' | 'top': where the couple stands), S.bay
+  // (0..1 how many small boats have come), S.calm (0..1: words stand in the upper part of the picture), S.mine (0..1 the boat of this guest), S.fade { k, c }, S.aim (a direction for the beam, or null)
+  function create(host, o) {
+    const th = o.theme, S = { cam: { x: 0, y: 3, z: 30, yaw: 0, pitch: .1, hv: .42, sx: 0, sy: 0 }, set: 0, on: 1, day: 0, boat: .4, at: 'boat', bay: 0, mine: 0, fade: { k: 0, c: [0, 0, 0] }, aim: null, ang: o.ang == null ? -2.25 : o.ang, prism: 0, spin: .5, calm: 0 };
+    let gl, PR, G, TX = {}, last = 0, RG = null, late = null, inner = null; const BUF = {}, small = matchMedia('(pointer:coarse)').matches || innerWidth < 600;
+    const r = rnd(11), ROSE = [], LEAF = [], LAMPS = [], BAY = [];
+    // roses sit in drifts round the foot of the tower and thin out over the edge
+    for (let i = 0; ROSE.length < 130 && i < 4000; i++) { const a = r() * TAU, d = 1.9 + 2.7 * Math.pow(r(), 1.5), x = d * Math.cos(a), z = d * Math.sin(a) / 1.05, y = rockY(x, z); if (y < 1.0 || ns(x * .9 + 5, z * .9 + 2) < .43 || (z > 1.5 && x > -3.1 && x < .15 && Math.abs(x + .42 + (z - 2.05) * .95) < .85) || (x > 1.6 && x < 3.9 && z > -1.7 && z < .25)) continue; const s = .10 + .10 * r(); ROSE.push([x, y + .07 + .20 * r(), z, s, r() * 6, (r() - .3) * .9, (r() - .5) * .9, 0, 1, .82 + .3 * r(), .86 + .25 * r(), 1]); for (let k = 0; k < 3; k++) LEAF.push([x + (r() - .5) * .35, y + .03 + .16 * r(), z + (r() - .5) * .35, .15 + .15 * r(), r() * 6.3, -.7 * r(), (r() - .5), 0, .8 + .4 * r(), .8 + .4 * r(), 1, 1]); }
+    for (let i = 0; i < 26; i++) { const t = i / 25, side = i & 1 ? 1 : -1, z = lerp(7.4, 21, t), x = lerp(-2.4, .4, t) + side * (1.5 + 1.9 * r()) + 1.0 * Math.sin(t * 4); LAMPS.push([x, z, .9 + .5 * r(), r()]); }
+    for (let i = 0; i < 34; i++) { const a = lerp(-.25, PI + .25, (i * .618 + .1) % 1), d = 11.5 + 26 * ((i * .37 + .08) % 1); BAY.push([d * Math.cos(a) * 1.05, d * Math.sin(a) + 1, r() * 6.3, r()]); }
+    const STEP = Array.from({ length: STEPS }, (_, i) => [0, (i + 1) * SR, 0, 1, i * SA, 0, 0, 0, 1, 1, 1, 0]), NG = 8;
+    function init(g, programs) {
+      gl = g; PR = programs; RG = o.plain ? null : CN.rig(gl, SRC, { map: small ? 1024 : 1536 }); G = {}; Object.keys(keep(th).jobs).forEach(k => { if (!ROOM.includes(k) && !(o.solo ? k === 'pair' || k === 'veil' : k === 'posy')) G[k] = SC.upload(gl, get(th, k), [3, 3, 3, 1, 2]); });
+      const inst = (k, n, data) => { const b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, data || n * 48, data ? gl.STATIC_DRAW : gl.DYNAMIC_DRAW); gl.bindVertexArray(G[k].va); [5, 6, 7].forEach((l, i) => { gl.enableVertexAttribArray(l); gl.vertexAttribPointer(l, 4, gl.FLOAT, false, 48, i * 16); gl.vertexAttribDivisor(l, 1); }); gl.bindVertexArray(null); BUF[k] = { b, n, a: data || new Float32Array(n * 12) }; }, still = L => new Float32Array([].concat(...L));
+      inst('rose', ROSE.length, still(ROSE)); inst('leaf', LEAF.length, still(LEAF)); inst('lamp', LAMPS.length); inst('small', BAY.length + 1); inst('gull', NG);
+      { const va = gl.createVertexArray(), b = gl.createBuffer(), n = 150; gl.bindVertexArray(va); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, n * 32, gl.DYNAMIC_DRAW); [0, 1].forEach(l => { gl.enableVertexAttribArray(l); gl.vertexAttribPointer(l, 4, gl.FLOAT, false, 32, l * 16); gl.vertexAttribDivisor(l, 1); }); gl.bindVertexArray(null); BUF.glow = { va, b, n, a: new Float32Array(n * 8) }; }
+      TX.ref = null; TX.rw = 0; late = null; const mine = gl; setTimeout(() => { if (!mine.isContextLost()) inner(); }, o.still && !o.all ? 2147483000 : 1600);
+      function well() { ROOM.forEach(k => { G[k] = SC.upload(gl, get(th, k), [3, 3, 3, 1, 2]); }); inst('step', STEPS, still(STEP)); late = true; } inner = () => { if (!late) well(); };
+    }
+    function mirror(w, h, film) {
+      if (TX.rw === w && TX.rh === h && TX.rk === film) return; TX.rk = film; if (TX.ref) { gl.deleteTexture(TX.ref); gl.deleteRenderbuffer(TX.rd); gl.deleteFramebuffer(TX.rf); } TX.rw = w; TX.rh = h; TX.ref = gl.createTexture(); gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, TX.ref); gl.texStorage2D(gl.TEXTURE_2D, 1, film ? gl.RGBA16F : gl.RGBA8, w, h); [gl.TEXTURE_MIN_FILTER, gl.TEXTURE_MAG_FILTER].forEach(k => gl.texParameteri(gl.TEXTURE_2D, k, gl.LINEAR)); [gl.TEXTURE_WRAP_S, gl.TEXTURE_WRAP_T].forEach(k => gl.texParameteri(gl.TEXTURE_2D, k, gl.CLAMP_TO_EDGE));
+      TX.rd = gl.createRenderbuffer(); gl.bindRenderbuffer(gl.RENDERBUFFER, TX.rd); gl.renderbufferStorage(gl.RENDERBUFFER, gl.DEPTH_COMPONENT24, w, h); TX.rf = gl.createFramebuffer(); gl.bindFramebuffer(gl.FRAMEBUFFER, TX.rf); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, TX.ref, 0); gl.framebufferRenderbuffer(gl.FRAMEBUFFER, gl.DEPTH_ATTACHMENT, gl.RENDERBUFFER, TX.rd); gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+    }
+    const ID = rz(0);
+    function draw(now, v) {
+      if (!(RG && RG.state < 2 && RG.ready())) return paint(now, v, false);
+      if (RG.fresh) { paint(now, v, false); RG.keep(v.W, v.H); }
+      paint(now, v, true);
+    }
+    // where the boat is on its way to the landing
+    const way = k => { const z = lerp(27, 8.1, k), x = lerp(5.5, -2.9, sm(0, 1, k)) + 1.0 * Math.sin(k * PI), e = .01, x2 = lerp(5.5, -2.9, sm(0, 1, k + e)) + Math.sin((k + e) * PI), z2 = lerp(27, 8.1, k + e); return { x, z, yaw: Math.atan2(-(z2 - z), x2 - x) }; };
+    S.way = way;
+    function paint(now, v, film) {
+      const { px, py, rm } = v; let { W, H } = v; if (film) { const z = RG.size(W, H, small ? 9e5 : 1.1e6); if (!z) return paint(now, v, false); [W, H] = z; }
+      const t = rm ? 5 : now / 1000, dt = Math.min(.05, last ? now / 1000 - last : .016), asp = W / H; last = now / 1000;
+      if (S.aim == null) S.spin = lerp(S.spin, 1, 1 - Math.exp(-dt * .8)); else S.spin = 0; if (!rm && !o.still) { if (S.aim == null) S.ang += dt * .36 * S.spin; else { let q = S.aim - S.ang; q -= PI * Math.round(q / PI); S.ang += q * (1 - Math.exp(-dt * 9)); } }
+      if (o.tick) o.tick(S, now, Object.assign(v, { asp }));
+      const c = S.cam, inn = S.set > .5; if (inn && !late) inner(); const CR = mul(ry(c.yaw - px * (inn ? .05 : .022)), mul(rx(c.pitch - py * .012), rz(c.roll || 0))), CP = [c.x, c.y, c.z], fy = 1 / c.hv, d = S.day, A = th.a, Z = th.b, q3 = k => mix(A[k], Z[k], d), on = S.on * th.beam, pw = lerp(A.pw, Z.pw, d);
+      const B = nor([Math.sin(S.ang), .035, Math.cos(S.ang)]), wy = way(S.boat), bob = rm ? 0 : .035 * Math.sin(t * 1.1), BR = mul(ry(wy.yaw), mul(rz(rm ? 0 : .018 * Math.sin(t * .9 + 1)), rx(rm ? 0 : .030 * Math.sin(t * 1.25)))), BO = [wy.x, bob, wy.z], lamp = app(BR, lampAt).map((x, i) => x + BO[i]), PL = S.set > .5 ? [0, -50, 0] : S.at === 'boat' || c.y < 9 ? lamp : [0, -50, 0];
+      const GL = BUF.glow.a, LC = th.lamp, warm = [1, .62, .30]; let ng = 0; const glow = (x, y, z, s, col, k) => { if (film) k *= .8; if (ng < BUF.glow.n && k > .003) GL.set([x, y, z, s, col[0], col[1], col[2], k], ng++ * 8); }, put = (a, i, q) => a.set(q, i * 12);
+      if (!inn) {
+        LAMPS.forEach((q, i) => { const y = rm ? 0 : .02 * Math.sin(t * 1.3 + i * 2), f = rm ? 1 : .88 + .12 * Math.sin(t * 5 + i * 3) * Math.sin(t * 3.1 + i); put(BUF.lamp.a, i, [q[0], y, q[1], q[2], i, .05 * Math.sin(t + i), .05 * Math.cos(t * .8 + i), 0, 1, .9 + .15 * q[3], .9 + .2 * q[3], 1]); glow(q[0], y + .2, q[1], .75 * q[2], warm, .34 * f * pw); });
+        BAY.forEach((q, i) => { const n = (i + .5) / BAY.length, k = clamp((S.bay * 1.12 - n) * 9, 0, 1), y = rm ? 0 : .04 * Math.sin(t * .9 + i * 2), dr = (1 - k) * 5, x = q[0] * (1 + dr * .08), z = q[1] + dr; put(BUF.small.a, i, [x, y, z, k > .01 ? .62 * sm(0, 1, k) : 0, q[2], .03 * Math.sin(t * .8 + i), .03 * Math.cos(t + i), 0, 1, 1, 1, 0]); if (k > .01) glow(x, y + .36, z, 1.1, warm, .42 * k * pw); });
+        { const k = clamp(S.mine, 0, 1), x = 2.6, z = 14.2 + (1 - sm(0, 1, k)) * 4, y = rm ? 0 : .04 * Math.sin(t); put(BUF.small.a, BAY.length, [x, y, z, k > .01 ? .95 * sm(0, .5, k) : 0, .7, .03 * Math.sin(t * .8), .03 * Math.cos(t), 0, 1, 1, 1, 0]); if (k > .01) glow(x, y + .5, z, 2.0, warm, .75 * k); }
+        for (let i = 0; i < NG; i++) { const a = -t * (.13 + .012 * i) + i * .9, R = 4.6 + (i % 4) * 1.5, y = 11.2 + (i % 5) * 1.0 + .5 * Math.sin(t * .4 + i), x = R * Math.cos(a), z = R * Math.sin(a) - 1; put(BUF.gull.a, i, [x, y, z, 1.05, -a + PI, .1, .28, rm ? .25 : .10 + .42 * Math.sin(t * (4.2 + .3 * i) + i * 2) * (.35 + .65 * Math.pow(.5 + .5 * Math.sin(t * .35 + i * 1.7), 2)), 1, 1, 1, 0]); }
+        ['lamp', 'small', 'gull'].forEach(k => { gl.bindBuffer(gl.ARRAY_BUFFER, BUF[k].b); gl.bufferSubData(gl.ARRAY_BUFFER, 0, BUF[k].a); });
+        glow(lamp[0], lamp[1], lamp[2], 1.3, warm, .55 * pw); const to = nor([CP[0], CP[1] - LY, CP[2]]), face = Math.pow(Math.max(0, Math.abs(B[0] * to[0] + B[1] * to[1] + B[2] * to[2])), 26), far = Math.hypot(CP[0], CP[1] - LY, CP[2]), near = sm(3, 14, far);
+        glow(0, LY, 0, lerp(1.5, 3.4, near), LC, on * lerp(.10, .55, near)); glow(0, LY, 0, lerp(2, 7.5, near), LC, on * face * lerp(.12, .20, near)); [[.10, 5.9], [-.42, 7.85], [.16, 9.7]].forEach(([a, y]) => { const R = radius(y) + .1; glow(R * Math.sin(a), y, R * Math.cos(a), .7, warm, .22 * pw); }); glow(2.75, 2.85, .3, 1.2, warm, .20 * pw);
+        if (S.prism > .01) for (let i = 0; i < 36; i++) { const a = i * 2.399 + t * .05, R = .5 + (i % 7) * .22, y = LY - .9 + (i * .37 % 1) * 2.0, h = (i * .16) % 1, k = Math.pow(.5 + .5 * Math.sin(t * 1.2 + i * 4), 3) * S.prism * on; glow(Math.sin(a) * R, y, Math.cos(a) * R, .035 + .03 * (i % 3), [Math.abs(h * 6 - 3) - 1, 2 - Math.abs(h * 6 - 2), 2 - Math.abs(h * 6 - 4)].map(x => .25 + .75 * clamp(x, 0, 1)), k * .9); }
+      } else { glow(IX, IH, 0, 2.2, LC, .75 * on); for (let i = 0; i < 44; i++) { const a = i * 2.399, R = .15 + (i % 6) * .15, y = CP[1] + .9 + ((i * .73 + t * .03) % 1) * 7; glow(IX + R * Math.sin(a + t * .05), y, R * Math.cos(a + t * .05), .016 + .010 * (i % 3), LC, .5 * Math.pow(.5 + .5 * Math.sin(t * .9 + i * 3), 2)); } }
+      gl.bindBuffer(gl.ARRAY_BUFFER, BUF.glow.b); gl.bufferSubData(gl.ARRAY_BUFFER, 0, GL);
+
+      const use = (k, mir) => { const { p, u } = film && RG.PR[k] || PR[k]; gl.useProgram(p); const f3 = (n, v) => u[n] && gl.uniform3fv(u[n], v), f1 = (n, v) => u[n] && gl.uniform1f(u[n], v); f3('uCP', CP); if (u.uCR) gl.uniformMatrix3fv(u.uCR, false, CR); if (u.uF) gl.uniform2f(u.uF, fy / asp, fy); if (u.uSh) gl.uniform2f(u.uSh, c.sx, c.sy); f1('uT', t % 4000); f1('uMir', mir); f3('uHz', q3('hz')); f3('uMd', q3('md')); f3('uTp', q3('tp')); f3('uDeep', q3('deep')); f3('uKey', q3('key')); f3('uAmb', q3('amb')); f3('uSunC', q3('sun')); f1('uStar', lerp(A.star, Z.star, d)); f1('uOn', on); f1('uIn', inn ? 1 : 0); f1('uPw', pw); f1('uPr', S.prism); f1('uDay', th.day); f3('uLamp', LC); f3('uB', B); f3('uPl', PL); if (film) RG.uniforms(u); return u; };
+      const one = (u, k, R, O) => { const g = G[k]; gl.uniformMatrix3fv(u.uR, false, R); gl.uniform3fv(u.uO, O); gl.vertexAttrib4f(5, 0, 0, 0, 1); gl.vertexAttrib4f(6, 0, 0, 0, 0); gl.vertexAttrib4f(7, 1, 1, 1, 0); gl.bindVertexArray(g.va); gl.drawElements(gl.TRIANGLES, g.n, gl.UNSIGNED_SHORT, 0); };
+      const many = (u, k, n, O) => { gl.uniformMatrix3fv(u.uR, false, ID); gl.uniform3fv(u.uO, O || [0, 0, 0]); gl.bindVertexArray(G[k].va); gl.drawElementsInstanced(gl.TRIANGLES, G[k].n, gl.UNSIGNED_SHORT, 0, n || BUF[k].n); };
+      const O0 = [0, 0, 0], top = S.at === 'top', PRt = top ? ry(S.topYaw == null ? .85 : S.topYaw) : mul(BR, ry(-PI / 2)), PO = top ? (S.topAt || [-.95, YG + .06, 1.12]) : app(BR, [-.35, -.03, 0]).map((x, i) => x + BO[i]), LR = ry(S.ang), HI = c.y > 9.5 && !inn && c.z < 12;
+      const world = (u, mir) => {
+        if (inn) { one(u, 'well', ID, [IX, 0, 0]); many(u, 'step', 0, [IX, 0, 0]); return; }
+        ['tower', 'head', 'door'].forEach(k => (k !== 'door' || !HI) && one(u, k, ID, O0)); if (mir > 0) one(u, 'rail', ID, O0); if (!HI) one(u, 'rock', ID, O0); if (mir > 0 && !HI) one(u, 'path', ID, O0); if (mir > 0) one(u, 'lens', LR, [0, LY, 0]); one(u, 'bulb', ID, [0, LY, 0]); if (mir > 0) one(u, 'brass', LR, [0, LY, 0]);
+        one(u, 'boat', BR, BO); if (o.solo) one(u, 'posy', ID, PO); else { if (mir > 0 || !top) one(u, 'pair', PRt, PO); one(u, 'veil', PRt, PO); } if (mir > 0 && !HI) { many(u, 'rose'); many(u, 'leaf'); } many(u, 'lamp'); if (S.bay > .01 || S.mine > .01) many(u, 'small'); many(u, 'gull');
+      };
+      const sky = mir => { use('bg', mir); gl.bindVertexArray(null); gl.depthMask(false); gl.drawArrays(gl.TRIANGLES, 0, 3); gl.depthMask(true); };
+      const lights = mir => { gl.enable(gl.BLEND); gl.depthMask(false); if (film) gl.blendFuncSeparate(gl.ONE, gl.ONE, gl.ZERO, gl.ONE); else gl.blendFunc(gl.ONE, gl.ONE); if (!inn) { if (mir > 0) one(use('glass', mir), 'glass', ID, O0); if (on > .01) { const u = use('beam', mir); gl.uniform1f(u.uCa, mir > 0 ? S.calm : 0); gl.bindVertexArray(null); [1, -1].forEach(s => { gl.uniform1f(u.uSg, s); gl.drawArrays(gl.TRIANGLES, 0, 3); }); } } use('glow', mir); gl.bindVertexArray(BUF.glow.va); gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, 4, ng); gl.disable(gl.BLEND); gl.depthMask(true); };
+      [0, 1, 2].forEach(i => { gl.activeTexture(gl.TEXTURE0 + i); gl.bindTexture(gl.TEXTURE_2D, null); });
+      if (film) { // three still maps: the whole rock, the top of the tower, the well
+        const cast = L => () => { const u = use('sh', 1); L(u); }, at = (C, D) => C.map((x, i) => x + KEY[i] * D);
+        if (inn) { RG.light({ at: [IX, IH + 1.2, 0], to: [IX + .001, 0, .001], tan: 1.1, near: .6, far: 18, size: .22 }); RG.shadow(cast(u => many(u, 'step', 0, [IX, 0, 0])), 'in', 2); }
+        else if (HI) { RG.light({ at: at([0, YG + 1.1, 0], 14), to: [0, YG + 1.1, 0], tan: .2, near: 9, far: 20, size: .22 }); RG.shadow(cast(u => { ['tower', 'rail', 'head'].forEach(k => one(u, k, ID, O0)); one(u, 'brass', ID, [0, LY, 0]); if (top) one(u, o.solo ? 'posy' : 'pair', o.solo ? ID : PRt, PO); }), 'top' + (top ? 1 : 0), 1); }
+        else { RG.light({ at: at([0, 6.4, 0], 40), to: [0, 6.4, 0], tan: .245, near: 26, far: 54, size: .5 }); RG.shadow(cast(u => { ['tower', 'rail', 'head', 'door', 'rock'].forEach(k => one(u, k, ID, O0)); one(u, 'path', ID, O0); many(u, 'rose'); }), 'out', 0); }
+      }
+      let u; if (!inn) { const ms = W * H > 9e5 ? .32 : .42, mw = Math.max(2, Math.round(W * ms)), mh = Math.max(2, Math.round(H * ms)); mirror(mw, mh, film); gl.bindFramebuffer(gl.FRAMEBUFFER, TX.rf); gl.viewport(0, 0, mw, mh); gl.clear(gl.DEPTH_BUFFER_BIT | gl.COLOR_BUFFER_BIT); world(use('mesh', -1), -1); sky(-1); lights(-1); }
+      if (film) RG.open(); else { gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.viewport(0, 0, W, H); } world(use('mesh', 1), 1);
+      if (!inn) { u = use('water', 1); gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, TX.ref); gl.uniform1i(u.uRef, 0); gl.uniform2f(u.uRes, W, H); gl.uniform4f(u.uBt, wy.x, wy.z, Math.cos(wy.yaw), -Math.sin(wy.yaw)); gl.bindVertexArray(null); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); sky(1); }
+      lights(1); gl.bindVertexArray(null);
+      if (S.fade.k > .002) { gl.enable(gl.BLEND); gl.disable(gl.DEPTH_TEST); if (film) gl.blendFuncSeparate(gl.ONE, gl.ONE_MINUS_SRC_ALPHA, gl.ZERO, gl.ONE); else gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); const { p, u } = film && RG.PR.veil || PR.veil, k = clamp(S.fade.k, 0, 1); gl.useProgram(p); gl.uniform4f(u.uC, ...S.fade.c.map(x => x * k), k); gl.drawArrays(gl.TRIANGLES, 0, 3); gl.disable(gl.BLEND); gl.enable(gl.DEPTH_TEST); }
+      if (film) RG.close({ focus: S.focus || (inn ? 6 : 26), blur: S.blur || 0, most: .006, bloom: .10, from: 1.3, vig: .22, knee: .74, split: true, contrast: .08 });
+    }
+    const st = SC.stage(host, Object.assign({ film: () => RG }, o), SRC, init, draw); if (st.ok) { st.state = S; st.film = () => !!(RG && RG.live); } return st;
+  }
+  window.WaadManara3D = { create, theme, prepare, get, YG, LY, IX, IH, GLOW: [1.05, .86, .62] };
+})();
+
+</script>
+<script>
+/* Waad — «manara»: the invitation around a lighthouse (manara3d.js). The light passes over the names; scrolling follows the couple's
+   boat to the shore, goes up the winding stairs to the great lens, and ends high over a bay full of lanterns. The guest can turn
+   the beam. Drawn both ways: straight on the scene, or in cards (.boxed). Also the «lightbeam» opening. */
+(function () {
+  'use strict';
+  const SC = window.WaadScene, W3 = window.WaadManara3D, E = SC.ease, mixp = (a, b, t) => { const o = {}; for (const k in a) o[k] = SC.lerp(a[k], b[k] == null ? a[k] : b[k], t); return o; };
+  const CSS = `
+  .wi.wi.st-manara{overflow:clip;--rim:var(--ln3,#D9A184);--hl:color-mix(in srgb,var(--rim) 55%,transparent);--glass:color-mix(in srgb,var(--card) 94%,transparent);--veil:color-mix(in srgb,var(--vl,var(--so)) 95%,transparent)}
+  .st-manara .n-stage{position:sticky;top:0;height:100vh;height:100lvh;margin-bottom:-100vh;margin-bottom:-100lvh;z-index:0;overflow:hidden;background:var(--bg) var(--poster) 50% 50%/cover no-repeat;pointer-events:none}
+  /* the still picture behind the live one, for the moment before it is ready and for devices without WebGL */
+  @media(min-aspect-ratio:11/20){.st-manara .n-stage{background:var(--bg)}.st-manara .n-stage:before{content:"";position:absolute;inset:0;margin:auto;aspect-ratio:1/2;background:var(--poster) 50% 50%/100% 100% no-repeat;-webkit-mask:linear-gradient(90deg,transparent,#000 14% 86%,transparent);mask:linear-gradient(90deg,transparent,#000 14% 86%,transparent)}}
+  /* the same parts in cards, when the invitation asks for them */
+  /* a section: a white sheet with a brass line, as on the chart table of a keeper */
+  .wi.wi.st-manara.boxed section:not(.n-free)>.wrap,.wi.wi.st-manara.boxed .n-ev{position:relative;width:calc(100% - 36px);box-sizing:border-box;max-width:490px;margin-inline:auto;padding:34px 30px 46px;border-radius:26px;background:var(--glass);box-shadow:0 30px 50px -26px var(--shade),0 2px 6px -2px var(--shade)}
+  .wi.wi.st-manara.boxed section:not(.n-free)>.wrap:before,.st-manara.boxed .n-ev:before{content:"";position:absolute;inset:9px;border:1px solid var(--rim);border-radius:18px;pointer-events:none}
+  /* countdown: four lenses, their rings cut as in the great one */
+  .wi.wi.st-manara.boxed .lx-cd{gap:12px;margin:14px 0 14px}.wi.wi.st-manara.boxed .lx-cd em{display:none}
+  .wi.wi.st-manara.boxed .lx-cd div{position:relative;flex:1 1 0;min-width:0;max-width:112px;aspect-ratio:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;padding:0;border-radius:50%;border:2px solid var(--rim);background:radial-gradient(circle,var(--card) 56%,transparent 57%),repeating-radial-gradient(circle,color-mix(in srgb,var(--rim) 34%,var(--card)) 0 1px,var(--card) 4px 6px);-webkit-mask:none;box-shadow:0 0 22px -4px color-mix(in srgb,var(--rim) 70%,transparent)}
+  .wi.wi.st-manara.boxed .lx-cd b,.wi.wi.st-manara.boxed .lx-cd span{position:relative;z-index:1}
+  .wi.wi.st-manara.boxed .lx-cd b{font-size:clamp(20px,6.2cqi,34px);line-height:1.1;font-weight:500}.wi.wi.st-manara.boxed .lx-cd span{font-size:12px}
+  .wi.wi.st-manara.boxed h2.n-h{width:max-content;max-width:88%;box-sizing:border-box;margin:0 auto 12px;padding:4px 34px 11px;border-radius:99px;background:var(--glass);box-shadow:0 16px 26px -18px var(--shade)}
+  .wi.wi.st-manara.boxed section.n-free>.wrap{padding:0}
+  .wi.wi.st-manara.boxed .n-ev{margin-top:22px;padding:34px 24px 38px}
+  .st-manara.boxed .n-ev h3{font-family:var(--fs);font-weight:400;font-size:clamp(28px,8.4cqi,36px);margin:4px 0 6px}
+  .st-manara.boxed .n-ev .sti{width:46px;height:46px;color:var(--ac)}
+  .st-manara.boxed .n-ev p{margin:4px 0}.st-manara.boxed .n-ev p.m{color:var(--mu);font-size:14.5px}
+  @container (min-width:1000px){
+    W.st-manara.boxed section:not(.n-free)>.wrap{max-width:860px;padding:44px 78px 64px}W.st-manara.boxed .n-ic{width:132px;height:84px}
+    W.st-manara.boxed [data-s=letter]>.wrap:has(.n-ph){max-width:980px;display:grid;grid-template-columns:350px 1fr;gap:0 58px;align-items:center;padding:52px 58px 58px}W.st-manara.boxed [data-s=letter]>.wrap:has(.n-ph)>.n-ic{grid-column:1/-1}
+    W.st-manara.boxed [data-s=events]>.wrap{max-width:1000px;align-items:stretch}W.st-manara.boxed [data-s=events]>.wrap>.n-h{flex:0 0 auto;margin-inline:30%}
+    W.st-manara.boxed [data-s=events]>.wrap>.n-ev{flex:0 1 calc(50% - 26px);max-width:450px;min-width:0;margin-inline:0;padding:44px 40px 50px}
+    W.st-manara.boxed .lx-cd{gap:38px}W.st-manara.boxed .lx-cd div{flex:0 1 136px;max-width:136px}W.st-manara.boxed .lx-cd b{font-size:46px}W.st-manara.boxed .lx-cd span{font-size:15px}
+  }
+  @media(orientation:landscape){.st-manara .n-stage:before{margin:0;inset-inline-end:8%;inset-inline-start:auto}}
+  .st-manara .n-stage canvas{opacity:0;transition:opacity .5s}.st-manara .n-stage canvas[data-ready]{opacity:1}
+  .st-manara>:not(.n-stage,.mus,.wlang){position:relative;z-index:1}
+  .wi.wi.st-manara section{padding:44px 0 30px;background:none}
+  .wi.wi.st-manara h2.sc{font-family:var(--fs);font-weight:400;font-size:clamp(30px,9cqi,42px)}
+  /* no boxes: the words lie straight on the scene, on a soft veil of its own colour that fades away above and below */
+  .wi.wi.st-manara:not(.boxed) section>.wrap{position:relative;width:100%;max-width:none;box-sizing:border-box;margin:0;padding:72px max(28px,50% - 245px) 80px;border:0;border-radius:0;box-shadow:none;background:linear-gradient(transparent,var(--veil) 78px,var(--veil) calc(100% - 78px),transparent)}
+  .st-manara .n-ic{display:block;width:104px;height:66px;margin:0 auto 8px;color:var(--ac)}.st-manara .n-ic svg{display:block;width:100%;height:100%;overflow:visible}
+  .st-manara .n-ic .w{color:var(--rim)}.st-manara .n-ic .s{stroke-dasharray:1}
+  .wi.st-manara .lx-card{border:0;background:none;box-shadow:none;padding:6px 0 0;margin:0}.wi.st-manara .lx-card .lx-notch{display:none}
+  .wi.wi.st-manara .lx-card:has(>.lx-pill){margin-top:30px;padding-top:38px}
+  .wi.wi.st-manara .b{border-radius:99px}
+  /* hero: the words in the sky above the sea */
+  .wi.wi.st-manara .st-hero{min-height:100svh;display:flex;flex-direction:column;justify-content:flex-start;align-items:center;padding:6svh 20px 0!important;box-sizing:border-box;background:none;text-align:center;touch-action:pan-y}
+  .wi.in-frame.in-frame.st-manara .st-hero{min-height:590px;padding-top:40px!important}
+  .st-manara .st-hero .lx-to{margin:0 0 12px;background:var(--glass);border:1px solid var(--rim);border-radius:99px;color:var(--ink)}
+  .st-manara :is(.n-hl,.names,.n-dt),.wi.st-manara .n-end :is(.sc,.nm,.n-at){color:var(--sky)!important;text-shadow:var(--sh)}
+  .st-manara .n-hl{margin:0;font-size:17px}
+  .st-manara .names{font-family:var(--fs);font-size:clamp(46px,15cqi,90px);line-height:1.25;margin:0}.st-manara .names.n-long{font-size:clamp(34px,10.5cqi,68px)}.st-manara .names.n-xlong{font-size:clamp(28px,8cqi,54px)}
+  .st-manara .names i{font-style:normal;font-size:.5em;color:inherit;padding:0 .18em;vertical-align:.16em}
+  .st-manara .n-dt{margin:2px 0 0;font-size:16.5px;line-height:1.55}.st-manara .n-dt b{font-weight:500}
+  .st-manara .n-tap{position:absolute;bottom:max(2.6svh,20px);left:50%;translate:-50% 0;display:flex;align-items:center;gap:8px;width:max-content;min-height:44px;padding:6px 20px;border:0;cursor:pointer;border-radius:99px;background:var(--glass);color:var(--ink);font:400 15px var(--fb);box-shadow:0 8px 16px -8px var(--shade)}
+  .wi.in-frame.st-manara .n-tap{bottom:14px}.st-manara .n-tap svg{width:20px;height:20px;color:var(--ac)}
+  .st-manara .n-gap{height:170svh;touch-action:pan-y}.wi.in-frame.st-manara .n-gap{height:960px}
+  .st-manara .n-ph{position:relative;margin:4px auto 28px;max-width:320px;padding:7px;border:2px solid var(--rim);border-radius:999px 999px 14px 14px;background:var(--card)}
+  .st-manara .n-ph img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:999px 999px 8px 8px}
+  .st-manara .n-band{width:calc(100% - 44px);max-width:470px;margin:0 auto}.st-manara .n-band .n-ph{margin:0}
+  /* countdown: the days fill the page, the rest is a single quiet line under them */
+  .wi.wi.st-manara:not(.boxed) .lx-cd{display:flex;flex-wrap:wrap;justify-content:center;align-items:baseline;gap:4px 16px;margin:0}.wi.wi.st-manara:not(.boxed) .lx-cd em{display:none}
+  .wi.wi.st-manara:not(.boxed) .lx-cd div{display:flex;align-items:baseline;gap:5px;flex:0 0 auto;min-width:0;max-width:none;padding:0;border:0;border-radius:0;background:none;box-shadow:none;-webkit-mask:none}
+  .wi.wi.st-manara:not(.boxed) .lx-cd div:first-child{flex:0 0 100%;flex-direction:column;align-items:center;gap:6px;margin-bottom:12px}
+  .wi.wi.st-manara:not(.boxed) .lx-cd b{font-family:var(--fs);font-weight:400;font-size:26px;line-height:1.2;min-width:1.4em;color:var(--ink);font-variant-numeric:tabular-nums}
+  .wi.wi.st-manara:not(.boxed) .lx-cd span{font-size:14.5px;color:var(--mu)}
+  .wi.wi.st-manara:not(.boxed) .lx-cd div:first-child b{font-size:clamp(120px,44cqi,230px);line-height:1;color:var(--ac)}
+  .wi.wi.st-manara:not(.boxed) .lx-cd div:first-child span{font-size:18px;color:var(--ink)}
+  .wi.wi.st-manara:not(.boxed) h2.n-h{margin:0 0 30px}
+  /* the events: a line of light, a lamp for each */
+  .wi.wi.st-manara:not(.boxed) .n-ev{position:relative;width:100%;max-width:420px;box-sizing:border-box;margin:0 auto;padding:0;padding-inline-start:30px;padding-bottom:44px;text-align:start;border-inline-start:2px solid var(--rim)}
+  .wi.wi.st-manara:not(.boxed) .n-ev:last-child{padding-bottom:0}
+  .st-manara:not(.boxed) .n-ev:before{content:"";position:absolute;top:17px;inset-inline-start:-8px;width:14px;height:14px;border-radius:50%;background:radial-gradient(circle,#fff 25%,var(--rim) 60%);box-shadow:0 0 14px 3px color-mix(in srgb,var(--rim) 65%,transparent)}
+  .st-manara:not(.boxed) .n-ev h3{font-family:var(--fs);font-weight:400;font-size:clamp(34px,10cqi,44px);line-height:1.3;margin:0 0 4px}
+  .st-manara:not(.boxed) .n-ev>.sti{display:none}
+  .st-manara:not(.boxed) .n-ev p{margin:4px 0}.wi.wi.st-manara:not(.boxed) .n-ev .b{background:none;border:0;border-radius:0;box-shadow:none;padding:4px 0;min-width:0;color:var(--ac);text-decoration:underline;text-underline-offset:5px}.wi.wi.st-manara:not(.boxed) .n-ev p+div{justify-content:flex-start;gap:20px}.st-manara:not(.boxed) .n-ev p.m{color:var(--mu);font-size:14.5px}
+  /* photos: arched windows, one above the other as on the stairs */
+  .st-manara .n-gal{position:relative;width:min(58cqi,290px);aspect-ratio:4/5;margin:26px auto 34px;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
+  .wi.wi.st-manara .n-pan{clip-path:inset(0 round 20px)}
+  .st-manara .n-gal figure{position:absolute;inset:0;margin:0;transform:translate(calc(var(--o)*88%),calc(var(--o)*-9%)) scale(calc(1 - var(--a)*.14));opacity:calc(2.3 - var(--a));transition:transform .7s cubic-bezier(.3,1.2,.45,1),opacity .4s;pointer-events:none}
+  .st-manara .n-gal.drag figure{transition:none}
+  .st-manara .n-gal img{display:block;width:100%;height:100%;box-sizing:border-box;object-fit:cover;padding:6px;border:2px solid var(--rim);background:var(--card);border-radius:999px 999px 10px 10px;pointer-events:none}
+  .st-manara .n-nav{position:relative;display:flex;justify-content:center;align-items:center;gap:14px;direction:ltr;z-index:30}
+  .st-manara .n-nav button{width:48px;height:48px;border:1px solid var(--hl);border-radius:50%;background:var(--card);color:var(--ink);cursor:pointer;display:grid;place-items:center}
+  .st-manara .n-nav button[disabled]{opacity:.4;cursor:default}
+  .st-manara .n-nav svg{width:20px;height:20px}.st-manara .n-nav span{min-width:64px;text-align:center;color:var(--ink);font-size:15px}
+  /* closing */
+  .wi.wi.st-manara .n-end{min-height:100svh;margin-top:112svh;display:flex;flex-direction:column;align-items:center;padding:8svh 20px 0;background:none;box-sizing:border-box;text-align:center;touch-action:manipulation}
+  .wi.in-frame.in-frame.st-manara .n-end{min-height:588px;margin-top:640px;padding-top:46px}
+  .wi.st-manara .n-end .wrap{padding:0}
+  .wi.st-manara .n-end .sc{font-family:var(--fb);font-size:17.5px;line-height:1.6;margin:0}
+  .wi.st-manara .n-end .nm{font-family:var(--fs);font-size:clamp(42px,13.5cqi,80px);line-height:1.3;margin:0}
+  .wi.st-manara .n-end .n-at{font-size:16.5px;margin:2px 0 0}
+  .wi.st-manara .n-end .by{position:absolute;bottom:max(2.6svh,20px);left:50%;translate:-50% 0;width:max-content;margin:0;font-size:13px;color:var(--ink);padding:5px 16px;border-radius:99px;background:var(--glass)}
+  .wi.in-frame.st-manara .n-end .by{bottom:14px}
+  /* the light passes over the names once and leaves them written */
+  @media(prefers-reduced-motion:no-preference){.st-manara .n-tap svg{animation:nTap 3.2s ease-in-out infinite}.st-manara .names.rv-in{-webkit-mask:linear-gradient(100deg,#000 40%,rgba(0,0,0,.12) 60%) 100% 0/300% 100%;mask:linear-gradient(100deg,#000 40%,rgba(0,0,0,.12) 60%) 100% 0/300% 100%;animation:nLit 2.2s cubic-bezier(.4,.1,.3,1) .1s forwards}[dir=rtl].st-manara .names.rv-in{animation-name:nLitR;-webkit-mask-image:linear-gradient(-100deg,#000 40%,rgba(0,0,0,.12) 60%);mask-image:linear-gradient(-100deg,#000 40%,rgba(0,0,0,.12) 60%)}
+    .wi.wi.st-manara .n-ic.rv{opacity:1;transform:none}.st-manara .n-ic .s{transition:stroke-dashoffset 1.6s cubic-bezier(.5,.1,.3,1) .15s}.st-manara .n-ic.rv:not(.rv-in) .s{stroke-dashoffset:1}.st-manara .n-ic :is(.h,.bn){transition:opacity .9s 1.1s,transform 1.1s 1.1s;transform-origin:52px 17px}.st-manara .n-ic.rv:not(.rv-in) :is(.h,.bn){opacity:0}.st-manara .n-ic.rv:not(.rv-in) .h{transform:scaleX(.1)}}
+  @keyframes nLit{to{-webkit-mask-position:0 0;mask-position:0 0}}@keyframes nLitR{from{-webkit-mask-position:0 0;mask-position:0 0}to{-webkit-mask-position:100% 0;mask-position:100% 0}}
+  @media(prefers-reduced-motion:reduce){.st-manara .n-gal figure{transition:none}}
+  @media(orientation:portrait){.st-manara :is(.st-hero,.n-end):before{content:"";position:absolute;z-index:-1;inset:0 0 auto;height:46%;background:linear-gradient(var(--top) 62%,transparent);pointer-events:none}.st-manara .n-end:before{opacity:.4}}
+  @keyframes nTap{25%{transform:rotate(-14deg)}75%{transform:rotate(14deg)}}
+  .wi.wi.st-manara #rsvp form :is(button,input,select),.wi.wi.st-manara .wf :is(button,input){min-height:46px}.st-manara .n-boat{display:flex;align-items:center;justify-content:center;gap:10px;margin:14px 0 0;color:var(--ac);font-size:15.5px}.st-manara .n-boat svg{width:34px;height:34px;flex:none}
+  @media(orientation:landscape){@container (min-width:560px){
+    W.st-manara .st-hero,W.st-manara .n-end{width:48%;margin-inline-end:auto;justify-content:center;padding:0 3cqi 4svh!important}
+    .wi.wi.st-manara :is(.st-hero,.n-end):before{content:"";position:absolute;z-index:-1;top:50%;left:50%;width:100%;height:min(86%,600px);translate:-50% -52%;background:radial-gradient(closest-side,var(--dim) 35%,transparent);pointer-events:none}
+    .st-manara .names{font-size:clamp(38px,8.6cqi,150px)}.st-manara .n-tap{position:static;translate:none;margin-top:20px}.wi.st-manara .n-end .nm{font-size:clamp(34px,7.4cqi,120px)}.wi.st-manara .n-end .by{position:static;translate:none;margin-top:22px}}}
+  /* on wider screens the veil is a soft column: it fades at its sides too */
+  @container (min-width:560px){
+    W.st-manara:not(.boxed) section>.wrap{max-width:700px;margin-inline:auto;padding-inline:64px;-webkit-mask:linear-gradient(90deg,transparent,#000 56px calc(100% - 56px),transparent);mask:linear-gradient(90deg,transparent,#000 56px calc(100% - 56px),transparent)}}
+  @container (min-width:1000px){
+    W.st-manara .n-hl{font-size:23px}W.st-manara .n-dt,W.st-manara .n-end .n-at{font-size:23px}W.st-manara .n-end .sc{font-size:24px}
+    W.st-manara:not(.boxed) section[data-s]>.wrap{max-width:900px;padding-inline:80px}W.st-manara:not(.boxed) .n-ic{width:132px;height:84px}
+    W.st-manara:not(.boxed) .lx-cd div:not(:first-child) b{font-size:34px}
+    W.st-manara [data-s=rsvp] .lx-card{padding:0}
+    W.st-manara:not(.boxed) [data-s=letter]>.wrap:has(.n-ph){display:grid;grid-template-columns:320px minmax(0,1fr);gap:0 54px;align-items:center}W.st-manara:not(.boxed) [data-s=letter]>.wrap:has(.n-ph)>.n-ic{grid-column:1/-1}
+    W.st-manara [data-s=faq]>.wrap>.n-ic{grid-column:1/-1}W.st-manara .n-ph{margin:0}W.st-manara .n-band{max-width:470px}
+    W.st-manara .n-gal{width:320px}
+  }`.replace(/\bW(?=\.)/g, '.wi.wi.wi');
+  let done = false;
+  function ensureCss() { if (done) return; done = true; const s = document.createElement('style'); s.id = 'waad-manara-css'; s.textContent = CSS; document.head.appendChild(s); }
+  const poster = (tpl, small) => `img/art/manara${tpl.va ? '-' + tpl.va : ''}${small ? '-t' : ''}.webp`;
+  function vars(tpl) { const day = tpl.va === 'day', L = tpl.lux || {}; return { '--poster': `url(${poster(tpl)})`, '--ln3': L.line || '#D2A45C', '--shade': tpl.dark ? 'rgba(4,6,28,.8)' : day ? 'rgba(20,60,84,.35)' : 'rgba(52,24,70,.45)', '--sky': day ? tpl.p.ink : '#FFF9F0', '--sh': day ? '0 0 14px rgba(255,255,255,.75)' : '0 1px 16px rgba(34,18,70,.6),0 0 3px rgba(34,18,70,.35)', '--top': day ? 'rgba(236,248,252,.30)' : tpl.dark ? 'rgba(12,18,52,.40)' : 'rgba(54,28,104,.46)', '--dim': day ? 'rgba(235,247,250,.8)' : tpl.dark ? 'rgba(14,20,56,.5)' : 'rgba(52,30,98,.6)', '--vl': L.veil || tpl.p.soft }; }
+
+  // a lighthouse drawn in one line; its light opens when the drawing is done
+  const emblem = `<i class="n-ic" data-rv aria-hidden="true"><svg viewBox="0 0 104 66" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><g class="h"><path d="M48 15 14 6v18ZM56 15 90 6v18Z" fill="currentColor" stroke="none" opacity=".26"/></g><path class="s" pathLength="1" d="M45 54 47.6 24h8.8L59 54"/><path class="s" pathLength="1" d="M45.500 24h13M48 24v-10h8v10M46.500 14c1-5 3-6.500 5.500-7.500 2.500 1 4.500 2.500 5.500 7.500ZM52 6.500V2.500"/><path class="bn" d="M47 31h10l.6 7H46.300ZM45.700 45h12.600l.5 6H45.200Z" fill="currentColor" stroke="none"/><path class="s" pathLength="1" d="M34 55c5-3 9-3 11-1h14c3-2 7-1 11 1"/><g class="w" stroke-width="1.1"><path class="s" pathLength="1" d="M10 60c7-5 14 5 21 0s14 5 21 0 14 5 21 0 14 5 21 0"/></g></svg></i>`.replace(/(\.\d)00/g, '$1');
+
+  function patch(S, c) {
+    const { tpl, d, g, esc, nl, fmt, NM, events, photos, cover, T, h } = c;
+    if (tpl.st !== 'manara') return;
+    ensureCss();
+    const { icon, iconFor, nwords, evBtns, pair, day, where } = h;
+    const print = (src, alt) => `<div class="n-ph" data-rv><img src="${esc(src)}" alt="${alt}" loading="lazy"></div>`;
+    const ar = p => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${p}"/></svg>`;
+    Object.keys(S).forEach(n => { if (typeof S[n] === 'string' && !/hero|letter|events|band|story|gallery|closing/.test(n)) S[n] = S[n].replace('<div class="wrap">', `<div class="wrap">${emblem}`); });
+    if (S.countdown) S.countdown = S.countdown.replace('العدّ التنازلي<', 'باقي على الفرح<');
+    const last = events.slice().sort((a, b) => String(a.date || '').localeCompare(String(b.date || ''))).pop() || {}, lt = last.date ? fmt(last.date, last.time, d.months) : null;
+    const len = String(d.bride || '').length + (pair ? String(d.groom || '').length : 0), size = len > 24 ? ' n-xlong' : len > 13 ? ' n-long' : '';
+    S.hero = `<header class="lx-hero st-hero" data-pair="${pair ? 1 : 0}">${g ? `<div class="lx-to" data-rv>إلى ${esc(g.name)}</div>` : ''}<p class="n-hl" data-rv>${esc(d.headline || 'ندعوكم لحضور حفل زفافنا')}</p>
+      <div class="names${size}" data-rv role="heading" aria-level="1">${nwords(d, NM, esc, pair ? '&amp;' : '')}</div>${day ? `<p class="n-dt" data-rv="2"><b>${esc(day.day)}، ${esc(day.greg)}</b>${where ? `<br>${esc(where)}` : ''}</p>` : ''}<button class="n-tap" type="button">${ar('M4 12h3M17 12h3M12 4v3M12 17v3M8.500 12a3.500 3.500 0 1 0 7 0 3.500 3.500 0 1 0-7 0'.replace(/\.500/g, '.5'))}<span>وجّهوا الضوء</span></button></header>`;
+    S.letter = `<section><div class="wrap">${emblem}${cover ? print(cover, pair ? 'صورة العروسين' : 'صورة') : ''}<div><h2 class="sc" data-rv>${T('letter', esc(d.greeting || 'أحبّاءنا الأعزاء'))}</h2>${d.hosts || d.intro ? `<p class="lead" data-rv="1">${esc(d.hosts || '')} ${esc(d.intro || '')}</p>` : ''}${d.welcome ? `<p class="lead" data-rv="2" data-read>${nl(d.welcome)}</p>` : ''}</div></div></section>`;
+    if (events.length) S.events = `<section class="n-free"><div class="wrap"><h2 class="sc n-h" data-rv>${T('events', 'المناسبات')}</h2>${events.map((e, i) => { const x = fmt(e.date, e.time, d.months); return `<article class="n-ev" data-rv="${i % 2}">${icon(iconFor(e.name))}<h3>${esc(e.name)}</h3><p>${esc(x.day)}، ${esc(x.greg)}</p><p class="m">${esc(x.hijri)}</p><p>الساعة ${esc(x.time)}</p><p><b>${esc(e.venue)}</b></p>${e.address ? `<p class="m">${esc(e.address)}</p>` : ''}${evBtns(e)}</article>`; }).join('')}</div></section>`;
+    const verse = d.showVerse && d.verse;
+    S.band1 = verse ? `<section><div class="wrap">${emblem}<p class="lead" data-rv style="font-family:'Amiri',serif;margin:0 auto">﴿ ${esc(d.verse)} ﴾</p></div></section>` : photos[1] ? `<section class="n-free"><div class="n-band">${print(photos[1], 'صورة')}</div></section>` : '';
+    S.band2 = '';
+    if (d.story) S.story = `<section><div class="wrap">${emblem}<h2 class="sc" data-rv>${T('story', 'ومن هنا تبدأ حكايتنا')}</h2><p class="lead" data-read>${esc(d.story).replace(/\n/g, '<br>')}</p></div></section>`;
+    const gp = photos.slice(verse ? 1 : 2), N = gp.length;
+    S.gallery = N ? `<section><div class="wrap n-pan">${emblem}<h2 class="sc" data-rv>${T('gallery', 'من قصتنا')}</h2><div class="n-gal" role="group" aria-label="صور">${gp.map((u, i) => `<figure style="--o:${i};--a:${i}"${i ? ' aria-hidden="true"' : ''}><img src="${esc(u)}" alt="صورة ${i + 1}" loading="lazy" draggable="false"></figure>`).join('')}</div>${N > 1 ? `<div class="n-nav"><button type="button" data-go="-1" aria-label="السابق">${ar('M15 5l-7 7 7 7')}</button><span aria-live="polite" dir="ltr">1 / ${N}</span><button type="button" data-go="1" aria-label="التالي">${ar('M9 5l7 7-7 7')}</button></div>` : ''}</div></section>` : '';
+    S.closing = `<footer class="lx-close n-end"><div class="wrap"><p class="sc" data-rv>${esc(d.closing || 'نتمنى أن نراكم')}</p><p class="nm" data-rv="1">${NM(d, ' و', esc)}</p>${lt ? `<p class="n-at" data-rv="2">${esc(lt.day)}، ${esc(lt.greg)} · <span>الساعة ${esc(lt.time)}</span></p>` : ''}</div><p class="by">صُنعت بحب مع <b>وعد</b></p></footer>`;
+    // the open stretches, the last one first: to the boat, up the stairs, to the lens. A missing section hands its place on
+    const gap = (keys, n) => { const k = keys.find(k => typeof S[k] === 'string' && S[k]); if (k) S[k] = S[k].replace(/^<(section|footer)([^>]*)>/, (m, t, a) => `<div class="n-gap" data-sea="${n}" aria-hidden="true"></div>${m}`); };
+    gap(['gallery', 'wishes', 'rsvp', 'closing'], 3); gap(['band1', 'story', 'gallery', 'rsvp', 'closing'], 2); gap(['countdown', 'events', 'timeline', 'band1', 'story', 'gallery', 'rsvp', 'closing'], 1);
+  }
+
+  const HV = .42, REST = -.95;
+  // the places of the camera: 0 the whole bay, 1 behind the boat, 3 beside the lens, 4 far and high above the bay. 2 is inside
+  function places(v, dir) {
+    const a = v.asp, wide = a > 1.05, mid = !wide && a > .62, fr = v.frame;
+    const hero = wide ? { x: 0, y: 3.8, z: 30, yaw: 0, pitch: .02, hv: HV, sx: -.44 * dir, sy: -.52 } : { x: 0, y: 3.8, z: fr ? 47 : 43, yaw: 0, pitch: .02, hv: HV, sx: mid ? .12 : .24, sy: fr ? -.44 : -.40 };
+    const boat = { x: wide ? -3.4 : -1.2, y: 1.75, z: wide ? 24 : 21.5, yaw: .02, pitch: wide ? .13 : .10, hv: HV, sx: wide ? -.34 * dir : 0, sy: wide ? -.30 : -.36 };
+    const door = { x: -.5, y: 4.1, z: 4.4, yaw: 0, pitch: .02, hv: HV, sx: 0, sy: 0 };
+    const near = { x: -.25, y: 14.5, z: 4.4, yaw: 0, pitch: -.03, hv: HV, sx: 0, sy: 0 };
+    const top = { x: wide ? -.1 : -.12, y: 15.1, z: wide ? 7.0 : clampZ(3.55 / (HV * 2 * a)), yaw: 0, pitch: -.09, hv: HV, sx: wide ? -.42 * dir : 0, sy: -.02 };
+    const end = wide ? { x: -5, y: 11, z: 38, yaw: -.10, pitch: -.15, hv: HV, sx: -.42 * dir, sy: -.26 } : { x: -5, y: 12, z: fr ? 50 : 46, yaw: -.10, pitch: -.17, hv: HV, sx: 0, sy: fr ? -.24 : -.18 };
+    return { hero, boat, door, near, top, end };
+  }
+  const clampZ = z => SC.clamp(z, 7, 9.6);
+  // everything that depends on how far the story has come (s = 0..4); up is how far the page has run past the foot of the stairs
+  function setAt(S, s, v, dir, up) {
+    const P = places(v, dir), dark = [.012, .008, .03]; let cam;
+    S.set = 0; S.at = s > 2 ? 'top' : 'boat'; S.boat = s < 1 ? SC.lerp(.70, .80, E(s, 0, 1)) : SC.lerp(.80, 1, E(s, 1, 1.5)); S.fade.k = 0;
+    if (s <= 1) cam = mixp(P.hero, P.boat, E(s, 0, 1));
+    else if (s < 1.52) { cam = mixp(P.boat, P.door, E(s, 1, 1.52)); S.fade.c = dark; S.fade.k = E(s, 1.38, 1.51); }
+    else if (s < 2.56) { const f = E(s, 1.52, 2), k = E(s, 2, 2.56), y = 1.2 + .5 * f + up * .8 + k * 4.4, q = .5 + .7 * f + up * .5 + k * 2.2; S.set = 1; cam = { x: W3.IX + .25 * Math.sin(q), y: Math.min(9.6, y), z: .25 * Math.cos(q), yaw: q, pitch: SC.lerp(1.05, 1.30, f), hv: v.asp > 1.05 ? .62 : .80, sx: 0, sy: 0 }; if (s < 2) { S.fade.c = dark; S.fade.k = 1 - E(s, 1.53, 1.68); } else { S.fade.c = W3.GLOW; S.fade.k = E(s, 2.40, 2.55); } }
+    else if (s <= 3) { cam = mixp(P.near, P.top, E(s, 2.56, 3)); S.fade.c = W3.GLOW; S.fade.k = 1 - E(s, 2.57, 2.74); }
+    else cam = mixp(P.top, P.end, E(s, 3, 4));
+    S.day = s < 1 ? .15 * s : s < 2 ? SC.lerp(.15, .5, s - 1) : s < 3 ? SC.lerp(.5, .72, s - 2) : SC.lerp(.72, 1, E(s, 3, 4)); S.prism = E(s, 2.5, 2.8) * (1 - E(s, 3.3, 3.9)); S.bay = E(s, 2.9, 3.85); S.calm = v.asp > 1.05 ? 0 : Math.max(1 - E(s, .1, .7), E(s, 3.3, 3.9));
+    return cam;
+  }
+
+  function mount(wi, frame, tpl, scroller) {
+    if (tpl.st !== 'manara') return;
+    Object.entries(vars(tpl)).forEach(([k, v]) => wi.style.setProperty(k, v));
+    const stage = document.createElement('div'); stage.className = 'n-stage'; wi.prepend(stage);
+    if (frame) { const x = scroller.clientHeight || 588; stage.style.height = x + 'px'; stage.style.marginBottom = -x + 'px'; }
+    const dir = wi.dir === 'ltr' ? -1 : 1, rm = SC.RM(), gaps = [...wi.querySelectorAll('.n-gap')], end = wi.querySelector('.n-end'), hero = wi.querySelector('.st-hero'), foot = gaps.find(g => g.dataset.sea === '2');
+    let last = null, was = 0, vh = 0, s = 0, up = 0, sc = null, hold = 0, mine = 0; const guest = { on: false };
+    const story = ft => { let x = 0; const step = (to, p) => { x += (to - x) * SC.clamp(p, 0, 1); }; gaps.forEach(g => { const r = g.getBoundingClientRect(); step(+g.dataset.sea, (vh * .80 - (r.top - ft)) / (r.height * .74)); }); if (end) step(4, (vh * 1.5 - (end.getBoundingClientRect().top - ft)) / (vh * 1.36)); return x; };
+    gallery(wi, dir);
+    const start = () => { if (!stage.isConnected) return; sc = W3.create(stage, {
+      theme: th, solo, ang: REST, still: rm,
+      skip: () => { if ((frame || document).querySelector('.op:not(.gone)')) return true; const r = stage.getBoundingClientRect(); return r.bottom <= 0 || r.top >= innerHeight; },
+      tick(S, now, v) {
+        const ft = frame ? scroller.getBoundingClientRect().top : 0, t = ft - wi.getBoundingClientRect().top; vh = stage.clientHeight; v.frame = !!frame;
+        const d = last == null ? 0 : t - last, snap = last == null || rm || Math.abs(d) > vh * 1.6, q = story(ft), climb = foot ? SC.clamp((vh * .3 - (foot.getBoundingClientRect().bottom - ft)) / vh, 0, 5) : 0;
+        const ease = 1 - Math.exp(-Math.min(.12, (now - was) / 1000) * 5.6); was = now; // by the clock, so a slow phone arrives as soon as a fast one
+        s = snap ? q : SC.lerp(s, q, ease); if (Math.abs(s - q) < .0006) s = q; if (rm) s = Math.round(s); up = snap ? climb : SC.lerp(up, climb, ease);
+        stage.dataset.s = s.toFixed(2); S.cam = setAt(S, s, v, dir, up); if (hold && now > hold) { hold = 0; S.aim = null; }
+        mine = guest.on ? (rm ? 1 : Math.min(1, mine + (s > 3.3 ? .012 : 0))) : 0; S.mine = mine; if (d && sc && sc.touch) sc.touch(); last = t;
+      }
+    }); }; const th = W3.theme(tpl), solo = !!hero && hero.dataset.pair === '0'; setTimeout(() => { if (SC.supported()) W3.prepare(th, solo).then(start); }, 0);
+    // a sideways drag turns the light: it follows the finger at once and goes its own way again a little later
+    const point = x => { if (!sc || !sc.state || rm) return; const r = stage.getBoundingClientRect(); sc.state.aim = SC.clamp((x - r.left) / r.width * 2 - 1, -1, 1) * 1.25; hold = performance.now() + 2600; if (sc.touch) sc.touch(); };
+    [hero, end, ...gaps].forEach(el => { if (!el) return; let p = null;
+      el.addEventListener('pointerdown', e => { if (!e.target.closest('a,button')) p = { x: e.clientX, y: e.clientY, side: false }; });
+      el.addEventListener('pointermove', e => { if (!p) return; const dx = Math.abs(e.clientX - p.x), dy = Math.abs(e.clientY - p.y); if (!p.side) { if (dy > 10 && dy > dx) { p = null; return; } if (dx < 8) return; p.side = true; try { el.setPointerCapture(e.pointerId); } catch (x) {} } point(e.clientX); });
+      el.addEventListener('pointerup', e => { if (p && !p.side) point(e.clientX); p = null; }); el.addEventListener('pointercancel', () => { p = null; });
+    });
+    // the button and the arrow keys do the same
+    const tap = hero && hero.querySelector('.n-tap'), STOPS = [-.7, .75, -.25, .35]; let k = 0;
+    if (tap) { const go = x => { const r = stage.getBoundingClientRect(); point(r.left + r.width * (x + 1) / 2); }; tap.addEventListener('click', () => go(STOPS[k++ % 4])); tap.addEventListener('keydown', e => { if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') { e.preventDefault(); go(e.key === 'ArrowLeft' ? -.75 : .75); } }); }
+    replies(wi, guest);
+  }
+
+  // an accepted reply lights a boat of its own in the bay. The state is read from the form that the invitation itself fills
+  const BOAT = '<svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 24h28c-2 6-6 9-10 9h-8c-4 0-8-3-10-9Z"/><path d="M20 24V11"/><circle cx="20" cy="8" r="3" fill="currentColor"/><path d="M12 7 9 5M28 7l3-2M12 11l-3 1M28 11l3 1" opacity=".6"/></svg>';
+  function replies(wi, guest) {
+    const form = wi.querySelector('#rsvp form'), done = form && form.querySelector('.done'); if (!done) return;
+    const show = () => { const b = form.querySelector('[data-att="yes"]'), yes = !done.hidden && !!b && b.getAttribute('aria-pressed') === 'true', box = form.querySelector('.n-boat'); guest.on = yes; if (!yes) { if (box) box.remove(); return; } if (box) return; const n = document.createElement('p'); n.className = 'n-boat'; n.setAttribute('role', 'status'); n.innerHTML = BOAT + '<span>أُضيء قاربكم في الخليج</span>'; done.after(n); };
+    show(); new MutationObserver(show).observe(done, { childList: true, attributes: true, attributeFilter: ['hidden'] });
+  }
+
+  // the photos: swipe or use the buttons
+  function gallery(wi, dir) {
+    wi.querySelectorAll('.n-gal').forEach(el => {
+      const F = [...el.children], nav = el.nextElementSibling, n = F.length, has = nav && nav.matches('.n-nav'); let i = 0, x0 = null, dx = 0;
+      const lay = f => F.forEach((e, j) => { const o = j - i + f, a = Math.min(3, Math.abs(o)); e.style.setProperty('--o', (o < -3 ? -3 : o > 3 ? 3 : o) * -dir); e.style.setProperty('--a', a); e.style.zIndex = 20 - Math.round(a * 5); });
+      const show = k => { i = SC.clamp(k, 0, n - 1); lay(0); F.forEach((e, j) => e.toggleAttribute('aria-hidden', j !== i)); if (has) { nav.children[1].textContent = `${i + 1} / ${n}`; nav.children[dir > 0 ? 2 : 0].disabled = !i; nav.children[dir > 0 ? 0 : 2].disabled = i === n - 1; } };
+      if (has) nav.addEventListener('click', e => { const b = e.target.closest('[data-go]'); if (b) show(i - b.dataset.go * dir); }); // in Arabic the next one waits on the left
+      el.addEventListener('pointerdown', e => { x0 = e.clientX; dx = 0; el.classList.add('drag'); });
+      el.addEventListener('pointermove', e => { if (x0 == null) return; dx = e.clientX - x0; lay(-dx * dir / el.clientWidth); });
+      const upp = e => { if (x0 == null) return; x0 = null; el.classList.remove('drag'); if (e.type === 'pointerup' && Math.abs(dx) < 6) return show(i === n - 1 ? 0 : i + 1); show(Math.abs(dx) > 36 ? i + Math.sign(dx) * dir : i); };
+      ['pointerup', 'pointercancel', 'pointerleave'].forEach(t => el.addEventListener(t, upp)); show(0);
+    });
+  }
+
+  // the «lightbeam» opening: a dark tower, a touch lights the lens, the beam goes once round and leaves the names in the sky
+  const OPEN_CSS = `.op-lightbeam .ngl{position:absolute;inset:0;background-position:center;background-size:cover}
+  .op-lightbeam .ngl-n{position:absolute;inset:11% 0 auto;text-align:center;font-size:clamp(38px,12vw,64px);line-height:1.3;z-index:2;text-shadow:var(--sh)}.op-lightbeam .ngl-n small{display:block;font-size:.4em}.op-lightbeam.gl3 .ngl-n{opacity:0;transition:opacity 1.3s 2.9s}.op-lightbeam.gl3.go .ngl-n{opacity:1}
+  .op-lightbeam>.to{top:7%}.op-lightbeam>.hint{bottom:9%}
+  .op-lightbeam>.to,.op-lightbeam>.hint{width:max-content;max-width:84%;inset-inline:0;margin-inline:auto;padding:7px 20px;border-radius:99px;background:var(--pc);color:var(--pi)!important;box-shadow:0 10px 16px -10px rgba(20,10,50,.6)}
+  @media(orientation:landscape){.op-lightbeam .ngl-n{inset:8% 0 auto;font-size:40px}}
+  @media(max-height:520px){.op-lightbeam>.to{top:3%}.op-lightbeam>.hint{bottom:3%}}`;
+  const scene = (p, o) => ({
+    wait: SC.RM() ? 50 : SC.supported() ? 5000 : 700,
+    html: `<div class="ngl"></div><div class="ngl-n">${o.nm}<small>${o.date || ''}</small></div>`,
+    after(d) {
+      if (!document.getElementById('waad-lightbeam-css')) { const s = document.createElement('style'); s.id = 'waad-lightbeam-css'; s.textContent = OPEN_CSS; document.head.appendChild(s); }
+      const own = o.tpl && o.tpl.lux && o.tpl.lux.sea, tpl = own ? o.tpl : window.WaadTemplates.resolve(o.tpl && o.tpl.dark ? 'manaranight' : 'manara', [], null), V = vars(tpl);
+      d.style.setProperty('--pc', p.card); d.style.setProperty('--pi', p.ink); d.style.setProperty('--sh', V['--sh']);
+      const host = d.querySelector('.ngl'), nm = d.querySelector('.ngl-n'); nm.style.color = V['--sky'];
+      if (!SC.supported()) { host.style.backgroundImage = `url(${poster(tpl)})`; return; } d.classList.add('gl3');
+      const dir = (o.data && o.data.lang === 'en') || document.documentElement.dir === 'ltr' ? -1 : 1; let t0 = 0;
+      const th = W3.theme(tpl), O = window.WaadCore.OCC[(o.data || {}).occasion], solo = !!O && !O.pair; W3.prepare(th, solo).then(() => { if (!host.isConnected) return; W3.create(host, { theme: th, solo, ang: REST, still: true, tick(S, now, v) {
+        if (d.classList.contains('go') && !t0) t0 = now; const u = t0 ? (now - t0) / 1000 : 0, rm = SC.RM(); v.frame = host.clientHeight < 640 && host.clientWidth < 340;
+        const P = places(v, dir), wide = v.asp > 1.05, near = Object.assign({}, P.hero, { y: 8.5, z: P.hero.z * .60, pitch: .06, sx: wide ? 0 : .05, sy: -.22 }), m = rm ? 1 : E(u, 1.5, 4.6);
+        S.cam = mixp(near, P.hero, m); S.calm = v.asp > 1.05 ? 0 : E(u, 2.6, 4); S.boat = .70; S.day = 0; S.on = rm ? 1 : E(u, .25, 1.5) * (u < 1 ? .8 + .2 * Math.sin(u * 23) : 1); S.dim = rm ? 0 : 1 - E(u, .3, 2.6);
+        S.fade.c = [.02, .012, .06]; S.fade.k = .60 * S.dim; const g = E(u, .7, 4.7); S.ang = REST - Math.PI * 2 * (1 - g);
+      } }); });
+    }
+  });
+
+  window.WaadManara = { patch, mount, ensureCss, vars, poster, scene };
+})();
+
+</script>
+<script>
 /* Waad — the real-time music box of «lahn»: pink enamel over a turned (guilloche) ground, a gold frame with roses and
    pearls, a domed lid with a mirror, a porcelain couple who come to life in a small waltz hall, and under a pane of glass
    the pinned cylinder and its comb. Plain WebGL2 on the stage of scene3d.js with the film layer of cine3d.js; every part
@@ -17594,7 +18160,7 @@ W.st-wamid .wm-end :is(.sc,.wm-at){font-size:clamp(18px,2.2svh,24px)}
     'شكراً لكل من شاركنا فرحتنا، ودعواتكم كانت أجمل هدية.': 'Thank you for sharing our joy. Your prayers were the most beautiful gift.',
     'برنامج الحفل': 'Programme', 'برنامج اليوم': 'The day\'s programme', 'المناسبات': 'Events', 'موعدنا': 'Save the date',
     'أضف للتقويم': 'Add to calendar', 'الخريطة': 'Map', 'الموقع على الخريطة': 'Open in maps', 'افتح الخريطة': 'Open the map', 'الموقع': 'Location',
-    'قبل ما تجون': 'Good to know', 'اللباس': 'Dress code', 'الرجال:': 'Men:', 'السيدات:': 'Women:', 'من قصتنا': 'Our moments', 'المسوا الماء': 'Touch the water', 'المسوا الصندوق': 'Touch the box', 'لفّوا المفتاح': 'Wind the key', 'اعزفوا نغمة': 'Play a note', 'أضفنا نغمتكم إلى اللحن': 'Your note has joined the tune', 'كتم اللحن': 'Mute the tune', 'تشغيل اللحن': 'Play the tune', 'المسوا القماش': 'Touch the cloth', 'مرّروا للدخول': 'Scroll to come in', 'دعوة مخبأة تحت البريق': 'An invitation is waiting under the glitter', 'انفخوا على البريق': 'Blow on the glitter', 'المسوا هنا لتشغيل النفخ': 'Touch here to turn on blowing', 'أو امسحوه بإصبعكم': 'or wipe it with a finger', 'امسحوا البريق بإصبعكم': 'Wipe the glitter with a finger', 'انفخوا الآن': 'Now blow', 'ادخلوا': 'Come in', 'مرّروا للأسفل': 'Scroll down', 'بكل الحب والفرح': 'With love and joy', 'اضغطوا لإطلاق الحمام': 'Tap to let the doves fly', 'المسوا الماء': 'Touch the water', 'المسوا الورد': 'Touch the roses', 'المسوا البوابة': 'Touch the gate', 'المسوا المجسّم': 'Touch the model', 'عن المشروع': 'About the project', 'فريق المشروع': 'The project team', 'الفريق': 'Team', 'المشرف': 'Supervisor', 'لجنة المناقشة': 'Defence committee', 'الفكرة': 'The idea', 'البحث': 'The research', 'التنفيذ': 'The making', 'النتيجة': 'The result', 'صور المشروع': 'Project photos', 'صور من المشروع': 'Photos of the project', 'باقي على المناقشة': 'Until the defence', 'مناقشة مشروع تخرّج': 'Graduation project defence', 'رسالة لفريق المشروع': 'A note for the team', 'رسالة لفريق المشروع (اختياري)': 'A note for the team (optional)', 'بكل الحب والفرح': 'With love and joy', 'ندعوكم لمشاركتنا ليلة العمر': 'we invite you to share the night of our lives', 'المسوا القلب': 'Touch the heart', 'المسوا المنطاد': 'Touch the balloon', 'المسوا البجعتين': 'Touch the swans', 'افتحوا الزجاجة': 'Open the bottle', 'المسوا الكرة': 'Touch the globe', 'المسوا الساعة': 'Touch the watch', 'ومن هنا تبدأ حكايتنا': 'Our story',
+    'قبل ما تجون': 'Good to know', 'اللباس': 'Dress code', 'الرجال:': 'Men:', 'السيدات:': 'Women:', 'من قصتنا': 'Our moments', 'المسوا الماء': 'Touch the water', 'المسوا الصندوق': 'Touch the box', 'وجّهوا الضوء': 'Steer the light', 'أُضيء قاربكم في الخليج': 'Your boat is now lit in the bay', 'لفّوا المفتاح': 'Wind the key', 'اعزفوا نغمة': 'Play a note', 'أضفنا نغمتكم إلى اللحن': 'Your note has joined the tune', 'كتم اللحن': 'Mute the tune', 'تشغيل اللحن': 'Play the tune', 'المسوا القماش': 'Touch the cloth', 'مرّروا للدخول': 'Scroll to come in', 'دعوة مخبأة تحت البريق': 'An invitation is waiting under the glitter', 'انفخوا على البريق': 'Blow on the glitter', 'المسوا هنا لتشغيل النفخ': 'Touch here to turn on blowing', 'أو امسحوه بإصبعكم': 'or wipe it with a finger', 'امسحوا البريق بإصبعكم': 'Wipe the glitter with a finger', 'انفخوا الآن': 'Now blow', 'ادخلوا': 'Come in', 'مرّروا للأسفل': 'Scroll down', 'بكل الحب والفرح': 'With love and joy', 'اضغطوا لإطلاق الحمام': 'Tap to let the doves fly', 'المسوا الماء': 'Touch the water', 'المسوا الورد': 'Touch the roses', 'المسوا البوابة': 'Touch the gate', 'المسوا المجسّم': 'Touch the model', 'عن المشروع': 'About the project', 'فريق المشروع': 'The project team', 'الفريق': 'Team', 'المشرف': 'Supervisor', 'لجنة المناقشة': 'Defence committee', 'الفكرة': 'The idea', 'البحث': 'The research', 'التنفيذ': 'The making', 'النتيجة': 'The result', 'صور المشروع': 'Project photos', 'صور من المشروع': 'Photos of the project', 'باقي على المناقشة': 'Until the defence', 'مناقشة مشروع تخرّج': 'Graduation project defence', 'رسالة لفريق المشروع': 'A note for the team', 'رسالة لفريق المشروع (اختياري)': 'A note for the team (optional)', 'بكل الحب والفرح': 'With love and joy', 'ندعوكم لمشاركتنا ليلة العمر': 'we invite you to share the night of our lives', 'المسوا القلب': 'Touch the heart', 'المسوا المنطاد': 'Touch the balloon', 'المسوا البجعتين': 'Touch the swans', 'افتحوا الزجاجة': 'Open the bottle', 'المسوا الكرة': 'Touch the globe', 'المسوا الساعة': 'Touch the watch', 'ومن هنا تبدأ حكايتنا': 'Our story',
     'تأكيد الحضور': 'RSVP', 'نرجو تأكيد الحضور': 'Kindly confirm your attendance', 'هل ستحضرون؟': 'Will you attend?',
     'نعم، بكل سرور': 'Joyfully accept', 'بكل سرور': 'Joyfully accept', 'للأسف، لن أستطيع': 'Regretfully decline', 'نعتذر': 'Regretfully decline', 'نعم': 'Yes', 'لا': 'No',
     'أي المناسبات ستحضرون؟': 'Which events will you attend?', 'اسمكم': 'Your name', 'الاسم': 'Name', 'عدد الحضور': 'Number of guests',
@@ -18098,6 +18664,7 @@ const fl = d.showFlora === false ? null : window.WaadTemplates.flora(tpl);
     if (luxe && window.WaadWisal) window.WaadWisal.mount(wi, frame, tpl, root);
     if (luxe && window.WaadMadd) window.WaadMadd.mount(wi, frame, tpl, root);
     if (luxe && window.WaadMiqat) window.WaadMiqat.mount(wi, frame, tpl, root);
+    if (luxe && window.WaadManara) window.WaadManara.mount(wi, frame, tpl, root);
     if (luxe && window.WaadLahn) window.WaadLahn.mount(wi, frame, tpl, root);
     if (luxe && window.WaadFusul) window.WaadFusul.mount(wi, frame, tpl, root);
     if (opts.skipOpening || tpl.opening === 'none') start();
@@ -19561,7 +20128,7 @@ const fl = d.showFlora === false ? null : window.WaadTemplates.flora(tpl);
   const OCC_FIT = { henna: ['red', 'gold', 'green', 'pink', 'purple'], graduation: ['blue', 'dark', 'gold', 'neutral', 'green', 'purple'], baby: ['pink', 'blue', 'neutral', 'purple', 'green'], project: ['blue', 'dark', 'neutral', 'green'] };
   // a design made for certain occasions shows only for them, and opens with the first one
   const homeOcc = id => (tplOf(id).occ || [])[0] || '';
-  const LOVE = ['madd', 'wamid', 'hadil', 'waraq', 'tiraz', 'rawda', 'bahw', 'layla', 'ahd', 'wisal', 'almas', 'hikaya', 'ufuq', 'fusul']; // scenes about a couple: rings, swans, a love lock, two figures
+  const LOVE = ['manara', 'madd', 'wamid', 'hadil', 'waraq', 'tiraz', 'rawda', 'bahw', 'layla', 'ahd', 'wisal', 'almas', 'hikaya', 'ufuq', 'fusul']; // scenes about a couple: rings, swans, a love lock, two figures
   const fitsOcc = (id, occ) => occ === 'project' && (LOVE.includes(tplOf(id).st) || ['hearts', 'doves'].includes(id)) ? false : tplOf(id).occ ? tplOf(id).occ.includes(occ) : !OCC_FIT[occ] || OCC_FIT[occ].includes(colorFam(tplOf(id)));
   const occNames = occ => { const o = Core.OCC[occ]; return o && !o.pair ? [o.name, ''] : ['لين', 'كريم']; };
   // sample photos per template (Unsplash License, see img/demo/CREDITS.txt): the cover comes first,
@@ -19578,6 +20145,7 @@ const fl = d.showFlora === false ? null : window.WaadTemplates.flora(tpl);
     layla: [1, 11, 10, 12, 3, 13, 2], laylarose: [12, 1, 11, 8, 3, 13, 2], laylaemerald: [10, 11, 12, 1, 3, 13, 2],
     ahd: [11, 10, 1, 12, 3, 13, 2], ahdpearl: [1, 12, 11, 8, 3, 13, 2], ahdnight: [12, 10, 8, 1, 3, 13, 2],
     ufuq: [1, 12, 8, 9, 3, 13, 2], ufuqsunset: [12, 8, 1, 11, 3, 13, 2], ufuqnight: [10, 12, 1, 8, 3, 13, 2],
+    manara: [11, 12, 1, 8, 3, 13, 9], manaranight: [8, 12, 2, 10, 3, 13, 1], manaraday: [9, 12, 8, 1, 2, 3, 13],
     lahn: [1, 12, 2, 8, 3, 13, 9], madd: [11, 12, 1, 8, 3, 13, 9], maddnight: [8, 12, 2, 10, 3, 13, 1], maddmorning: [9, 12, 8, 1, 2, 3, 13],
     wisal: [11, 12, 1, 8, 3, 13, 9], wisalnight: [8, 12, 2, 10, 3, 13, 1], wisallilac: [9, 12, 8, 1, 2, 3, 13],
     miqat: [1, 12, 2, 8, 3, 13, 9], miqatnight: [8, 12, 2, 10, 3, 13, 1], miqatrose: [12, 8, 1, 2, 3, 9, 13],
@@ -19655,6 +20223,7 @@ const fl = d.showFlora === false ? null : window.WaadTemplates.flora(tpl);
       if (t.st === 'layla') return `<div class="thumb stt sta sth" style="background:${p.bg};color:${p.ink}"><img src="${window.WaadLayla.poster(t, true)}" alt="" loading="lazy"><div class="tx"><div class="nm" style="${fd}">${N}</div><div class="dt">14 أيار 2027</div></div><i class="d3">3D</i></div>`;
       if (t.st === 'ahd') return `<div class="thumb stt sta sth" style="background:${p.bg};color:${p.ink}"><img src="${window.WaadAhd.poster(t, true)}" alt="" loading="lazy"><div class="tx"><div class="nm" style="${fd}">${N}</div><div class="dt">14 أيار 2027</div></div><i class="d3">3D</i></div>`;
       if (t.st === 'ufuq') return `<div class="thumb stt sta sth" style="background:${p.bg};color:${p.ink}"><img src="${window.WaadUfuq.poster(t, true)}" alt="" loading="lazy"><div class="tx"><div class="nm" style="${fd}">${N}</div><div class="dt">14 أيار 2027</div></div><i class="d3">3D</i></div>`;
+      if (t.st === 'manara') return `<div class="thumb stt sta sth" style="background:${p.bg};color:${p.ink}"><img src="${window.WaadManara.poster(t, true)}" alt="" loading="lazy"><div class="tx"${t.va === 'day' ? '' : ' style="color:#fff"'}><div class="nm" style="${fd}">${N}</div><div class="dt">14 أيار 2027</div></div><i class="d3">3D</i></div>`;
       if (t.st === 'lahn') return `<div class="thumb stt sta sth" style="background:${p.bg};color:${p.ink}"><img src="${window.WaadLahn.poster(t, true)}" alt="" loading="lazy"><div class="tx"${t.va === 'night' ? ' style="color:#fff"' : ''}><div class="nm" style="${fd}">${N}</div><div class="dt">14 أيار 2027</div></div><i class="d3">3D</i></div>`;
       if (t.st === 'madd') return `<div class="thumb stt sta sth" style="background:${p.bg};color:${p.ink}"><img src="${window.WaadMadd.poster(t, true)}" alt="" loading="lazy"><div class="tx"><div class="nm" style="${fd}">${N}</div><div class="dt">14 أيار 2027</div></div><i class="d3">3D</i></div>`;
       if (t.st === 'wisal') return `<div class="thumb stt sta sth" style="background:${p.bg};color:${p.ink}"><img src="${window.WaadWisal.poster(t, true)}" alt="" loading="lazy"><div class="tx"><div class="nm" style="${fd}">${N}</div><div class="dt">14 أيار 2027</div></div><i class="d3">3D</i></div>`;
@@ -19883,7 +20452,7 @@ const fl = d.showFlora === false ? null : window.WaadTemplates.flora(tpl);
   }
 
   // home showcase: a mix of the different designs, newest first, so the gallery does not repeat one look
-  const SHOWCASE = ['lahn', 'madd', 'wamid', 'hadil', 'waraq', 'tiraz', 'rawda', 'bahw', 'layla', 'ahd', 'ufuq', 'wisal', 'miqat', 'fusul', 'hikaya', 'riwaq', 'almas', 'injaz', 'nada', 'qurtuba', 'kanoon', 'bustan', 'qamaria', 'ghusn', 'lilac', 'amalfi', 'olive', 'night', 'alhambra', 'midnight', 'andalus', 'blush', 'royal'];
+  const SHOWCASE = ['manara', 'lahn', 'madd', 'wamid', 'hadil', 'waraq', 'tiraz', 'rawda', 'bahw', 'layla', 'ahd', 'ufuq', 'wisal', 'miqat', 'fusul', 'hikaya', 'riwaq', 'almas', 'injaz', 'nada', 'qurtuba', 'kanoon', 'bustan', 'qamaria', 'ghusn', 'lilac', 'amalfi', 'olive', 'night', 'alhambra', 'midnight', 'andalus', 'blush', 'royal'];
   function showcase(T) { const pick = SHOWCASE.map(id => T.find(t => t.id === id)).filter(Boolean); return pick.concat(T.filter(t => !pick.includes(t))); }
 
   // the gallery keeps its filters in the address, and coming back from a design returns to the same place
