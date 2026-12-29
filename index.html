@@ -14,7 +14,7 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNTYgMjU2IiB3aWR0aD0iMjU2IiBoZWlnaHQ9IjI1NiI+PHRpdGxlPldhYWQgbG9nbzwvdGl0bGU+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoLTI5LjMxIC0yNi44NSkgc2NhbGUoMS4yMjkpIj48cGF0aCBmaWxsPSIjMUUxQzFBIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiIGQ9Ik0yOCAxMjZhNjYgNjYgMCAxIDAgMTMyIDBhNjYgNjYgMCAxIDAgLTEzMiAwWk0xMjggNjkuNDNBNjYgNjYgMCAwIDEgMTI4IDE4Mi41N0E2NiA2NiAwIDAgMSAxMjggNjkuNDNaIi8+PHBhdGggZmlsbD0iI0M5QTU2QSIgZmlsbC1ydWxlPSJldmVub2RkIiBkPSJNOTYgMTI2YTY2IDY2IDAgMSAwIDEzMiAwYTY2IDY2IDAgMSAwIC0xMzIgMFpNMTI4IDY5LjQzQTY2IDY2IDAgMCAxIDEyOCAxODIuNTdBNjYgNjYgMCAwIDEgMTI4IDY5LjQzWiIvPjwvZz48L3N2Zz4=" type="image/svg+xml">
+<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNTYgMjU2IiB3aWR0aD0iMjU2IiBoZWlnaHQ9IjI1NiI+PHRpdGxlPldhYWQgbG9nbzwvdGl0bGU+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoLTI5LjMxIC0yNi44NSkgc2NhbGUoMS4yMjkpIj48cGF0aCBmaWxsPSIjMUUxQzFBIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiIGQ9Ik0yOCAxMjZhNjYgNjYgMCAxIDAgMTMyIDBhNjYgNjYgMCAxIDAgLTEzMiAwWk0xMjggNjkuNDNBNjYgNjYgMCAwIDEgMTI4IDE4Mi41N0E2NiA2NiAwIDAgMSAxMjggNjkuNDNaIi8+PHBhdGggZmlsbD0iI0M5QTU2QSIgZmlsbC1ydWxlPSJldmVub2RkIiBkPSJNOTYgMTI2YTY2IDY2IDAgMSAwIDEzMiAwYTY2IDY2IDAgMSAwIC0xMzIgMFpNMTI4IDY5LjQzQTY2IDY2IDAgMCAxIDEyOCAxODIuNTdBNjYgNjYgMCAwIDEgMTI4IDY5LjQzWiIvPjwvZz48L3N2Zz4=" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Aref+Ruqaa:wght@400;700&family=Allura&family=Gulzar&family=Changa:wght@500;600;700&family=El+Messiri:wght@500;700&family=Marhey:wght@500;600&family=Reem+Kufi:wght@500;600&family=Tajawal:wght@400;500;700&family=Jost:wght@500&family=Ruwudu:wght@400;600&family=Noto+Naskh+Arabic:wght@400;600&display=swap">
@@ -8861,6 +8861,8 @@ var qrcode = function() {
     const hand = (K, L, w, z, R, col) => { const a = L - R * 2.4, z1 = z + .01; K.bar([0, -.12], [0, a - R], w * 1.1, w, z, z1, col, 11, .003); K.turn([[R, z], [R, z1 - .002], [R - .003, z1], [R * .62, z1], [R * .58, z]], [0, a, 0], col, 11, 32); K.bar([0, a + R * .8], [0, L], w * 1.2, .002, z, z1, col, 11, .0018); K.turn([[w * 3.4, z], [w * 3.4, z1], [0, z1]], [0, 0, 0], col, 11, 28); };
     G.hour = part(K => hand(K, .5, .016, .05, .052, c.hand)); G.min = part(K => hand(K, .78, .012, .066, .04, c.hand));
     G.sec = part(K => { K.bar([0, -.02], [0, .82], .0045, .002, .082, .086, c.second, 11, .0008); K.bar([0, -.16], [0, 0], .0055, .0045, .082, .086, c.second, 11, .0008); const H = []; for (let i = 0; i <= 40; i++) { const a = i / 40 * TAU, s = Math.sin(a); H.push([.0033 * 16 * s * s * s * .85, -.2 - .0033 * (13 * Math.cos(a) - 5 * Math.cos(2 * a) - 2 * Math.cos(3 * a) - Math.cos(4 * a)), .084]); } K.tube(H, .0052, c.second, 11, 7, 1); K.turn([[.026, .076], [.026, .09], [.018, .096], [0, .096]], [0, 0, 0], g, 0, 28); });
+    // the names stand on a small enamel plaque under the glass: the hands pass beneath it and never cover them
+    G.name = part(K => { const q = p => { const a = Math.atan2(p[1], p[0]); let k = 1; for (let j = 0; j < 4; j++) k = 1 / (1 + .12 * k * Math.abs(Math.cos(a) * Math.sin(a))); return [p[0] * .36 * k, .315 + p[1] * .118 * k, p[2]]; }; K.turn([[.985, .098], [1.0, .1045], [1.03, .1065], [1.06, .103], [1.065, .096], [1.0, .094], [0, .094]], [0, 0, 0], g, 0, 80, 0, q); K.turn([[.99, .1015], [0, .1015]], [0, 0, 0], [1, 1, 1], 4, 80, 0, q); });
     G.bezel = part(K => K.turn([[1.0, .072], [1.0, .1], [.985, .118], [.95, .122], [.915, .098], [.91, .07]], [0, 0, 0], g, 0, 96));
     G.glass = part(K => { const P = []; for (let i = 0; i <= 14; i++) { const r = .92 * (1 - i / 14); P.push([r, .1 + .075 * (1 - Math.pow(r / .92, 2.4))]); } K.turn(P, [0, 0, 0], [1, 1, 1], 0, 72, 1); });
     return G;
@@ -8943,7 +8945,7 @@ var qrcode = function() {
   // o.tick(S, now, {asp, px, py}) sets S.cam { x, y, z, yaw, pitch, dist, hv, sx, sy }, S.lid (radians, 0 closed), S.ex (0 together, 1
   // apart), S.lift (dial and glass out of the way), S.tm (minutes since midnight), S.press (crown), S.side (1 or -1: where the chain goes), S.wind (turns of the centre
   // wheel added by scrolling). S.shake(k) speeds the movement up and throws a little gold dust.
-  const OFF = { cup: 0, plate: .72, fo: 1.06, ba: 1.1, ce: 1.16, es: 1.26, th: 1.28, bl: 1.62, bridges: 1.72, cock: 1.86, dial: 2.45, hour: 2.82, min: 2.95, sec: 3.08, bezel: 3.5 };
+  const OFF = { cup: 0, plate: .72, fo: 1.06, ba: 1.1, ce: 1.16, es: 1.26, th: 1.28, bl: 1.62, bridges: 1.72, cock: 1.86, dial: 2.45, hour: 2.82, min: 2.95, sec: 3.08, name: 3.2, bezel: 3.5 };
   function create(host, o) {
     const th = o.theme, S = { cam: { x: 0, y: 0, z: 0, yaw: 0, pitch: .1, dist: 6, hv: .34, sx: 0, sy: 0 }, lid: 2.3, ex: 0, lift: 0, tm: 610, press: 0, wind: 0, E: 0, bu: 1, shake(k) { S.E = Math.min(1.4, S.E + (k || 1)); if (S.bu > .55) S.bu = 0; } };
     let gl, PR, G, TX = {}, last = 0, phi = .3; const small = matchMedia('(pointer:coarse)').matches || innerWidth < 600, SM = small ? 1024 : 1536;
@@ -8965,7 +8967,7 @@ var qrcode = function() {
       const beat = t * 1.5, fr = beat % 1, st = Math.floor(beat) + (rm ? 0 : SC.ease(fr, 0, .38)); phi += dt * E * .55; const a = .0667 * .5 * (rm ? 0 : st) + phi + S.wind, T = train(a), bal = rm ? .4 : Math.sin(beat * PI) * 2.1;
       const ex = S.ex, lf = S.lift, Z = k => OFF[k] * ex, up = [0, lf * 4.6, lf * .5], mn = S.tm, sec = S.sec == null ? (mn * 60) % 60 : S.sec;
       const P = [['cup', ID, [0, 0, 0]], ['chain', [S.side || 1, 0, 0, 0, 1, 0, 0, 0, 1], [0, 0, 0]], ['crown', ID, [0, -.03 * S.press, 0]], ['lid', rx(S.lid), [0, HY, HZ]], ['plate', ID, [0, 0, Z('plate')]], ['ba', rz(T.ba), [...BA, Z('ba')]], ['ce', rz(T.ce), [0, 0, Z('ce')]], ['th', rz(T.th), [...TH, Z('th')]], ['fo', rz(T.fo), [...FO, Z('fo')]], ['es', rz(T.es), [...ES, Z('es')]], ['bl', rz(bal), [...BL, Z('bl')]], ['spring', ID, [...BL, Z('bl')]], ['bridges', ID, [0, 0, Z('bridges')]], ['cock', ID, [0, 0, Z('cock')]]];
-      if (lf < .995) P.push(['dial', ID, [0, up[1], Z('dial') + up[2]]], ['hour', rz(-mn / 720 * TAU), [0, up[1], Z('hour') + up[2]]], ['min', rz(-mn / 60 * TAU), [0, up[1], Z('min') + up[2]]], ['sec', rz(-sec / 60 * TAU), [0, up[1], Z('sec') + up[2]]], ['bezel', ID, [0, up[1], Z('bezel') + up[2]]]);
+      if (lf < .995) P.push(['dial', ID, [0, up[1], Z('dial') + up[2]]], ['hour', rz(-mn / 720 * TAU), [0, up[1], Z('hour') + up[2]]], ['min', rz(-mn / 60 * TAU), [0, up[1], Z('min') + up[2]]], ['sec', rz(-sec / 60 * TAU), [0, up[1], Z('sec') + up[2]]], ['bezel', ID, [0, up[1], Z('bezel') + up[2]]]); if (lf < .995 && o.faces) P.push(['name', ID, [0, up[1], Z('name') + up[2]]]);
       const shut = S.lid < .02, see = shut ? P.filter(p => /cup|chain|crown|lid/.test(p[0])) : P;
       const unit = (u, k, x) => { if (!u) return; gl.activeTexture(gl.TEXTURE0 + k); gl.bindTexture(gl.TEXTURE_2D, x); gl.uniform1i(u, k); };
       const LS = 1.5 + ex * 1.75, LC = [0, -.15 - ex * .3, .1 + ex * 1.6];
@@ -9380,7 +9382,7 @@ var qrcode = function() {
   function words(names, date, font, latin) {
     const c = document.createElement('canvas'); c.width = c.height = 1024; const g = c.getContext('2d'); g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = '#fff';
     const L = names.split(' & '), rows = L.length > 1 ? [L[0], '&', L[1]] : [names]; let y = rows.length > 1 ? 250 : 400; g.direction = latin ? 'ltr' : 'rtl'; g.shadowColor = 'rgba(255,255,255,.55)'; g.shadowBlur = 22;
-    rows.forEach(t => { const amp = t === '&'; let z = amp ? 88 : 210; g.font = `${z}px "${font}", serif`; const w = g.measureText(t).width; if (w > 860) { z *= 860 / w; g.font = `${z}px "${font}", serif`; } g.fillText(t, 512, y); y += amp ? 170 : 160; });
+    rows.forEach((t, i) => { const amp = t === '&', mx = rows.length > 1 && i === rows.length - 1 ? 390 : 700; /* the last name stands between the two heads */ let z = amp ? 88 : 210; g.font = `${z}px "${font}", serif`; const w = g.measureText(t).width; if (w > mx) { z *= mx / w; g.font = `${z}px "${font}", serif`; } g.fillText(t, 512, y); y += amp ? 170 : 160; });
     if (date) { g.font = '500 66px "Cormorant Garamond", serif'; g.direction = 'ltr'; g.fillText(date, 512, y + 30); } return c;
   }
 
@@ -9600,10 +9602,10 @@ var qrcode = function() {
   function places(v, dir) {
     const a = v.asp, wide = a > 1.05, tab = !wide && a > .6, hv = .3, need = (w, h) => Math.max(w / (hv * a), h / hv);
     const front = z => wide ? { x: 0, y: .75, z, yaw: 0, pitch: .02, dist: need(0, 1.55), hv, sx: -.46 * dir, sy: -.28 } : { x: 0, y: .75, z, yaw: 0, pitch: .02, dist: tab ? need(1.5, 2.5) : need(1.34, v.frame ? 2.9 : 2.6), hv, sx: 0, sy: v.frame ? -.46 : -.42 };
-    return [front(0), { x: wide ? 0 : .1 * dir, y: .72, z: 0, yaw: .62 * dir, pitch: .1, dist: need(1.02, .98), hv, sx: 0, sy: 0 }, { x: 0, y: 0, z: 1.28, yaw: 0, pitch: 1.36, dist: need(2.5, 2.75), hv, sx: 0, sy: 0 }, { x: 0, y: .9, z: Z1, yaw: -.1 * dir, pitch: .045, dist: need(2.3, 3.1), hv, sx: 0, sy: wide ? -.38 : -.45 }, front(Z1)];
+    return [front(0), { x: wide ? 0 : .1 * dir, y: .72, z: 0, yaw: .62 * dir, pitch: .1, dist: need(1.02, .98), hv, sx: 0, sy: 0 }, { x: 0, y: 0, z: 1.2, yaw: 0, pitch: .98, dist: need(2.5, 2.75), hv, sx: 0, sy: 0 }, { x: 0, y: .9, z: Z1, yaw: -.1 * dir, pitch: .045, dist: need(2.3, 3.1), hv, sx: 0, sy: wide ? -.38 : -.45 }, front(Z1)];
   }
   // one swan on its half of the heart: t from 0.2 (beside the notch) to 0.78 (beside the tip)
-  const T0 = .2, T1 = .81, on = t => { const p = W3.heart(t), q = W3.heart(t + .004); return { x: -p[0], z: p[1], yaw: Math.atan2(-(q[1] - p[1]), -(q[0] - p[0])) }; };
+  const T0 = .2, T1 = .685, on = t => { const p = W3.heart(t), q = W3.heart(t + .004); return { x: -p[0], z: p[1], yaw: Math.atan2(-(q[1] - p[1]), -(q[0] - p[0])) }; };
   // everything that depends on how far the story has come (s = 0..4)
   function setAt(S, s, v, dir) {
     const P = places(v, dir), i = Math.min(3, Math.floor(s)), f = s - i, e = E(f, 0, 1); let cam;
@@ -9774,15 +9776,11 @@ var qrcode = function() {
         if (i % 4 !== 3) flower(K, [X * k, y, Z * k], .032 + .022 * r() * (1 - .4 * sw), c.fl[i % c.fl.length], R);
         for (let j = 0; j < 4; j++) { const g = r() * TAU, L = .04 + .035 * r(), Q = mul(R, ry(g)), o = [X * 1.02, y + (r() - .5) * .03, Z * 1.02], cc = lin(c.leaf).map(x => x * (.75 + .5 * r())); K.surf((u, w) => app(Q, [(w - .5) * .5 * L * Math.sin(u * PI), .012 + .3 * L * u * (1 - u), u * L + .012]).map((x, t) => x + o[t]), 4, 2, cc, 9); } }
     });
-    // the two of them, seen from afar: plain shapes, no faces
+    // the two of them, small in the basket (see people.js); the basket hides what is under its rim
     G.pair = part(K => {
-      const skin = '#D8A482', man = [.085, 0, .02], wo = [-.07, 0, .035];
-      K.loft(man, [[.05, .036, -2.25], [.052, .038, -2.02], [.056, .04, -1.9], [.066, .042, -1.8], [.062, .038, -1.752], [.024, .024, -1.735], [.018, .019, -1.715]], c.suit, 2, 18, 18); K.surf((u, w) => [man[0] + (w - .5) * .034 * (1 - u * .8), -1.745 - u * .1, man[2] + .0385 + .006 * Math.sin(u * 3)], 4, 2, '#FFFFFF', 2, 1); K.loft([man[0], 0, man[2]], [[.018, .018, -1.74], [.017, .018, -1.7]], skin, 2, 2, 10); K.ball([man[0] - .006, -1.664, man[2]], [.036, .045, .039], skin, 2, 12); K.ball([man[0] - .004, -1.647, man[2] - .01], [.0395, .042, .038], '#2A1C16', 2, 12);
-      K.loft(wo, [[.085, .07, -2.25], [.06, .05, -2.0], [.037, .032, -1.89], [.045, .038, -1.83], [.048, .032, -1.785], [.03, .024, -1.762], [.014, .015, -1.75]], c.dress, 2, 18, 18); K.loft(wo, [[.0145, .0145, -1.775], [.0135, .0135, -1.72]], skin, 2, 2, 10); K.ball([wo[0] + .008, -1.69, wo[2]], [.033, .042, .036], skin, 2, 12); K.ball([wo[0] + .006, -1.674, wo[2] - .009], [.037, .04, .037], '#4A2C1C', 2, 12); K.ball([wo[0] + .004, -1.672, wo[2] - .05], [.021, .021, .019], '#4A2C1C', 2, 8);
-      K.tube([[man[0] - .058, -1.785, man[2]], [man[0] - .085, -1.85, man[2] - .02], [wo[0] + .012, -1.86, wo[2] - .04]], .0165, c.suit, 2, 8); K.tube([[man[0] + .06, -1.785, man[2]], [man[0] + .085, -1.87, man[2] + .03], [man[0] + .075, -1.915, man[2] + .13]], .0165, c.suit, 2, 8); K.ball([man[0] + .074, -1.917, man[2] + .143], [.015, .012, .016], skin, 2, 6);
-      K.tube([[wo[0] - .044, -1.79, wo[2]], [wo[0] - .065, -1.865, wo[2] + .03], [wo[0] - .012, -1.868, wo[2] + .085]], .0105, skin, 2, 8); K.tube([[wo[0] + .044, -1.79, wo[2]], [wo[0] + .05, -1.865, wo[2] + .045], [wo[0] + .004, -1.868, wo[2] + .088]], .0105, skin, 2, 8);
-      for (let i = 0; i < 9; i++) { const a = i * 2.4, d = .013 * Math.sqrt(i); flower(K, [wo[0] + d * Math.cos(a), -1.85 + d * Math.sin(a) * .9, wo[2] + .098 - d * .25], .02, c.fl[i % c.fl.length], rx(1.1)); }
-      K.surf((u, w) => { const q = (w - .5) * 2, f = .034 + u * .075; return [wo[0] + .006 + q * f * 1.05 - .02 * u, -1.634 - u * .3 + .012 * (1 - q * q), wo[2] - .022 - Math.sqrt(Math.max(0, 1 - q * q * .75)) * (.03 + .06 * u) - .05 * u]; }, 14, 14, c.veil || '#FFFFFF', 6);
+      const wo = [-.071, 0, .025], Q = window.WaadPeople.part(q => window.WaadPeople.duo(q, { o: [.085, -2.317, .025], s: .39, yaw: PI, mir: -1, low: -2.25, lod: .62, mat: () => 2 }, { skin: '#D8A482', suit: c.suit, dress: c.dress, hair: '#2A1C16', hair2: '#4A3022', sash: c.dress }, { flowers: true, flare: .2, train: .1, look: .10, lean: .45 })); for (const x of Q.v) K.v.push(x); for (const x of Q.ix) K.ix.push(x);
+      for (let i = 0; i < 9; i++) { const a = i * 2.4, d = .013 * Math.sqrt(i); flower(K, [wo[0] + d * Math.cos(a), -1.862 + d * Math.sin(a) * .9, wo[2] + .108 - d * .25], .02, c.fl[i % c.fl.length], rx(1.1)); }
+      K.surf((u, w) => { const q = (w - .5) * 2, f = .034 + u * .075; return [wo[0] + .006 + q * f * 1.05 - .02 * u, -1.640 - u * .3 + .012 * (1 - q * q), wo[2] - .022 - Math.sqrt(Math.max(0, 1 - q * q * .75)) * (.03 + .06 * u) - .05 * u]; }, 14, 14, c.veil || '#FFFFFF', 6);
     });
     // long ribbons tied to the basket
     G.ribbon = part(K => [[-1, 0, c.fl[0]], [1, 1.7, c.fl[1]], [-1, 3.1, c.fl[2 % c.fl.length]]].forEach(([s, ph, col], i) => K.surf((u, w) => [s * BX * .93 + s * u * .14 * (1 + i * .2), RIM - .05 - u * (1.02 - .2 * i), -BZ * .7 + (w - .5) * .05 * (1 - u * .3) + ph * 1e-4 - u * .35], 40, 2, col, 5)));
@@ -10273,18 +10271,12 @@ var qrcode = function() {
     // the railing and the bridge
     G.rail = part(K => { const L = 240, bar = (y, z, R, n, col, m) => K.surf((u, w) => [lerp(-L, L, u), y + R * Math.cos(w * TAU), z + R * Math.sin(w * TAU)], 1, n, col, m, 1); bar(1.08, -.1, .05, 10, c.rail, 3); bar(1.48, -.1, .15, 26, c.rail, 3); bar(1.28, -.1, .07, 10, c.rail, 3); bar(-10.4, -.1, .25, 12, c.rail, 3); K.surf((u, w) => [lerp(-L, L, u), DY, lerp(-1.2, 72, w)], 1, 1, c.deck, 8, 1); K.surf((u, w) => [lerp(-L, L, u), DY - 5 * w, -1.2], 1, 1, c.rail, 2); });
     G.post = part(K => { K.loft([0, 0, -.1], [[.95, .95, DY], [.95, .95, DY + .8], [.5, .5, DY + 1.3], [.42, .42, DY + 2.4], [.42, .42, .6], [.62, .62, 1.2], [.7, .7, 1.9], [.4, .4, 2.5], [.26, .26, 3.6], [.22, .22, 8], [.2, .2, 10.4], [.5, .5, 10.8], [.7, .7, 11.2]], c.rail, 3, 36, 12); K.ball([0, 12.5, -.1], [1.45, 1.5, 1.45], [1, 1, 1], 14, 12); K.loft([0, 0, -.1], [[.75, .75, 13.75], [.45, .45, 14.1], [.12, .12, 14.5], [.05, .05, 15]], c.rail, 3, 8, 14); });
-    // the two of them from behind, in metres: plain shapes, no faces. They look out over the water (-z)
-    G.pair = part(K => {
-      const skin = '#D8A482', S = c.suit, D = c.dress, mx = .2, wx = -.2;
-      [-.085, .085].forEach(s => K.loft([mx + s, 0, 0], [[.07, .1, .02], [.075, .09, .1], [.08, .085, .45], [.1, .1, .9]], S, 2, 8, 12)); K.ball([mx - .085, .035, -.05], [.05, .04, .13], '#1A1412', 2, 8); K.ball([mx + .085, .035, -.05], [.05, .04, .13], '#1A1412', 2, 8);
-      K.loft([mx, 0, 0], [[.195, .135, .76], [.185, .125, .95], [.178, .118, 1.1], [.2, .125, 1.28], [.222, .118, 1.4], [.17, .09, 1.475], [.07, .062, 1.51]], S, 2, 22, 24); K.loft([mx, 0, .0], [[.062, .062, 1.49], [.06, .06, 1.54]], '#FFFFFF', 2, 2, 14); K.loft([mx, 0, 0], [[.052, .052, 1.5], [.052, .052, 1.62]], skin, 2, 2, 12); K.ball([mx - .012, 1.69, -.01], [.083, .115, .1], skin, 2, 14); K.ball([mx - .012, 1.715, .012], [.092, .108, .104], '#2A1C16', 2, 14);
-      K.loft([wx, 0, 0], [[.47, .5, .0], [.4, .42, .14], [.3, .3, .45], [.21, .2, .78], [.165, .15, .95], [.118, .098, 1.1], [.14, .105, 1.22], [.15, .092, 1.31], [.12, .07, 1.335]], (u, w) => lin(D).map(x => x * (.9 + .1 * Math.sin(w * TAU * 13) * (1 - u))), 2, 34, 90); K.loft([wx, 0, 0], [[.145, .088, 1.3], [.155, .075, 1.37], [.1, .058, 1.425], [.047, .047, 1.45], [.044, .044, 1.56]], skin, 2, 10, 18);
-      K.ball([wx + .075, 1.625, -.01], [.078, .105, .092], skin, 2, 14); K.ball([wx + .078, 1.645, .01], [.088, .1, .098], c.hair || '#4A2C1C', 2, 14); K.ball([wx + .07, 1.62, .105], [.055, .052, .045], c.hair || '#4A2C1C', 2, 10);
-      // his arm round her waist, her arm round his, their outer arms on the rail
-      K.tube([[mx - .19, 1.4, .02], [mx - .27, 1.24, .12], [wx - .0, 1.12, .145], [wx - .115, 1.1, .085]], .046, S, 2, 10, 5); K.ball([wx - .125, 1.1, .06], [.034, .04, .04], skin, 2, 8); K.tube([[mx + .205, 1.4, 0], [mx + .27, 1.2, -.02], [mx + .24, 1.08, -.22]], .046, S, 2, 10, 5); K.ball([mx + .235, 1.075, -.26], [.035, .03, .045], skin, 2, 8); K.tube([[wx - .14, 1.36, 0], [wx - .22, 1.18, -.02], [wx - .17, 1.07, -.22]], .03, skin, 2, 10, 5); K.ball([wx - .165, 1.065, -.25], [.024, .022, .035], skin, 2, 8);
-    });
+    // the two of them from behind, in metres (see people.js). They look out over the water (-z)
+    G.pair = window.WaadPeople.part(K => window.WaadPeople.duo(K, { o: [.2, 0, 0], mat: () => 2, lod: .8 }, { skin: '#D8A482', suit: c.suit, dress: c.dress, hair: '#2A1C16', hair2: '#4A3022', sash: c.dress }, { look: .22 }));
     G.veil = part(K => {
-      K.surf((u, w) => { const q = (w - .5) * 2, f = .07 + .3 * Math.pow(u, .8), y = 1.665 - u * 1.58; return [-.2 + .07 * (1 - u) + q * f, y, .1 + .07 * u + .36 * u * u + .035 * Math.cos(q * 9) * u - .07 * q * q * (1 + u)]; }, 26, 26, '#FFFFFF', 6);
+// from a small comb of flowers under the bun, so that the hair stays free
+      K.surf((u, w) => { const q = (w - .5) * 2, f = .040 + .33 * Math.pow(u, .8); return [-.112 - .088 * sm(0, .35, u) + q * f, 1.560 - u * 1.47 + .010 * (1 - q * q) * (1 - u), .128 + .05 * u + .36 * u * u + .035 * Math.cos(q * 9) * u - .05 * q * q * (.4 + 1.6 * u)]; }, 26, 26, '#FFFFFF', 6);
+      for (let i = 0; i < 9; i++) { const q = i / 4 - 1; K.ball([-.112 + q * .044, 1.562 + .010 * (1 - q * q) + (i % 2) * .006, .136 - .020 * q * q], [.0095, .0095, .0095], '#FFFFFF', 2, 6); }
     });
     G.bit = part(K => K.surf((a, b) => { const q = (b - .5) * 2; return [a - .5, .2 * q * q * Math.sin(a * PI) + .08 * Math.sin(a * 3), q * .46 * Math.sin(Math.min(1, a * .88 + .12) * PI * .93)]; }, 5, 3, [1, 1, 1], 4));
     return G;
@@ -10965,11 +10957,11 @@ var qrcode = function() {
   #endif
       c = air(c, dz, W.z); o = Q(vec4(outc(c), 1.), vec4(clamp(c, 0., 12.), dz)); }`],
     // the names: the edges of the letters are bent from the soft picture of them
-    text: [COM + `uniform vec3 uO; uniform float uW; out vec2 U; out vec3 W; void main(){ U = vec2(gl_VertexID & 1, gl_VertexID >> 1); W = uO + vec3((U - .5) * uW, 0.); gl_Position = proj(W); }`, COM + `in vec2 U; in vec3 W; out vec4 o; uniform sampler2D uTx; uniform float uA, uD; uniform vec3 uGold, uInk; float h(vec2 p){ return textureLod(uTx, p, 1.).a * .45 + textureLod(uTx, p, 2.5).a * .55; }
-    void main(){ float a = texture(uTx, U).a, sw = uA * 1.5 - .25, at = U.x * .8 + .2 * (1. - U.y), rv = smoothstep(sw, sw - .25, at); a = smoothstep(.35, .62, a) * rv; float sh = textureLod(uTx, U + vec2(-.006, .008), 3.).a * rv * .5, e = .0022; if (max(a, sh) < .01) discard;
+    text: [COM + `uniform vec3 uO; uniform float uW; out vec2 U; out vec3 W; void main(){ U = vec2(gl_VertexID & 1, gl_VertexID >> 1); W = uO + vec3((U - .5) * uW, 0.); gl_Position = proj(W); }`, COM + `in vec2 U; in vec3 W; out vec4 o; uniform sampler2D uTx; uniform float uA, uD, uNk; uniform vec3 uGold, uInk; float h(vec2 p){ return textureLod(uTx, p, 1.).a * .45 + textureLod(uTx, p, 2.5).a * .55; }
+    void main(){ float a = texture(uTx, U).a, sw = uA * 1.5 - .25, at = U.x * .8 + .2 * (1. - U.y), rv = smoothstep(sw, sw - .25, at); a = smoothstep(.35, .62, a) * rv; float sh = textureLod(uTx, U + vec2(-.006, .008), 3.).a * rv * .5, hl = smoothstep(.0, .30, textureLod(uTx, U, 4.6).a * .6 + textureLod(uTx, U, 3.4).a * .5) * .62 * rv, e = .0022; if (uD < .001) sh = max(sh, hl); if (max(a, sh) < .01) discard;
       vec2 g = vec2(h(U + vec2(e, 0.)) - h(U - vec2(e, 0.)), h(U + vec2(0., e)) - h(U - vec2(0., e))); vec3 n = normalize(vec3(-g * 2.3, 1.)), V = normalize(uCP - W), r = reflect(-V, n); float b = .5 + .5 * sin(r.x * 3.2 + r.y * 2.6 + U.x * 2.2 - U.y * 2. + uT * .3), up = dot(n, normalize(vec3(-.5, .72, .48))), dp = smoothstep(.35, .95, h(U));
-      vec3 c = mix(uInk * .55, uGold * .8, smoothstep(-.35, .6, up)) * (.45 + .55 * dp); c += uGold * vec3(1., .98, 1.1) * (.3 * smoothstep(.55, .95, up) + .22 * pow(b, 4.)); c += vec3(1., .86, .56) * .8 * pow(max(up, 0.), 18.); c += vec3(1., .86, .55) * smoothstep(.16, .0, abs(at - sw + .12)) * step(uA, .995) * 2.2;
-      c = mix(uInk * .3, c, a); if (uD > 0.) { if (a < .3) discard; o = vec4(0., 0., 0., uD); return; } float al = max(a, sh * .9); o = vec4(Q(outc(c), c) * al, al); }`],
+      vec3 c = mix(uInk * .42, uGold * uNk, smoothstep(-.35, .6, up)) * (.45 + .55 * dp); c += uGold * vec3(1., .98, 1.1) * (.3 * smoothstep(.55, .95, up) + .22 * pow(b, 4.)); c += vec3(1., .86, .56) * .8 * pow(max(up, 0.), 18.); c += vec3(1., .86, .55) * smoothstep(.16, .0, abs(at - sw + .12)) * step(uA, .995) * 2.2;
+      c = mix(uInk * .16, c, a); if (uD > 0.) { if (a < .3) discard; o = vec4(0., 0., 0., uD); return; } float al = max(a, sh * .9); o = vec4(Q(outc(c), c) * al, al); }`],
     // light that pours from the top of the door, and mist over the floor outside
     fan: [COM + `out vec3 W; void main(){ vec2 u = vec2(gl_VertexID & 1, gl_VertexID >> 1); W = vec3((u.x - .5) * 6., u.y * 5.4, 6.1); gl_Position = proj(W); }`, COM + `uniform float uA; in vec3 W; out vec4 o; void main(){ vec2 p = vec2(W.x, 4.75 - W.y); float d = length(p), a = atan(p.x, p.y), r = noise(vec2(a * 9. + 4., uT * .25)) * .6 + noise(vec2(a * 23., 7. - uT * .3)) * .4; r = pow(smoothstep(.25, .85, r), 1.6); float k = r * exp(-d * .42) * smoothstep(1.5, .5, abs(a)) * smoothstep(0., .9, W.y) * 1.15 + .9 * exp(-d * d * 1.5) + .3 * exp(-d * .8); k *= smoothstep(3., 1.9, abs(W.x)) * smoothstep(.35 + 5. * uOpen, 2. * uOpen, abs(W.x)) * smoothstep(.4, 4., uCP.z - W.z) * smoothstep(5.4, 5., W.y); o = vec4(mix(uWarm, vec3(1., .93, .78), .6) * k * uA * Q(.8, 1.), 0.); }`],
     mist: [COM + `out vec3 W; out vec3 v; void main(){ vec2 u = vec2(gl_VertexID & 1, gl_VertexID >> 1); float i = float(gl_InstanceID), s = mod(i, 2.) * 2. - 1.; vec3 c = vec3(s * (.55 + fract(i * .37) * 1.1) + .3 * sin(uT * .13 + i * 2.), .34, 6.5 + i * .55); v = vec3(u * 2. - 1., i); W = c + vec3(v.x * 1.7, v.y * .5, 0.); gl_Position = proj(W); }`, COM + `uniform float uA; in vec3 W; in vec3 v; out vec4 o; void main(){ vec2 p = v.xy * vec2(1.6, 1.) + vec2(v.z * 3.7 + uT * .06, -uT * .04); float n = noise(p * 1.7) * .5 + noise(p * 3.9 + 5.) * .3 + noise(p * 8.3) * .2, r = length(v.xy * vec2(1., .95)); float a = smoothstep(1., .15, r + (n - .5) * .9) * smoothstep(.0, .22, W.y) * smoothstep(.5, 2.6, uCP.z - W.z) * .62 * uA; vec3 c = lit(vec3(W.x, W.y + .25, W.z), vec3(0., .8, .6), .8, 0.) * (.75 + .5 * n); o = vec4(Q(outc(c), c) * a, a); }`],
@@ -10984,7 +10976,7 @@ var qrcode = function() {
   // the colours: «a» in daylight, «b» by candlelight
   function theme(tpl) {
     const L = tpl.lux.bahw, hour = q => ({ key: lin(q.key).map(x => x * (q.sun == null ? 2 : q.sun)), amb: lin(q.amb).map(x => x * (q.fill || 1)), fog: lin(q.fog), sky: lin(q.sky).map(x => x * (q.shine || 1)), lit: q.lit, end: q.end });
-    return { c: Object.assign({ wall: '#E8CBA8', stone: '#F1DABD', stone2: '#FAEBD6', floor: '#F8ECDC', band: '#7A5230', gold: '#CD9C56', name: '#D9A24A', door: '#F6E9D8', out: '#EADBCB', leaf: '#3F5C2C', rose: ['#FFFFFF', '#FFF9EC', '#FFF1DC'] }, L.c), a: hour(L.a), b: hour(L.b), out: lin(L.out || '#9C9098'), warm: lin(L.warm || '#FFCB94'), ink: lin(L.ink || '#5A3B1E') };
+    return { c: Object.assign({ wall: '#E8CBA8', stone: '#F1DABD', stone2: '#FAEBD6', floor: '#F8ECDC', band: '#7A5230', gold: '#CD9C56', name: '#D9A24A', door: '#F6E9D8', out: '#EADBCB', leaf: '#3F5C2C', rose: ['#FFFFFF', '#FFF9EC', '#FFF1DC'] }, L.c), a: hour(L.a), b: hour(L.b), out: lin(L.out || '#9C9098'), warm: lin(L.warm || '#FFCB94'), ink: lin(L.ink || '#5A3B1E'), dark: !!tpl.dark };
   }
   // the two names for the middle of the wreath, letters and nothing else
   function names(text, font, latin) {
@@ -11101,7 +11093,7 @@ var qrcode = function() {
       gl.enable(gl.BLEND); gl.blendColor(0, 0, 0, 1 - shine); gl.blendFuncSeparate(gl.CONSTANT_ALPHA, gl.ONE_MINUS_CONSTANT_ALPHA, gl.ONE, gl.ZERO); one(u, 'floor'); gl.depthMask(false); gl.bindVertexArray(null);
       const add = () => { if (film) gl.blendFuncSeparate(gl.ONE, gl.ONE, gl.ZERO, gl.ONE); else gl.blendFunc(gl.ONE, gl.ONE); };
       if (inside) { add(); use('ray'); gl.bindVertexArray(BUF.ray.va); gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, 4, 40); gl.bindVertexArray(null); }
-      if (S.nm > .01 && inside && CP[2] > WZ + .2) { if (film) gl.blendFuncSeparate(gl.ONE, gl.ONE_MINUS_SRC_ALPHA, gl.ZERO, gl.ONE); else gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); u = use('text'); gl.uniform3fv(u.uGold, NMG); gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, TX.tx); gl.uniform1i(u.uTx, 0); gl.uniform3fv(u.uO, [0, WY, WZ + .03]); gl.uniform1f(u.uW, 1.7); gl.uniform1f(u.uA, S.nm); if (u.uD) gl.uniform1f(u.uD, 0); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); if (film) { gl.colorMask(false, false, false, true); gl.blendFunc(gl.ONE, gl.ZERO); gl.uniform1f(u.uD, c.dist); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); gl.colorMask(true, true, true, true); } }
+      if (S.nm > .01 && inside && CP[2] > WZ + .2) { if (film) gl.blendFuncSeparate(gl.ONE, gl.ONE_MINUS_SRC_ALPHA, gl.ZERO, gl.ONE); else gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); u = use('text'); gl.uniform3fv(u.uGold, NMG); gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, TX.tx); gl.uniform1i(u.uTx, 0); gl.uniform3fv(u.uO, [0, WY, WZ + .03]); gl.uniform1f(u.uW, 1.7); gl.uniform1f(u.uA, S.nm); if (u.uNk) gl.uniform1f(u.uNk, th.dark ? .95 : .52); if (u.uD) gl.uniform1f(u.uD, 0); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); if (film) { gl.colorMask(false, false, false, true); gl.blendFunc(gl.ONE, gl.ZERO); gl.uniform1f(u.uD, c.dist); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); gl.colorMask(true, true, true, true); } }
       if (outside) { if (film) gl.blendFuncSeparate(gl.ONE, gl.ONE_MINUS_SRC_ALPHA, gl.ZERO, gl.ONE); else gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); u = use('mist'); gl.uniform1f(u.uA, 1); gl.bindVertexArray(null); gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, 4, 12); }
       add(); if (S.fan > .01 && CP[2] > 6) { u = use('fan'); gl.uniform1f(u.uA, S.fan); gl.bindVertexArray(null); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); } use('glow'); gl.bindVertexArray(BUF.glow.va); gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, 4, ng); gl.disable(gl.BLEND); gl.depthMask(true); gl.bindVertexArray(null);
       if (film) RG.close({ focus: c.dist, blur: .0034 + .012 * S.calm, most: .0032 + .009 * S.calm, bloom: .13, from: 1.3, vig: .2, knee: .72, split: true, contrast: .08 });
@@ -11144,14 +11136,14 @@ var qrcode = function() {
   /* hero: the line above the wreath, the names in it, the day below */
   .wi.wi.st-bahw .st-hero,.wi.wi.st-bahw .bh-end{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-start;align-items:center;padding:8.500svh 20px 0!important;box-sizing:border-box;background:none;text-align:center;touch-action:manipulation}
   .wi.in-frame.in-frame.st-bahw .st-hero{min-height:590px;padding-top:44px!important}
-  .st-bahw .st-hero .lx-to{margin:0 0 8px;padding:0;background:none;border:0;box-shadow:none;color:#FFF8EA;font-weight:500;text-shadow:0 1px 2px rgba(46,26,12,.85),0 0 12px rgba(46,26,12,.75),0 0 26px rgba(46,26,12,.6);font-size:16px}
-  .st-bahw .bh-hl,.wi.st-bahw .bh-end .sc{margin:0;font-family:var(--fb);font-size:18px;line-height:1.6;max-width:21em;color:#FFF8EA;font-weight:500;text-shadow:0 1px 2px rgba(46,26,12,.85),0 0 12px rgba(46,26,12,.75),0 0 26px rgba(46,26,12,.6)}
+  .st-bahw .st-hero .lx-to{margin:0 0 8px;padding:0;background:none;border:0;box-shadow:none;color:#FFF8EA;font-weight:500;text-shadow:0 1px 2px rgba(38,20,8,.95),0 0 3px rgba(38,20,8,.9),0 0 7px rgba(38,20,8,.9),0 0 12px rgba(38,20,8,.85),0 0 24px rgba(38,20,8,.75),0 0 44px rgba(38,20,8,.5);font-size:16px}
+  .st-bahw .bh-hl,.wi.st-bahw .bh-end .sc{margin:0;font-family:var(--fb);font-size:18px;line-height:1.6;max-width:21em;color:#FFF8EA;font-weight:500;text-shadow:0 1px 2px rgba(38,20,8,.95),0 0 3px rgba(38,20,8,.9),0 0 7px rgba(38,20,8,.9),0 0 12px rgba(38,20,8,.85),0 0 24px rgba(38,20,8,.75),0 0 44px rgba(38,20,8,.5)}
   .st-bahw .names,.wi.st-bahw .bh-end .nm{position:absolute;top:50svh;left:50%;translate:-50% -52%;width:54cqi;max-width:420px;font-family:var(--fs);font-size:clamp(34px,11cqi,66px);line-height:1.25;margin:0;color:var(--ac);transition:opacity .4s}
   .wi.in-frame.st-bahw :is(.names,.bh-end .nm){top:294px}
   .st-bahw .names i{font-style:normal;font-size:.5em;padding:0 .18em;vertical-align:.16em}
-  .st-bahw .bh-dt,.wi.st-bahw .bh-end .bh-at{position:absolute;top:76svh;inset-inline:0;margin:0 auto;max-width:13.5em;text-wrap:balance;font-size:18px;line-height:1.6;color:#FFF8EA;font-weight:500;text-shadow:0 1px 2px rgba(46,26,12,.85),0 0 12px rgba(46,26,12,.75),0 0 26px rgba(46,26,12,.6)}.st-bahw .bh-dt b{font-weight:500}
+  .st-bahw .bh-dt,.wi.st-bahw .bh-end .bh-at{position:absolute;top:76svh;inset-inline:0;margin:0 auto;max-width:13.5em;text-wrap:balance;font-size:18px;line-height:1.6;color:#FFF8EA;font-weight:500;text-shadow:0 1px 2px rgba(38,20,8,.95),0 0 3px rgba(38,20,8,.9),0 0 7px rgba(38,20,8,.9),0 0 12px rgba(38,20,8,.85),0 0 24px rgba(38,20,8,.75),0 0 44px rgba(38,20,8,.5)}.st-bahw .bh-dt b{font-weight:500}
   .wi.in-frame.st-bahw :is(.bh-dt,.bh-end .bh-at){top:448px}
-  .st-bahw .bh-tap{position:absolute;bottom:max(2.6svh,20px);left:50%;translate:-50% 0;display:flex;align-items:center;gap:8px;width:max-content;color:#FFF8EA;font-weight:500;text-shadow:0 1px 2px rgba(46,26,12,.85),0 0 12px rgba(46,26,12,.75),0 0 26px rgba(46,26,12,.6);font-size:14px}
+  .st-bahw .bh-tap{position:absolute;bottom:max(2.6svh,20px);left:50%;translate:-50% 0;display:flex;align-items:center;gap:8px;width:max-content;color:#FFF8EA;font-weight:500;text-shadow:0 1px 2px rgba(38,20,8,.95),0 0 3px rgba(38,20,8,.9),0 0 7px rgba(38,20,8,.9),0 0 12px rgba(38,20,8,.85),0 0 24px rgba(38,20,8,.75),0 0 44px rgba(38,20,8,.5);font-size:14px}
   .wi.in-frame.st-bahw .bh-tap{bottom:14px}.st-bahw .bh-tap svg{width:15px;height:15px;color:#FFF8EA}
   .st-bahw .bh-gap{height:180svh;touch-action:manipulation}.wi.in-frame.st-bahw .bh-gap{height:960px}
   .st-bahw .bh-ph{position:relative;margin:0 auto 26px;padding:7px;max-width:320px;border-radius:999px 999px 20px 20px;background:linear-gradient(150deg,color-mix(in srgb,var(--rim) 45%,#fff),var(--rim) 45%,color-mix(in srgb,var(--rim) 72%,#402010));box-shadow:0 18px 26px -18px var(--shade)}
@@ -11183,7 +11175,7 @@ var qrcode = function() {
   .wi.st-bahw .bh-end .wrap{padding:0;position:static}
   /* once the live picture is up, the names shine in gold inside the wreath; the written ones stay for readers */
   .wi.wi.st-bahw.b3 :is(.names,.bh-end .nm){opacity:0!important}
-  .wi.st-bahw .bh-end .by{position:absolute;bottom:max(2.6svh,20px);left:50%;translate:-50% 0;width:max-content;margin:0;color:#FFF8EA;font-weight:500;text-shadow:0 1px 2px rgba(46,26,12,.85),0 0 12px rgba(46,26,12,.75),0 0 26px rgba(46,26,12,.6);font-size:13px}.wi.st-bahw .bh-end .by a{color:inherit}
+  .wi.st-bahw .bh-end .by{position:absolute;bottom:max(2.6svh,20px);left:50%;translate:-50% 0;width:max-content;margin:0;color:#FFF8EA;font-weight:500;text-shadow:0 1px 2px rgba(38,20,8,.95),0 0 3px rgba(38,20,8,.9),0 0 7px rgba(38,20,8,.9),0 0 12px rgba(38,20,8,.85),0 0 24px rgba(38,20,8,.75),0 0 44px rgba(38,20,8,.5);font-size:13px}.wi.st-bahw .bh-end .by a{color:inherit}
   .wi.in-frame.st-bahw .bh-end .by{bottom:14px}
   @media(prefers-reduced-motion:no-preference){.st-bahw .bh-tap svg{animation:bhTap 1.9s ease-in-out infinite}.wi.wi.st-bahw .bh-ic.rv{opacity:1;transform:none}}
   @media(prefers-reduced-motion:reduce){.st-bahw .bh-gal figure{transition:none}}
@@ -13961,52 +13953,163 @@ var qrcode = function() {
 
 </script>
 <script>
+/* Waad — the bride and the groom as models, shared by «wamid», «ahd» and «ufuq», made here in code: heads with a face, hair, hands,
+   arms that bend at a real elbow, a tailored suit and a gown. Metres; a figure stands on y = 0 and looks towards -z until it is placed.
+   Materials follow «wamid»: 14 gloss, 20 skin, 21 hair, 22 bodice, 23 skirt, 24 suit, 25 linen and satin. Other scenes map them. */
+(function () {
+  'use strict';
+  const SC = window.WaadScene, { table, sm, nor } = window.WaadRawda3D.M, { lin } = SC.m, { lerp, clamp } = SC, PI = Math.PI, TAU = PI * 2;
+  const add = (a, b, k = 1) => a.map((x, i) => x + b[i] * k), sub = (a, b) => a.map((x, i) => x - b[i]), dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2], len = a => Math.hypot(...a);
+  const cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]], mix = (a, b, t) => a.map((x, i) => lerp(x, b[i], t)), L = c => typeof c === 'string' ? lin(c) : c;
+  const along = P => { const X = [0, 1, 2].map(k => P.map(p => p[k])); return u => X.map(T => table(T, u)); }, gs = (x, y, a, b) => Math.exp(-((x / a) ** 2 + (y / b) ** 2));
+
+  // a kit that puts everything somewhere else: turned by yaw, made larger, moved, with its materials mapped. mir = -1 swaps left and
+  // right, low cuts everything under that height, lod < 1 makes the mesh coarser
+  function at(K, { yaw = 0, o = [0, 0, 0], s = 1, mat, mir = 1, low = -1e9, lod = 1 }) {
+    const c = Math.cos(yaw), n = Math.sin(yaw), Q = Object.create(K);
+    Q.surf = (P, a, b, col, m, f) => K.surf((u, w) => { const p = P(u, w), x = p[0] * mir; return [o[0] + s * (x * c - p[2] * n), Math.max(low, o[1] + s * p[1]), o[2] + s * (x * n + p[2] * c)]; }, a < 4 ? a : Math.max(4, Math.round(a * lod)), b < 6 ? b : Math.max(6, Math.round(b * lod)), col, mat ? mat(m) : m, mir < 0 ? !f : f);
+return Q;
+  }
+  // rings [y, x, z, half width, half depth]; wave(q, u) pushes them; q = 0 behind, PI in front
+  const rings = (K, T, m, col, nu, nw, wave) => { const C = [0, 1, 2, 3, 4].map(k => T.map(t => t[k])); K.surf((u, w) => { const [y, x, z, a, b] = C.map(t => table(t, u)), q = w * TAU, k = wave ? wave(q, u, y) : 1; return [x + a * Math.sin(q) * k, y, z + b * Math.cos(q) * k]; }, nu, nw, col, m); };
+
+  // a kit of another scene has its own tube and ball: with this one the two are always the same
+  const part = f => window.WaadRawda3D.M.part(f);
+
+  // ---------- the head ----------
+  const EL = [.0735, .107, .091];
+  // the skull with its face, for a direction d
+  function skull(d, man) {
+    const [x, y, z] = d, f = -z, p = [x * EL[0], y * EL[1], z * EL[2]], low = sm(.10, -1, y), on = sm(.05, .4, f), ax = Math.abs(x); p[0] *= 1 - (man ? .17 : .30) * low; if (f < 0) p[2] *= 1 - .30 * sm(0, -1, y);
+    const nose = (man ? .0215 : .0165) * Math.exp(-((x / lerp(.075, .135, sm(.22, -.15, y))) ** 2)) * sm(.34, -.13, y) * sm(-.30, -.17, y);
+    p[2] -= on * (nose + .0045 * gs(ax - .34, y - .30, .24, .08) * (man ? 1.4 : .7) - .0075 * gs(ax - .35, y - .10, .17, .10) + .0040 * gs(ax - .48, y + .16, .2, .2) + .0050 * gs(x, y + .42, .24, .11) + (man ? .0095 : .0065) * gs(x, y + .80, .26, .16) - .0020 * gs(x, y + .60, .24, .05)); return p;
+  }
+  // o is the middle of the head. A: { yaw, pitch (up is more), roll, man, hair: 'crop' | 'bun' | 'long', size }
+  function head(K, o, A, c) {
+    const man = !!A.man, s = A.size || 1.09, S = L(c.skin), H = L(c.hair), H2 = L(c.hair2 || c.hair), cy = Math.cos(A.yaw || 0), sy = Math.sin(A.yaw || 0), cp = Math.cos(A.pitch || 0), sp = Math.sin(A.pitch || 0), cr = Math.cos(A.roll || 0), sr = Math.sin(A.roll || 0);
+    const P = p => { let [x, y, z] = p.map(v => v * s); [y, z] = [y * cp - z * sp, y * sp + z * cp]; [x, y] = [x * cr - y * sr, x * sr + y * cr]; return [o[0] + x * cy - z * sy, o[1] + y, o[2] + x * sy + z * cy]; };
+    const skin = (u, w) => { const a = u * PI, b = w * TAU, x = Math.sin(a) * Math.sin(b), y = Math.cos(a), f = Math.sin(a) * Math.cos(b), ax = Math.abs(x); let k = S;
+      if (man) k = mix(k, mix(H, S, .15), .40 * sm(-.05, .25, f) * sm(-.26 + .30 * sm(.45, .85, ax), -.50 + .34 * sm(.45, .85, ax), y) * (1 - .85 * gs(x, y + .42, .17, .06)) * sm(-1, -.86, y + .1));
+      else { k = mix(k, [.78, .20, .18], .24 * gs(ax - .47, y + .16, .18, .15) * sm(0, .3, f)); k = mix(k, [.36, .14, .11], .34 * gs(ax - .35, y - .12, .16, .07) * sm(0, .3, f)); } return k; };
+    K.surf((u, w) => { const a = u * PI, b = w * TAU; return P(skull([Math.sin(a) * Math.sin(b), Math.cos(a), -Math.sin(a) * Math.cos(b)], man)); }, 56, 72, skin, 20, 1);
+    // on the face: a point at x, y, a little in front of the skin
+    const F = (x, y, h) => { const d = [x, y, -Math.sqrt(Math.max(.02, 1 - x * x - y * y))], p = skull(d, man); return P(p.map((v, i) => v + d[i] * h)); };
+    const dark = mix(H, [.012, .007, .006], .7), lip = man ? mix(S, [.30, .07, .06], .62) : L(c.lips || '#B5333B');
+    [-1, 1].forEach(q => { // eyes closed in a smile, lashes, brows, ears
+      K.tube(u => { const t = u * 2 - 1; return F(q * (.35 + .145 * t), .075 + .040 * t * t + (man ? 0 : .022 * sm(.5, 1, t)), .0008); }, u => (man ? .0017 : .0025) * (.35 + .65 * Math.sin(clamp(u * .92 + .06, 0, 1) * PI)), 14, 6, dark, 21);
+      K.tube(u => { const t = u * 2 - 1; return F(q * (.36 + .20 * t), .295 + .040 * (1 - t * t) - .012 * t, .0006); }, u => (man ? .0043 : .0025) * (.30 + .70 * Math.sin(clamp(u * .8 + .12, 0, 1) * PI)), 14, 6, mix(H, S, .12), 21);
+      K.surf((u, w) => { const a = w * TAU, r = (man ? .0165 : .0145) * Math.sin(u * PI * .62) / .93, h = .003 + .0075 * Math.sin(Math.min(1, u * 1.35) * PI); return P([q * (.0685 + h), -.006 + r * 1.6 * Math.sin(a) * (1 - .12 * Math.sin(a)), .010 + r * Math.cos(a)]); }, 9, 16, u => mix(S, [.40, .15, .09], .22 * sm(.4, 0, u)), 20, q < 0); });
+    { const w0 = man ? .20 : .185, mid = t => -.425 + .030 * t * t, up = t => mid(t) + (man ? .030 : .046) * Math.pow(Math.max(0, 1 - t * t), .7) * (1 - .30 * Math.exp(-((t / .16) ** 2))), dn = t => mid(t) - (man ? .040 : .058) * Math.pow(Math.max(0, 1 - t * t), .65); [[up, 0], [dn, 1]].forEach(([e, k]) => K.surf((u, w) => { const t = w * 2 - 1, y = lerp(mid(t), e(t), u); return F(w0 * t, y, .0006 + (man ? .0014 : .0026) * Math.sin(Math.pow(u, .7) * PI) * Math.sqrt(Math.max(0, 1 - t * t))); }, 5, 16, u => mix(lip, dark, .55 * sm(.22, 0, u)), 20, !k)); }
+    // hair: a cap whose strands run from one point of the head to the hairline
+    const kind = A.hair || (man ? 'crop' : 'bun'), ax = nor(kind === 'crop' ? [.16, .80, .56] : kind === 'bun' ? [0, .42, .91] : [0, .93, .37]), ex = nor(cross([0, ax[2], -ax[1]], ax)), ey = cross(ax, ex), fr = b => Math.max(0, Math.sin(b)), bk = b => Math.max(0, -Math.sin(b));
+    const sg = ey[1] * ax[2] - ey[2] * ax[1] > 0 ? 1 : -1; // ey must point to the forehead
+    const end = kind === 'crop' ? b => 1.42 + .29 * fr(b) ** 1.6 + .17 * bk(b) ** 2 + .16 * Math.exp(-(((Math.abs(Math.cos(b)) - .93) / .06) ** 2)) * (Math.sin(b) > 0 ? 1 : 0) : kind === 'bun' ? b => 1.50 + .43 * fr(b) ** 1.5 - .12 * bk(b) : b => 1.80 - .42 * fr(b) ** 1.4 + .10 * bk(b);
+    const thick = kind === 'crop' ? (u, b) => 1.012 + (.115 + .055 * fr(b) ** 2) * Math.pow(1 - Math.pow(u, 3.2), .8) * lerp(1, .8, Math.cos(b) ** 2 * sm(.4, .8, u)) : kind === 'bun' ? u => 1.012 + .10 * Math.pow(1 - Math.pow(u, 4), .8) : (u, b) => 1.03 + .11 * Math.pow(1 - Math.pow(u, 5), .8) - .05 * Math.exp(-((Math.cos(b) / .10) ** 2)) * fr(b) * sm(0, .3, u);
+    const lock = kind === 'crop' ? (u, b) => .022 * Math.sin(b * 9 + u * 6 + 1.5 * Math.sin(b * 2)) + .012 * Math.sin(b * 23 + u * 9) : (u, b) => .012 * Math.sin(b * 15 + 2.2 * Math.sin(u * 3)) + .007 * Math.sin(b * 37 + u * 4);
+    K.surf((u, w) => { const b = w * TAU, a = u * end(b), d = ax.map((x, i) => x * Math.cos(a) + Math.sin(a) * (ex[i] * Math.cos(b) + sg * ey[i] * Math.sin(b))), k = thick(u, b) + lock(u, b) * Math.sin(Math.min(1, u * 1.25) * PI) * (1 - .6 * sm(.7, 1, u)); return P(skull(d, man).map(v => v * k)); }, 40, 96, (u, w) => { const b = w * TAU, h = mix(H, H2, .5 + .5 * Math.sin(w * 190 + 3 * Math.sin(u * 4 + w * 20))); return kind === 'crop' ? mix(h, S, .26 * sm(.82, 1, u) * Math.cos(b) ** 2) : h; }, 21, sg > 0);
+    if (kind === 'bun') { const B = [0, -.004, .112]; K.surf((u, w) => { const a = u * PI, b = w * TAU, r = 1 + .055 * Math.sin(b * 3 + u * 10) + .02 * Math.sin(b * 11 - u * 16); return P([B[0] + .050 * r * Math.sin(a) * Math.cos(b), B[1] + .046 * r * Math.sin(a) * Math.sin(b), B[2] + .036 * r * Math.cos(a)]); }, 24, 44, (u, w) => mix(H, H2, .5 + .5 * Math.sin(w * 50 + u * 26)), 21); }
+    return { P, F };
+  }
+
+  // ---------- hands and arms ----------
+  // a hand from the wrist w along d; n is the side of the palm, curl closes the fingers (radians), side: 1 or -1 where the thumb is
+  function hand(K, w, d, n, curl, side, c, z = 1) {
+    d = nor(d); n = nor(add(n, d, -dot(n, d))); const x = cross(d, n).map(v => v * side), S = L(c.skin), A = (a, b, h) => w.map((v, i) => v + z * (d[i] * a + x[i] * b + n[i] * h));
+    K.surf((u, q) => { const a = u * PI, b = q * TAU, t = .5 - .5 * Math.cos(a); return A(-.010 + .092 * t, (.0185 + .012 * t) * Math.pow(Math.sin(a), .55) * Math.cos(b), .0125 * Math.pow(Math.sin(a), .6) * Math.sin(b) + .003 * t); }, 14, 16, S, 20, 1);
+    K.ball(add(w, d, -.002), [.0172 * z, .0172 * z, .0172 * z], S, 20, 12);
+    [-1.5, -.5, .5, 1.5].forEach((f, i) => { const l = [.058, .072, .076, .068][i], k = Math.max(.05, curl * (1 + .10 * (1.5 - i))); K.tube(u => A(.074 + l * Math.sin(k * u) / k, f * .0142 * (1 - .10 * u * curl), .003 + l * (1 - Math.cos(k * u)) / k), u => .0076 * (1 - .32 * u) * (u > .9 ? Math.sqrt(Math.max(.02, 1 - ((u - .9) / .1) ** 2)) : 1), 14, 8, S, 20); });
+    const k = .5 + curl * .5; K.tube(u => A(.014 + .050 * u, .022 + .024 * Math.sin(u * 1.7), .004 + .022 * u * u * k), u => .0092 * (1 - .32 * u) * (u > .88 ? Math.sqrt(Math.max(.02, 1 - ((u - .88) / .12) ** 2)) : 1), 12, 8, S, 20);
+  }
+  // shoulder a, wrist b, the way the elbow points, and the two lengths: a round bend, not a hose
+  function limb(a, b, pole, l1, l2) {
+    let d = sub(b, a), D = len(d); const m = (l1 + l2) * .995; if (D > m) { b = add(a, d, m / D); d = sub(b, a); D = m; } const x = nor(d), k = (l1 * l1 - l2 * l2 + D * D) / (2 * D), h = Math.sqrt(Math.max(0, l1 * l1 - k * k)), y = nor(add(pole, x, -dot(pole, x))), e = a.map((v, i) => v + x[i] * k + y[i] * h), f = l1 / (l1 + l2), r = .13;
+    return { e, b, P: u => { const A = t => mix(a, e, t / f), B = t => mix(e, b, (t - f) / (1 - f)); if (u < f - r) return A(u); if (u > f + r) return B(u); const t = (u - f + r) / (2 * r), p = A(f - r), q = B(f + r); return p.map((v, i) => (1 - t) * (1 - t) * v + 2 * t * (1 - t) * e[i] + t * t * q[i]); } };
+  }
+  // sleeve(K, shoulder, wrist, pole, c): a jacket sleeve with folds at the elbow and a cuff. Gives the end and its direction back
+  function sleeve(K, a, b, pole, c) {
+    const Q = limb(a, b, pole, .285, .262), d = nor(sub(Q.b, Q.e)); K.tube(Q.P, u => { const f = Math.exp(-(((u - .52) / .13) ** 2)); return lerp(.060, .037, Math.pow(u, .9)) * (1 + .055 * Math.sin(u * 62) * f + .018 * Math.sin(u * 23 + 1) * sm(0, .2, u)) * (u < .10 ? Math.sqrt(1 - (1 - u / .10) ** 2 * .9) : 1); }, 56, 20, c.suit, 24);
+    K.tube(u => add(Q.b, d, -.012 + .026 * u), u => u > .96 ? .024 : .0325, 6, 18, c.linen || '#FFFFFF', 25); return { w: add(Q.b, d, .016), d };
+  }
+  function arm(K, a, b, pole, c) { // a bare arm
+    const Q = limb(a, b, pole, .262, .238), d = nor(sub(Q.b, Q.e)); K.tube(Q.P, u => table([.0360, .0385, .0365, .0320, .0305, .0300, .0260, .0205, .0168], u), 40, 18, c.skin, 20); K.ball(a, [.036, .036, .036], c.skin, 20, 10); return { w: Q.b, d };
+  }
+
+  // ---------- the groom without head, arms or hands ----------
+  const JK = [[1.512, 0, .014, .060, .062], [1.492, 0, .015, .092, .074], [1.468, 0, .014, .140, .088], [1.436, 0, .011, .178, .101], [1.385, 0, .007, .196, .113], [1.30, 0, .003, .193, .121], [1.20, 0, 0, .177, .116], [1.10, 0, 0, .165, .108], [1.00, 0, .002, .168, .109], [.90, 0, .006, .179, .117], [.80, 0, .009, .187, .123], [.775, 0, .009, .186, .122]];
+  const jacket = (x, y, h = 0) => { const Y = JK.map(r => r[0]); let lo = 0, hi = 1; for (let i = 0; i < 24; i++) { const m = (lo + hi) / 2; table(Y, m) > y ? lo = m : hi = m; } const [cx, cz, a, b] = [1, 2, 3, 4].map(k => table(JK.map(r => r[k]), lo)), s = clamp(x / a, -.98, .98); return [cx + x * (1 + h / a), y, cz - (b * Math.sqrt(1 - s * s) + h)]; };
+  // legs: [[x, z] of his left foot, of his right foot]
+  function groom(K, c, legs = [[-.085, 0], [.085, 0]]) {
+    const suit = L(c.suit), satin = L(c.lapel || c.suit), linen = c.linen || '#FFFFFF';
+    rings(K, JK, 24, suit, 60, 72, (q, u, y) => 1 + .012 * Math.sin(q * 4 + y * 26) * sm(.25, .5, u) * sm(1, .8, u) + .010 * Math.sin(q * 9 + 2) * sm(.6, 1, u) - .035 * Math.exp(-((Math.cos(q / 2) / .05) ** 2)) * sm(.72, 1, u)); K.surf((u, w) => { const q = w * TAU, r = .6 + .4 * u; return [.186 * r * Math.sin(q), .777, .009 + .122 * r * Math.cos(q)]; }, 1, 40, suit, 24);
+    // the open front: shirt, two lapels, buttons, bow tie, a flower
+    const V = y => .070 * Math.pow(sm(1.13, 1.50, y), .8) + .001, y0 = 1.13, y1 = 1.497; K.surf((u, w) => { const y = lerp(y0, y1, u); return jacket((w * 2 - 1) * V(y), y, .003); }, 26, 14, linen, 25, 1);
+    [-1, 1].forEach(s => K.surf((u, w) => { const y = lerp(y0 - .004, y1 - .004, u), wd = .008 + .050 * Math.sin(Math.pow(u, .72) * PI * .62) * (u > .70 ? 1 - .55 * sm(.70, .74, u) : 1) * (1 - .8 * sm(.84, 1, u)); return jacket(s * (V(y) - .003 + wd * w), y, .0065 + .004 * Math.sin(w * PI)); }, 60, 6, satin, 25, s > 0));
+    K.tube(u => jacket(.004, lerp(1.128, .79, u), .0015), .0016, 12, 5, suit.map(x => x * .4), 24); K.ball(jacket(.012, 1.105, .005), [.0075, .0075, .004], satin, 14, 8); [1.44, 1.375, 1.31, 1.245].forEach(y => K.ball(jacket(0, y, .004), [.0042, .0042, .0025], '#1A1412', 14, 6));
+    const tie = jacket(0, 1.487, .010); [-1, 1].forEach(s => K.surf((u, w) => { const a = w * TAU, r = .0085 + .0125 * Math.pow(u, .8) * (u > .92 ? .8 : 1); return [s * (.004 + .040 * u), tie[1] + r * Math.cos(a), tie[2] + .007 * Math.sin(a) * (1 - .3 * u)]; }, 8, 14, c.tie || '#0B0808', 24, s < 0)); K.ball(tie, [.008, .0095, .009], c.tie || '#0B0808', 24, 8);
+    if (c.flower) { const p = jacket(-.098, 1.365, .014); for (let i = 0; i < 9; i++) { const a = i * 2.4, r = .0052 * Math.sqrt(i); K.ball([p[0] + r * Math.cos(a), p[1] + r * Math.sin(a), p[2] - .004 + r * .3], [.0075, .0075, .006], c.flower, 25, 6); } }
+    rings(K, [[1.542, 0, .010, .0545, .0585], [1.520, 0, .012, .058, .062], [1.496, 0, .014, .066, .068]], 25, linen, 6, 30);
+    legs.forEach(([x, z], i) => { const s = i ? 1 : -1, hx = s * .083; rings(K, [[.90, hx * .85, .004, .080, .086], [.80, hx * .97, .004, .088, .094], [.68, lerp(hx, x, .3), z * .25, .081, .088], [.50, lerp(hx, x, .6), z * .62 - .010, .0685, .0745], [.32, lerp(hx, x, .85), z * .86 + .002, .063, .071], [.12, x, z, .058, .066], [.055, x, z - .004, .061, .073], [.045, x, z - .004, .060, .072]], 24, suit, 40, 28, (q, u) => 1 + .035 * Math.exp(-((Math.cos(q / 2) / .16) ** 2)) * sm(.1, .4, u) + .02 * Math.sin(u * 40 + q * 2) * (gs(u - .52, 0, .07, 1) + gs(u - .93, 0, .06, 1)));
+      K.surf((u, w) => { const a = u * PI, b = w * TAU, t = -Math.cos(a), y = Math.sin(a) * Math.sin(b); return [x + s * .008 * sm(0, 1, t) + .043 * (1 - .18 * t * t) * Math.sin(a) * Math.cos(b), .030 + (y > 0 ? .040 * (1 - .45 * sm(-.2, 1, t)) : .029) * y, z - .042 - .132 * t]; }, 20, 20, c.shoe || '#0E0909', 14, 1); });
+  }
+  const neck = (K, a, b, r, c) => K.tube(u => mix(a, b, u), u => r * (1.16 - .30 * Math.sin(clamp(u * .9 + .1, 0, 1) * PI)), 14, 24, c.skin, 20);
+  const bust = (K, c) => rings(K, [[1.362, 0, .010, .026, .028], [1.345, 0, .012, .0375, .040], [1.322, 0, .013, .052, .047], [1.302, 0, .013, .086, .053], [1.280, 0, .012, .130, .060], [1.250, 0, .009, .150, .068], [1.205, 0, .004, .141, .078], [1.15, 0, 0, .128, .083]], 20, c.skin, 30, 40);
+  // her gown: a heart-shaped bodice, a small waist, a skirt in folds. flare: how wide, train: how far it lies behind her
+  function gown(K, c, flare = 1, train = 1) {
+    const D = L(c.dress), W = (a, k) => .102 + (a - .102) * k;
+    rings(K, [[1.232, 0, .002, .1385, .083], [1.200, 0, -.002, .1420, .091], [1.155, 0, -.001, .1330, .091], [1.095, 0, 0, .1130, .079], [1.040, 0, 0, .1010, .072], [1.012, 0, 0, .1040, .075]], 22, mix(D, [1, 1, 1], .1), 30, 64, (q, u, y) => { const x = Math.sin(q); return 1 + (Math.cos(q) < 0 ? .115 * gs(Math.abs(x) - .46, y - 1.182, .30, .034) - .05 * gs(x, y - 1.21, .16, .05) : 0); });
+    rings(K, [[1.021, 0, 0, .102, .073], [.975, 0, .012, .160, .132], [.88, 0, .03, .262, .233], [.68, 0, .06, .405, .375], [.44, 0, .09, .545, .520], [.18, 0, .13, .675, .665], [.004, 0, .17, .760, .780]].map(([y, x, z, a, b]) => [y, x, z * train, W(a, flare), .073 + (b - .073) * flare]), 23, D, 34, 190,
+      (q, u) => (1 + sm(.05, .9, u) * (.050 * Math.sin(q * 15 + 1.3 * Math.sin(u * 2.4)) + .030 * Math.sin(q * 8 + 2) + .012 * Math.sin(q * 31 + 3 * u))) * (1 - .42 * sm(.05, .6, u) * Math.max(0, -Math.cos(q))));
+    rings(K, [[1.034, 0, 0, .1035, .075], [1.026, 0, 0, .1065, .078], [1.014, 0, 0, .1065, .078], [1.006, 0, 0, .104, .075]], 14, c.sash || '#FFE9DC', 4, 40);
+  }
+  // the two side by side, looking the same way (-z), he on the right, her head leaning to him, his arm round her waist.
+  // flowers: she holds a bouquet with both hands, else one hand is on his chest and the other rests in front of her
+  function duo(K, A, c, O = {}) {
+    const M = at(K, Object.assign({}, A)), k = 1.055, s = A.s || 1, gap = O.gap || .4, C = Object.assign({ flower: '#FFF6EE' }, c);
+    const y = A.yaw || 0, m = A.mir || 1, B = at(K, Object.assign({}, A, { s: s * k, o: [A.o[0] - m * gap * s * Math.cos(y), A.o[1], A.o[2] - m * gap * s * Math.sin(y)] }));
+    groom(M, C, [[-.088, .012], [.092, -.02]]); neck(M, [0, 1.470, .012], [-.004, 1.600, -.002], .0525, C); head(M, [-.006, 1.674, -.012], { yaw: O.look || 0, pitch: -.03, roll: .07, man: true }, C);
+    { const q = sleeve(M, [-.140, 1.390, .004], [-gap - .045, 1.135, .118], [-.35, -1, .9], C); hand(M, q.w, [-1, -.04, -.42], [-.3, 0, -1], .30, -1, C); }
+    { const q = sleeve(M, [.140, 1.390, .004], [.215, 1.105, -.205], [.7, -1, .5], C); hand(M, q.w, [-.08, -.10, -1], [0, -1, .1], .45, 1, C); }
+    gown(B, C, O.flare || .6, O.train || .6); bust(B, C); const T = O.lean ?? 1; neck(B, [0, 1.330, .012], [.040 * T, 1.440, .002], .0385, C); head(B, [.054 * T, 1.494, -.010], { yaw: -(O.look || 0), pitch: -.02, roll: -.20 * T, hair: 'bun', size: 1.03 }, C);
+    if (O.flowers) [-1, 1].forEach(x => { const q = arm(B, [x * .134, 1.262, .008], [x * .062, 1.090, -.190], [x, -.8, .3], C); hand(B, q.w, [-x * .8, .12, -.55], [0, .35, 1], 1.1, -x, C, .88); });
+    else { let q = arm(B, [.134, 1.262, .008], [gap / k - .10, 1.200, -.135], [.2, -1, -.2], C); hand(B, q.w, [1, .22, .05], [0, 0, 1], .25, -1, C, .88); q = arm(B, [-.134, 1.262, .008], [-.200, 1.035, -.185], [-.8, -1, .5], C); hand(B, q.w, [.08, -.10, -1], [0, -1, .1], .45, -1, C, .88); }
+    return { M, B };
+  }
+  window.WaadPeople = { part, gown, duo, at, rings, head, skull, hand, limb, sleeve, arm, groom, neck, bust, jacket, along, mix, gs };
+})();
+
+</script>
+<script>
 /* Waad — the models of «wamid» (wamid3d.js), made here in code: the bride and the groom in the hold of a slow waltz, the round stage
-   with its steps, the frame of light tubes and a heart of neon. Head, hands and body rings come from hadil-models.js.
+   with its steps, the frame of light tubes and a heart of neon. The bodies come from people.js.
    Units: metres; the stage floor is y = 0 and the two turn round the y axis.
    Materials: 14 pearl, 20 skin, 21 hair, 22 bodice, 23 skirt, 24 suit, 25 linen, 40 step, 42 light tube, 43 neon heart */
 (function () {
   'use strict';
-  const { part, table, sm, nor } = window.WaadRawda3D.M, { head, hand, rings, along } = window.WaadHadilModels, SC = window.WaadScene, { lin } = SC.m, { lerp } = SC, PI = Math.PI, TAU = PI * 2;
-  const mix = (a, b, t) => a.map((x, i) => lerp(x, b[i], t)), gs = (x, y, a, b) => Math.exp(-((x / a) ** 2 + (y / b) ** 2));
-  const HOLD = [.56, 1.40, .0]; // where the two hands meet
+  const { part, table, sm, nor } = window.WaadRawda3D.M, SC = window.WaadScene, { lin } = SC.m, { lerp } = SC, PI = Math.PI, TAU = PI * 2;
+  const P = window.WaadPeople, { mix } = P;
 
-  // a face painted on the skull: brows, eyes, lips, and his beard
-  const face = (c, man) => { const S = lin(c.skin), H = lin(c.hair), L = man ? mix(S, [.35, .08, .07], .35) : [.50, .05, .06]; return (u, w) => { const a = u * PI, b = w * TAU, x = Math.sin(a) * Math.sin(b), y = Math.cos(a), f = Math.sin(a) * Math.cos(b), ax = Math.abs(x); if (f < -.1) return S; let k = S;
-    if (man) k = mix(k, H, .86 * sm(-.34, -.52, y + .10 * sm(.25, .75, ax) * -1) * sm(-.1, .2, f) + .5 * gs(x, y + .37, .20, .045)); else k = mix(k, [.75, .22, .20], .22 * gs(ax - .42, y + .22, .2, .16));
-    k = mix(k, H, .85 * gs(ax - .36, y - .22 + .10 * (ax - .36), .17, .035)); k = mix(k, [.02, .012, .01], .95 * Math.min(1, 1.5 * gs(ax - .35, y - .085, .105, .040))); return mix(k, L, .9 * Math.min(1, 1.4 * gs(x, y + .455, .17, .038))); }; };
-
+  // she looks towards -z and he towards +z. The hands meet beside them: his below and hers in it
   function bride(c) {
-    const C = Object.assign({}, c, { face: face(c, false), loose: 1 }), o = [0, 0, .17], sk = c.skin;
     return part(K => {
-      rings(K, o, 0, [[1.470, 0, .010, .046, .054], [1.440, 0, .012, .0455, .053], [1.410, 0, .013, .0415, .048], [1.370, 0, .013, .0375, .042], [1.335, 0, .013, .0385, .043], [1.310, 0, .014, .050, .048], [1.288, 0, .014, .080, .052], [1.266, 0, .012, .122, .060], [1.235, 0, .008, .146, .070], [1.19, 0, .002, .142, .080]], 20, sk, 28, 30);
-      rings(K, o, 0, [[1.222, 0, 0, .139, .086], [1.185, 0, -.002, .145, .094], [1.14, 0, 0, .134, .089], [1.08, 0, 0, .114, .079], [1.030, 0, 0, .104, .074], [1.012, 0, 0, .107, .077]], 22, (u, w) => mix(lin(c.dress), [1, 1, 1], .1), 22, 36);
-      // the skirt: full behind, flatter towards him
-      const F = (q, u) => (1 + sm(.05, .9, u) * (.050 * Math.sin(q * 15 + 1.3 * Math.sin(u * 2.4)) + .030 * Math.sin(q * 8 + 2))) * (1 - .42 * sm(.05, .6, u) * Math.max(0, -Math.cos(q)));
-      rings(K, o, 0, [[1.021, 0, 0, .105, .075], [.975, 0, .012, .165, .135], [.88, 0, .03, .265, .235], [.68, 0, .06, .405, .375], [.44, 0, .09, .545, .520], [.18, 0, .13, .675, .665], [.004, 0, .17, .760, .780]], 23, c.dress, 30, 126, F);
-      rings(K, o, 0, [[1.034, 0, 0, .1065, .077], [1.026, 0, 0, .1095, .080], [1.014, 0, 0, .1095, .080], [1.006, 0, 0, .107, .077]], 14, '#FFE9DC', 4, 36);
-      const arm = (P, r, e, up, s) => { K.ball([P[0][0], P[0][1] + .004, P[0][2]], [r * 1.12, r * 1.1, r * 1.1], sk, 20, 10); K.tube(along(P), u => r * lerp(1.06, .62, u) * (1 + .10 * Math.sin(u * PI)), 24, 12, sk, 20); hand(K, P[P.length - 1], e, up, c, s); };
-      arm([[.137, 1.248, .178], [.205, 1.205, .150], [.330, 1.235, .085], [.445, 1.330, .035], [.520, 1.395, .010]], .037, [.62, 1.45, -.02], [0, .4, 1], 1);
-      arm([[-.137, 1.248, .178], [-.205, 1.262, .150], [-.285, 1.345, .035], [-.275, 1.425, -.060], [-.235, 1.475, -.120]], .037, [-.17, 1.49, -.22], [0, 1, 0], -1);
-      // long hair down her back, and a small crown of pearls
-      rings(K, o, 0, [[1.555, 0, .040, .088, .070], [1.48, 0, .055, .092, .062], [1.38, 0, .078, .094, .050], [1.26, 0, .100, .104, .042], [1.13, 0, .104, .100, .038], [1.02, 0, .098, .078, .030], [.95, 0, .090, .026, .014]], 21, (u, w) => mix(lin(c.hair), lin(c.hair2), .5 + .5 * Math.sin(w * 60 + u * 7)), 30, 54, (q, u) => 1 + .055 * Math.sin(q * 13 + u * 11) + .03 * Math.sin(q * 29 + u * 17));
-      for (let i = 0; i < 15; i++) { const t = i / 14 * 2 - 1, r = .0065 + .0055 * (1 - t * t); K.ball([.088 * Math.sin(t * 1.5), 1.574 + .016 * (1 - t * t), .17 + .012 - .055 * Math.cos(t * 1.5)], [r, r * 1.25, r], '#FFF1E6', 14, 5); }
-      for (let i = 0; i < 9; i++) { const a = i * 2.4, r = .020 * Math.sqrt(i); K.ball([.082 + .3 * r, 1.515 + r * Math.sin(a), .20 + r * Math.cos(a)], [.010, .012, .012], '#FFF4EA', 14, 5); }
-      head(K, [0, 1.482, .165], .10, .13, C, false);
+      const Q = P.at(K, { o: [0, 0, .17] }); P.gown(Q, c); P.bust(Q, c);
+      P.neck(K, [0, 1.330, .182], [0, 1.440, .170], .0385, c);
+      const R = P.arm(K, [.134, 1.262, .178], [.452, 1.352, .040], [.15, -1, .45], c); P.hand(K, R.w, [.72, .62, -.26], [-.2, -.1, -1], .95, 1, c, .88);
+      const L = P.arm(K, [-.134, 1.262, .178], [-.215, 1.468, -.070], [-1, .30, .25], c); P.hand(K, L.w, [.22, .02, -1], [.15, -1, -.1], .42, 1, c, .88);
+      const H = P.head(K, [0, 1.498, .160], { yaw: .10, pitch: .15, hair: 'long', size: 1.03 }, c), h = lin(c.hair), h2 = lin(c.hair2);
+      // long hair in loose waves, lock by lock
+      for (let i = 0; i < 26; i++) { const a = (i / 25 * 2 - 1) * 1.45, k = i * 1.7, s = Math.sin(a), q = Math.cos(a), in2 = i % 2 * .010, y1 = 1.035 + .055 * Math.sin(k) + .07 * Math.abs(s), W = P.along([[.066 * s, 1.560, .160 + .062 * q], [.092 * s, 1.480, .176 + .078 * q], [.098 * s, 1.390, .196 + .064 * q - in2], [.108 * s, 1.290, .222 + .056 * q - in2], [.112 * s, 1.180, .232 + .058 * q - in2], [.100 * s, y1, .226 + .062 * q]]); K.tube(u => { const p = W(u), m = .012 * sm(.25, .7, u); return [p[0] + m * Math.sin(u * 13 + k), p[1], p[2] + m * .8 * Math.cos(u * 13 + k)]; }, u => table([.002, .0165, .0175, .0180, .0165, .0115, .0015], u) * (1 + .10 * Math.sin(u * 13 + k * 2)), 34, 9, mix(h, h2, .30 + .55 * (Math.sin(k * 3) * .5 + .5)), 21); }
+      for (let i = 0; i < 23; i++) { const t = (i / 22 * 2 - 1) * 1.28, d = nor([Math.sin(t), Math.cos(t) * .84, -Math.cos(t) * .54]), r = .0050 + .0042 * Math.cos(t) ** 2; K.ball(H.P(P.skull(d, false).map(v => v * 1.125)), [r, r * 1.15, r], '#FFF1E6', 14, 7); }
+      for (let i = 0; i < 9; i++) { const a = i * 2.4, r = .0115 * Math.sqrt(i); K.ball(H.P([.0905, .034 + r * Math.sin(a), .030 + r * Math.cos(a)]), [.0085, .0095, .0095], '#FFF4EA', 14, 7); }
     });
   }
 
   function groom(c) {
-    const C = Object.assign({}, c, { face: face(c, true) }), o = [0, 0, -.21], y = PI, oz = o[2];
     return part(K => {
-      rings(K, o, y, [[1.690, 0, .004, .058, .066], [1.650, 0, .006, .060, .068], [1.615, 0, .008, .058, .065], [1.575, 0, .009, .054, .060], [1.50, 0, .012, .060, .062]], 20, c.skin, 18, 28); rings(K, o, y, [[1.538, 0, .008, .0585, .0625], [1.510, 0, .012, .063, .067], [1.488, 0, .014, .070, .072]], 25, '#FFFFFF', 5, 26);
-      const lap = (u, w) => { const q = w * TAU, yy = table([1.512, 1.488, 1.455, 1.41, 1.33, 1.20, 1.06, .94, .80, .78], u), x = Math.abs(Math.sin(q)), f = -Math.cos(q), v = .34 * sm(1.14, 1.50, yy); return f > 0 && x < v ? [.86, .80, .76] : f > 0 && x < v + .13 * sm(1.12, 1.3, yy) ? lin(c.satin) : lin(c.suit); };
-      rings(K, o, y, [[1.512, 0, .016, .066, .070], [1.488, 0, .016, .115, .082], [1.455, 0, .014, .176, .096], [1.41, 0, .010, .206, .108], [1.33, 0, .006, .208, .120], [1.20, 0, 0, .188, .120], [1.06, 0, 0, .170, .110], [.94, 0, 0, .170, .110], [.80, 0, 0, .171, .112], [.78, 0, 0, .167, .106]], 24, lap, 48, 84, (q, u) => 1 + .010 * Math.sin(q * 5 + u * 14));
-      [-1, 1].forEach(s => { K.ball([s * .026, 1.487, oz + .080], [.026, .0165, .011], '#0B0808', 24, 8); const z = s > 0 ? -.02 : .05; rings(K, [s * .088, 0, oz], y, [[.84, 0, 0, .080, .092], [.5, 0, z * .5, .076, .084], [.1, 0, z, .064, .074], [.05, 0, z, .066, .078]], 24, c.suit, 10, 20); K.ball([s * .088, .042, oz + (s > 0 ? .075 : .005)], [.046, .042, .125], '#0E0909', 24, 8); }); K.ball([0, 1.487, oz + .088], [.009, .012, .010], '#0B0808', 24, 6);
-      const arm = (P, r, e, up, s) => { const Q = along(P); K.tube(Q, u => r * lerp(1.10, .66, u) * (1 + .03 * Math.sin(u * 40) * sm(.3, .5, u) * sm(.75, .55, u)), 30, 14, c.suit, 24); const w = P[P.length - 1], b = Q(.94), d = nor(w.map((x, i) => x - b[i])); K.tube(u => w.map((x, i) => x + d[i] * (.016 * u - .004)), r * .62, 2, 14, '#FFFFFF', 25); K.ball(w, [r * .58, r * .58, r * .58], c.skin, 20, 8); hand(K, w.map((x, i) => x + d[i] * .010), e, up, c, s); };
-      arm([[.165, 1.420, oz + .0], [.260, 1.350, oz + .04], [.390, 1.285, -.115], [.470, 1.325, -.050], [.525, 1.375, -.018]], .057, [.62, 1.44, .02], [0, -.4, 1], -1);
-      arm([[-.165, 1.420, oz + .0], [-.262, 1.350, oz + .035], [-.352, 1.235, .000], [-.330, 1.160, .170], [-.225, 1.150, .290]], .057, [-.10, 1.160, .352], [0, 0, 1], 1);
-      head(K, [0, 1.680, oz + .015], PI - .12, -.16, C, true);
+      const C = Object.assign({ lapel: c.satin, flower: '#FFF1E6' }, c), z = -.21; P.groom(P.at(K, { yaw: PI, o: [0, 0, z] }), C, [[-.092, .055], [.088, -.075]]);
+      P.neck(K, [0, 1.470, z - .012], [0, 1.600, z + .004], .0525, C);
+      const L = P.sleeve(K, [.140, 1.392, z - .002], [.440, 1.318, -.066], [.35, -1, -.35], C); P.hand(K, L.w, [.74, .64, .24], [-.2, .1, 1], .85, -1, C);
+      const R = P.sleeve(K, [-.140, 1.392, z - .002], [-.172, 1.205, .262], [-1, -.75, -.1], C); P.hand(K, R.w, [1, .08, .10], [0, 0, -1], .30, 1, C);
+      P.head(K, [0, 1.674, z + .018], { yaw: PI - .10, pitch: -.17, man: true }, C);
     });
   }
 
@@ -14018,7 +14121,7 @@ var qrcode = function() {
   const bars = () => part(K => { [[[-2.15, 5.5, -1.3], [1.34, .42, -1.3], .155], [[-1.40, .0, -.75], [-1.22, 2.42, -1.1], .070], [[1.34, .42, -1.25], [1.46, .0, -.8], .050], [[-1.22, 2.42, -1.1], [-2.6, 4.4, -1.6], .045]].forEach(([a, b, w]) => { const d = nor([b[0] - a[0], b[1] - a[1], 0]), s = [-d[1], d[0], 0]; K.surf((u, v) => a.map((x, i) => lerp(x, b[i], u) + s[i] * (v - .5) * w), 1, 1, [1, 1, 1], 42); }); });
   const hp = t => [16 * Math.sin(t) ** 3 / 17, (13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t) + 2.5) / 17];
   const heart = () => part(K => { [1, .90].forEach((k, j) => K.tube(u => { const p = hp(PI + u * TAU); return [p[0] * 1.34 * k, 1.76 + p[1] * 1.34 * k, -.85 - j * .03]; }, j ? .006 : .017, 150, 7, [1, 1, 1], 43)); });
-  window.WaadWamidModels = { bride, groom, steps, disc, bars, heart, HOLD, R0, R1, Y1, Y2 };
+  window.WaadWamidModels = { bride, groom, steps, disc, bars, heart, R0, R1, Y1, Y2 };
 })();
 
 </script>
@@ -14079,7 +14182,7 @@ var qrcode = function() {
       else if (Mt < 23.5) { // tulle over satin: fine long folds, lace that fades downwards, and grains that flash
         float a = U.y * 6.2832, f = sin(a * 46. + 5. * noise(vec2(a * 3., U.x * 3.))) * .5 + sin(a * 91. + U.x * 4.) * .3; n = normalize(n + normalize(cross(n, vec3(0., 1., 0.))) * f * .62 * smoothstep(.04, .4, U.x)); float lc = smoothstep(.42, .72, noise(vec2(a * 26., U.x * 30.)) * .6 + noise(vec2(a * 53., U.x * 64.)) * .5) * smoothstep(.62, .05, U.x); A *= .86 + .20 * lc; ro = .5; sp = .7; wr = .55; sh = .35;
         vec2 g = vec2(a * 34., U.x * 92.), i = floor(g); float h = hash(i); A += step(.93, h) * smoothstep(.35, .1, length(fract(g) - .5)) * pow(.5 + .5 * sin(uT * 1.6 + h * 400. + dot(V0, vec3(60., 20., 30.))), 8.) * 5. * smoothstep(.95, .3, U.x); }
-      else if (Mt < 24.5) { A *= .9 + .12 * noise(L.xy * 260.); ro = .6; sp = .35; sh = .05; } else if (Mt < 25.5) { wr = .5; }
+      else if (Mt < 24.5) { float f = noise(vec2(L.x * 9. + L.z * 7., L.y * 5.)) - .5; n = normalize(n + vec3(f, noise(vec2(L.y * 11., L.x * 8.)) - .5, f) * .5); A = A * 1.5 + .004; A *= .92 + .14 * noise(L.xy * 260.); ro = .5; sp = 1.; sh = .45; wr = .3; } else if (Mt < 25.5) { wr = .5; }
       else if (Mt < 40.5) { float a = atan(P.x, P.z), sm = smoothstep(.0035, .001, abs(fract(a * 2.2 + .31) - .5) / 2.2); A *= .62 + .25 * noise(vec2(a * 30., P.y * 14.)) - .3 * sm; ro = .35; wr = .5; }
       vec3 l = uLP - P; float ld = length(l); l /= ld; float nl = dot(n, l), dk = uMir > 0. ? dark(P, n) : 1., nv = abs(dot(n, V0)); if (Mt > 19.5 && Mt < 20.5) dk = mix(.45, 1., dk);
       // three lights: one lamp from the front, the ring from below and all round, the bright smoke behind
@@ -14600,7 +14703,7 @@ W.st-wamid .wm-end :is(.sc,.wm-at){font-size:clamp(18px,2.2svh,24px)}
       if (W.z < -1.) { float k = clamp(round((-W.z - 3.6) / 3.4), 0., 5.); vec2 q = vec2(abs(p.x) - 3.45, p.y + 3.6 + 3.4 * k); sh *= 1. - Q(.62, mix(.55, .22, uSk)) * smoothstep(1.5, .8, length(q)); float j = clamp(round((-W.z - 1.6) / 2.3), 0., 8.); sh *= 1. - .4 * smoothstep(.34, .1, length(vec2(abs(p.x) - 1.12, p.y + 1.6 + 2.3 * j))); }
       c *= l * sh; c += key(W, vec3(0., 1., 0.), V, .26, vec3(.04)); c = mix(c, uWarm * uLit * .8, ins * (1. - exp(-max(length(uCP - W) - 8., 0.) * .012))); float a = mix(.86, .42, fr) - .1 * ins; o = vec4(Q(outc(c), clamp(c, 0., 12.)) * a, a); }`],
     // the two letters: layers cut from a distance field, so they have a real thickness and round edges
-    mono: [COM + `uniform mat3 uR; uniform vec3 uO; uniform float uLt, uS; out vec3 W; out vec2 U; out float Z; flat out mat3 R; void main(){ vec2 q = vec2(gl_VertexID & 1, gl_VertexID >> 1) - .5; Z = float(gl_InstanceID) / 31. * 2. - 1.; U = vec2((q.x + .5) * .5 + .5 * uLt, q.y + .5); W = uR * (vec3(q * uS, Z * .062)) + uO; R = uR; vec3 M = W; M.y *= uMir; gl_Position = proj(M); }`, COM + `in vec3 W; in vec2 U; in float Z; flat in mat3 R; out vec4 o; uniform sampler2D uTx; void main(){ float s = (texture(uTx, U).r - .5) * 2.; float b = clamp((abs(Z) - .35) / .65, 0., 1.), th = .16 * (1. - sqrt(1. - b * b * .98)); if (s < th) discard; vec2 e = vec2(3. / 512., 3. / 256.), g = vec2(texture(uTx, U + vec2(e.x, 0.)).r - texture(uTx, U - vec2(e.x, 0.)).r, texture(uTx, U + vec2(0., e.y)).r - texture(uTx, U - vec2(0., e.y)).r); float gl = length(g); g = gl > .004 ? g / gl : vec2(0.); float k = max(clamp(1. - s / .18, 0., 1.), .55 * clamp(1. - s / .8, 0., 1.)); vec3 n = normalize(R * vec3(-g * k, sign(Z) * sqrt(max(1. - k * k, .02)))); vec3 V = normalize(vec3(uCP.x, uCP.y * uMir, uCP.z) - W); if (dot(n, V) < 0.) n = normalize(n - 1.9 * dot(n, V) * V); float nv = clamp(dot(n, V), 0., 1.); vec3 GD = U.x > .5 ? uGold : mix(uGold, vec3(1., .93, .84), .42); vec3 c = env(reflect(-V, n), .09, 0.) * mix(GD, vec3(1., .96, .9), pow(1. - nv, 5.)) * Q(1.2, 1.25) + GD * (lit(W, n, .3) * .2 + key(W, n, V, .2, vec3(1.))); o = Q(vec4(outc(c), 1.), vec4(clamp(c, 0., 12.), length(vec3(uCP.x, uCP.y * uMir, uCP.z) - W))); }`],
+    mono: [COM + `uniform mat3 uR; uniform vec3 uO; uniform float uLt, uS; out vec3 W; out vec2 U; out float Z; flat out mat3 R; void main(){ vec2 q = vec2(gl_VertexID & 1, gl_VertexID >> 1) - .5; Z = float(gl_InstanceID) / 31. * 2. - 1.; U = vec2((q.x + .5) * .5 + .5 * uLt, q.y + .5); W = uR * (vec3(q * uS, Z * .062)) + uO; R = uR; vec3 M = W; M.y *= uMir; gl_Position = proj(M); }`, COM + `in vec3 W; in vec2 U; in float Z; flat in mat3 R; out vec4 o; uniform sampler2D uTx; void main(){ float s = (texture(uTx, U).r - .5) * 2.; float b = clamp((abs(Z) - .35) / .65, 0., 1.), th = .16 * (1. - sqrt(1. - b * b * .98)); if (s < th) discard; vec2 e = vec2(3. / 512., 3. / 256.), g = vec2(texture(uTx, U + vec2(e.x, 0.)).r - texture(uTx, U - vec2(e.x, 0.)).r, texture(uTx, U + vec2(0., e.y)).r - texture(uTx, U - vec2(0., e.y)).r); float gl = length(g); g = gl > .004 ? g / gl : vec2(0.); float k = max(clamp(1. - s / .18, 0., 1.), .55 * clamp(1. - s / .8, 0., 1.)); vec3 n = normalize(R * vec3(-g * k, sign(Z) * sqrt(max(1. - k * k, .02)))); vec3 V = normalize(vec3(uCP.x, uCP.y * uMir, uCP.z) - W); if (dot(n, V) < 0.) n = normalize(n - 1.9 * dot(n, V) * V); float nv = clamp(dot(n, V), 0., 1.); vec3 GD = U.x > .5 ? uGold : mix(uGold, vec3(.80, .30, .24), .5); vec3 c = env(reflect(-V, n), .09, 0.) * mix(GD, vec3(1., .96, .9), pow(1. - nv, 5.)) * Q(1.2, 1.25) + GD * (lit(W, n, .3) * .2 + key(W, n, V, .2, vec3(1.))); o = Q(vec4(outc(c), 1.), vec4(clamp(c, 0., 12.), length(vec3(uCP.x, uCP.y * uMir, uCP.z) - W))); }`],
     glow: [COM + `layout(location=0) in vec4 iP; layout(location=1) in vec4 iC; out vec2 v; out vec3 c; void main(){ v = vec2(gl_VertexID & 1, gl_VertexID >> 1) * 2. - 1.; vec4 q = proj(iP.xyz); q.xy += v * iP.w * uF; c = iC.rgb * iC.a * smoothstep(.15, .9, q.w); gl_Position = q; }`, `#version 300 es
     precision highp float; in vec2 v; in vec3 c; out vec4 o; void main(){ float r = length(v), a = pow(max(0., 1. - r), 2.4); if (a < .004) discard; o = vec4(c * a, 0.); }`]
   };
@@ -14621,9 +14724,9 @@ W.st-wamid .wm-end :is(.sc,.wm-at){font-size:clamp(18px,2.2svh,24px)}
   function mono(names, font, latin) {
     const N = 256, out = new Uint8Array(N * 2 * N * 4), c = document.createElement('canvas'); c.width = c.height = N; const g = c.getContext('2d', { willReadFrequently: true }), L = names.split(' & ').map(x => [...x.trim()][0] || '').filter(Boolean);
     const edt = f => { const d = new Float32Array(N * N), v = new Int32Array(N), z = new Float32Array(N + 1), h = new Float32Array(N), one = (get, set) => { for (let i = 0; i < N; i++) h[i] = get(i); let k = 0; v[0] = 0; z[0] = -1e9; z[1] = 1e9; for (let q = 1; q < N; q++) { let s; do { const p = v[k]; s = (h[q] + q * q - h[p] - p * p) / (2 * (q - p)); } while (s <= z[k] && --k > -1); k++; v[k] = q; z[k] = s; z[k + 1] = 1e9; } k = 0; for (let q = 0; q < N; q++) { while (z[k + 1] < q) k++; set(q, (q - v[k]) ** 2 + h[v[k]]); } }; for (let i = 0; i < N * N; i++) d[i] = f(i) ? 0 : 1e6; for (let x = 0; x < N; x++) one(y => d[y * N + x], (y, w) => { d[y * N + x] = w; }); for (let y = 0; y < N; y++) one(x => d[y * N + x], (x, w) => { d[y * N + x] = w; }); return d; };
-    L.slice(0, 2).forEach((t, i) => { if (latin) t = t.toUpperCase(); g.clearRect(0, 0, N, N); g.textBaseline = 'alphabetic'; g.textAlign = 'left'; g.direction = 'ltr'; let z = 200; g.font = `${z}px "${font}", serif`; let m = g.measureText(t), w = m.actualBoundingBoxLeft + m.actualBoundingBoxRight, h = m.actualBoundingBoxAscent + m.actualBoundingBoxDescent; z *= Math.min(196 / Math.max(w, 1), 206 / Math.max(h, 1)); g.font = `${z}px "${font}", serif`; m = g.measureText(t); w = m.actualBoundingBoxLeft + m.actualBoundingBoxRight; h = m.actualBoundingBoxAscent + m.actualBoundingBoxDescent; const X = (N - w) / 2 + m.actualBoundingBoxLeft, Y = (N - h) / 2 + m.actualBoundingBoxAscent; g.fillStyle = g.strokeStyle = '#000'; g.lineJoin = 'round'; g.lineWidth = 7; g.strokeText(t, X, Y); g.fillText(t, X, Y);
+    const wd = []; L.slice(0, 2).forEach((t, i) => { if (latin) t = t.toUpperCase(); g.clearRect(0, 0, N, N); g.textBaseline = 'alphabetic'; g.textAlign = 'left'; g.direction = 'ltr'; let z = 200; g.font = `${z}px "${font}", serif`; let m = g.measureText(t), w = m.actualBoundingBoxLeft + m.actualBoundingBoxRight, h = m.actualBoundingBoxAscent + m.actualBoundingBoxDescent; z *= Math.min(196 / Math.max(w, 1), 206 / Math.max(h, 1)); g.font = `${z}px "${font}", serif`; m = g.measureText(t); w = m.actualBoundingBoxLeft + m.actualBoundingBoxRight; h = m.actualBoundingBoxAscent + m.actualBoundingBoxDescent; wd[i] = (w + 7) / N; const X = (N - w) / 2 + m.actualBoundingBoxLeft, Y = (N - h) / 2 + m.actualBoundingBoxAscent; g.fillStyle = g.strokeStyle = '#000'; g.lineJoin = 'round'; g.lineWidth = 7; g.strokeText(t, X, Y); g.fillText(t, X, Y);
       const A = g.getImageData(0, 0, N, N).data, inn = edt(j => A[j * 4 + 3] < 128), ex = edt(j => A[j * 4 + 3] >= 128); for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) { const j = y * N + x, a = A[j * 4 + 3] / 255, s = a > .02 && a < .98 ? a - .5 : a > .5 ? Math.sqrt(inn[j]) - .5 : .5 - Math.sqrt(ex[j]); out[((N - 1 - y) * N * 2 + x + i * N) * 4] = clamp(127.5 + s * 6.4, 0, 255); } });
-    return { data: out, n: Math.min(2, L.length), latin };
+    return { data: out, n: Math.min(2, L.length), latin, wd };
   }
 
   // create(host, {theme, mono(), tick}) draws the gate and the hall.
@@ -14679,7 +14782,7 @@ W.st-wamid .wm-end :is(.sc,.wm-at){font-size:clamp(18px,2.2svh,24px)}
       const one = (u, k, R = ID, O = O0, s = 1) => { gl.uniformMatrix3fv(u.uR, false, R); gl.uniform3fv(u.uO, O); gl.vertexAttrib4f(5, 0, 0, 0, s); gl.vertexAttrib4f(6, 0, 0, 0, 0); gl.vertexAttrib4f(7, 1, 1, 1, 1); gl.bindVertexArray(G[k].va); gl.drawElements(gl.TRIANGLES, G[k].n, gl.UNSIGNED_SHORT, 0); };
       const many = (u, k, n) => { gl.uniformMatrix3fv(u.uR, false, ID); gl.uniform3fv(u.uO, O0); gl.bindVertexArray(BUF[k].va); gl.drawElementsInstanced(gl.TRIANGLES, BUF[k].c, gl.UNSIGNED_SHORT, 0, n || CP[2] < -.55 && BUF[k].far || BUF[k].n); }; // once inside, the gate is behind the camera
       const ph = 1.72 * S.open, ms = S.mono, lift = ms, front = CP[2] > MZ + .6;
-      const letters = mir => { if (!front || !MN.n || ms < .02) return; const u = use(mir ? 'mono' : 'shm'); if (mir) gl.uniform1f(u.uMir, mir); gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, TX); gl.uniform1i(u.uTx, 0); gl.bindVertexArray(BUF.nv); const sw = rm ? 0 : .16 * Math.sin(t * .5), B = ry(sw + (1 - ms) * 2.6), y = .42 + .68 * lift + .02 * Math.sin(t * .9) * (rm ? 0 : 1), dir = MN.latin ? -1 : 1; for (let i = 0; i < MN.n; i++) { const s = MN.n > 1 ? (i ? -1 : 1) * dir : 0; gl.uniform1f(u.uLt, i); gl.uniform1f(u.uS, (MN.n > 1 ? 1.36 : 1.4) * ms); gl.uniformMatrix3fv(u.uR, false, mul(B, mul(ry(s * .5), rx(s * .1)))); const o1 = app(B, [s * .13 * ms, (i ? -.04 : .06) * (MN.n > 1 ? 1 : 0), 0]); gl.uniform3fv(u.uO, [o1[0], y + o1[1] + .04, MZ + o1[2]]); gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, 4, 32); } };
+      const letters = mir => { if (!front || !MN.n || ms < .02) return; const u = use(mir ? 'mono' : 'shm'); if (mir) gl.uniform1f(u.uMir, mir); gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, TX); gl.uniform1i(u.uTx, 0); gl.bindVertexArray(BUF.nv); const sw = rm ? 0 : .16 * Math.sin(t * .5), B = ry(sw + (1 - ms) * 2.6), y = .42 + .68 * lift + .02 * Math.sin(t * .9) * (rm ? 0 : 1), dir = MN.latin ? -1 : 1, gap = .10, sum = MN.n > 1 ? MN.wd[0] + MN.wd[1] : 0, sz = MN.n > 1 ? Math.min(1.3, (1.5 - gap) / sum) : 1.4; /* side by side by their real widths, never one over the other */ for (let i = 0; i < MN.n; i++) { const two = MN.n > 1, s = two ? (i ? -1 : 1) * dir : 0; gl.uniform1f(u.uLt, i); gl.uniform1f(u.uS, sz * ms); gl.uniformMatrix3fv(u.uR, false, mul(B, mul(ry(s * .12), rx(s * .04)))); const o1 = app(B, [two ? s * ((sum * sz + gap) / 2 - MN.wd[i] * sz / 2) * ms : 0, two ? ((sz - 1.36) * .4 + .07) * ms : 0, 0]); gl.uniform3fv(u.uO, [o1[0], y + o1[1] + .04, MZ + o1[2]]); gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, 4, 32); } };
       const near = CP[2] > -.55, shell = u => { if (front) one(u, 'plinth'); if (see) ['table', 'chand', 'gem', 'light'].forEach(k => many(u, k)); if (CP[2] > -2.2) doors(); if (near) one(u, 'wall'); if (see) { one(u, 'kosha'); one(u, 'hall'); } };
       // first the room upside down under the floor, then the floor over it, then the room itself
       const love = () => one(u, 'heart', ry(rm ? .3 : t * .7), [0, 1.98 * lift + .05 * Math.sin(t * 1.1) * (rm ? 0 : 1), MZ], .17 * ms), doors = () => { one(u, 'leaf', ry(-ph), [GW, 0, -.46]); one(u, 'leaf', mul(ry(ph), [-1, 0, 0, 0, 1, 0, 0, 0, 1]), [-GW, 0, -.46]); };
