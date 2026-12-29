@@ -59,3 +59,4 @@ hadil*: stills of the live terrace in js/hadil3d.js; its models are made in js/h
 wamid*: stills of the live theatre in js/wamid3d.js; its models are made in js/wamid-models.js (original work for Waad; no external models or libraries).
 manara*: stills of the live sea in js/manara3d.js; the couple comes from js/people.js, all other models are made there in code (original work for Waad; no external models or libraries).
 mahara*: stills of the live water in js/mahara3d.js; every model is made there in code (original work for Waad; no external models or libraries).
+hareer*: stills of the live silk in js/hareer3d.js; every model is made there in code (original work for Waad; no external models or libraries).
