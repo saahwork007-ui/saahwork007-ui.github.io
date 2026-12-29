@@ -1,8 +1,9 @@
 import * as THREE from 'three';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { ScrollToPlugin } from 'gsap/ScrollToPlugin';
 
-gsap.registerPlugin(ScrollTrigger);
+gsap.registerPlugin(ScrollTrigger, ScrollToPlugin);
 
 const canvas = document.getElementById('stage');
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -146,6 +147,46 @@ function start() {
   resize();
 
   const { lerp, clamp } = THREE.MathUtils;
+
+  // guest interaction: a tap on the seal opens the invitation, taps at night release lanterns
+  const act = document.getElementById('act');
+  const count = document.getElementById('count');
+  const ray = new THREE.Raycaster();
+  const released = [];
+  const releasedMat = new THREE.SpriteMaterial({ map: glow, transparent: true, depthWrite: false });
+  let total = 0;
+
+  const open = () => gsap.to(window, {
+    scrollTo: { y: 'max', autoKill: true }, duration: calm ? 0 : 6, ease: 'none', overwrite: true,
+  });
+  const pointAt = (e) => ray.setFromCamera(
+    new THREE.Vector2(e.clientX / innerWidth * 2 - 1, 1 - e.clientY / innerHeight * 2), camera);
+  const hitsSeal = () => s.seal < 0.05 && ray.intersectObject(seal, true).length > 0;
+
+  function release(e) {
+    if (e) pointAt(e);
+    else ray.setFromCamera(new THREE.Vector2(Math.random() * 1.4 - 0.7, -0.6), camera);
+    const l = new THREE.Sprite(releasedMat);
+    // on the plane z = 1, just in front of the card
+    ray.ray.at((1 - ray.ray.origin.z) / ray.ray.direction.z, l.position);
+    l.scale.setScalar(0.55);
+    scene.add(l);
+    released.push(l);
+    if (released.length > 30) scene.remove(released.shift());
+    count.textContent = `فوانيسك في السماء: ${++total}`;
+  }
+
+  canvas.addEventListener('click', (e) => {
+    pointAt(e);
+    if (s.night > 0.6) release(e);
+    else if (hitsSeal()) open();
+  });
+  canvas.addEventListener('pointermove', (e) => {
+    pointAt(e);
+    canvas.style.cursor = s.night > 0.6 || hitsSeal() ? 'pointer' : '';
+  });
+  act.addEventListener('click', () => (s.night > 0.6 ? release() : open()));
+
   const timer = new THREE.Timer();
   timer.connect(document);
   renderer.setAnimationLoop((now) => {
@@ -159,7 +200,7 @@ function start() {
     flap.rotation.x = -Math.PI * s.flap;
     flap.position.z = lerp(0.06, -0.045, clamp(s.flap * 2 - 1, 0, 1));
 
-    envelope.position.y = -0.5 * s.rise - 3.6 * s.front + Math.sin(t * 1.1) * 0.04 * (1 - s.flap);
+    envelope.position.y = -0.5 * s.rise - 7.2 * s.front + Math.sin(t * 1.1) * 0.04 * (1 - s.flap);
     envelope.rotation.y = Math.sin(t * 0.7) * 0.07 * (1 - s.flap);
 
     // card climbs out of the pocket first, then comes forward
@@ -171,7 +212,23 @@ function start() {
     night.style.opacity = s.night;
     lanternMat.opacity = s.night;
     for (const l of lanterns) l.position.y = ((l.userData.offset + t * l.userData.speed) % 11) - 5.5;
-    hint.style.opacity = 1 - clamp(s.seal * 3, 0, 1);
+    const dt = timer.getDelta();
+    for (let i = released.length - 1; i >= 0; i--) {
+      const l = released[i];
+      l.position.y += dt * 0.9;
+      l.position.x += Math.sin(t * 1.5 + l.id) * dt * 0.15;
+      if (l.position.y > 6) { scene.remove(l); released.splice(i, 1); }
+    }
+    releasedMat.opacity = s.night;
+
+    const isNight = s.night > 0.6;
+    const label = isNight ? 'أطلق فانوساً للعروسين' : 'افتح الدعوة';
+    if (act.textContent !== label) act.textContent = label;
+    act.hidden = !isNight && s.seal > 0.05;
+    count.style.opacity = s.night;
+    hint.textContent = isNight ? 'أو المس السماء' : 'المس الختم أو مرّر للأسفل ↓';
+    hint.style.color = isNight ? '#F4EFE6' : '';
+    hint.style.opacity = isNight ? 1 : 1 - clamp(s.seal * 3, 0, 1);
 
     renderer.render(scene, camera);
   });
