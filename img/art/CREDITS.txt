@@ -60,3 +60,5 @@ wamid*: stills of the live theatre in js/wamid3d.js; its models are made in js/w
 manara*: stills of the live sea in js/manara3d.js; the couple comes from js/people.js, all other models are made there in code (original work for Waad; no external models or libraries).
 mahara*: stills of the live water in js/mahara3d.js; every model is made there in code (original work for Waad; no external models or libraries).
 hareer*: stills of the live silk in js/hareer3d.js; every model is made there in code (original work for Waad; no external models or libraries).
+sura*: stills of the live desert in js/sura3d.js; land, palms, camels, tent and fire are made there in code. js/majlis.js holds lightened models from Poly Haven, all CC0:
+  brass lantern https://polyhaven.com/a/brass_diya_lantern, ewer https://polyhaven.com/a/brass_vase_02, pot https://polyhaven.com/a/brass_pot_01, table https://polyhaven.com/a/chinese_tea_table, cushions https://polyhaven.com/a/throw_pillows_01
