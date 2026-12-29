@@ -63,3 +63,4 @@ hareer*: stills of the live silk in js/hareer3d.js; every model is made there in
 sura*: stills of the live desert in js/sura3d.js; land, palms, camels, tent and fire are made there in code. js/majlis.js holds lightened models from Poly Haven, all CC0:
   brass lantern https://polyhaven.com/a/brass_diya_lantern, ewer https://polyhaven.com/a/brass_vase_02, pot https://polyhaven.com/a/brass_pot_01, table https://polyhaven.com/a/chinese_tea_table, cushions https://polyhaven.com/a/throw_pillows_01
 fusayfisa*: stills of the live court in js/fusayfisa3d.js; tiles, wall, trees, fountain and arcades are made there in code; lantern and ewer from js/majlis.js (Poly Haven, CC0, listed above).
+safar*: stills of the live scene in js/safar3d.js; train, viaduct, tunnel, fields and station are made there in code. js/safarkit.js: vintage_suitcase and brass_goblets from Poly Haven (polyhaven.com), CC0, simplified; lantern from js/majlis.js (listed above).
