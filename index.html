@@ -136,7 +136,7 @@ button,input,select,textarea{font:inherit}
 /* pricing */
 .price{background:var(--paper);border:1px solid var(--line);border-radius:24px;padding:30px 26px;display:flex;flex-direction:column;gap:10px;position:relative}
 .price.hot{border:2px solid var(--ink);transform:scale(1.03)}
-.price.hot:before{content:"الأكثر طلباً";position:absolute;top:-14px;right:24px;background:var(--ink);color:var(--ivory);font-size:13px;padding:3px 12px;border-radius:99px}
+.price.hot:before{content:"ننصح بها";position:absolute;top:-14px;right:24px;background:var(--ink);color:var(--ivory);font-size:13px;padding:3px 12px;border-radius:99px}
 .price .amt{font-family:var(--fd);font-size:50px;line-height:1}
 .price .amt small{font-size:18px;color:var(--mu)}
 .price ul{list-style:none;padding:0;margin:8px 0 16px;flex:1}
@@ -26449,7 +26449,7 @@ const fl = d.showFlora === false ? null : window.WaadTemplates.flora(tpl);
     sections: [
       { id: 'hero', type: 'hero', on: true, eyebrow: 'دعوات أعراس رقمية · عربي من الأساس', title: 'دعوة عرسكم\nتُفتح على الجوال', em: 'مثل ظرف حقيقي',
         lead: 'قوالب متحركة مصممة بذوق عربي: عصافير تطير، وورد يتساقط، وافتتاح يفاجئ ضيوفكم. ومعها تأكيد حضور ولوحة تعرفون منها كل شيء.',
-        cta1: 'شوفوا القوالب', cta2: 'جرّبوا دعوة حيّة', ticks: ['جاهزة خلال 48 ساعة', 'ضيوف بلا حد', 'تعديلات مجانية'], badge: 'أكّدوا الحضور الآن', img: '' },
+        cta1: 'شوفوا القوالب', cta2: 'جرّبوا دعوة حيّة', ticks: ['جاهزة خلال 48 ساعة', 'ضيوف بلا حد', 'تعديلات مجانية'], badge: 'هكذا يصلكم تأكيد الحضور', img: '' },
       { id: 'templates', type: 'templates', on: true, eyebrow: 'القوالب', title: 'اختاروا الإحساس، ونحن نكمّل الباقي', text: 'كل قالب فيه افتتاح خاص وحركة خاصة. اضغطوا «معاينة حيّة» وشوفوه كما سيراه ضيوفكم.', count: 8 },
       { id: 'steps', type: 'steps', on: true, eyebrow: 'كيف تشتغل', title: 'ثلاث خطوات، وتوصل الدعوة لكل الضيوف', items: [
         { t: 'اختاروا القالب وصمّموا', x: 'اكتبوا الأسماء والموعد والمكان، وأضيفوا صوركم، واختاروا الألوان والخط، وشوفوا الدعوة تتغير أمامكم.' },
@@ -27343,6 +27343,13 @@ const fl = d.showFlora === false ? null : window.WaadTemplates.flora(tpl);
       }
       try {
         const r = await API.call('createOrder', o);
+        if (API.isStatic) {
+          // no server and no WhatsApp number: the order is only in this browser, so never say that it arrived
+          const text = ['مرحبا وعد، صمّمت دعوتي وبدي أطلبها:', 'القالب: ' + tpl0.name, 'المناسبة: ' + Core.OCC[o.occasion].label, 'الأسماء: ' + o.names, 'واتساب: ' + phone, pk && 'الباقة: ' + pk.name, o.city && 'المدينة: ' + o.city]
+            .concat(cur.events.map((e, i) => `مناسبة ${i + 1}: ${[e.name, e.date, e.time, e.venue, e.address].filter(Boolean).join(' · ')}`)).concat([o.notes && 'ملاحظات: ' + o.notes]).filter(Boolean).join('\n');
+          sent = '<h2 class="cz-t">تصميمكم جاهز، والطلب لم يصلنا بعد</h2><p>استقبال الطلبات من الموقع غير مفعّل حالياً. انسخوا التفاصيل وأرسلوها لنا حيث تتواصلون معنا. تصميمكم محفوظ على هذا الجهاز.</p><button type="button" class="btn pri" data-ocopy>انسخوا تفاصيل الطلب</button>';
+          draw(); $('[data-ocopy]').addEventListener('click', () => W.copy(text)); return;
+        }
         sent = `<h2 class="cz-t">وصلنا طلبكم 🤍</h2><p>رقم الطلب: <b dir="ltr">${esc(r.id)}</b></p><p class="muted">دعوتكم محفوظة عندنا كما صمّمتموها. نتواصل معكم على <span dir="ltr">${esc(phone)}</span> خلال يوم عمل لنراجعها معكم ونرسل لكم الرابط.</p>${S.whatsapp ? `<a class="btn pri" href="${esc(W.waLink(S.whatsapp, 'مرحبا وعد، أرسلت طلب دعوة رقم ' + r.id + ' باسم ' + o.names))}" target="_blank" rel="noopener">راسلونا على واتساب</a>` : ''}`;
         done = true; try { localStorage.removeItem(KEY); } catch (x) {}
         $$('.cz-steps button').forEach(b => { b.disabled = true; });
@@ -27430,7 +27437,7 @@ const fl = d.showFlora === false ? null : window.WaadTemplates.flora(tpl);
   // a design made for certain occasions shows only for them, and opens with the first one
   const homeOcc = id => (tplOf(id).occ || [])[0] || '';
   const LOVE = ['itr', 'miraat', 'kusoof', 'lahn', 'tabaqat', 'ghaith', 'taous', 'safar', 'fusayfisa', 'sura', 'hareer', 'mahara', 'manara', 'madd', 'wamid', 'hadil', 'waraq', 'tiraz', 'rawda', 'bahw', 'layla', 'ahd', 'wisal', 'almas', 'hikaya', 'ufuq', 'fusul']; // scenes about a couple: rings, swans, a love lock, two figures
-  const fitsOcc = (id, occ) => (occ === 'project' || occ === 'reveal') && (LOVE.includes(tplOf(id).st) || ['hearts', 'doves'].includes(id)) ? false : tplOf(id).occ ? tplOf(id).occ.includes(occ) : !OCC_FIT[occ] || OCC_FIT[occ].includes(colorFam(tplOf(id)));
+  const fitsOcc = (id, occ) => ['project', 'reveal', 'graduation', 'baby'].includes(occ) && (LOVE.includes(tplOf(id).st) || ['hearts', 'doves'].includes(id)) ? false : tplOf(id).occ ? tplOf(id).occ.includes(occ) : !OCC_FIT[occ] || OCC_FIT[occ].includes(colorFam(tplOf(id)));
   const occNames = occ => { const o = Core.OCC[occ]; return o && !o.pair ? [o.name, ''] : ['لين', 'كريم']; };
   // sample photos per template (Unsplash License, see img/demo/CREDITS.txt): the cover comes first,
   // so colour versions of one design do not all show the same couple
@@ -27736,7 +27743,7 @@ const fl = d.showFlora === false ? null : window.WaadTemplates.flora(tpl);
           <div class="hset" aria-hidden="true"><i class="hsun"></i><svg class="hsilk" viewBox="0 0 600 260" preserveAspectRatio="none"><defs><linearGradient id="hsk1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f7ebe3"/><stop offset=".55" stop-color="#ecd3c7"/><stop offset="1" stop-color="#e2c1b3"/></linearGradient><linearGradient id="hsk2" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".75"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient><linearGradient id="hsk3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d9b4a5"/><stop offset="1" stop-color="#c99c8c"/></linearGradient></defs><path class="f1" fill="url(#hsk3)" d="M0 120C90 70 170 150 260 110S420 40 600 96V260H0Z" opacity=".55"/><path class="f2" fill="url(#hsk1)" d="M0 150C110 104 190 190 300 140S470 70 600 128V260H0Z"/><path class="f3" fill="none" stroke="url(#hsk2)" stroke-width="7" stroke-linecap="round" d="M40 160C130 128 200 196 300 152S460 92 580 138"/><path class="f3" fill="none" stroke="url(#hsk2)" stroke-width="3" stroke-linecap="round" opacity=".7" d="M10 200C120 168 210 226 320 188S480 140 600 176"/></svg><svg class="hrib" viewBox="0 0 400 160"><defs><linearGradient id="hrg" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#b8894a"/><stop offset=".35" stop-color="#ecd08f"/><stop offset=".6" stop-color="#c79a55"/><stop offset="1" stop-color="#f1dca4"/></linearGradient></defs><path d="M6 120C70 40 130 150 200 92S320 30 394 70" fill="none" stroke="url(#hrg)" stroke-width="13" stroke-linecap="round"/><path d="M6 120C70 40 130 150 200 92S320 30 394 70" fill="none" stroke="#fff6dc" stroke-width="2" stroke-linecap="round" opacity=".7" transform="translate(0 -3)"/></svg><img class="hr1" src="img/art/rose-blush.webp" alt="" decoding="async"><img class="hr2" src="img/art/rose-cluster.webp" alt="" decoding="async"><div class="hrsvp"><small>نرجو تأكيد الحضور</small><b>قبل ١ أيار</b><i></i><span>بكل سرور &nbsp;·&nbsp; نعتذر</span></div><i class="hshadow"></i></div>
           <div class="fit"><div class="enter"><div class="tilt"><div id="heroPhone" class="float"></div></div></div></div>
           <div class="hfront" aria-hidden="true"><img class="hr3" src="img/art/rose-coral.webp" alt="" decoding="async"><i class="hp p1"><svg viewBox="0 0 20 26"><path d="M10 0C19 6 19 19 10 26C1 19 1 6 10 0Z"/></svg></i><i class="hp p2"><svg viewBox="0 0 20 26"><path d="M10 0C19 6 19 19 10 26C1 19 1 6 10 0Z"/></svg></i><i class="hp p3"><svg viewBox="0 0 20 26"><path d="M10 0C19 6 19 19 10 26C1 19 1 6 10 0Z"/></svg></i><i class="hp p4"><svg viewBox="0 0 20 26"><path d="M10 0C19 6 19 19 10 26C1 19 1 6 10 0Z"/></svg></i><i class="hp p5"><svg viewBox="0 0 20 26"><path d="M10 0C19 6 19 19 10 26C1 19 1 6 10 0Z"/></svg></i><i class="hp p6"><svg viewBox="0 0 20 26"><path d="M10 0C19 6 19 19 10 26C1 19 1 6 10 0Z"/></svg></i></div>
-          ${s.badge ? `<div class="badge a" data-depth="1.4"><i></i><div><b data-count="3">+0</b> ${esc(s.badge)}</div></div>` : ''}
+          ${s.badge ? `<div class="badge a" data-depth="1.4"><i></i><div>${esc(s.badge)}</div></div>` : ''}
           <div class="badge b" data-depth="-1"><div><b data-count="${TP.families(T).length}">0</b> تصميماً متحركاً</div></div>
           <div class="tplname" aria-live="polite"></div>
         </div>`}
@@ -27889,6 +27896,15 @@ const fl = d.showFlora === false ? null : window.WaadTemplates.flora(tpl);
       try {
         const r = await API.call('createOrder', o);
         const msg = `مرحبا وعد، أرسلت طلب دعوة رقم ${r.id} باسم ${o.names}.`;
+        if (API.isStatic) {
+          // no server and no WhatsApp number: the order is only in this browser, so never say that it arrived
+          const pkg = pk.find(x => x.id === o.package), tpl = T.find(t => t.id === o.template);
+          const text = ['مرحبا وعد، بدي أطلب دعوة:', 'المناسبة: ' + Core.OCC[o.occasion].label, 'الأسماء: ' + o.names.trim(), 'واتساب: ' + o.phone.trim(), o.date && 'تاريخ المناسبة: ' + o.date, pkg && 'الباقة: ' + pkg.name, 'القالب: ' + (tpl ? tpl.name : o.template), o.city.trim() && 'المدينة: ' + o.city.trim(), o.notes.trim() && 'ملاحظات: ' + o.notes.trim()].filter(Boolean).join('\n');
+          $('form').innerHTML = `<h1 style="font-size:32px">طلبكم جاهز، ولم يصلنا بعد</h1><p>استقبال الطلبات من الموقع غير مفعّل حالياً. انسخوا التفاصيل وأرسلوها لنا حيث تتواصلون معنا.</p><button type="button" class="btn pri" id="oCopy">انسخوا تفاصيل الطلب</button> <a class="btn" href="#/templates">رجوع للقوالب</a>`;
+          $('#oCopy').addEventListener('click', () => copy(text));
+          $('form').scrollIntoView({ block: 'center' });
+          return;
+        }
         $('form').innerHTML = `<h1 style="font-size:32px">وصلنا طلبكم 🤍</h1><p>رقم الطلب: <b dir="ltr">${esc(r.id)}</b></p><p class="muted">نتواصل معكم على ${esc(o.phone)} خلال يوم عمل لنأخذ التفاصيل.</p>${settings.whatsapp ? `<a class="btn pri" href="${esc(waLink(settings.whatsapp, msg))}" target="_blank" rel="noopener">راسلونا على واتساب الآن</a>` : ''} <a class="btn" href="#/templates">رجوع للقوالب</a>`;
       } catch (x) { er.textContent = x.message; }
     });
