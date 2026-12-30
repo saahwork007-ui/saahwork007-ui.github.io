@@ -70,3 +70,4 @@ tabaqat*: stills of the live scene in js/tabaqat3d.js; the cake, its lake and ba
 kusoof*: stills of the live scene in js/kusoof3d.js; everything is computed there in code.
 
 sirr*.webp: stills of our own scene (js/sirr3d.js): globe, room, blocks and rabbit are made in code, nothing downloaded.
+mukhattat*.webp: stills of our own scene (js/mukhattat3d.js); the five cut-and-fold pages (js/mukhattat-sheet.js) are our own drawings, nothing downloaded.

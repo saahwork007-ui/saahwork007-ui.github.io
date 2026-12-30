@@ -3947,6 +3947,11 @@ var qrcode = function() {
       lux: { btn: '#93384F', dark: '#4B2735', leaf: ['#A8435F', '#E9A6B2', '#E6B56A'], ring: '#D29A6A', line: '#D9A184', lake: {
         a: { sky: ['#FFB98C', '#F8BDB4', '#F6DAD6'], hill: '#A05C74', sun: '#FFD7A0', deep: '#B9798C', key: [.5, .42, .4], amb: [.5, .45, .48] },
         b: { sky: ['#F59A78', '#A85C86', '#453468'], hill: '#3C2A54', sun: '#FFC98C', deep: '#3A2A55', key: [.5, .36, .38], amb: [.3, .25, .36], star: .5 } } } },
+    // ---- «mukhattat»: a graduation project; one drawing that folds along its own lines and stands up, real-time (mukhattat-sheet.js, mukhattat3d.js, mukhattat.js) ----
+    { id: 'mukhattat', name: 'مُخطّط', tag: 'مشروع تخرّج', layout: 'luxe', st: 'mukhattat', theme: 'none', flora: false, dark: true, occ: ['project', 'graduation'], desc: 'مخطط مشروعك على ورقة زرقاء واحدة: يكمل القلم رسمها، ثم تنطوي من خطوطها فيقوم المشروع واقفاً من الورقة نفسها، ويضيء من نوافذه. لكل تخصص ورقته: عمارة، برمجة، ميكانيك، طب، وفكرة. ويمكن لضيوفك تنزيل الورقة وطباعتها وطيّها فعلاً.',
+      p: { bg: '#141A26', card: '#17355F', ink: '#F2F6FD', accent: '#A9CBF7', soft: '#1D3F70', light: '#FFFFFF', muted: '#C4D3E8' },
+      f: { d: 'Reem Kufi', b: 'Tajawal', s: 'Reem Kufi' }, opening: 'popsheet', opv: { for: 'popsheet', hint: 'المسوا المخطط', label: 'القلم يكمل المخطط، ثم تنطوي الورقة فيقوم المشروع منها' }, ambient: 'none', orn: 'line', hero: 'plain',
+      lux: { btn: '#A9CBF7', dark: '#10233F', leaf: ['#A9CBF7', '#F2F6FD', '#F3C66B'], ring: '#A9CBF7', line: '#8FB4E8', gd: '#8FB4E8', veil: '#101724', hv: 'rgba(10,14,24,.92)', hs: 'rgba(14,18,28,.92)', gl2: '#F6CF8E', c1: '#1B4379', c2: '#163763', room: {} } },
     // ---- «sirr»: a gender reveal; two inks in a globe of water, real-time (sirr3d.js, sirr.js) ----
     { id: 'sirr', name: 'السِّر', tag: 'مواليد', layout: 'luxe', st: 'sirr', theme: 'none', flora: false, dark: false, occ: ['reveal'], desc: 'كرة زجاج في غرفة الطفل، فيها حبر وردي وحبر أزرق يلتفان ولا يغلب أحدهما. يلمس الضيف مكعب «بنت» أو «ولد» فتدخل سحابة من لونه، ولون الكرة هو رأي الضيوف كلهم. ويوم يعلن الوالدان تمتلئ الكرة والغرفة بلون النتيجة. لتحديد جنس المولود.',
       p: { bg: '#F6EBDD', card: '#FFFCF7', ink: '#45303B', accent: '#A33E60', soft: '#FBF1E6', light: '#FFFFFF', muted: '#715B64' },
@@ -4108,7 +4113,7 @@ var qrcode = function() {
       lux: { btn: '#66724F', dark: '#3F4A33', leaf: ['#3F4A33', '#66724F', '#A3AE8C'], ring: '#66724F' } }
   ];
 
-  const OPENINGS = { inkglobe: 'كرة السر: خيط وردي وخيط أزرق يلتفان في الزجاج', diamondring: 'كسوف: القمر يغطي الشمس فتصير ألماسة خاتم', cakedome: 'كعكة عرس تحت غطاء زجاجي، يرتفع الغطاء عنها وتُكتب الأسماء داخل حلقتها الذهبية', rainpane: 'لوح زجاج يغطيه البخار وقطرات المطر، تمسحه يد فيظهر بيت الزجاج مضيئًا وتُكتب الأسماء عليه', trainopen: 'طاووس يرفع ذيله ويفتحه ريشةً ريشة، ثم يسري الضوء فيه وتُكتب الأسماء وسطه', traindepart: 'قطار بخاري يطلق صافرته ويتحرك، والكاميرا ترتفع حتى يظهر كله على الجسر، ثم تُكتب الأسماء في السماء', tilegather: 'قطع زليج تطير وتجد مكانها حول نجمة ذهبية، ثم تلمع وتظهر الأسماء', dunerise: 'صعود فوق كثيب في الليل، ثم درب فوانيس يضاء حتى الخيمة، وشهاب يترك الأسماء بالذهب', silkdraw: 'ستارة حرير تنسحب طبقة بعد طبقة، ويطير شريط يكتب الأسماء بالذهب', shellopen: 'صدفة بين المرجان تنفتح، وترتفع لؤلؤتها ويغمر ضوؤها الشاشة، وتُكتب الأسماء بالذهب', latticeturn: 'مشربية تدور ألواحها، ويطير الحمام من البحرة، وتُكتب الأسماء بالذهب', lightbeam: 'منارة تضيء، ونطير فوق ممر من الفوانيس إلى قوس الورود، وتُكتب الأسماء بالذهب', tide: 'زجاجة على الشاطئ، بلمسة تطير سدادتها وتخرج الدعوة', breath: 'بريق يغطي الشاشة، يطير بالنفخ أو بالإصبع فتنفتح ستارة المسرح', dove: 'العروسان يطلقان حمامتين، وتتبعهما الكاميرا إلى البطاقة', niche: 'صفحة مختومة تنطوي فيقف خلفها قصر من الورق قطعة قطعة', needle: 'إبرة تطرّز التاريخ وقلباً على الكتّان', satin: 'ظرف ساتان مطرّز باللؤلؤ يُفتح على حديقة', palace: 'باب قصر يُفتح ويجتمع الورد حول اسميكما', projectfolder: 'مجلّد مشروع يُفتح ويرتفع منه المخطط', weddinggate: 'بوابة مورّدة تُفتح على قاعة الزفاف', lovelock: 'نصفا قلب يجتمعان ويُقفلان بمفتاح', balloon: 'منطاد عليه اسماكما يُقلع', swans: 'بجعتان يرسم عنقاهما قلباً', pocketwatch: 'ساعة جيب محفور عليها اسماكما', snowglobe: 'كرة زجاجية محفور عليها اسماكما', popbook: 'كتاب منبثق بأسماء العروسين', portal: 'باب منقوش يُفتح على البحر', ringbox: 'علبة خاتم ثلاثية الأبعاد', env2: 'ظرف فاخر بختم مشكّل', clock: 'ساعة تدور حتى موعد الفرح', bouquet: 'باقات مائية تنفرج', riad: 'باب خشبي بقوس أندلسي', frost: 'زجاج متجمّد يذوب', shutters: 'شبّاك بدرفتين ينفتح', postcard: 'بطاقة بريدية', gates: 'بوابة تنفتح', bloom: 'زهرة تتفتّح', giftbox: 'صندوق هدية', sky: 'سماء الليل', lantern: 'فانوس يضيء', sand: 'كثبان الصحراء', shell: 'صدفة ولؤلؤة', leaves: 'أوراق الخريف', scroll: 'لفافة رقّ', book: 'كتاب يُفتح', trifold: 'بطاقة ثلاثية', ribbon: 'شريطة ساتان', velvet: 'ستارة مسرح مخملية', letter: 'ظرف فاخر بختم شمع', wreath: 'إكليل زهور', envelope: 'ظرف يُفتح', seal: 'ختم شمع', curtain: 'ستارة', arch: 'باب قوس', circles: 'دائرتا وعد', fade: 'ميدالية ذهبية بأول حرفين', none: 'بدون' };
+  const OPENINGS = { popsheet: 'ورقة المخطط: يكمل القلم رسمها ثم تنطوي فيقوم المشروع منها', inkglobe: 'كرة السر: خيط وردي وخيط أزرق يلتفان في الزجاج', diamondring: 'كسوف: القمر يغطي الشمس فتصير ألماسة خاتم', cakedome: 'كعكة عرس تحت غطاء زجاجي، يرتفع الغطاء عنها وتُكتب الأسماء داخل حلقتها الذهبية', rainpane: 'لوح زجاج يغطيه البخار وقطرات المطر، تمسحه يد فيظهر بيت الزجاج مضيئًا وتُكتب الأسماء عليه', trainopen: 'طاووس يرفع ذيله ويفتحه ريشةً ريشة، ثم يسري الضوء فيه وتُكتب الأسماء وسطه', traindepart: 'قطار بخاري يطلق صافرته ويتحرك، والكاميرا ترتفع حتى يظهر كله على الجسر، ثم تُكتب الأسماء في السماء', tilegather: 'قطع زليج تطير وتجد مكانها حول نجمة ذهبية، ثم تلمع وتظهر الأسماء', dunerise: 'صعود فوق كثيب في الليل، ثم درب فوانيس يضاء حتى الخيمة، وشهاب يترك الأسماء بالذهب', silkdraw: 'ستارة حرير تنسحب طبقة بعد طبقة، ويطير شريط يكتب الأسماء بالذهب', shellopen: 'صدفة بين المرجان تنفتح، وترتفع لؤلؤتها ويغمر ضوؤها الشاشة، وتُكتب الأسماء بالذهب', latticeturn: 'مشربية تدور ألواحها، ويطير الحمام من البحرة، وتُكتب الأسماء بالذهب', lightbeam: 'منارة تضيء، ونطير فوق ممر من الفوانيس إلى قوس الورود، وتُكتب الأسماء بالذهب', tide: 'زجاجة على الشاطئ، بلمسة تطير سدادتها وتخرج الدعوة', breath: 'بريق يغطي الشاشة، يطير بالنفخ أو بالإصبع فتنفتح ستارة المسرح', dove: 'العروسان يطلقان حمامتين، وتتبعهما الكاميرا إلى البطاقة', niche: 'صفحة مختومة تنطوي فيقف خلفها قصر من الورق قطعة قطعة', needle: 'إبرة تطرّز التاريخ وقلباً على الكتّان', satin: 'ظرف ساتان مطرّز باللؤلؤ يُفتح على حديقة', palace: 'باب قصر يُفتح ويجتمع الورد حول اسميكما', projectfolder: 'مجلّد مشروع يُفتح ويرتفع منه المخطط', weddinggate: 'بوابة مورّدة تُفتح على قاعة الزفاف', lovelock: 'نصفا قلب يجتمعان ويُقفلان بمفتاح', balloon: 'منطاد عليه اسماكما يُقلع', swans: 'بجعتان يرسم عنقاهما قلباً', pocketwatch: 'ساعة جيب محفور عليها اسماكما', snowglobe: 'كرة زجاجية محفور عليها اسماكما', popbook: 'كتاب منبثق بأسماء العروسين', portal: 'باب منقوش يُفتح على البحر', ringbox: 'علبة خاتم ثلاثية الأبعاد', env2: 'ظرف فاخر بختم مشكّل', clock: 'ساعة تدور حتى موعد الفرح', bouquet: 'باقات مائية تنفرج', riad: 'باب خشبي بقوس أندلسي', frost: 'زجاج متجمّد يذوب', shutters: 'شبّاك بدرفتين ينفتح', postcard: 'بطاقة بريدية', gates: 'بوابة تنفتح', bloom: 'زهرة تتفتّح', giftbox: 'صندوق هدية', sky: 'سماء الليل', lantern: 'فانوس يضيء', sand: 'كثبان الصحراء', shell: 'صدفة ولؤلؤة', leaves: 'أوراق الخريف', scroll: 'لفافة رقّ', book: 'كتاب يُفتح', trifold: 'بطاقة ثلاثية', ribbon: 'شريطة ساتان', velvet: 'ستارة مسرح مخملية', letter: 'ظرف فاخر بختم شمع', wreath: 'إكليل زهور', envelope: 'ظرف يُفتح', seal: 'ختم شمع', curtain: 'ستارة', arch: 'باب قوس', circles: 'دائرتا وعد', fade: 'ميدالية ذهبية بأول حرفين', none: 'بدون' };
   const AMBIENTS = { none: 'بدون', birds: 'عصافير تطير', doves: 'حمام', butterflies: 'فراشات', petals: 'بتلات ورد', jasmine: 'ياسمين', leaves: 'أوراق خريف', hearts: 'قلوب', lanterns: 'فوانيس', stars: 'نجوم وشهب', gold: 'غبار ذهبي', sand: 'رمل', bubbles: 'فقاعات', snow: 'ثلج ناعم' };
   const ORNS = { floral: 'زهري', geometric: 'هندسي', line: 'خطوط ناعمة', stars: 'نجوم' };
   const HEROS = { frame: 'إطار', arch: 'قوس', circle: 'دائرة', plain: 'بسيط' };
@@ -4169,6 +4174,12 @@ var qrcode = function() {
       p: { bg: '#17264A', card: '#1B2C54', ink: '#F8F1E4', accent: '#F4C483', soft: '#263B69', light: '#A9C0EE', muted: '#C3CDE6' }, lux: { btn: '#F4C483', dark: '#0E1833', leaf: ['#F4C483', '#E98A6A', '#F8F1E4'], ring: '#F4C483', line: '#C9A778', sky: { moon: 1, env: ['#C2405A', '#3C5AA8', '#FFF0D6', '#E8B45C', '#2A2350'], land: ['#B9A6B4', '#8A7893', '#6E8C82', '#8A9C8C'],
         a: { sky: ['#6C82BC', '#2F4684', '#152350'], hill: '#1C2A58', sun: '#FFF2D8', key: [.36, .42, .62], amb: [.24, .3, .48], star: .9, night: .8 },
         b: { sky: ['#4C5C9C', '#1F2E62', '#0C1636'], hill: '#131D42', sun: '#FFEBCB', key: [.28, .32, .5], amb: [.19, .23, .4], star: 1, night: 1 } } } }],
+    ['mukhattat', { id: 'mukhattatabyad', name: 'مُخطّط أبيض', va: 'abyad', dark: false, desc: 'ورق أبيض وحبر كحلي على طاولة خشب في ضوء الصباح.',
+      p: { bg: '#E3DFD6', card: '#FBF9F4', ink: '#1C2C4A', accent: '#28508F', soft: '#F1EDE4', light: '#FFFFFF', muted: '#51607A' }, lux: { btn: '#28508F', dark: '#1C2C4A', leaf: ['#28508F', '#C9A15A', '#8FA9CC'], ring: '#28508F', line: '#8AA3C8', gd: '#8AA3C8', veil: '#F3F0E9', hv: 'rgba(248,246,240,.92)', hs: 'rgba(246,243,236,.92)', gl2: '#28508F', c1: '#FDFCF8', c2: '#F3F0E8', fr: 'rgba(40,80,143,.55)', gln: 'rgba(40,80,143,.085)', tape: 'rgba(214,196,150,.78)', caps: [['#22365C', '#F4F1EA', '#1A2A48', '#C9A15A'], ['#FBF9F4', '#22365C', '#E3DCCB', '#C9A15A']],
+        room: { night: 0, pap: '#DAD6CC', papL: '#F4F1EA', ink: '#16305F', core: '#FFFFFF', d1: '#7C6B59', d2: '#A8957E', bg1: '#C3CCD3', bg2: '#E9EBE8', lc: '#FFEBD0', am: '#AFC0D4', ak: .55, lk: .95, tr: .5, pen: '#20365F', con: .45 } } }],
+    ['mukhattat', { id: 'mukhattatdahab', name: 'مُخطّط ذهبي', va: 'dahab', dark: true, desc: 'ورق أسود وخطوط من رقائق الذهب تلمع مع الضوء.',
+      p: { bg: '#15120F', card: '#1E1C1B', ink: '#F8F0E2', accent: '#E9C587', soft: '#2A2725', light: '#FFF6E6', muted: '#D2C6B4' }, lux: { btn: '#E9C587', dark: '#1A1714', leaf: ['#E9C587', '#F8F0E2', '#9C8A6C'], ring: '#E9C587', line: '#BF9A5C', gd: '#BF9A5C', veil: '#12100E', hv: 'rgba(12,10,8,.92)', hs: 'rgba(14,12,10,.92)', gl2: '#E9C587', c1: '#222020', c2: '#181717', fr: 'rgba(233,197,135,.62)', gln: 'rgba(233,197,135,.06)', tape: 'rgba(160,140,104,.72)', caps: [['#1B1A1A', '#E9C587', '#111010', '#E9C587'], ['#E9C587', '#1B1A1A', '#B8924F', '#1B1A1A']],
+        room: { pap: '#121315', papL: '#24262B', ink: '#E8C27A', foil: 1, core: '#4A4B50', d1: '#26211E', d2: '#40362F', bg1: '#17130F', bg2: '#0A0908', lc: '#FFE6C8', am: '#8A8580', ak: .6, lk: 2.2, pen: '#E6B45A' } } }],
     ['sirr', { id: 'sirrlayl', name: 'السِّر ليلاً', va: 'layl', dark: true, desc: 'غرفة الطفل قبل النوم: قمر في النافذة ومصابيح صغيرة دافئة.',
       p: { bg: '#2A2346', card: '#2F274F', ink: '#FDF1E4', accent: '#F9B9C9', soft: '#3A3160', light: '#FFF6EC', muted: '#D5C8DC' }, lux: { btn: '#F9B9C9', dark: '#231C3D', leaf: ['#F28BA9', '#74B6EC', '#F6D9A8'], ring: '#E3B565', line: '#C99C5E', gd: '#E3B565', veil: '#221B3C', hv: 'rgba(34,24,62,.92)', hs: 'rgba(40,28,66,.92)', tg: '#FFB3C8', tb: '#A6D6FF', c1: '#382E5E', c2: '#282046', inn: 'rgba(255,255,255,.12)', wood: ['#E9CFA9', '#B98F60', '#7E5A38', '#D3AC7B'],
         room: { night: 1, wall: '#3A3558', wal2: '#262446', flo: '#1C1A33', lamp: '#FFB765', sky0: '#101A44', sky1: '#33407A', lk: 1.6, t1: '#7A6A78', t2: '#54465A', lc: [.62, .66, .86], lum: 1.05, con: .2 } } }],
@@ -4360,7 +4371,7 @@ var qrcode = function() {
   }
 
   // designs that draw their countdown and events both ways: their own layout, or cards
-  const CARD_STS = ['sirr', 'kusoof', 'tabaqat', 'ghaith', 'taous', 'safar', 'fusayfisa', 'sura', 'hareer', 'mahara', 'mashrabiya', 'manara', 'madd', 'almas', 'layla', 'ahd', 'ufuq', 'wisal', 'miqat', 'fusul', 'hikaya', 'riwaq', 'nada', 'qurtuba', 'kanoon', 'qamaria', 'injaz', 'bustan', 'ghusn', 'lilac'];
+  const CARD_STS = ['mukhattat', 'sirr', 'kusoof', 'tabaqat', 'ghaith', 'taous', 'safar', 'fusayfisa', 'sura', 'hareer', 'mahara', 'mashrabiya', 'manara', 'madd', 'almas', 'layla', 'ahd', 'ufuq', 'wisal', 'miqat', 'fusul', 'hikaya', 'riwaq', 'nada', 'qurtuba', 'kanoon', 'qamaria', 'injaz', 'bustan', 'ghusn', 'lilac'];
   const hasCards = t => CARD_STS.includes(t.st);
   // which of them open with cards: the site's default, and what the owner chose in the dashboard
   const DEFAULT_CARDS = [];
@@ -4427,6 +4438,7 @@ var qrcode = function() {
     { id: 'layla', name: 'ليلة العمر', members: ['layla', 'laylarose', 'laylaemerald'] },
     { id: 'ahd', name: 'عَهد', members: ['ahd', 'ahdpearl', 'ahdnight'] },
     { id: 'ufuq', name: 'أُفُق', members: ['ufuq', 'ufuqsunset', 'ufuqnight'] },
+    { id: 'mukhattat', name: 'مُخطّط', members: ['mukhattat', 'mukhattatabyad', 'mukhattatdahab'] },
     { id: 'sirr', name: 'السِّر', members: ['sirr', 'sirrlayl', 'sirrwaraq'] },
     { id: 'kusoof', name: 'كُسوف', members: ['kusoof', 'kusoofblue', 'kusoofrose'] },
     { id: 'tabaqat', name: 'طبقات', members: ['tabaqat', 'tabaqatcocoa', 'tabaqatmint'] },
@@ -5095,6 +5107,7 @@ var qrcode = function() {
   SC.lightbeam = (p, o) => window.WaadManara.scene(p, Object.assign({}, o, { nm: names(o) })); // 29) lightbeam: a touch lights the lighthouse of «manara» (manara.js)
   SC.silkdraw = (p, o) => window.WaadHareer.scene(p, Object.assign({}, o, { nm: names(o) })); // 32) silkdraw: the curtain of «hareer» is drawn aside, a ribbon writes the names (hareer.js)
   SC.dunerise = (p, o) => window.WaadSura.scene(p, Object.assign({}, o, { nm: names(o) })); // 33) dunerise: up a dune by night, lanterns are lit as far as the tent (sura.js)
+  SC.popsheet = (p, o) => window.WaadMukhattat.scene(p, Object.assign({}, o, { nm: names(o) })); // 42) popsheet: a drawing that folds along its lines and stands up (mukhattat.js)
   SC.inkglobe = (p, o) => window.WaadSirr.scene(p, Object.assign({}, o, { nm: names(o) })); // 41) inkglobe: two inks fall into a globe of water, the question above (sirr.js)
   SC.diamondring = (p, o) => window.WaadKusoof.scene(p, Object.assign({}, o, { nm: names(o) })); // 40) diamondring: the moon closes over the sun, the stone of a ring (kusoof.js)
   SC.cakedome = (p, o) => window.WaadTabaqat.scene(p, Object.assign({}, o, { nm: names(o) })); // 38) cakedome: the glass is lifted off a wedding cake (tabaqat.js)
@@ -6866,6 +6879,7 @@ var qrcode = function() {
     if (window.WaadManara) window.WaadManara.patch(S, more);
     if (window.WaadHareer) window.WaadHareer.patch(S, more);
     if (window.WaadSura) window.WaadSura.patch(S, more);
+    if (window.WaadMukhattat) window.WaadMukhattat.patch(S, more);
     if (window.WaadSirr) window.WaadSirr.patch(S, more);
     if (window.WaadKusoof) window.WaadKusoof.patch(S, more);
     if (window.WaadTabaqat) window.WaadTabaqat.patch(S, more);
@@ -17062,6 +17076,609 @@ window.WaadMajlis = {"lamp":{"lo":[-0.0563,0,-0.0676],"hi":[0.0667,0.1778,0.0554
 
 </script>
 <script>
+/* Waad — the sheet of «mukhattat»: one A4 page from which a graduation project stands up. A cut and folded page of this kind has only two sorts of faces, those
+   parallel to the wall of the page and those parallel to its ground, so every point has a place on the flat page: (x, z - y). All faces are cut out of the
+   page itself: what a front face takes is missing in the wall behind it. `check` proves that a page can really be cut out, folded and stood up.
+   No drawing context is needed here except for `paint`, `masks` and `pattern`. */
+(function () {
+  'use strict';
+  const TAU = Math.PI * 2, HI = 1.55, DE = 2 * Math.SQRT2 - HI, KINDS = ['arch', 'code', 'mech', 'med', 'gen'];
+  // ---- shapes: lists of points in the plane of a face, [across, up] on a front and [across, forward] on a top
+  const R = (x0, a0, x1, a1) => [[x0, a0], [x1, a0], [x1, a1], [x0, a1]];
+  const C = (x, y, r, n = 44, a0 = 0, a1 = TAU) => Array.from({ length: n + (a1 - a0 < TAU - .01 ? 1 : 0) }, (_, i) => { const a = a0 + (a1 - a0) * i / n; return [x + r * Math.cos(a), y + r * Math.sin(a)]; });
+  const ARC = (x, y, w, h) => { const b = Math.max(0, h - w * .62), L = [[x - w / 2, y], [x - w / 2, y + b]]; for (let i = 1; i <= 8; i++) { const a = i / 8 * 1.12; L.push([x - w / 2 + w * .88 * (1 - Math.cos(a)), y + b + (h - b) * Math.sin(a) / Math.sin(1.12)]); } const m = L.slice(0, -1).map(([p, q]) => [2 * x - p, q]).reverse(); return [...L.slice(0, -1), [x, y + h], ...m]; };
+  const BAR = (a, b, w) => { const l = Math.hypot(b[0] - a[0], b[1] - a[1]), n = [-(b[1] - a[1]) / l * w / 2, (b[0] - a[0]) / l * w / 2]; return [[a[0] + n[0], a[1] + n[1]], [b[0] + n[0], b[1] + n[1]], [b[0] - n[0], b[1] - n[1]], [a[0] - n[0], a[1] - n[1]]]; };
+  const RR = (x0, y0, x1, y1, r) => [...C(x1 - r, y1 - r, r, 6, 0, TAU / 4), ...C(x0 + r, y1 - r, r, 6, TAU / 4, TAU / 2), ...C(x0 + r, y0 + r, r, 6, TAU / 2, TAU * .75), ...C(x1 - r, y0 + r, r, 6, TAU * .75, TAU)];
+  const GEAR = (x, y, r, n) => { const L = []; for (let i = 0; i < n; i++) [[-.30, .84], [-.19, 1], [.19, 1], [.30, .84]].forEach(([d, k]) => { const a = (i + d) / n * TAU; L.push([x + r * k * Math.cos(a), y + r * k * Math.sin(a)]); }); return L; };
+  const HEART = (x, y, k) => Array.from({ length: 60 }, (_, i) => { const a = i / 60 * TAU; return [x + k * 16 * Math.sin(a) ** 3 / 16.5, y + k * (13 * Math.cos(a) - 5 * Math.cos(2 * a) - 2 * Math.cos(3 * a) - Math.cos(4 * a)) / 16.5]; });
+  const move = (P, x, y, k = 1) => P.map(([a, b]) => [x + a * k, y + b * k]);
+  // the graduate: a gown, a raised scroll, the square cap with its tassel. Cut out of one piece, 0.33 high
+  const GRAD = [[[-.066, 0], [.066, 0], [.050, .14], [.064, .205], [.040, .228], [-.040, .228], [-.064, .205], [-.050, .14]], BAR([.046, .200], [.098, .278], .026), BAR([.076, .300], [.126, .268], .021), R(-.012, .220, .012, .245), C(0, .262, .029, 20), [[-.060, .299], [0, .318], [.060, .299], [0, .281]], R(-.052, .258, -.045, .300)];
+  const inside = (P, x, y) => { let c = false; for (let i = 0, j = P.length - 1; i < P.length; j = i++) if ((P[i][1] > y) !== (P[j][1] > y) && x < (P[j][0] - P[i][0]) * (y - P[i][1]) / (P[j][1] - P[i][1]) + P[i][0]) c = !c; return c; };
+  const has = (L, x, y) => L.some(P => inside(P, x, y));
+
+  // ---- the five pages
+  function design(kind) {
+    const F = [{ v: 1, at: 0, add: [R(-1, 0, 1, HI)], cut: [], ink: [], base: 1 }, { v: 0, at: 0, add: [R(-1, 0, 1, DE)], cut: [], ink: [], base: 1 }], boxes = [];
+    // a block: its top runs from `b` to the front at `z`, `h` high. `sil`: what goes on above the front, `cut`: openings, `ink`: lines
+    const box = (x0, x1, h, b, z, q = {}) => { F.push({ v: 0, at: h, add: [R(x0, b, x1, z)], cut: q.tcut || [], ink: q.top || [], fold: [b, z] }); F.push({ v: 1, at: z, add: [R(x0, 0, x1, h), ...(q.sil || [])], cut: q.cut || [], ink: q.ink || [], fold: [0, h] }); boxes.push([x0, x1, h, z]); };
+    // a low block before what stands already: its top reaches back to whatever front it meets
+    const front = (x0, x1, h, z, q = {}) => {
+      const X = [x0, x1, ...boxes.flatMap(b => [b[0], b[1]])].filter(x => x >= x0 && x <= x1).sort((a, b) => a - b).filter((x, i, a) => !i || x - a[i - 1] > 1e-6), T = [];
+      for (let i = 0; i + 1 < X.length; i++) { const m = (X[i] + X[i + 1]) / 2, b = Math.max(0, ...boxes.filter(k => k[0] < m && k[1] > m && k[2] > h && k[3] < z).map(k => k[3])); const l = T[T.length - 1]; if (l && l[2] === b) l[1] = X[i + 1]; else T.push([X[i], X[i + 1], b]); }
+      T.forEach(([a, c, b]) => F.push({ v: 0, at: h, add: [R(a, b, c, z)], cut: [], ink: q.top ? q.top(a, c, b) : [], fold: [b, z] })); F.push({ v: 1, at: z, add: [R(x0, 0, x1, h), ...(q.sil || [])], cut: q.cut || [], ink: q.ink || [], fold: [0, h] }); boxes.push([x0, x1, h, z]);
+    };
+    const wins = (x0, x1, y0, y1, n, m, f) => { const L = []; for (let j = 0; j < m; j++) for (let i = 0; i < n; i++) { const w = (x1 - x0) / n, h = (y1 - y0) / m; L.push(f ? f(x0 + w * (i + .5), y0 + h * j, w, h) : R(x0 + w * (i + .2), y0 + h * (j + .22), x0 + w * (i + .8), y0 + h * (j + .82))); } return L; };
+    const ln = (...p) => ({ p }), ring = (x, y, r) => ({ p: [...C(x, y, r, 40), [x + r, y]] }), rect = (a, b, c, d) => ({ p: [...R(a, b, c, d), [a, b]] }), rows = (x0, x1, y0, y1, n) => Array.from({ length: n }, (_, i) => ln([x0, y0 + (y1 - y0) * i / (n - 1)], [x1, y0 + (y1 - y0) * i / (n - 1)])), cols = (x0, x1, y0, y1, n) => Array.from({ length: n }, (_, i) => ln([x0 + (x1 - x0) * i / (n - 1), y0], [x0 + (x1 - x0) * i / (n - 1), y1]));
+    const thin = L => L.map(q => Object.assign({ w: .5 }, q)), grad = x => GRAD.map(P => move(P, x, .097, 1.25));
+    const podium = (x0, x1) => front(x0, x1, .10, 1.0, { sil: grad((x0 + x1) / 2), ink: [rect(x0 + .02, .018, x1 - .02, .082)], top: (a, c, b) => thin([ln([a, 1 - .03], [c, 1 - .03]), ln([a, b + .03], [c, b + .03])]) });
+    if (kind === 'arch') {
+      const crown = (x0, x1, y, n) => Array.from({ length: n }, (_, i) => { const w = (x1 - x0) / (2 * n - 1); return R(x0 + w * 2 * i, y - .002, x0 + w * (2 * i + 1), y + .042); });
+      const av = (x, y, w, h) => ARC(x, y + h * .14, w * .56, h * .74), low = (x, y, w, h) => ARC(x, y, w * .66, h);
+      box(-.68, -.24, .66, 0, .34, { sil: crown(-.68, -.24, .66, 5), cut: [...wins(-.66, -.26, .36, .62, 3, 1, av), ...wins(-.66, -.26, .14, .32, 3, 1, low)], ink: thin([...rows(-.68, -.24, .335, .350, 2), ...rows(-.68, -.24, .632, .645, 2)]), top: thin(rows(-.66, -.26, .05, .29, 5)) });
+      box(.24, .68, .88, 0, .34, { sil: crown(.24, .68, .88, 5), cut: [...wins(.26, .66, .60, .84, 3, 1, av), ...wins(.26, .66, .36, .58, 3, 1, av), ...wins(.26, .66, .14, .32, 3, 1, low)], ink: thin([...rows(.24, .68, .335, .350, 2), ...rows(.24, .68, .582, .596, 2), ...rows(.24, .68, .850, .864, 2)]), top: thin(rows(.26, .66, .05, .29, 5)) });
+      box(-.24, .24, 1.10, 0, .48, { sil: [C(0, 1.13, .160, 40, 0, Math.PI).concat([[-.160, 1.09], [.160, 1.09]]), [[-.016, 1.27], [0, 1.41], [.016, 1.27]], C(0, 1.335, .017, 16)], cut: [ARC(0, .60, .17, .36), ...wins(-.23, .23, .60, .96, 5, 1, (x, y, w, h) => Math.abs(x) > .1 ? ARC(x, y + .02, w * .62, h * .80) : [[9, 9], [9, 9.1], [9.1, 9]]), ...Array.from({ length: 5 }, (_, i) => C(-.17 + .085 * i, 1.035, .020, 16)), C(0, 1.180, .030, 20)], ink: thin([...rows(-.24, .24, .985, 1.000, 2), ...rows(-.24, .24, 1.07, 1.085, 2), { p: C(0, 1.13, .120, 26, .1, Math.PI - .1) }, { p: C(0, 1.13, .075, 22, .1, Math.PI - .1) }, rect(-.115, .575, .115, .980)]), top: thin([...rows(-.22, .22, .05, .43, 6), ...cols(-.22, .22, .05, .43, 7)]) });
+      front(-.24, .24, .46, .64, { cut: [ARC(0, .0, .22, .37), ARC(-.165, .13, .070, .22), ARC(.165, .13, .070, .22)], ink: thin([{ p: ARC(0, 0, .27, .42) }, { p: ARC(-.165, .115, .096, .255) }, { p: ARC(.165, .115, .096, .255) }, ...rows(-.24, .24, .428, .443, 2)]), top: (a, c, b) => thin(rows(a + .02, c - .02, b + .03, .61, 4)) });
+      front(-.20, .20, .10, .76, { ink: thin([ln([-.2, .05], [.2, .05])]) }); front(-.24, .24, .05, .88, {});
+      const tree = (x, h) => [R(x - .010, .09, x + .010, .10 + h * .4), C(x, .10 + h * .62, h * .34, 26), C(x - h * .20, .10 + h * .46, h * .22, 20), C(x + h * .20, .10 + h * .46, h * .22, 20)];
+      front(-.90, -.34, .10, .76, { sil: [...tree(-.76, .26), ...tree(-.55, .20), ...tree(-.41, .125)], ink: thin(cols(-.88, -.36, .02, .08, 14)), top: (a, c, b) => thin(cols(a + .03, c - .03, b + .04, .72, 6)) });
+      podium(.34, .68);
+    } else if (kind === 'code') {
+      [[-.90, -.74, .30], [-.70, -.54, .48], [-.50, -.34, .70]].forEach(([a, b, h], i) => box(a, b, h, 0, .30, { cut: wins(a + .015, b - .015, .05, h - .03, 2, Math.round(h / .11), (x, y, w, q) => RR(x - w * .30, y + q * .22, x + w * .30, y + q * .80, .008)), ink: thin([ln([a, h - .022], [b, h - .022])]), top: thin(rows(a + .02, b - .02, .05, .25, 4)) }));
+      const app = (x, y, w, h) => RR(x - w * .30, y + h * .20, x + w * .30, y + h * .80, .018);
+      box(-.26, .26, 1.08, 0, .48, { cut: [RR(-.07, 1.040, .07, 1.058, .009), ...wins(-.21, .21, .64, .97, 3, 2, app), RR(-.205, .50, .06, .585, .03), RR(-.06, .385, .205, .470, .03), RR(-.205, .27, .02, .355, .03)], ink: thin([{ p: [...RR(-.235, .20, .235, 1.025, .04), [.235, .985]] }, ln([.09, .990], [.17, .990]), rect(-.205, .982, -.165, .998)]), top: thin(rows(-.22, .22, .05, .43, 6)) });
+      box(.34, .90, .66, 0, .30, { sil: [C(.50, .69, .085, 26), C(.62, .74, .115, 30), C(.745, .70, .09, 26), R(.46, .65, .79, .69)], cut: [BAR([.51, .47], [.43, .385], .026), BAR([.43, .395], [.51, .31], .026), BAR([.645, .50], [.595, .28], .026), BAR([.73, .47], [.81, .385], .026), BAR([.81, .395], [.73, .31], .026), ...[.42, .465, .51].map(x => C(x, .588, .012, 12)), RR(.42, .13, .62, .16, .012), RR(.65, .13, .82, .16, .012), RR(.42, .19, .54, .22, .012)], ink: thin([ln([.36, .552], [.88, .552]), rect(.36, .10, .88, .625)]), top: thin(rows(.36, .88, .05, .25, 4)) });
+      const key = (a, b, z0, z1, n, m) => { const L = []; for (let j = 0; j < m; j++) for (let i = 0; i < n; i++) { const w = (b - a) / n, h = (z1 - z0) / m; L.push(rect(a + w * (i + .14), z0 + h * (j + .14), a + w * (i + .86), z0 + h * (j + .86))); } return L; };
+      front(-.34, .30, .10, .84, { ink: thin(rows(-.32, .28, .03, .07, 2)), top: (a, c, b) => c - a > .3 ? thin(key(-.235, .235, .54, .80, 9, 4)) : [] });
+      front(-.90, -.54, .10, .62, { sil: [RR(-.86, .09, -.60, .27, .03), [[-.80, .10], [-.72, .10], [-.80, .055]]].slice(0, 1), cut: [C(-.795, .18, .017, 14), C(-.73, .18, .017, 14), C(-.665, .18, .017, 14)] });
+      podium(.44, .80);
+    } else if (kind === 'mech') {
+      const spokes = (x, y, r, n) => Array.from({ length: n }, (_, i) => { const a = (i + .12) / n * TAU, b = (i + .88) / n * TAU, m = (a + b) / 2, d = (b - a) / 2; return [...C(x, y, r * .68, 8, m - d, m + d), ...C(x, y, r * .30, 6, m - d * .80, m + d * .80).reverse()]; });
+      box(-.86, .02, .26, 0, .40, { sil: [GEAR(-.42, .66, .36, 14), [[-.52, .25], [-.32, .25], [-.36, .40], [-.48, .40]]], cut: [...spokes(-.42, .66, .36, 6), C(-.42, .66, .045, 24), ...wins(-.84, -.56, .05, .22, 3, 1), ...wins(-.28, .0, .05, .22, 3, 1)], ink: thin([ring(-.42, .66, .275), ring(-.42, .66, .082), { p: [[-.42, .20], [-.42, 1.06]], dash: 1 }, { p: [[-.82, .66], [-.02, .66]], dash: 1 }]), top: thin(rows(-.84, .0, .05, .35, 5)) });
+      box(.09, .58, .20, 0, .56, { sil: [[[.24, .19], [.48, .19], [.43, .35], [.29, .35]], C(.36, .36, .078, 30), BAR([.36, .36], [.42, .80], .098), C(.42, .80, .066, 28), BAR([.42, .80], [.10, 1.06], .074), C(.10, 1.06, .052, 26), BAR([.10, 1.06], [.10, .965], .046), R(.030, .945, .170, 1.0), [[.030, .95], [.056, .95], [.062, .87], [.040, .84]], [[.170, .95], [.144, .95], [.138, .87], [.160, .84]]], cut: [C(.36, .36, .030, 20), C(.42, .80, .026, 18), C(.10, 1.06, .018, 16), BAR([.373, .47], [.404, .70], .036), BAR([.355, .853], [.175, .999], .024), ...wins(.14, .56, .04, .16, 5, 1)], ink: thin([ring(.36, .36, .054), ring(.42, .80, .046), rect(.24, .205, .48, .235), { p: C(.42, .80, .16, 14, 2.0, 2.9), dash: 1 }]), top: thin(rows(.14, .56, .05, .50, 6)) });
+      box(.66, .92, .74, 0, .24, { sil: [R(.69, .73, .75, .93), R(.80, .73, .86, .86)], cut: wins(.67, .91, .14, .70, 3, 5), ink: thin([ln([.69, .90], [.75, .90]), ln([.80, .83], [.86, .83])]), top: thin(rows(.68, .90, .04, .20, 4)) });
+      front(-.86, .58, .10, .84, { ink: thin(Array.from({ length: 17 }, (_, i) => ring(-.81 + i * .083, .05, .026))), top: (a, c, b) => thin(rows(a + .01, c - .01, Math.max(b, .60) + .02, .82, 5)) });
+      front(-.51, -.33, .24, .70, { cut: [C(-.42, .165, .030, 18)], ink: thin([rect(-.495, .115, -.345, .225)]), top: (a, c, b) => thin([ln([a, b], [c, .70]), ln([c, b], [a, .70])]) });
+      podium(.62, .96);
+    } else if (kind === 'med') {
+      const cross = (x, y, r) => [[x - r * .34, y - r], [x + r * .34, y - r], [x + r * .34, y - r * .34], [x + r, y - r * .34], [x + r, y + r * .34], [x + r * .34, y + r * .34], [x + r * .34, y + r], [x - r * .34, y + r], [x - r * .34, y + r * .34], [x - r, y + r * .34], [x - r, y - r * .34], [x - r * .34, y - r * .34]];
+      box(-.92, -.48, .74, 0, .30, { cut: [cross(-.70, .60, .078), ...wins(-.90, -.50, .14, .48, 4, 3)], ink: thin([ring(-.70, .60, .112), ...rows(-.92, -.48, .475, .49, 2)]), top: thin(rows(-.90, -.50, .05, .25, 4)) });
+      box(.48, .92, .54, 0, .30, { sil: [R(.66, .53, .74, .66), R(.60, .65, .80, .69)], cut: wins(.50, .90, .14, .50, 4, 3), ink: thin(rows(.48, .92, .510, .522, 2)), top: thin(rows(.50, .90, .05, .25, 4)) });
+      box(-.40, .40, 1.18, 0, .30, { cut: [HEART(0, .80, .345)], ink: thin([{ p: [...HEART(0, .80, .385), HEART(0, .80, .385)[0]] }, ...rows(-.40, .40, 1.135, 1.150, 2)]), top: thin(rows(-.38, .38, .05, .25, 4)) });
+      const pulse = [[-.20, .70], [-.115, .70], [-.085, .74], [-.055, .70], [-.03, .665], [.012, .865], [.060, .575], [.090, .70], [.20, .70]];
+      box(-.24, .24, .30, .30, .50, { sil: [HEART(0, .72, .285), [[-.115, .29], [.115, .29], [.115, .55], [-.115, .55]]], cut: [...pulse.slice(1).map((p, i) => BAR(pulse[i], p, .021)), ...pulse.map(p => C(p[0], p[1], .0105, 10)), ...wins(-.22, .22, .13, .27, 5, 1)], ink: thin([{ p: [...HEART(0, .72, .255), HEART(0, .72, .255)[0]] }]), top: thin(rows(-.22, .22, .34, .46, 3)) });
+      const E = [[-.84, .09], [-.84, .104], [-.64, .104], [-.60, .165], [-.56, .104], [-.50, .104], [-.445, .33], [-.39, .104], [-.30, .104], [-.255, .19], [-.21, .104], [-.12, .104], [-.06, .28], [0, .104], [.09, .104], [.13, .16], [.17, .104], [.26, .104], [.26, .09]];
+      front(-.92, .34, .10, .86, { sil: [E], ink: thin(cols(-.90, .32, .02, .08, 26)), top: (a, c, b) => thin(rows(a + .01, c - .01, Math.max(b, .60) + .03, .82, 4)) });
+      podium(.44, .80);
+    } else {
+      const st = (a, b, h, c) => box(a, b, h, 0, .30, { cut: c, ink: thin([ln([a, h - .022], [b, h - .022])]), top: thin(rows(a + .02, b - .02, .05, .25, 4)) });
+      st(-.92, -.74, .15, []); st(-.74, -.56, .34, [ARC(-.65, .13, .08, .16)]); st(-.56, -.38, .58, [ARC(-.47, .13, .08, .38)]);
+      const fil = [[.055, .62], [.090, .83], [.046, .77], [0, .87], [-.046, .77], [-.090, .83], [-.055, .62]], side = k => fil.map((p, i) => { const a = fil[Math.max(0, i - 1)], b = fil[Math.min(6, i + 1)], u = (q, r) => { const l = Math.hypot(r[0] - q[0], r[1] - q[1]) || 1; return [-(r[1] - q[1]) / l, (r[0] - q[0]) / l]; }, m = i ? u(a, p) : u(p, b), n = i < 6 ? u(p, b) : m, w = k * .0125 / Math.max(.45, (1 + m[0] * n[0] + m[1] * n[1]) / 2); return [p[0] + (m[0] + n[0]) / 2 * w, p[1] + (m[1] + n[1]) / 2 * w]; });
+      const glass = [...C(0, .84, .215, 60, -Math.PI / 2 + .36, Math.PI * 1.5 - .36), ...side(-1).reverse()];
+      F[0].cut.push(C(0, .60, .205, 48)); // the wall is open behind the bulb, so that the light can come through it
+      box(-.33, .33, .34, 0, .50, { sil: [C(0, .84, .255, 56), [[-.135, .64], [.135, .64], [.095, .46], [-.095, .46]], RR(-.105, .33, .105, .48, .018)], cut: [glass, side(1), ...[.375, .410, .445].map(y => BAR([-.075, y - .008], [.075, y + .006], .012)), ...wins(-.31, .31, .13, .30, 6, 1)], ink: thin([ring(0, .84, .235)]), top: thin(rows(-.31, .31, .05, .45, 6)) });
+      box(.38, .92, .15, 0, .50, { ink: thin([...rows(.38, .92, .03, .12, 5), rect(.44, .02, .52, .13)]), top: thin(rows(.40, .90, .05, .45, 5)) });
+      F.push({ v: 0, at: .30, add: [R(.42, 0, .86, .40)], cut: [], ink: thin(rows(.44, .84, .05, .35, 5)), fold: [0, .40] }); F.push({ v: 1, at: .40, add: [R(.42, .15, .86, .30)], cut: [], ink: thin([...rows(.42, .86, .18, .27, 5), rect(.72, .17, .80, .28)]), fold: [.15, .30] });
+      F.push({ v: 0, at: .44, add: [R(.48, 0, .82, .30)], cut: [], ink: [], fold: [0, .30] }); F.push({ v: 1, at: .30, add: [R(.48, .30, .82, .44), R(.630, .43, .650, .82), [[.648, .81], [.80, .755], [.648, .70]]], cut: [], ink: thin([...rows(.48, .82, .33, .41, 5), rect(.53, .32, .59, .42)]), fold: [.30, .44] }); 
+      front(-.74, .26, .10, .80, { ink: thin(cols(-.72, .24, .02, .08, 21)), top: (a, c, b) => thin(rows(a + .01, c - .01, Math.max(b, .5) + .05, .76, 4)) }); podium(.44, .80);
+    }
+    // the parts of a face all run the same way round, else two that overlap would cancel out where they meet
+    const way = P => P.reduce((t, p, i) => { const q = P[(i + 1) % P.length]; return t + p[0] * q[1] - q[0] * p[1]; }, 0) > 0; F.forEach(f => { const w = way(f.add[0]); f.add = f.add.map(P => way(P) === w ? P : P.slice().reverse()); });
+    // equal levels share a plane: the picture tests a dozen planes and not thirty faces
+    const P = []; F.forEach((f, i) => { let k = P.findIndex(p => p.v === f.v && Math.abs(p.at - f.at) < 1e-6); if (k < 0) k = P.push({ v: f.v, at: f.at, f: [] }) - 1; P[k].f.push(i); f.p = k; });
+    const T = Math.max(...boxes.map(b => b[2])), L = Math.min(...boxes.map(b => b[0])), Q = Math.max(...boxes.map(b => b[1]));
+    return { F, P, top: T, left: L, right: Q };
+  }
+
+  // the place of a point of the flat page: which face owns it, and where that face carries it
+  const own = (D, x, s) => { for (let i = D.F.length - 1; i >= 0; i--) { const f = D.F[i], a = f.v ? f.at - s : s + f.at; if (has(f.add, x, a)) return { i, f, a, gone: has(f.cut, x, a), y: f.v ? a : f.at, z: f.v ? f.at : a }; } return null; };
+  // can it be made? One piece, nothing loose, and every raised part held on two folds, so that it stands up by itself when the page is folded
+  function check(kind, n = 240) {
+    const D = design(kind), W = n, H = Math.round(n * Math.SQRT2), e = 2 / n, G = new Array(W * H), id = new Int32Array(W * H).fill(-1), at = (i, j) => j * W + i;
+    for (let j = 0; j < H; j++) for (let i = 0; i < W; i++) { const o = own(D, -1 + (i + .4973) * e, -HI + (j + .5131) * e); G[at(i, j)] = o && !o.gone ? o : null; }
+    const near = (a, b) => Math.abs(a.y - b.y) + Math.abs(a.z - b.z) < e * 2.2, parts = [], holes = G.filter(g => !g).length;
+    for (let k = 0; k < G.length; k++) { if (!G[k] || id[k] >= 0) continue; const c = parts.length, Q = [k]; id[k] = c; parts.push({ f: G[k].i, n: 0, link: new Set(), at: [(-1 + (k % W) * e).toFixed(2), (-HI + Math.floor(k / W) * e).toFixed(2)] }); while (Q.length) { const q = Q.pop(), i = q % W, j = (q - i) / W; parts[c].n++; [[1, 0], [-1, 0], [0, 1], [0, -1]].forEach(([a, b]) => { const x = i + a, y = j + b; if (x < 0 || y < 0 || x >= W || y >= H) return; const m = at(x, y); if (G[m] && id[m] < 0 && G[m].f === G[q].f) { id[m] = c; Q.push(m); } }); } }
+    for (let j = 0; j < H; j++) for (let i = 0; i < W; i++) [[1, 0], [0, 1]].forEach(([a, b]) => { if (i + a >= W || j + b >= H) return; const p = at(i, j), q = at(i + a, j + b); if (G[p] && G[q] && id[p] !== id[q] && near(G[p], G[q])) { parts[id[p]].link.add(id[q]); parts[id[q]].link.add(id[p]); } });
+    const seen = new Set([0]), Q = [0]; while (Q.length) parts[Q.pop()].link.forEach(k => { if (!seen.has(k)) { seen.add(k); Q.push(k); } });
+    const say = p => { const f = D.F[p.f]; return `${f.v ? 'front' : 'top'} ${f.at} (${p.n}) at ${p.at}`; };
+    return { planes: D.P.length, faces: D.F.length, holes, loose: parts.filter((p, k) => !seen.has(k) && p.n > 6).map(say), weak: parts.filter((p, k) => seen.has(k) && !D.F[p.f].base && p.n > 40 && p.link.size < 2).map(say) };
+  }
+  // ---- lines. Every outline is a cut or a fold; what lies inside another part of the same face is no line at all
+  function edges(D, f, L, cutout) {
+    const out = [], same = cutout ? [] : D.F.filter(g => g !== f && g.p === f.p);
+    L.forEach((P, pi) => { let run = null; P.forEach((a, i) => {
+      const b = P[(i + 1) % P.length], l = Math.hypot(b[0] - a[0], b[1] - a[1]); if (l < 1e-6) return; const n = Math.max(1, Math.ceil(l / .012)), N = [-(b[1] - a[1]) / l * .003, (b[0] - a[0]) / l * .003], w = inside(P, (a[0] + b[0]) / 2 + N[0], (a[1] + b[1]) / 2 + N[1]) ? -1 : 1, flat = Math.abs(a[1] - b[1]) < 1e-6 && !cutout && !pi && (f.fold || []).some(k => Math.abs(k - a[1]) < 1e-4);
+      for (let j = 0; j < n; j++) { const p = [a[0] + (b[0] - a[0]) * j / n, a[1] + (b[1] - a[1]) * j / n], q = [a[0] + (b[0] - a[0]) * (j + 1) / n, a[1] + (b[1] - a[1]) * (j + 1) / n], m = [(p[0] + q[0]) / 2 + N[0] * w, (p[1] + q[1]) / 2 + N[1] * w], hid = L.some((O, oi) => oi !== pi && inside(O, m[0], m[1])) || same.some(g => has(g.add, m[0], m[1]));
+        if (hid) { run = null; continue; } if (!run || run.fold !== flat || run.edge !== i && flat) { run = { p: [p], fold: flat, edge: i }; out.push(run); } run.p.push(q); }
+    }); }); return out;
+  }
+  const flatOf = f => f.v ? a => f.at - a : a => a - f.at, trace = (g, P, m) => { P.forEach((q, i) => i ? g.lineTo(q[0], m(q[1])) : g.moveTo(q[0], m(q[1]))); g.closePath(); };
+  const canvas = (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; return c; };
+
+  // the page as the picture needs it. Red: ink. Green: when the pen passes there. Blue: the printed grid and a light wash on the tops.
+  // `print`: the same page in black on white, with cuts, folds and what falls out
+  function paint(D, W, print) {
+    const k = print ? 827 : 724, cv = canvas(k * 2, Math.round(k * 2 * Math.SQRT2)), g = cv.getContext('2d'); g.fillStyle = print ? '#fff' : '#000'; g.fillRect(0, 0, cv.width, cv.height); g.setTransform(k, 0, 0, k, k, k * HI); g.lineCap = 'round'; g.lineJoin = 'round';
+    const col = t => print ? '#1b2a4a' : `rgb(255,${Math.round(Math.min(1, Math.max(0, t)) * 250)},0)`, len = p => p.reduce((s, q, i) => i ? s + Math.hypot(q[0] - p[i - 1][0], q[1] - p[i - 1][1]) : 0, 0);
+    const line = (p, w, t0, t1, dash) => { g.lineWidth = w; g.setLineDash(dash || []); if (print || t1 - t0 < .004) { g.strokeStyle = col(t0); g.beginPath(); p.forEach((q, i) => i ? g.lineTo(...q) : g.moveTo(...q)); g.stroke(); g.setLineDash([]); return; } const L = len(p) || 1; let d = 0; for (let i = 1; i < p.length; i++) { const a = p[i - 1], b = p[i], l = Math.hypot(b[0] - a[0], b[1] - a[1]), n = Math.max(1, Math.ceil(l / L * (t1 - t0) * 250)); g.lineDashOffset = d; for (let j = 0; j < n; j++) { g.strokeStyle = col(t0 + (t1 - t0) * (d + l * j / n) / L); g.lineDashOffset = d + l * j / n; g.beginPath(); g.moveTo(a[0] + (b[0] - a[0]) * j / n, a[1] + (b[1] - a[1]) * j / n); g.lineTo(a[0] + (b[0] - a[0]) * (j + 1) / n, a[1] + (b[1] - a[1]) * (j + 1) / n); g.stroke(); } d += l; } g.setLineDash([]); g.lineDashOffset = 0; };
+    const text = (s, x, y, z, t0, o = {}) => { if (!s) return; g.save(); g.translate(x, y); if (o.turn) g.rotate(o.turn); g.scale(z / 100, z / 100); let f = 100; const F = () => { g.font = `${o.b || 500} ${f}px "${o.f || W.font}","Tajawal",sans-serif`; }; F(); if (o.max) while (f > 40 && g.measureText(s).width * z / 100 > o.max) { f -= 4; F(); } g.textAlign = o.al || 'center'; g.textBaseline = 'middle'; g.direction = W.latin ? 'ltr' : 'rtl'; g.fillStyle = col(t0); g.fillText(s, 0, 0); g.restore(); };
+    const n = D.F.length, path = [];
+    D.F.forEach((f, i) => {
+      const m = flatOf(f), t0 = f.base ? .02 : .10 + .60 * (i - 2) / (n - 2), dt = .60 / (n - 2) * 1.5; g.save(); g.beginPath(); f.add.forEach(P => trace(g, P, m)); g.clip('nonzero');
+      if (!f.base) { g.fillStyle = print ? (f.v ? '#fff' : '#f4f6fa') : f.v ? 'rgb(0,0,20)' : 'rgb(0,0,46)'; g.fillRect(-1, -HI, 2, HI + DE); }
+      let t = t0 + dt * .45; const step = dt * .55 / Math.max(1, f.ink.length); f.ink.forEach(q => { line(q.p.map(([x, a]) => [x, m(a)]), (print ? .0060 : .0068) * (q.w || 1), t, t + step, q.dash ? [.030, .012, .006, .012] : null); t += step; });
+      if (print && f.cut.length) { g.fillStyle = '#d5dae3'; f.cut.forEach(P => { g.beginPath(); trace(g, P, m); g.fill(); }); }
+      edges(D, f, f.cut, 1).forEach(q => line(q.p.map(([x, a]) => [x, m(a)]), print ? .0042 : .0050, t0 + dt * .5, t0 + dt * .9)); g.restore();
+      if (f.base) return; const E = edges(D, f, f.add); let d = 0; const L = E.reduce((s, q) => s + len(q.p), 0) || 1;
+      E.forEach(q => { const a = t0 + dt * .6 * d / L, b = t0 + dt * .6 * (d += len(q.p)) / L, P = q.p.map(([x, y]) => [x, m(y)]); line(P, q.fold ? .0046 : .0078, a, b, q.fold ? [.020, .014] : null); if (!q.fold) path.push([a, P[0], b, P[P.length - 1]]); });
+    });
+    // the frame, the hinge, the measures and the table of the page
+    const top = -HI + .035, bot = DE - .035, x = .965, M = .0052, tk = .60 / .70, H = -D.top; void tk;
+    line([[-x, top], [x, top], [x, bot], [-x, bot], [-x, top]], .0085, 0, .07); [[-1, 0], [1, 0]].forEach(([a]) => line([[a, 0], [a < 0 ? D.left : D.right, 0]], M, .06, .08, [.020, .014]));
+    const arrow = (a, b, t) => { const l = Math.hypot(b[0] - a[0], b[1] - a[1]), u = [(b[0] - a[0]) / l, (b[1] - a[1]) / l], v = [-u[1], u[0]]; line([a, b], .0034, t, t + .04); [[a, 1], [b, -1]].forEach(([p, s]) => { g.fillStyle = col(t + .04); g.beginPath(); g.moveTo(p[0], p[1]); g.lineTo(p[0] + s * u[0] * .032 + v[0] * .008, p[1] + s * u[1] * .032 + v[1] * .008); g.lineTo(p[0] + s * u[0] * .032 - v[0] * .008, p[1] + s * u[1] * .032 - v[1] * .008); g.fill(); line([[p[0] - v[0] * .024, p[1] - v[1] * .024], [p[0] + v[0] * .024, p[1] + v[1] * .024]], .0034, t, t); }); };
+    const y0 = Math.min(H - .24, -HI + .16), num = v => (v * 20).toFixed(2); arrow([D.left, y0], [D.right, y0], .74); g.fillStyle = print ? '#fff' : '#000'; const mx = (D.left + D.right) / 2; g.fillRect(mx - .085, y0 - .03, .17, .06); text(num(D.right - D.left), mx, y0 + .003, .046, .79, { f: 'Jost' });
+    text(W.top || '', W.latin ? -x + .04 : x - .04, top + .055, .046, .82, { al: W.latin ? 'left' : 'right', b: 600 }); text('1 : 100', W.latin ? x - .04 : -x + .04, top + .055, .040, .82, { al: W.latin ? 'right' : 'left', f: 'Jost' });
+    // a small sign for the north
+    const cx = W.latin ? .87 : -.87, cy = Math.max(y0 + .12, top + .17); line([...C(cx, cy, .048, 30), [cx + .048, cy]], .0036, .80, .84); g.fillStyle = col(.85); g.beginPath(); g.moveTo(cx, cy - .044); g.lineTo(cx + .016, cy + .026); g.lineTo(cx, cy + .012); g.lineTo(cx - .016, cy + .026); g.fill();
+    // the table: the project, who made it, who guided it, the day
+    const a0 = 1.052, a1 = bot, dir = W.latin ? 1 : -1, X = u => dir * (-x + 2 * x * u), cells = [[0, .46, W.latin ? 'Project' : 'المشروع', W.title], [.46, .68, W.latin ? 'By' : 'إعداد', W.name], [.68, .87, W.latin ? 'Supervisor' : 'المشرف', W.sup], [.87, 1, W.latin ? 'Date' : 'التاريخ', W.date]].filter(c => c[3] || c[0] === 0);
+    if (print) { g.fillStyle = '#fff'; g.fillRect(-x, a0, 2 * x, a1 - a0); } line([[-x, a0], [x, a0]], .0062, .84, .88); cells.forEach(([u, v, h, s], i) => { const w = i === cells.length - 1 ? 1 : v, e = X(u) + dir * .022, m = 2 * x * (w - u) - .044; if (i) line([[X(u), a0], [X(u), a1]], .0040, .86, .88); text(h, e, a0 + .046, .032, .90, { al: W.latin ? 'left' : 'right' }); text(s, e, a0 + .122, .050, .93 + i * .015, { al: W.latin ? 'left' : 'right', b: 600, max: m, f: /^[\d\s./:-]+$/.test(s) ? 'Jost' : 0 }); });
+    if (print) { const L = [[null, W.latin ? 'cut' : 'قص'], [[.020, .014], W.latin ? 'fold' : 'طيّ'], [0, W.latin ? 'remove' : 'أزل']]; L.forEach(([d, s], i) => { const p = X(.03 + i * .16), y = y0 + .085; if (d === 0) { g.fillStyle = '#d5dae3'; g.fillRect(p - (dir < 0 ? .06 : 0), y - .02, .06, .04); } else line([[p, y], [p + dir * .07, y]], .0078, 0, 0, d); text(s, p + dir * .085, y, .036, 0, { al: W.latin ? 'left' : 'right' }); }); }
+    else { g.globalCompositeOperation = 'lighter'; for (let i = -20; i <= 20; i++) { g.strokeStyle = `rgb(0,0,${i % 5 ? 26 : 56})`; g.lineWidth = i % 5 ? .0022 : .0030; g.beginPath(); g.moveTo(i * .05, -HI); g.lineTo(i * .05, DE); g.stroke(); } for (let j = -31; j <= 25; j++) { g.strokeStyle = `rgb(0,0,${j % 5 ? 26 : 56})`; g.lineWidth = j % 5 ? .0022 : .0030; g.beginPath(); g.moveTo(-1, j * .05); g.lineTo(1, j * .05); g.stroke(); } g.globalCompositeOperation = 'source-over'; }
+    path.sort((a, b) => a[0] - b[0]); cv.path = [[0, [-x, top], .02, [x, top]], [.02, [x, top], .05, [x, bot]], ...path]; return cv;
+  }
+  // which parts of each plane are paper. A face gives away what the faces cut out of it later need
+  const DX = 1.12, A0 = -.06, A1 = 1.64;
+  function masks(D, w, h) {
+    const one = canvas(w, h), g = one.getContext('2d'), sx = w / (2 * DX), sy = h / (A1 - A0), set = q => q.setTransform(sx, 0, 0, sy, DX * sx, -A0 * sy);
+    return D.P.map(p => { const cv = canvas(w, h), o = cv.getContext('2d', { willReadFrequently: true }); o.fillStyle = '#000'; o.fillRect(0, 0, w, h); p.f.forEach(i => {
+      const f = D.F[i]; g.setTransform(1, 0, 0, 1, 0, 0); g.globalCompositeOperation = 'source-over'; g.clearRect(0, 0, w, h); set(g); g.fillStyle = g.strokeStyle = '#fff'; g.lineWidth = .008; g.lineJoin = 'miter'; g.beginPath(); f.add.forEach(P => trace(g, P, a => a)); g.fill('nonzero'); if (f.fold || f.base) { const [x0, a] = f.add[0][0], [x1, b] = f.add[0][2]; g.fillRect(x0, a - .004, x1 - x0, b - a + .008); }
+      g.globalCompositeOperation = 'destination-out'; for (let j = i + 1; j < D.F.length; j++) { const l = D.F[j], k = l.v === f.v ? 1 : -1, off = f.at - k * l.at; if (l.p === f.p) continue; g.beginPath(); l.add.forEach(P => trace(g, P, a => off + k * a)); g.fill('nonzero'); } g.beginPath(); f.cut.forEach(P => { g.beginPath(); trace(g, P, a => a); g.fill(); });
+      o.drawImage(one, 0, 0); }); return cv; });
+  }
+  // the box round the paper of each plane, so that most tests cost nothing
+  const bounds = D => D.P.map(p => { let b = [9, 9, -9, -9]; p.f.forEach(i => D.F[i].add.forEach(P => P.forEach(([x, a]) => { b = [Math.min(b[0], x), Math.min(b[1], a), Math.max(b[2], x), Math.max(b[3], a)]; }))); return b; });
+  window.WaadMukhattatSheet = { design, check, own, paint, masks, bounds, KINDS, HI, DE, DX, A0, A1 };
+})();
+
+</script>
+<script>
+/* Waad — the picture of «mukhattat»: one cut page on a drawing desk (mukhattat-sheet.js). The page is folded by one number, the angle between its wall and its
+   ground. For a page of this kind the folded shape is the standing shape sheared, with nothing bent or stretched, so a ray is sheared back and tested against a
+   dozen planes: the fold is exact at every angle from the flat drawing to the closed card. Shadows look the same planes up in coarser levels of their masks, so they
+   are sharp at the paper and soft far from it. Two lights: a lamp from the left, and one behind the page that comes through its openings at night. */
+(function () {
+  'use strict';
+  const PS = window.WaadMukhattatSheet;
+  const VS = `#version 300 es
+  in vec2 p;void main(){gl_Position=vec4(p,0.,1.);}`;
+  const FS = `#version 300 es
+  precision highp float;precision highp int;precision highp sampler2D;precision highp sampler2DArray;
+  uniform vec2 R,sh;uniform float F,T,sn,cs,prog,lum,con,foil,lampK,backK,nite,fr,tr,quad;uniform vec3 C,LP,LC,BP,BC,amb,pap,papL,inkC,core,d1,d2,bg1,bg2,PT,PD,penC;uniform mat3 Q;uniform float penOn;uniform int np;uniform vec4 pl[16],bb[16];uniform sampler2DArray M;uniform sampler2D I,N;out vec4 O;
+  const float HI=1.55,L0=.006;const vec2 M0=vec2(1.12,.06),MS=vec2(1./2.24,1./1.70);
+  float sat(float x){return clamp(x,0.,1.);}
+  float n1(vec2 p){vec2 i=floor(p),f=p-i;f=f*f*(3.-2.*f);return textureLod(N,(i+f+.5)/256.,0.).x;}float fbm(vec2 p){float a=.5,s=0.;for(int i=0;i<4;i++){s+=a*n1(p);p=p*2.03+vec2(17.3,9.1);a*=.5;}return s;}
+  // between the room and the page as it stands at a right angle
+  vec3 toM(vec3 P){float y=(P.y-L0)/sn;return vec3(P.x,y,-P.z-y*cs);}vec3 toMd(vec3 d){float y=d.y/sn;return vec3(d.x,y,-d.z-y*cs);}
+  vec3 nrm(int i){return pl[i].x>.5?vec3(0.,-cs,-sn):vec3(0.,1.,0.);}
+  // the box that holds the whole page: a line that misses it needs no test of the planes
+  bool meets(vec3 o,vec3 d,float g){vec3 q=1./d,a=(vec3(-1.-g,-g,-g)-o)*q,b=(vec3(1.+g,1.55+g,1.29+g)-o)*q,m=min(a,b),x=max(a,b);return max(max(m.x,m.y),max(m.z,0.))<min(x.x,min(x.y,x.z));}
+  // how much of a light of angular size k gets past the paper
+  float past(vec3 o,vec3 d,int self,float far,float k){if(!meets(o,d,k*(self<0?1.2:.6)))return 1.;float s=1.;for(int i=0;i<np;i++){if(i==self)continue;bool v=pl[i].x>.5;float t=v?(pl[i].y-o.z)/d.z:(pl[i].y-o.y)/d.y;if(!(t>.003)||t>far)continue;vec3 p=o+d*t;vec2 q=vec2(p.x,v?p.y:p.z);float r=t*k;vec4 b=bb[i];if(q.x<b.x-r||q.y<b.y-r||q.x>b.z+r||q.y>b.w+r)continue;s*=1.-textureLod(M,vec3((q+M0)*MS,float(i)),log2(max(1.,r*900.))).x;if(s<.01)return 0.;}return s;}
+  vec3 room(vec3 d){float e=d.y*1.7,x=d.x;vec3 c=mix(bg1,bg2,smoothstep(-.10,.75,e));c+=LC*lampK*.030*exp(-3.*length(vec2(x+.45,e-.12)*vec2(1.,1.6)));
+    // a window far behind, long out of focus, and the lights of the street in it
+    float w=smoothstep(.10,.24,x)*smoothstep(.98,.80,x)*smoothstep(.10,.24,e);c+=w*mix(bg2*1.1,bg2*2.2,.5+.5*nite)*(.6+.4*smoothstep(.0,.05,abs(x-.55)));for(int i=0;i<6;i++){float k=float(i);vec2 p=vec2(.22+.12*k+.03*sin(k*5.),.24+.10*sin(k*2.4+1.)+.06);float r=length(vec2(x,e)-p);c+=nite*mix(vec3(1.,.62,.28),vec3(.7,.8,1.),step(.5,fract(k*.37)))*.20*smoothstep(.050,.040,r);}return c;}
+  vec3 env(vec3 r){vec3 c=room(vec3(r.x,abs(r.y)*.5,r.z))*1.5+amb*.7;vec3 l=normalize(vec3(-.55,.70,-.42));float k=dot(r,l);c+=LC*lampK*(smoothstep(.90,.97,k)*3.+.35*smoothstep(.35,1.,k));c+=BC*backK*.5*smoothstep(.6,1.,dot(r,normalize(vec3(0.,.4,1.))));return c;}
+  vec3 lampAt(vec3 P,out vec3 l){vec3 v=LP-P;float r=length(v);l=v/r;vec3 ax=normalize(LP-vec3(0.,.25,-.05));float c=dot(l,ax);return LC*lampK*smoothstep(.72,.93,c)*(9./(r*r));}
+  vec3 backAt(vec3 P,out vec3 l){vec3 v=BP-P;float r=length(v);l=v/r;return BC*backK/(.35+r*r);}
+  vec4 inkAt(vec2 uv,float fp){vec3 k=textureLod(I,uv,log2(max(1.,fp*724.))).xyz;float t=k.x>.03?k.y/k.x/.98:0.;return vec4(sat(k.x*1.35)*(prog>=1.?1.:smoothstep(-.001,.004,prog-t)),k.z,t,0.);}
+  vec3 paper(int i,vec3 m,vec3 P,vec3 d,float t,float px,float cov){bool v=pl[i].x>.5;vec3 n=nrm(i);float fc=-dot(n,d);bool rev=fc<0.;if(rev)n=-n;float s=v?pl[i].y-m.y:m.z-pl[i].y,fp=t*px/max(.16,abs(fc));vec2 uv=vec2((m.x+1.)*.5,(s+HI)/2.828427);vec4 k=inkAt(uv,fp);float ink=k.x*(rev?.10:1.),near=smoothstep(.006,.0012,fp);
+    float mo=fbm(uv*vec2(7.,9.9)),fi=n1(uv*vec2(420.,190.))*.5+n1(uv*vec2(170.,520.)+7.)*.5;vec3 al=mix(pap,papL,sat(mo*1.1-.18)*.55+k.y*(rev?0.:1.));al*=1.+(fi-.5)*.16*near;
+    // the paper is worn pale along its folds and its cut edge shows the white core
+    float f=v?min(abs(m.y-0.),9.):abs(m.z);al=mix(al,papL*1.15,smoothstep(.010+fp,.0,f)*.30);al=mix(al,core,smoothstep(.96,.55,cov)*.55*smoothstep(.004,.0012,fp));
+    n=normalize(n+vec3((fi-.5)*.10,0.,(n1(uv*vec2(300.,240.)+3.)-.5)*.10)*near);
+    vec3 l,b,A=lampAt(P,l),B=backAt(P,b);float nl=dot(n,l),nb=dot(n,b),sl=lampK>.003?past(m,toMd(l),i,3.4,.050):0.,sb=backK>.003?past(m,toMd(b),i,length(BP-P),.045):0.;
+    float ao=past(m+vec3(0.,0.,0.),toMd(normalize(vec3(.10,.72,-.69))),i,1.3,.85);ao=.30+.70*ao;
+    vec3 E=A*(max(nl,0.)+max(-nl,0.)*tr*(1.-.7*ink))*sl+B*(max(nb,0.)+max(-nb,0.)*tr*1.6*(1.-.75*ink))*sb+amb*ao*(v?.85:1.);
+    vec3 r=reflect(d,n);float fr_=.03+.30*pow(1.-sat(-dot(d,n)),5.);vec3 c=al*E;if(foil>.5){vec3 g=inkC*env(reflect(d,normalize(n+vec3((mo-.5)*.30,(fi-.5)*.12,(fi-.5)*.10))))*(.35+.65*max(sl,.35))*1.25+inkC*A*sl*.22+inkC*amb*.6;c=mix(c,g,ink);}else c=mix(c,inkC*E*1.04,ink);
+    c+=(A*sl*pow(sat(dot(r,l)),22.)*.05+B*sb*pow(sat(dot(r,b)),7.)*.16+env(r)*fr_*.20)*(1.-ink*.6)*(rev?.3:1.);return c;}
+  // the things on the desk: a steel ruler, the pen
+  float penD(vec3 p,out float h){vec3 q=p-PT;h=dot(q,PD);float r=length(q-PD*h),w=h<.030?mix(.0035,.006,h/.03):h<.15?mix(.010,.034,(h-.03)/.12):h<.98?.034:h<1.02?.030:.017;return max(max(r-w,-h),h-1.10)*.72;}
+  const vec2 RU=vec2(-1.23,-.02);
+  float rul(vec3 p){vec3 q=vec3(p.x-RU.x-p.z*RU.y,p.y-.012,p.z-.10);vec3 a=abs(q)-vec3(.075,.009,1.20);return length(max(a,0.))+min(max(a.x,max(a.y,a.z)),0.)-.002;}
+  float things(vec3 p,out int id){float h,a=rul(p),b=penOn>.5?penD(p,h):9.;id=b<a?2:1;return min(a,b);}
+  float march(vec3 o,vec3 d,float far,out int id){id=0;float t0=d.y<0.?max(0.,(o.y-(penOn>.5?1.12:.032))/-d.y):0.;float t=t0;for(int i=0;i<34;i++){float s=things(o+d*t,id);if(s<.0012*t)return t;t+=max(s,.002);if(t>far)break;}return -1.;}
+  float under(vec3 P,vec3 l){if(penOn<.5&&(P.x>-.95||P.x<-1.62))return 1.;float s=1.,t=.02;for(int i=0;i<12;i++){int id;float h=things(P+l*t,id);s=min(s,h/(t*.060));t+=clamp(h,.012,.12);if(s<.02||t>1.3)break;}return sat(s);}
+  vec3 desk(vec3 P,vec3 d,float t,float px){float fp=t*px/max(.05,-d.y);vec2 u=P.xz;vec3 al;
+    float g=fbm(vec2(u.x*1.3+3.,u.y*13.)),g2=n1(vec2(u.x*7.,u.y*110.))*smoothstep(.02,.004,fp);al=mix(d1,d2,sat(g*1.3-.28)*.8+g2*.14);float pk=fract(u.y*.72+.36);al*=1.-.38*smoothstep(.010+fp,.002,min(pk,1.-pk));
+    vec3 l,b,A=lampAt(P,l),B=backAt(P,b),m=toM(P);float sl=lampK>.003?past(m,toMd(l),-1,3.6,.055)*under(P,l):0.,sb=backK>.003?past(m,toMd(b),-1,length(BP-P),.05):0.,ao=past(m,toMd(normalize(vec3(.05,.80,-.35))),-1,1.2,.8);
+    // the page lies on the desk: a thin dark line all round it
+    vec2 e=vec2(abs(P.x)-1.,-P.z-1.2784);float o=length(max(e,0.));ao*=mix(.55,1.,smoothstep(0.,.05,o));
+    vec3 c=al*(A*sat(l.y)*sl+B*sat(b.y)*sb+amb*(.35+.65*ao));vec3 n=normalize(vec3((g-.5)*.03,1.,(g2-.07)*.03)),r=reflect(d,n);float f=.030+.42*pow(1.-sat(-d.y),5.);c+=(env(r)*f*.75+A*sl*pow(sat(dot(r,l)),60.)*.25)*(.4+.6*ao);return c;}
+  vec3 solid(vec3 P,vec3 d,int id,float t,float px){vec2 e=vec2(.0015,0.);int k;float h,h2;vec3 n=normalize(vec3(things(P+e.xyy,k)-things(P-e.xyy,k),things(P+e.yxy,k)-things(P-e.yxy,k),things(P+e.yyx,k)-things(P-e.yyx,k)));vec3 l,b,A=lampAt(P,l),B=backAt(P,b),m=toM(P);float s=past(m,toMd(l),-1,3.,.05)*under(P+n*.006,l),nl=sat(dot(n,l));vec3 r=reflect(d,n),c;
+    if(id==1){vec2 q=vec2(P.x-RU.x-P.z*RU.y,P.z);float mm=q.y*50.,fp=t*px*50.,ln=abs(fract(mm+.5)-.5),id_=floor(mm+.5),len=mod(id_,10.)==0.?.034:mod(id_,5.)==0.?.024:.015,k_=smoothstep(.10+fp*.6,.06,ln)*step(.075-len,q.x)*step(.5,n.y)*smoothstep(1.4,.5,fp);vec3 st=vec3(.60,.62,.66);float br=n1(vec2(P.x*30.,P.z*900.));r=normalize(r+vec3((br-.5)*.25,0.,0.));c=st*env(r)*.9+st*A*s*(nl*.10+pow(sat(dot(r,l)),24.)*.5)+st*amb*.35;c=mix(c,vec3(.03)*(A*nl*s+amb),k_*.85);}
+    else{penD(P,h);vec3 bd=penC;bool me=h<.155||(h>.60&&h<.630)||h>.97;vec3 al=me?vec3(.80,.78,.74):bd;float fr_=.05+.6*pow(1.-sat(-dot(d,n)),5.);c=me?al*env(r)*.8+al*A*s*(nl*.18+pow(sat(dot(r,l)),30.)):al*(A*nl*s+amb*(.6+.4*n.y)+B*sat(dot(n,b))*.5)+env(r)*fr_*.6+A*s*pow(sat(dot(r,l)),70.)*.8;if(h<.03)c=vec3(.9)*(A*nl*s+amb);}
+    return c;}
+  float edge(vec3 P,int id,float w){return id==1?sat(.5+(.077-abs(P.x-RU.x-P.z*RU.y))/w)*sat(.5+(1.202-abs(P.z-.10))/w):1.;}
+  void main(){vec2 u=(gl_FragCoord.xy-.5*R)/R.x-sh;vec3 d=normalize(Q*vec3(u,F));float px=1./(F*R.x),j=fract(52.9829*fract(dot(floor(gl_FragCoord.xy),vec2(.06711056,.00583715)))+fr*.618034);
+    float td=d.y<-.001?-C.y/d.y:1e4;vec3 P=C+d*td;float fog=smoothstep(2.6,5.4,P.z);vec3 o=toM(C),md=toMd(d);
+    // the nearest two sheets of paper on this line of sight
+    float t1=1e4,t2=1e4,c1=0.,c2=0.,m1=0.,m2=0.;int i1=-1,i2=-1;if(meets(o,md,.02))for(int i=0;i<np;i++){bool v=pl[i].x>.5;float t=v?(pl[i].y-o.z)/md.z:(pl[i].y-o.y)/md.y;if(!(t>.02)||t>=t2)continue;vec3 p=o+md*t;vec2 q=vec2(p.x,v?p.y:p.z);vec4 b=bb[i];if(q.x<b.x-.01||q.y<b.y-.01||q.x>b.z+.01||q.y>b.w+.01)continue;float fp=t*px*457./max(.16,abs(dot(d,nrm(i)))),m=textureLod(M,vec3((q+M0)*MS,float(i)),log2(max(1.,fp*.9))).x,w=clamp(.55*fp,.07,.5),c=smoothstep(.5-w,.5+w,m);if(c<.02)continue;if(t<t1){if(c1>0.&&c<.98){t2=t1;c2=c1;m2=m1;i2=i1;}else{t2=c>=.98?t:1e4;c2=0.;i2=-1;}t1=t;c1=c;m1=m;i1=i;}else if(c1<.98){t2=t;c2=c;m2=m;i2=i;}}
+    int id=0;float s=(P.x<-.98&&P.x>-1.62)||penOn>.5?march(C,d,min(td,min(t1,c1>=.98?t1:1e4))+.02,id):-1.;
+    vec3 c;if(s>0.&&s<t1&&c1>0.){c=solid(C+d*s,d,id,s,px);}
+    else{c=vec3(0.);float need=1.;if(c1>0.){c+=paper(i1,o+md*t1,C+d*t1,d,t1,px,m1)*c1;need-=c1;if(need>.02&&c2>0.){c+=paper(i2,o+md*t2,C+d*t2,d,t2,px,m2)*c2*need;need*=1.-c2;}}
+      if(need>.02){vec3 b;if(td<1e3&&fog<1.){b=desk(P,d,td,px);if(s>0.)b=mix(b,solid(C+d*s,d,id,s,px),edge(C+d*s,id,s*px));b=mix(b,room(d),fog);}else b=room(d);
+        // the light behind the page, seen through its openings
+        if(backK>.003){float tb=(BP.z-C.z)/d.z;vec3 p=C+d*tb;float r=length((p-BP).xy*vec2(1.,1.15));if(tb>0.)b+=BC*backK*(exp(-r*r*2.2)*.62+exp(-r*1.3)*.10)*step(tb,1e3);}c+=b*need;}}
+    vec2 vg=(gl_FragCoord.xy-.5*R)/R.y;c*=1.-.30*dot(vg,vg)*nite;c*=lum;c=c*(2.51*c+.03)/(c*(2.43*c+.59)+.14);c=pow(clamp(c,0.,1.),vec3(1./2.2));c=mix(c,c*c*(3.-2.*c),con);c+=(j-.5)/200.;O=vec4(c,1.);}`;
+
+  const clamp = (x, a, b) => Math.min(b, Math.max(a, x)), sm = (a, b, x) => { x = clamp((x - a) / (b - a), 0, 1); return x * x * (3 - 2 * x); };
+  const hex = h => { const n = parseInt(h.slice(1), 16); return [n >> 16 & 255, n >> 8 & 255, n & 255].map(v => { v /= 255; return v <= .04045 ? v / 12.92 : Math.pow((v + .055) / 1.055, 2.4); }); };
+  const norm = v => { const l = Math.hypot(...v); return v.map(x => x / l); };
+  // where a point of the page is in the room when the wall stands `f` radians from the ground
+  const place = (x, s, f) => [x, .006 + (s < 0 ? -s * Math.sin(f) : 0), s < 0 ? s * Math.cos(f) : -s];
+
+  function create(host, o) {
+    const cv = document.createElement('canvas'), gl = cv.getContext('webgl2', { alpha: false, antialias: false, powerPreference: 'high-performance' }); if (!gl) return null; host.append(cv);
+    let G = null, W = 0, H = 0, alive = true, ready = false, q = o.q || 1, slow = 0, was = 0, count = 0, bad = false, noise; const dprM = Math.min(1.6, window.devicePixelRatio || 1), th = o.theme, D = PS.design(o.kind || 'gen'), B = PS.bounds(D), ink = PS.paint(D, o.words), mk = PS.masks(D, 1024, 776);
+    const S = { cam: null, f: Math.PI / 2, prog: 1, lamp: 1, back: 0, pen: null, rest: false, path: ink.path, D };
+    const up = () => {
+      const sh = (t, s) => { const x = gl.createShader(t); gl.shaderSource(x, s); gl.compileShader(x); if (!gl.getShaderParameter(x, gl.COMPILE_STATUS) && !gl.isContextLost()) console.error('mukhattat', gl.getShaderInfoLog(x)); return x; }, p = gl.createProgram(); gl.attachShader(p, sh(gl.VERTEX_SHADER, VS)); gl.attachShader(p, sh(gl.FRAGMENT_SHADER, FS)); gl.bindAttribLocation(p, 0, 'p'); gl.linkProgram(p); if (!gl.getProgramParameter(p, gl.LINK_STATUS) && !gl.isContextLost()) bad = true;
+      const U = {}, k = gl.getProgramParameter(p, gl.ACTIVE_UNIFORMS) || 0; for (let i = 0; i < k; i++) { const a = gl.getActiveUniform(p, i), n = a.name.replace('[0]', ''); U[n] = [gl.getUniformLocation(p, a.name), a.type]; }
+      const b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW); gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
+      if (!noise) { let s = 20261231; noise = new Uint8Array(256 * 256 * 4); for (let i = 0; i < noise.length; i++) { s = (s + 0x6D2B79F5) | 0; let t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; noise[i] = (t ^ t >>> 14) >>> 24; } }
+      const par = (t, min, wrap) => { gl.texParameteri(t, gl.TEXTURE_MIN_FILTER, min); gl.texParameteri(t, gl.TEXTURE_MAG_FILTER, gl.LINEAR); gl.texParameteri(t, gl.TEXTURE_WRAP_S, wrap); gl.texParameteri(t, gl.TEXTURE_WRAP_T, wrap); }, af = gl.getExtension('EXT_texture_filter_anisotropic'); void af;
+      gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, gl.createTexture()); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, 256, 256, 0, gl.RGBA, gl.UNSIGNED_BYTE, noise); par(gl.TEXTURE_2D, gl.LINEAR, gl.REPEAT);
+      gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, gl.createTexture()); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, ink); gl.generateMipmap(gl.TEXTURE_2D); par(gl.TEXTURE_2D, gl.LINEAR_MIPMAP_LINEAR, gl.CLAMP_TO_EDGE);
+      gl.activeTexture(gl.TEXTURE2); gl.bindTexture(gl.TEXTURE_2D_ARRAY, gl.createTexture()); gl.texStorage3D(gl.TEXTURE_2D_ARRAY, 11, gl.R8, 1024, 776, D.P.length); mk.forEach((c, i) => gl.texSubImage3D(gl.TEXTURE_2D_ARRAY, 0, 0, 0, i, 1024, 776, 1, gl.RED, gl.UNSIGNED_BYTE, c)); gl.generateMipmap(gl.TEXTURE_2D_ARRAY); par(gl.TEXTURE_2D_ARRAY, gl.LINEAR_MIPMAP_LINEAR, gl.CLAMP_TO_EDGE);
+      gl.useProgram(p); gl.uniform1i(U.N[0], 0); gl.uniform1i(U.I[0], 1); gl.uniform1i(U.M[0], 2); gl.uniform1i(U.np[0], D.P.length); const a = new Float32Array(64), e = new Float32Array(64); D.P.forEach((q, i) => { a.set([q.v, q.at, 0, 0], i * 4); e.set(B[i], i * 4); }); gl.uniform4fv(U.pl[0], a); gl.uniform4fv(U.bb[0], e); G = U; const c = th; Object.keys(c).forEach(k => set(k, c[k]));
+    };
+    const set = (k, v) => { const u = G[k]; if (!u) return; const t = u[1]; if (t === gl.FLOAT) gl.uniform1f(u[0], v); else if (t === gl.FLOAT_VEC2) gl.uniform2fv(u[0], v); else if (t === gl.FLOAT_VEC3) gl.uniform3fv(u[0], v); else if (t === gl.FLOAT_MAT3) gl.uniformMatrix3fv(u[0], false, v); };
+    const size = () => { const w = Math.max(1, Math.round(host.clientWidth * dprM * q)), h = Math.max(1, Math.round(host.clientHeight * dprM * q)); if (w !== W || h !== H) { W = cv.width = w; H = cv.height = h; } };
+    function draw() {
+      const c = S.cam, cy = Math.cos(c.yaw || 0), sy = Math.sin(c.yaw || 0), cp = Math.cos(c.pitch || 0), sp = Math.sin(c.pitch || 0), f = clamp(S.f, .10, Math.PI - .012), p = S.pen; gl.viewport(0, 0, W, H);
+      const u = { R: [W, H], sh: c.sh || [0, 0], F: c.F, C: [c.x, c.y, c.z], Q: [cy, 0, -sy, -sy * sp, cp, -cy * sp, sy * cp, sp, cy * cp], sn: Math.sin(f), cs: Math.cos(f), prog: S.prog, lampK: S.lamp * (th.lk || 1), backK: S.back * (th.bk || 1), nite: S.nite == null ? th.night : S.nite, fr: o.still ? 0 : count % 64, amb: th.am.map(x => x * (S.amb == null ? 1 : S.amb)), penOn: p ? 1 : 0, PT: p ? p.at : [9, 9, 9], PD: p ? norm(p.dir) : [0, 1, 0] }; for (const k in u) set(k, u[k]); gl.drawArrays(gl.TRIANGLES, 0, 3); count++;
+    }
+    let key = '', touched = true;
+    function loop(now) {
+      if (!alive) return; if (!host.isConnected && now > 3000 + (S.t0 || (S.t0 = now))) return api.stop(); requestAnimationFrame(loop); if (gl.isContextLost() || document.hidden || !host.clientWidth || (o.skip && o.skip())) { was = now; return; }
+      const dt = Math.min(.1, (now - was) / 1000 || .016); was = now; size(); if (o.tick) o.tick(S, now, dt); if (!S.cam) return;
+      // nothing has moved: the picture that is there is still right
+      const k = JSON.stringify([S.cam, S.f, S.prog, S.lamp, S.back, S.amb, S.pen, W, H]); if (k === key && !touched) return; key = k; touched = false; if (S.rest && (count & 1)) { count++; touched = true; return; }
+      draw(); if (!ready) { ready = true; cv.dataset.ready = '1'; if (o.ready) o.ready(); }
+      if (!o.still && !o.q) { slow = slow * .92 + (dt > .030 ? 1 : dt < .019 ? -.35 : 0) * .08; if (slow > .5 && q > .5) { q = Math.max(.5, q * .85); slow = 0; } }
+    }
+    cv.addEventListener('webglcontextlost', e => { e.preventDefault(); }); cv.addEventListener('webglcontextrestored', () => { up(); W = 0; touched = true; });
+    if (o.init) o.init(S); up(); if (bad) { cv.remove(); return null; } requestAnimationFrame(loop);
+    const api = { state: S, stop() { alive = false; const x = gl.getExtension('WEBGL_lose_context'); if (x && !gl.isContextLost()) x.loseContext(); }, touch() { touched = true; }, ready: () => ready, canvas: cv }; return api;
+  }
+  // where a point of the scene stands on the screen, in pixels of the stage
+  function project(c, P, w, h) { const x = P[0] - c.x, y = P[1] - c.y, z = P[2] - c.z, cy = Math.cos(c.yaw || 0), sy = Math.sin(c.yaw || 0), cp = Math.cos(c.pitch || 0), sp = Math.sin(c.pitch || 0), X = cy * x - sy * z, Z0 = sy * x + cy * z, Y = cp * y - sp * Z0, Z = sp * y + cp * Z0, s = c.sh || [0, 0]; return { x: w / 2 + (X / Z * c.F + s[0]) * w, y: h / 2 - (Y / Z * c.F + s[1]) * w, k: c.F * w / Z }; }
+  function theme(tpl) {
+    const s = (tpl.lux || {}).room || {}, h = (c, k) => hex(c).map(x => x * (k || 1));
+    return { night: s.night == null ? 1 : s.night, pap: h(s.pap || '#1B4379'), papL: h(s.papL || '#3F6EA8'), inkC: h(s.ink || '#F4F8FF', s.ik || 1), core: h(s.core || '#C9DCF6'), foil: s.foil ? 1 : 0, tr: s.tr == null ? .30 : s.tr, d1: h(s.d1 || '#2E2823'), d2: h(s.d2 || '#574A3E'), bg1: h(s.bg1 || '#141B30'), bg2: h(s.bg2 || '#0A1020'), penC: h(s.pen || '#E9EDF4'),
+      LP: s.lp || [-1.55, 2.35, -1.75], LC: h(s.lc || '#FFD9A6'), BP: [0, .62, .75], BC: h(s.bc || '#FFB45E', 1.6), am: h(s.am || '#5C76AE', s.ak || .55), lum: s.lum || 1, con: s.con == null ? .35 : s.con, lk: s.lk || 1.5, bk: s.bk || 1.4 };
+  }
+  window.WaadMukhattat3D = { create, theme, project, place, sm };
+})();
+
+</script>
+<script>
+/* Waad — «mukhattat»: for a graduation project. One drawing on one page lies on the desk; the pen finishes it, the page folds along its own lines and the project
+   stands up out of the paper it was drawn on (mukhattat-sheet.js, mukhattat3d.js). Five pages for five fields of study. The guest folds it flat and lets it rise,
+   turns it with a finger, and can print the same page, cut it out and stand it on a desk.
+   Straight on the scene or on drawing sheets held with tape (.boxed). Also the «popsheet» opening. */
+(function () {
+  'use strict';
+  const SC = window.WaadScene, W3 = window.WaadMukhattat3D, PS = window.WaadMukhattatSheet, E = SC.ease, sm = W3.sm, UP = Math.PI / 2, FLAT = Math.PI - .012;
+  const CSS = `
+  .wi.wi.st-mukhattat{overflow:clip;--u:min(100vw,50lvh);--sheen:color-mix(in srgb,var(--rim) 13%,transparent);--rim:var(--ln3,#D9A184);--hl:color-mix(in srgb,var(--rim) 55%,transparent);--glass:color-mix(in srgb,var(--card) 94%,transparent);--veil:color-mix(in srgb,var(--vl,var(--so)) 95%,transparent)}
+  .wi.wi.in-frame.st-mukhattat{--u:294px}
+  .st-mukhattat .mk-stage{position:sticky;top:0;height:100vh;height:100lvh;margin-bottom:-100vh;margin-bottom:-100lvh;z-index:0;overflow:hidden;background:var(--bg) var(--poster) 50% 50%/auto calc(var(--u)*2.164) no-repeat;pointer-events:none}
+  /* the still picture behind the live one, for the moment before it is ready and for devices without WebGL */
+  .st-mukhattat .mk-stage canvas{position:absolute;inset:0;width:100%;height:100%}
+  @media(min-aspect-ratio:31/50){.wi:not(.in-frame).st-mukhattat .mk-stage{background-image:var(--wide);background-size:cover}}
+  /* the same parts in cards: a drawing sheet with its frame and its fine grid, held on the desk with a strip of tape */
+  .wi.wi.st-mukhattat.boxed section:not(.mk-free)>.wrap,.wi.wi.st-mukhattat.boxed .mk-ev,.wi.wi.st-mukhattat.boxed h2.mk-h{position:relative;isolation:isolate;box-sizing:border-box;margin-inline:auto;background:none;border-radius:0;box-shadow:none}
+  .wi.wi.st-mukhattat.boxed section:not(.mk-free)>.wrap,.wi.wi.st-mukhattat.boxed .mk-ev{width:calc(100% - 36px);max-width:440px;padding:64px 32px 46px}
+  .wi.wi.st-mukhattat.boxed section:not(.mk-free)>.wrap:before,.st-mukhattat.boxed .mk-ev:before{content:"";position:absolute;inset:0;z-index:-2;pointer-events:none;border-radius:2px;background:var(--grid),linear-gradient(170deg,var(--c1),var(--c2));outline:1.500px solid var(--fr);outline-offset:-13px;box-shadow:0 26px 34px -20px var(--shade),0 2px 5px -1px var(--shade)}
+  .wi.wi.st-mukhattat.boxed section:not(.mk-free)>.wrap:after,.st-mukhattat.boxed .mk-ev:after{content:"";position:absolute;left:50%;top:-13px;width:108px;height:27px;translate:-50% 0;rotate:-1.600deg;z-index:-1;pointer-events:none;background:linear-gradient(90deg,rgba(255,255,255,.18),transparent 12% 88%,rgba(255,255,255,.18)),var(--tape);clip-path:polygon(0 0,2% 12%,0 25%,2% 38%,0 50%,2% 62%,0 75%,2% 88%,0 100%,100% 100%,98% 88%,100% 75%,98% 62%,100% 50%,98% 38%,100% 25%,98% 12%,100% 0)}.st-mukhattat.boxed .mk-ev:nth-of-type(2n):after{rotate:1.800deg}
+  .wi.wi.st-mukhattat.boxed section[data-s]{padding-top:64px}
+  /* one covered sun in each place is enough */
+  .st-mukhattat .wrap:has(.mk-ph)>.mk-ic,.st-mukhattat .mk-ic+.mk-ic{display:none}.wi.wi.st-mukhattat.boxed .wrap>.mk-ph{margin-top:0}
+  .wi.wi.st-mukhattat.boxed .lx-cd{margin:16px auto 8px}
+  .wi.wi.st-mukhattat.boxed h2.mk-h{width:max-content;max-width:88%;margin:0 auto 46px;padding:12px 40px 15px;border-radius:2px;background:linear-gradient(170deg,var(--c1),var(--c2));outline:1.500px solid var(--fr);outline-offset:-7px;box-shadow:0 14px 20px -12px var(--shade)}
+  .wi.wi.st-mukhattat.boxed section.mk-free>.wrap{padding:0}
+  .wi.wi.st-mukhattat.boxed .mk-ev{margin-top:52px;padding:50px 34px 44px}.st-mukhattat.boxed .mk-ev h3{font-family:var(--fs);font-weight:600;font-size:clamp(24px,7.2cqi,32px);margin:12px 0 6px}.st-mukhattat.boxed .mk-lamp{margin:0 auto 6px}
+  .st-mukhattat.boxed .mk-ev p{margin:4px 0}.st-mukhattat.boxed .mk-ev p.m{color:var(--mu);font-size:14.5px}
+  @container (min-width:1000px){
+    W.st-mukhattat.boxed section:not(.mk-free)>.wrap{max-width:860px;padding:74px 82px 64px}
+    W.st-mukhattat.boxed [data-s=letter]>.wrap:has(.mk-ph){max-width:980px;display:grid;grid-template-columns:350px 1fr;gap:0 58px;align-items:center;padding:70px 62px 62px}W.st-mukhattat.boxed [data-s=letter]>.wrap:has(.mk-ph)>.mk-ic{grid-column:1/-1}
+    W.st-mukhattat.boxed [data-s=events]>.wrap{max-width:1000px;align-items:stretch}W.st-mukhattat.boxed [data-s=events]>.wrap>.mk-h{flex:0 0 auto;margin-inline:30%}
+    W.st-mukhattat.boxed [data-s=events]>.wrap>.mk-ev{flex:0 1 calc(50% - 26px);max-width:450px;min-width:0;margin-inline:0;padding:64px 44px 46px}
+  }
+  
+  .st-mukhattat .mk-stage canvas{opacity:0;transition:opacity .5s}.st-mukhattat .mk-stage canvas[data-ready]{opacity:1}
+  .st-mukhattat>:not(.mk-stage,.mus,.wlang){position:relative;z-index:1}
+  .wi.wi.st-mukhattat section{padding:44px 0 30px;background:none}
+  .wi.wi.st-mukhattat h2.sc{font-family:var(--fs);font-weight:600;font-size:clamp(25px,7.4cqi,35px)}
+  /* no boxes: the words lie straight on the scene, on a soft veil of its own colour that fades away above and below */
+  .wi.wi.st-mukhattat:not(.boxed) section>.wrap{position:relative;width:100%;max-width:none;box-sizing:border-box;margin:0;padding:72px max(28px,50% - 245px) 80px;border:0;border-radius:0;box-shadow:none;background:none}
+  .st-mukhattat .mk-veil{position:absolute;inset:0;background:var(--vl,var(--bg));opacity:0;z-index:2;pointer-events:none}
+  .wi.wi.st-mukhattat:not(.boxed) :is(section,.mk-end){text-shadow:0 0 12px var(--vl)}.wi.wi.st-mukhattat:not(.boxed) :is(p.m,.lead,.lx-card p){color:var(--ink)}
+  .st-mukhattat .mk-ic{display:block;width:112px;height:64px;margin:0 auto 10px;color:var(--ac)}.st-mukhattat .mk-ic svg{display:block;width:100%;height:100%;overflow:visible}
+  .st-mukhattat .mk-ic .w{color:var(--rim)}.st-mukhattat .mk-ic .s{stroke-dasharray:1}
+  .wi.st-mukhattat .lx-card{border:0;background:none;box-shadow:none;padding:6px 0 0;margin:0}.wi.st-mukhattat .lx-card .lx-notch{display:none}
+  .wi.wi.st-mukhattat .lx-card:has(>.lx-pill){margin-top:30px;padding-top:38px}
+  .wi.wi.st-mukhattat .b{border-radius:5px}
+  /* hero and closing: the name of the project over the page, who made it and the day on the empty desk before it. All lengths follow the picture (--u) */
+  .wi.wi.st-mukhattat .st-hero,.wi.wi.st-mukhattat .mk-end{position:relative;height:100svh;min-height:100svh;display:block;padding:0!important;box-sizing:border-box;background:none;text-align:center;touch-action:pan-y;--mid:50lvh}
+  .wi.in-frame.in-frame.st-mukhattat .st-hero{min-height:590px;height:590px;--mid:294px}.wi.in-frame.in-frame.st-mukhattat .mk-end{--mid:294px}
+  .wi.wi.st-mukhattat .st-hero .lx-to{position:absolute;top:max(14px,calc(var(--mid) - var(--u)*1.00));inset-inline:0;width:max-content;max-width:min(66cqi,360px);margin:0 auto;padding:4px 18px 6px;border:0;border-radius:4px;background:var(--glass);box-shadow:none;color:var(--ink)!important;font-size:15px;text-shadow:none}
+  .st-mukhattat :is(.mk-hl,.names,.mk-dt),.wi.st-mukhattat .mk-end :is(.sc,.nm,.mk-at),.op-popsheet .mk-hl,.op-popsheet .names{position:absolute;left:50%;translate:-50% -50%;margin:0;box-sizing:border-box;color:var(--li)!important;text-shadow:0 0 14px var(--hv),0 1px 4px var(--hv)!important;text-align:center}
+  .st-mukhattat .mk-hl,.op-popsheet .mk-hl{top:calc(var(--mid) - var(--u)*.700);width:calc(var(--u)*.90);font-family:var(--fs);font-weight:600;font-size:calc(var(--u)*.084);line-height:1.35}.mk-hl p{margin:0;font:inherit;text-wrap:balance;color:inherit}.mk-hl small{display:block;margin:0 0 .35em;font:500 max(14px,calc(var(--u)*.039))/1.4 var(--fb);color:var(--gl2)}
+  .st-mukhattat .mk-hl.mk-long,.op-popsheet .mk-hl.mk-long{font-size:calc(var(--u)*.069)}.st-mukhattat .mk-hl.mk-xlong,.op-popsheet .mk-hl.mk-xlong{font-size:calc(var(--u)*.052)}
+  .st-mukhattat .names,.wi.st-mukhattat .mk-end .nm,.op-popsheet .names{top:calc(var(--mid) + var(--u)*.590);width:calc(var(--u)*.94);font-family:var(--fs);font-weight:600;font-size:calc(var(--u)*.090);line-height:1.35;color:var(--la)!important;transition:none}
+  .st-mukhattat .names.mk-long,.op-popsheet .names.mk-long{font-size:calc(var(--u)*.074)}.st-mukhattat .names.mk-xlong,.op-popsheet .names.mk-xlong{font-size:calc(var(--u)*.054)}
+  .wi.wi.st-mukhattat .names i,.op-popsheet .names i{display:inline-block;font-style:normal;font-size:.7em;color:var(--gl2);padding:0 .16em}
+  .st-mukhattat .mk-dt,.wi.st-mukhattat .mk-end .mk-at{top:calc(var(--mid) + var(--u)*.735);width:calc(var(--u)*.90);font-family:var(--fb);font-size:max(14px,calc(var(--u)*.041));line-height:1.55;text-wrap:balance;color:var(--ls)!important;text-shadow:0 0 12px var(--hs),0 0 4px var(--hs)!important}.st-mukhattat .mk-dt b{font-weight:500}
+  .st-mukhattat :is(.mk-hl,.mk-dt,.names,.mk-end .sc,.mk-end .nm,.mk-end .mk-at):before,.op-popsheet .mk-hl:before{content:"";position:absolute;inset:-34px -3%;z-index:-1;background:radial-gradient(closest-side,var(--hs) 30%,transparent);opacity:var(--ho,.7)}
+  .wi.st-mukhattat .mk-end :is(.sc,.nm,.mk-at){margin-top:0}.wi.st-mukhattat .mk-end .sc{top:calc(var(--mid) - var(--u)*.690);width:calc(var(--u)*.80);font-family:var(--fs);font-weight:500;font-size:max(19px,calc(var(--u)*.060));line-height:1.6;text-wrap:balance}
+  .wi.wi.st-mukhattat :is(.mk-tap,.mk-end .by){background:var(--glass);border-radius:4px;color:var(--ink)!important;text-shadow:none!important}.wi.wi.st-mukhattat .mk-end .by{padding:3px 14px 5px}
+  .st-mukhattat .mk-tap{position:absolute;top:min(calc(100svh - 56px),calc(var(--mid) + var(--u)*.865));left:50%;translate:-50% 0;display:flex;align-items:center;gap:9px;width:max-content;min-height:44px;margin:0;padding:6px 20px 8px;border:1px solid var(--hl);font:500 14.5px/1.4 var(--fb);cursor:pointer}
+  .wi.in-frame.st-mukhattat .mk-tap{top:534px}.st-mukhattat .mk-tap svg{width:21px;height:21px;flex:none}.st-mukhattat .mk-tap:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+  /* the opening has just shown these two in the same place */
+  .wi.wi.st-mukhattat .st-hero :is(.mk-hl,.names).rv{opacity:1;transform:none;filter:none;transition:none}
+  .st-mukhattat .mk-caps{position:absolute;inset:0;width:100%;height:100%;opacity:1!important}
+  /* the page to keep: it lies there as it comes out of the printer */
+  .st-mukhattat .mk-page{width:min(70%,250px);aspect-ratio:1/1.4142;margin:26px auto 30px;background:#fff;rotate:-2.200deg;box-shadow:0 26px 34px -18px var(--shade),0 1px 4px var(--shade)}.st-mukhattat .mk-page canvas{display:block;width:100%;height:100%}
+  .st-mukhattat .mk-dl{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;margin-top:20px}.st-mukhattat .mk-dl svg{width:20px;height:20px}
+  /* the steps of the work, lettered like the revisions of a drawing */
+  .st-mukhattat .pj-st{counter-reset:rv;gap:0!important;border-top:1px solid var(--hl)}.st-mukhattat .pj-st li{position:relative;padding:13px 0 13px;padding-inline-start:52px;border-bottom:1px solid var(--hl)}.st-mukhattat .pj-st li:before{content:"أ";position:absolute;inset-inline-start:4px;top:16px;display:grid;place-items:center;width:32px;height:32px;box-sizing:border-box;border:1.500px solid var(--ac);border-radius:50%;color:var(--ac);font:600 16px/1 var(--fs)}.st-mukhattat .pj-st li:nth-child(2):before{content:"ب"}.st-mukhattat .pj-st li:nth-child(3):before{content:"ج"}.st-mukhattat .pj-st li:nth-child(4):before{content:"د"}
+  .wi[lang=en].st-mukhattat .pj-st li:before{content:"A"}.wi[lang=en].st-mukhattat .pj-st li:nth-child(2):before{content:"B"}.wi[lang=en].st-mukhattat .pj-st li:nth-child(3):before{content:"C"}.wi[lang=en].st-mukhattat .pj-st li:nth-child(4):before{content:"D"}
+  .st-mukhattat .mk-gap{height:165svh;touch-action:pan-y}.wi.in-frame.st-mukhattat .mk-gap{height:960px}
+  .st-mukhattat .mk-ph{position:relative;margin:44px auto 34px;width:min(100%,320px);padding:0;background:none}
+  .st-mukhattat .mk-ph:before{content:"";position:absolute;inset:0;border-radius:2px;background:var(--grid),linear-gradient(170deg,var(--c1),var(--c2));outline:1.500px solid var(--fr);outline-offset:-6px;box-shadow:0 24px 34px -16px var(--shade);rotate:-1.200deg}.st-mukhattat .mk-ph:after{content:"";position:absolute;left:50%;top:-14px;width:96px;height:26px;translate:-50% 0;rotate:-2deg;background:var(--tape)}
+  .st-mukhattat .mk-ph img{position:relative;display:block;width:100%;margin:0;aspect-ratio:1;object-fit:cover;object-position:50% 30%;border:15px solid transparent;border-radius:0;box-sizing:border-box;rotate:-1.200deg}
+  .st-mukhattat .mk-band{width:calc(100% - 44px);max-width:470px;margin:0 auto}.st-mukhattat .mk-band .mk-ph{margin:44px auto 0}
+  /* countdown: four measures of the drawing. The line of each is drawn as long as the time that is left */
+  .wi.wi.st-mukhattat .lx-cd{display:grid;grid-template-columns:repeat(3,1fr);gap:30px 20px;max-width:330px;margin:20px auto 0;padding:0;border:0;background:none;box-shadow:none}.wi.wi.st-mukhattat .lx-cd em{display:none}
+  .wi.wi.st-mukhattat .lx-cd div{position:relative;isolation:isolate;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:0;max-width:none;min-width:0;padding:0;border:0;background:none;box-shadow:none;-webkit-mask:none}
+  .wi.wi.st-mukhattat .lx-cd b{order:1;display:block;width:auto;height:auto;padding:0;font-family:Jost,var(--fb);font-weight:500;font-size:33px;line-height:1.15;color:var(--ink);text-align:center;font-variant-numeric:tabular-nums;background:none;box-shadow:none}
+  .wi.wi.st-mukhattat .lx-cd span{order:3;margin-top:8px;font-size:14.5px;color:var(--ink)}
+  .wi.wi.st-mukhattat .lx-cd div:first-child{grid-column:1/-1}.wi.wi.st-mukhattat .lx-cd div:first-child b{font-size:104px;line-height:1}.wi.wi.st-mukhattat .lx-cd div:first-child span{font-size:17px;margin-top:10px}
+  .wi.wi.wi.st-mukhattat .lx-cd div:not(:first-child) b{font-size:33px!important}
+  .st-mukhattat .mk-lv{order:2;position:relative;display:block;width:100%;height:19px;margin-top:7px;color:var(--ac);text-decoration:none;border-inline:1.500px solid currentColor;box-sizing:border-box;background:repeating-linear-gradient(90deg,currentColor 0 5px,transparent 5px 10px) 50% 50%/100% 1px no-repeat}
+  .st-mukhattat .mk-lv i{position:absolute;inset-block:0;inset-inline-start:0;width:calc(var(--lv,1)*100%);transition:width .5s;background:linear-gradient(currentColor,currentColor) 50% 50%/100% 2px no-repeat}
+  .st-mukhattat .mk-lv i:before,.st-mukhattat .mk-lv i:after{content:"";position:absolute;top:50%;width:11px;height:8px;margin-top:-4px;background:currentColor;clip-path:polygon(0 50%,100% 0,100% 100%)}.st-mukhattat .mk-lv i:before{left:0}.st-mukhattat .mk-lv i:after{right:0;scale:-1 1}
+  /* the events: the day of the month stands up out of a small folded sheet */
+  .st-mukhattat .mk-lamp{position:relative;display:block;width:86px;height:98px;font-style:normal;perspective:300px;perspective-origin:50% 0}
+  .st-mukhattat .mk-lamp b{position:absolute;inset:0 7px auto;height:62px;display:grid;place-items:center;background:linear-gradient(175deg,var(--pw) 45%,color-mix(in srgb,var(--pw) 80%,var(--pg)));outline:1px solid color-mix(in srgb,var(--pt) 45%,transparent);outline-offset:-5px;color:var(--pt);font:600 30px/1 Jost,var(--fb);font-variant-numeric:lining-nums;text-shadow:none!important}
+  .st-mukhattat .mk-lamp:after{content:"";position:absolute;top:62px;left:7px;right:7px;height:50px;background:linear-gradient(rgba(0,0,0,.34),transparent 55%),var(--pw);outline:1px solid color-mix(in srgb,var(--pt) 45%,transparent);outline-offset:-5px;transform:rotateX(58deg);transform-origin:50% 0;box-shadow:0 18px 16px -8px var(--shade)}
+  .wi.wi.st-mukhattat:not(.boxed) .mk-ev{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 24px;width:100%;max-width:430px;box-sizing:border-box;margin:0 auto;padding:0 0 46px;text-align:start}.st-mukhattat:not(.boxed) .mk-ev>:not(.mk-lamp){grid-column:2}.st-mukhattat:not(.boxed) .mk-lamp{grid-row:1/span 9}
+  .st-mukhattat:not(.boxed) .mk-ev h3{font-family:var(--fs);font-weight:600;font-size:clamp(25px,7.4cqi,34px);line-height:1.35;margin:0 0 4px}
+  .st-mukhattat .mk-ev>.sti{display:none}
+  .st-mukhattat:not(.boxed) .mk-ev p{margin:3px 0}.wi.wi.st-mukhattat:not(.boxed) .mk-ev p+div{justify-content:flex-start}.st-mukhattat:not(.boxed) .mk-ev p.m{color:var(--mu);font-size:14.5px}
+  /* photos: in a frame of the same metal */
+  .st-mukhattat .mk-gal{position:relative;width:min(74cqi,330px);aspect-ratio:4/5;margin:34px auto 40px;overflow:visible;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none;clip-path:inset(-18px -18px -44px)}
+  .st-mukhattat .mk-gal:before{content:"";position:absolute;inset:-12px;z-index:-1;border-radius:2px;background:var(--grid),linear-gradient(170deg,var(--c1),var(--c2));outline:1.500px solid var(--fr);outline-offset:-5px;box-shadow:0 22px 30px -16px var(--shade)}
+  .st-mukhattat .mk-gal figure{position:absolute;inset:0;margin:0;clip-path:inset(0 round 1px);transform:translateX(calc(var(--q)*0%));opacity:calc(1 - min(1,var(--a)));visibility:var(--v);transition:opacity .8s,visibility 0s var(--vd,0s);pointer-events:none}
+  .st-mukhattat .mk-gal.drag figure{transition:none}
+  .st-mukhattat .mk-gal img{display:block;width:100%;height:100%;object-fit:cover;pointer-events:none}
+  .st-mukhattat .mk-nav{position:relative;display:flex;justify-content:center;align-items:center;gap:14px;direction:ltr;z-index:30}
+  .st-mukhattat .mk-nav button{width:48px;height:48px;border:1px solid var(--hl);border-radius:4px;background:var(--card);color:var(--ink);cursor:pointer;display:grid;place-items:center}
+  .st-mukhattat .mk-nav button[disabled]{opacity:.4;cursor:default}
+  .st-mukhattat .mk-nav svg{width:20px;height:20px}.st-mukhattat .mk-nav span{min-width:64px;text-align:center;color:var(--ink);font-size:15px}
+  /* closing */
+  .wi.wi.st-mukhattat .mk-end{margin-top:118svh}
+  .wi.in-frame.in-frame.st-mukhattat .mk-end{min-height:588px;margin-top:640px}
+  .wi.st-mukhattat .mk-end .wrap{padding:0;position:static}
+  .wi.st-mukhattat .mk-end .by{position:absolute;top:min(calc(100svh - 38px),calc(var(--mid) + var(--u)*.905));left:50%;translate:-50% 0;width:max-content;margin:0;font-size:13px}.wi.st-mukhattat .mk-end .by a{color:inherit}
+  .wi.in-frame.st-mukhattat .mk-end .by{top:554px}
+  @media(prefers-reduced-motion:no-preference){.st-mukhattat .mk-tap svg{animation:mkTap 3.4s ease-in-out infinite}
+    .wi.wi.st-mukhattat .mk-ic.rv{opacity:1;transform:none}.st-mukhattat .mk-ic .s{transition:stroke-dashoffset 1.6s cubic-bezier(.5,.1,.3,1) .15s}.st-mukhattat .mk-ic.rv:not(.rv-in) .s{stroke-dashoffset:1}.st-mukhattat .mk-ic :is(.h,.bn){transition:opacity .9s 1.1s,transform 1.1s 1.1s;transform-origin:56px 0}.st-mukhattat .mk-ic.rv:not(.rv-in) :is(.h,.bn){opacity:0}.st-mukhattat .mk-ic.rv:not(.rv-in) .h{transform:translateY(-14px)}}
+  @media(prefers-reduced-motion:reduce){.st-mukhattat .mk-gal figure{transition:none}}
+
+  @keyframes mkTap{50%{transform:translateY(-3px)}}
+  .wi.wi.st-mukhattat #rsvp form{width:100%;box-sizing:border-box}
+  .wi.wi.st-mukhattat #rsvp form :is(button,input,select),.wi.wi.st-mukhattat .wf :is(button,input){min-height:46px}.st-mukhattat .mk-boat{display:flex;align-items:center;justify-content:center;gap:10px;margin:14px 0 0;color:var(--ac);font-size:15.5px}.st-mukhattat .mk-boat svg{width:30px;height:30px;flex:none}
+  @media(orientation:landscape) and (max-height:520px){.wi.wi.wi.st-mukhattat:not(.in-frame) .mk-tap{display:none}.wi.wi.wi.st-mukhattat:not(.in-frame) .lx-to{display:none}}
+  @container (min-width:1000px){
+    W.st-mukhattat .lx-to{font-size:17px}
+    W.st-mukhattat:not(.boxed) section[data-s]>.wrap{max-width:900px;padding-inline:80px}
+    W.st-mukhattat .lx-cd{max-width:330px}
+    W.st-mukhattat [data-s=rsvp] .lx-card{padding:0}
+    W.st-mukhattat:not(.boxed) [data-s=letter]>.wrap:has(.mk-ph){display:grid;grid-template-columns:320px minmax(0,1fr);gap:0 54px;align-items:center}W.st-mukhattat:not(.boxed) [data-s=letter]>.wrap:has(.mk-ph)>.mk-ic{grid-column:1/-1}
+    W.st-mukhattat [data-s=faq]>.wrap>.mk-ic{grid-column:1/-1}W.st-mukhattat .mk-ph{margin:44px 0 0}W.st-mukhattat .mk-band{max-width:470px}
+    W.st-mukhattat .mk-gal{width:320px}
+  }`.replace(/\bW(?=\.)/g, '.wi.wi.wi');
+  let done = false;
+  function ensureCss() { if (done) return; done = true; const s = document.createElement('style'); s.id = 'waad-mukhattat-css'; s.textContent = CSS; document.head.appendChild(s); }
+  const poster = (tpl, small) => `img/art/mukhattat${tpl.va ? '-' + tpl.va : ''}${small ? '-t' : ''}.webp`;
+  function vars(tpl) {
+    const k = tpl.dark, L = tpl.lux || {}, ln = L.gln || 'rgba(255,255,255,.07)';
+    return { '--poster': `url(${poster(tpl)})`, '--wide': `url(${poster(tpl).replace('.webp', '-w.webp')})`, '--c1': L.c1 || tpl.p.card, '--c2': L.c2 || tpl.p.soft, '--fr': L.fr || 'rgba(255,255,255,.75)', '--grid': `linear-gradient(${ln} 1px,transparent 1px) 0 0/100% 22px,linear-gradient(90deg,${ln} 1px,transparent 1px) 50% 0/22px 100%`, '--tape': L.tape || 'rgba(236,220,180,.82)', '--pw': tpl.p.ink, '--pg': tpl.p.accent, '--pt': tpl.p.card,
+      '--li': L.li || tpl.p.ink, '--la': L.la || tpl.p.ink, '--ls': L.ls || tpl.p.ink, '--hv': L.hv || 'rgba(8,14,30,.9)', '--hs': L.hs || L.hv || 'rgba(8,14,30,.9)', '--ho': k ? '.62' : '.80', '--gl2': L.gl2 || tpl.p.accent, '--gd': L.gd || '#C4934A', '--ln3': L.line || '#8FB4E8', '--shade': k ? 'rgba(2,5,14,.8)' : 'rgba(60,54,44,.38)', '--vl': L.veil || tpl.p.bg };
+  }
+
+  // the page as it folds: its ground, its wall, and a small house that rises between them
+  const emblem = `<i class="mk-ic" data-rv aria-hidden="true"><svg viewBox="0 0 112 64" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path class="s" pathLength="1" d="M33 4h46v33H33ZM33 37L21 58h70L79 37"/><path class="h" d="M45 48V23h22v25ZM45 23l3-6h16l3 6M52.500 48v-8.500a3.500 3.500 0 0 1 7 0V48"/><path class="w s" pathLength="1" d="M2 58h13M97 58h13M8 53v10M104 53v10"/></svg></i>`;
+  const FOLD = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4h12v9H6ZM6 13l-3 7h18l-3-7"/><path d="M12 10.500v-4M10 8.200l2-1.900 2 1.900"/></svg>', DOWN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7.500 11l4.500 4.500L16.500 11M5 20h14"/></svg>';
+  const isP = d => !!d && (d.occasion || 'wedding') === 'project' && !!d.project;
+
+  function patch(S, c) {
+    const { tpl, d, g, esc, nl, fmt, NM, events, photos, cover, T, h } = c;
+    if (tpl.st !== 'mukhattat') return;
+    ensureCss();
+    const { nwords, evBtns, pair, day, where } = h, p = isP(d) ? d.project : null;
+    const print = (src, alt) => `<div class="mk-ph" data-rv><img src="${esc(src)}" alt="${alt}" loading="lazy"></div>`;
+    const ar = q => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${q}"/></svg>`;
+    // the page to print and fold, after the project itself. Every guest can have the model
+    if (S.project && p) S.project += `<section class="mk-keep"><div class="wrap"><h2 class="sc" data-rv>المشروع على مكتبكم</h2><div class="mk-page" data-rv role="img" aria-label="ورقة القص والطي"></div><p class="lead" data-rv="1">اطبعوا الورقة، قصّوا الخطوط المتصلة، واطووا المتقطعة، فيقف المشروع أمامكم.</p><button type="button" class="b pri mk-dl" data-rv="2">${DOWN}<span>تنزيل الورقة</span></button></div></section>`;
+    Object.keys(S).forEach(n => { if (typeof S[n] === 'string' && !/hero|letter|events|band|story|gallery|closing/.test(n)) S[n] = S[n].replace(/<div class="wrap">/g, `<div class="wrap">${emblem}`); });
+    if (S.countdown && p) S.countdown = S.countdown.replace('العدّ التنازلي<', 'باقي على المناقشة<');
+    const last = events.slice().sort((a, b) => String(a.date || '').localeCompare(String(b.date || ''))).pop() || {}, lt = last.date ? fmt(last.date, last.time, d.months) : null;
+    const len = String(d.bride || '').length + (pair ? String(d.groom || '').length + 3 : 0), size = len > 26 ? ' mk-xlong' : len > 15 ? ' mk-long' : '';
+    const head = d.headline || 'ندعوكم لمناقشة مشروع التخرّج', title = p && p.title ? p.title : head, tl = title.length;
+    S.hero = `<header class="lx-hero st-hero" data-kind="${p ? esc(p.major) : 'gen'}" data-title="${p ? esc(p.title || '') : ''}" data-sup="${p ? esc(String(p.supervisor || '').split('\n')[0]) : ''}" data-day="${esc(String((events[0] || {}).date || '').slice(0, 4))}" data-prj="${p ? 1 : 0}">${g ? `<div class="lx-to" data-rv>إلى ${esc(g.name)}</div>` : ''}<div class="mk-hl${tl > 58 ? ' mk-xlong' : tl > 30 ? ' mk-long' : ''}" data-rv>${title === head ? '' : `<small>${esc(head)}</small>`}<p>${esc(title)}</p></div>
+      <div class="names${size}" data-rv role="heading" aria-level="1">${nwords(d, NM, esc, pair ? '&amp;' : '')}</div>${day ? `<p class="mk-dt" data-rv="2"><b>${esc(day.day)}، ${esc(day.greg)}</b>${where ? `<br>${esc(where)}` : ''}</p>` : ''}<button type="button" class="mk-tap" aria-pressed="false">${FOLD}<span>اطووا المخطط</span></button></header>`;
+    S.letter = `<section><div class="wrap">${emblem}${cover ? print(cover, 'صورة') : ''}<div><h2 class="sc" data-rv>${T('letter', esc(d.greeting || 'أحبّاءنا الأعزاء'))}</h2>${d.hosts || d.intro ? `<p class="lead" data-rv="1">${esc(d.hosts || '')} ${esc(d.intro || '')}</p>` : ''}${d.welcome ? `<p class="lead" data-rv="2" data-read>${nl(d.welcome)}</p>` : ''}</div></div></section>`;
+    if (events.length) S.events = `<section class="mk-free"><div class="wrap"><h2 class="sc mk-h" data-rv>${T('events', events.length > 1 ? 'المواعيد' : 'الموعد')}</h2>${events.map((e, i) => { const x = fmt(e.date, e.time, d.months); return `<article class="mk-ev" data-rv="${i % 2}">${e.date ? `<i class="mk-lamp" aria-hidden="true"><b>${+String(e.date).slice(8, 10)}</b></i>` : ''}<h3>${esc(e.name)}</h3><p>${esc(x.day)}، ${esc(x.greg)}</p><p class="m">${esc(x.hijri)}</p><p>الساعة ${esc(x.time)}</p><p><b>${esc(e.venue)}</b></p>${e.address ? `<p class="m">${esc(e.address)}</p>` : ''}${evBtns(e)}</article>`; }).join('')}</div></section>`;
+    const verse = d.showVerse && d.verse;
+    S.band1 = verse ? `<section><div class="wrap">${emblem}<p class="lead" data-rv style="font-family:'Amiri',serif;margin:0 auto">﴿ ${esc(d.verse)} ﴾</p></div></section>` : '';
+    S.band2 = '';
+    if (d.story) S.story = `<section><div class="wrap">${emblem}<h2 class="sc" data-rv>${T('story', 'ومن هنا تبدأ حكايتنا')}</h2><p class="lead" data-read>${esc(d.story).replace(/\n/g, '<br>')}</p></div></section>`;
+    const gp = photos.slice(cover && photos[0] === cover ? 1 : 0), N = gp.length;
+    S.gallery = N ? `<section><div class="wrap mk-pan">${emblem}<h2 class="sc" data-rv>${T('gallery', p ? 'صور من المشروع' : 'من قصتنا')}</h2><div class="mk-gal" role="group" aria-label="صور">${gp.map((u, i) => `<figure style="--q:${i ? 1 : 0};z-index:${i + 1}"${i ? ' aria-hidden="true"' : ''}><img src="${esc(u)}" alt="صورة ${i + 1}" loading="lazy" draggable="false"></figure>`).join('')}</div>${N > 1 ? `<div class="mk-nav"><button type="button" data-go="-1" aria-label="السابق">${ar('M15 5l-7 7 7 7')}</button><span aria-live="polite" dir="ltr">1 / ${N}</span><button type="button" data-go="1" aria-label="التالي">${ar('M9 5l7 7-7 7')}</button></div>` : ''}</div></section>` : '';
+    S.closing = `<footer class="lx-close mk-end"><div class="wrap"><p class="sc" data-rv>${esc(d.closing || 'حضوركم أجمل ختام لسنوات الدراسة')}</p><p class="nm" data-rv="1">${NM(d, ' و', esc)}</p>${lt ? `<p class="mk-at" data-rv="2">${esc(lt.day)}، ${esc(lt.greg)}<br><span>الساعة ${esc(lt.time)}</span></p>` : ''}</div><p class="by">صُنعت بحب مع <b>وعد</b></p></footer>`;
+    // the open stretches, the last one first: the lights in the windows, close to the walls, the flat drawing. A missing section hands its place on
+    const gap = (keys, n) => { const k = keys.find(k => typeof S[k] === 'string' && S[k]); if (k) S[k] = S[k].replace(/^<(section|footer)([^>]*)>/, (m, t, a) => `<div class="mk-gap" data-sea="${n}" aria-hidden="true"></div>${m}`); };
+    gap(['rsvp', 'wishes', 'closing'], 3); gap(['gallery', 'timeline', 'band1', 'story', 'dress', 'closing'], 2); gap(['project', 'countdown', 'events', 'band1', 'closing'], 1);
+  }
+
+  // where the graduate stands on each page
+  const GX = { arch: .51, code: .62, mech: .79, med: .62, gen: .62 };
+  // the way: [place of the story, {what the eye looks at, how far, from which side, from how high, the fold, the lamp, the light behind the page}]
+  const way = kind => [[0, 0, .42, -.05, 3.95, 0, -.53, 1, 1, .30], [.45, 0, .22, .02, 3.70, 0, -.95, .45, 1, .10], [1, 0, 0, .14, 3.62, 0, -1.36, 0, 1, 0], [1.4, 0, .10, .10, 3.3, .20, -1.05, .30, 1, .12], [2, -.14, .55, -.22, 2.75, .62, -.42, 1, .92, .50], [2.5, .12, .48, -.30, 2.70, .05, -.40, 1, .45, .85], [3, GX[kind] - .20, .33, -.62, 2.05, -.34, -.34, 1, .13, 1], [3.5, .10, .42, -.20, 3.3, -.16, -.46, 1, .40, .95], [4, 0, .42, -.05, 3.95, 0, -.53, 1, .74, .75]].map(a => [a[0], { x: a[1], y: a[2], z: a[3], r: a[4], yaw: a[5], pitch: a[6], f: a[7], lamp: a[8], back: a[9] }]);
+  // a smooth line through the poses, never past them
+  function along(L, s) {
+    let i = 0; while (i < L.length - 2 && s > L[i + 1][0]) i++; const n = L.length - 1, A = L[i], B = L[i + 1], h = B[0] - A[0], t = SC.clamp((s - A[0]) / h, 0, 1), o = {}, Z = i > 0 ? L[i - 1] : null, Y = i + 1 < n ? L[i + 2] : null, t2 = t * t, t3 = t2 * t;
+    for (const k in A[1]) { const p = A[1][k], q = B[1][k], d = (q - p) / h, f = e => e * d <= 0 ? 0 : Math.sign(d) * Math.min(Math.abs(d + e) / 2, 3 * Math.abs(d), 3 * Math.abs(e)), M0 = Z ? f((p - Z[1][k]) / (A[0] - Z[0])) : 0, M1 = Y ? f((Y[1][k] - q) / (Y[0] - B[0])) : 0; o[k] = (2 * t3 - 3 * t2 + 1) * p + (t3 - 2 * t2 + t) * h * M0 + (3 * t2 - 2 * t3) * q + (t3 - t2) * h * M1; } return o;
+  }
+
+  // everything that depends on how far the story has come. `box` is the stage: the picture is composed for a width of half its height
+  const focal = box => 1.5 * Math.min(1, box.clientHeight / 2 / Math.max(1, box.clientWidth));
+  const eye = (S, p, box) => { const F = focal(box), c = Math.cos(p.pitch), d = [Math.sin(p.yaw) * c, Math.sin(p.pitch), Math.cos(p.yaw) * c]; S.cam = { x: p.x - d[0] * p.r, y: p.y - d[1] * p.r, z: p.z - d[2] * p.r, yaw: p.yaw, pitch: p.pitch, F, sh: [0, (p.up || 0) * F / 1.5] }; };
+  function setAt(S, s, box, o = {}) { const p = along(S.way || (S.way = way(S.kind || 'gen')), s); p.yaw += o.turn || 0; eye(S, p, box); S.f = SC.lerp(FLAT, UP, clampf(p.f - (o.fold || 0))); S.lamp = p.lamp; S.back = p.back * (S.day ? .55 : 1); S.amb = .55 + .45 * p.lamp; return p; }
+  const clampf = x => Math.max(-.002, Math.min(1.06, x));
+
+  const fontOf = wi => (getComputedStyle(wi).getPropertyValue('--fs') || '').split(',')[0].replace(/["']/g, '').trim() || 'Reem Kufi';
+  const ready = (font, text) => Promise.race([Promise.all([document.fonts.load(`600 40px "${font}"`, text || 'مشروع'), document.fonts.load(`500 40px "${font}"`, text || 'مشروع'), document.fonts.load('500 40px "Tajawal"', 'وعد'), document.fonts.load('500 40px "Jost"', '100')]), new Promise(r => setTimeout(r, 1800))]).catch(() => {});
+  const textOf = e => (e ? e.textContent : '').replace(/\s+/g, ' ').trim();
+  // what is written on the page itself
+  const wordsOf = (hero, font, latin) => { const q = hero ? hero.dataset : {}, prj = q.prj !== '0'; return { title: q.title || textOf(hero && hero.querySelector('.mk-hl p')) || (latin ? 'Graduation project' : 'مشروع التخرّج'), name: textOf(hero && hero.querySelector('.names')), sup: q.sup || '', date: q.day || '', top: prj ? latin ? 'Graduation project' : 'مشروع تخرّج' : latin ? 'Graduation' : 'حفل تخرّج', font, latin }; };
+
+  // the caps go up: thrown from the page, slowed by gravity alone, turning as they come down
+  function caps(stage, C) {
+    if (SC.RM()) return; const old = stage.querySelector('.mk-caps'); if (old) old.remove(); const cv = document.createElement('canvas'), w = stage.clientWidth, h = stage.clientHeight, q = Math.min(2, devicePixelRatio || 1), x = cv.getContext('2d'); cv.className = 'mk-caps'; cv.width = w * q; cv.height = h * q; x.scale(q, q); stage.append(cv);
+    // they leave the page where it folds and fall back on it, so they never cross the words above and below
+    const u = Math.min(w, h / 2), mid = h / 2, G = u * 1.55, T0 = mid - u * .46, B0 = mid + u * .40;
+    const P = Array.from({ length: 22 }, (_, i) => { const x = w / 2 + (Math.random() - .5) * u * .62, y = mid + u * (.04 + .24 * Math.random()), up = Math.min(y - T0, u * (.34 + .40 * Math.random())), s = u * (.034 + .026 * Math.random()); return { x, y, vx: (Math.random() - .5) * u * .34, vy: -Math.sqrt(2 * G * up), s, r: (Math.random() - .5) * .6, vr: (Math.random() - .5) * 3.2, a: Math.random() * 6.3, va: 2 + Math.random() * 3, t: -Math.random() * .8, c: C[i % C.length] }; }).sort((a, b) => a.s - b.s); let was = 0;
+    const fly = now => { if (!cv.isConnected) return; const dt = was ? Math.min(.05, (now - was) / 1000) : 0; was = now; x.clearRect(0, 0, w, h); let on = 0; P.forEach(p => { p.t += dt; if (p.t < 0) { on++; return; } p.vy += G * dt; p.x += p.vx * dt; p.y += p.vy * dt; p.r += p.vr * dt; p.a += p.va * dt; if (p.vy > 0 && p.y > B0) return; on++; const f = .30 + .22 * Math.sin(p.a), s = p.s * E(p.t, 0, .28); x.save(); x.globalAlpha = p.vy > 0 ? 1 - E(p.y, B0 - u * .16, B0) : 1; x.translate(p.x, p.y); x.rotate(p.r); x.lineJoin = 'round'; x.lineWidth = Math.max(1, s * .055); x.strokeStyle = p.c[1]; x.fillStyle = p.c[2]; x.beginPath(); x.moveTo(-s * .52, s * f * .30); x.quadraticCurveTo(0, s * .95, s * .52, s * f * .30); x.lineTo(s * .52, 0); x.lineTo(-s * .52, 0); x.closePath(); x.fill(); x.stroke(); x.fillStyle = p.c[0]; x.beginPath(); x.moveTo(-s, 0); x.lineTo(0, -s * f); x.lineTo(s, 0); x.lineTo(0, s * f); x.closePath(); x.fill(); x.stroke(); x.strokeStyle = p.c[3]; x.lineWidth = Math.max(1.200, s * .085); const sw = s * .22 * Math.sin(p.a * 1.7) - p.vx * .0004 * s; x.beginPath(); x.moveTo(0, 0); x.lineTo(s * .74, s * .10); x.quadraticCurveTo(s * .78 + sw * .5, s * .45, s * .76 + sw, s * .82); x.stroke(); x.restore(); }); if (on) requestAnimationFrame(fly); else cv.remove(); }; requestAnimationFrame(fly);
+  }
+
+  function mount(wi, frame, tpl, scroller) {
+    if (tpl.st !== 'mukhattat') return;
+    Object.entries(vars(tpl)).forEach(([k, v]) => wi.style.setProperty(k, v));
+    const stage = document.createElement('div'); stage.className = 'mk-stage'; wi.prepend(stage); const veil = document.createElement('div'); veil.className = 'mk-veil';
+    if (frame) { const x = scroller.clientHeight || 588; stage.style.height = x + 'px'; stage.style.marginBottom = -x + 'px'; }
+    const en = wi.dir === 'ltr', dir = en ? -1 : 1, rm = SC.RM(), gaps = [...wi.querySelectorAll('.mk-gap')], end = wi.querySelector('.mk-end'), hero = wi.querySelector('.st-hero'), tap = hero && hero.querySelector('.mk-tap'), kind = hero ? hero.dataset.kind : 'gen', L = tpl.lux || {}, CC = L.caps || [['#1F4E8F', '#EAF2FF', '#173C70', '#F3C66B'], ['#F4F8FF', '#1F4E8F', '#D3E0F4', '#F3C66B']];
+    let last = null, was = 0, vh = 0, s = 0, sc = null, met = false;
+    const story = ft => { let x = .40 * SC.clamp((ft - wi.getBoundingClientRect().top) / Math.max(1, vh * 1.25), 0, 1); const step = (to, p) => { x += (to - x) * SC.clamp(p, 0, 1); }; gaps.forEach(g => { const r = g.getBoundingClientRect(); step(+g.dataset.sea, (vh * .80 - (r.top - ft)) / (r.height * .74)); }); if (end) step(4, (vh * 1.5 - (end.getBoundingClientRect().top - ft)) / (vh * 1.36)); return x; };
+    const open = [hero, ...gaps, end].filter(Boolean), words = ft => { let c = 0; open.forEach(g => { const r = g.getBoundingClientRect(); c += Math.max(0, Math.min(r.bottom - ft, vh) - Math.max(r.top - ft, 0)) / vh; }); return 1 - E(c, .3, .8); };
+    gallery(wi, dir); drain(wi); const font = fontOf(wi), most = wi.classList.contains('boxed') ? .24 : tpl.dark ? .80 : .82, th = W3.theme(tpl), W = wordsOf(hero, font, en); keep(wi, kind, W);
+    // the fold and the turn are springs: paper has little weight and much air to push, so it swings past its place once and rests
+    const spring = (k, c) => ({ x: 0, v: 0, to: 0, step(dt) { for (let i = 0, n = Math.max(1, Math.ceil(dt / .012)), h = dt / n; i < n; i++) { this.v += (k * (this.to - this.x) - c * this.v) * h; this.x += this.v * h; } if (Math.abs(this.v) < .0004 && Math.abs(this.x - this.to) < .0004) { this.x = this.to; this.v = 0; } return this.x; } }), fold = spring(16, 5.4), turn = spring(12, 5); let held = false, back = 0;
+    const flat = on => { fold.to = on ? 1 : 0; if (rm) fold.x = fold.to; if (tap) { tap.setAttribute('aria-pressed', String(on)); tap.lastElementChild.textContent = on ? (en ? 'Stand it up' : 'أقيموا المشروع') : en ? 'Fold it flat' : 'اطووا المخطط'; } if (sc) sc.touch(); if (!on && !rm) setTimeout(() => stage.isConnected && caps(stage, CC), 420); };
+    if (tap) tap.addEventListener('click', () => flat(fold.to < .5));
+    const start = () => { if (!stage.isConnected) return; stage.append(veil); sc = W3.create(stage, {
+      theme: th, still: rm, kind, words: W, init: S => { S.kind = kind; S.day = !tpl.dark; }, ready: () => requestAnimationFrame(() => wi.classList.add('b3')),
+      skip: () => { if (sc && sc.ready() && (frame || document).querySelector('.op:not(.gone)')) return true; const r = stage.getBoundingClientRect(); return r.bottom <= 0 || r.top >= innerHeight; },
+      tick(S, now, dt) {
+        const ft = frame ? scroller.getBoundingClientRect().top : 0, t = ft - wi.getBoundingClientRect().top; vh = stage.clientHeight;
+        const d = last == null ? 0 : t - last, snap = last == null || rm || Math.abs(d) > vh * 1.6, q = story(ft), k = 1 - Math.exp(-Math.min(.12, (now - was) / 1000) * 5.6); was = now;
+        s = snap ? q : SC.lerp(s, q, k); if (Math.abs(s - q) < .0006) s = q; if (rm) s = Math.round(s); stage.dataset.s = s.toFixed(2);
+        // away from the first picture the page unfolds its own way again
+        const near = 1 - sm(.12, .42, s) + sm(3.7, 3.95, s); if (near < .02 && fold.to) flat(false); if (!held && back && now > back) { turn.to = 0; back = 0; } fold.step(dt); turn.step(dt);
+        setAt(S, s, stage, { fold: fold.x * near, turn: turn.x * near }); if (!rm) S.f += .005 * Math.sin(now / 1100) * (1 - fold.x * near); const w = words(ft); S.soft = snap ? w : SC.lerp(S.soft || 0, w, Math.min(1, k * 1.3)); veil.style.opacity = (S.soft * most).toFixed(3); S.rest = S.soft > .9; last = t;
+        if (s > 3.93 && !met && !snap) { met = true; caps(stage, CC); } else if (s < 3) met = false;
+      }
+    }); if (!sc) { stage.append(veil); if (tap) tap.style.display = 'none'; } };
+    // the scene starts with the page itself; the opening draws its own until the guest has touched it
+    const op = (frame || document).querySelector('.op'), go = () => ready(font, textOf(hero)).then(start); if (op && !op.classList.contains('go') && !rm) { let on = false; const g1 = () => { if (on) return; on = true; mo.disconnect(); go(); }, mo = new MutationObserver(() => { if (op.classList.contains('go')) setTimeout(g1, 1600); }); mo.observe(op, { attributes: true, attributeFilter: ['class'] }); setTimeout(g1, 4200); } else setTimeout(go, 0);
+    // a finger sideways turns the model; up and down still moves the page
+    [hero, end].forEach(el => { if (!el) return; let p = null;
+      el.addEventListener('pointerdown', e => { if (sc && !rm && !e.target.closest('a,button')) p = { x: e.clientX, y: e.clientY, side: false, a: turn.x }; });
+      el.addEventListener('pointermove', e => { if (!p) return; const dx = e.clientX - p.x, dy = e.clientY - p.y; if (!p.side) { if (Math.abs(dy) > 10 && Math.abs(dy) > Math.abs(dx)) { p = null; return; } if (Math.abs(dx) < 7) return; p.side = true; held = true; try { el.setPointerCapture(e.pointerId); } catch (x) {} } turn.to = SC.clamp(p.a + dx / stage.clientWidth * 1.9, -.85, .85); });
+      const off = e => { if (p && !p.side && e.type === 'pointerup' && sc) { const r = stage.getBoundingClientRect(), u = Math.min(r.width, r.height / 2), x = Math.abs(e.clientX - r.left - r.width / 2) / u, y = Math.abs(e.clientY - r.top - r.height / 2) / u; if (x < .5 && y < .5) flat(fold.to < .5); } if (held) back = performance.now() + 1300; held = false; p = null; }; el.addEventListener('pointerup', off); el.addEventListener('pointercancel', off); });
+    replies(wi, en, () => caps(stage, CC));
+  }
+
+  // the page to keep: the same cuts and folds in black on white, as large as a sheet of A4
+  function keep(wi, kind, W) {
+    const box = wi.querySelector('.mk-page'), b = wi.querySelector('.mk-dl'); if (!box || !b) return; let cv = null; const make = () => cv || (cv = PS.paint(PS.design(kind), W, true));
+    const show = () => { if (box.firstChild || !box.isConnected) return; const c = document.createElement('canvas'), a = make(); c.width = 540; c.height = Math.round(540 * Math.SQRT2); const x = c.getContext('2d'); x.imageSmoothingQuality = 'high'; x.drawImage(a, 0, 0, c.width, c.height); box.append(c); };
+    if (window.IntersectionObserver) { const io = new IntersectionObserver(L => { if (L.some(e => e.isIntersecting)) { io.disconnect(); ready(W.font, W.title + W.name).then(show); } }, { rootMargin: '600px' }); io.observe(box); } else setTimeout(show, 2500);
+    b.addEventListener('click', () => ready(W.font, W.title + W.name).then(() => make().toBlob(f => { if (!f) return; const u = URL.createObjectURL(f), a = document.createElement('a'); a.href = u; a.download = W.latin ? 'project-to-fold.png' : 'مجسم-المشروع.png'; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 20000); b.dataset.done = '1'; }, 'image/png')));
+  }
+
+  function drain(wi) {
+    const L = [...wi.querySelectorAll('.lx-cd b')], of = [100, 24, 60, 60]; if (!L.length) return; const set = () => { if (!wi.isConnected && set.n++ > 3) return clearInterval(id); L.forEach((b, i) => { let x = b.parentElement.querySelector('i'); if (!x) return; x.style.setProperty('--lv', Math.min(1, Math.max(.06, (+b.dataset.lvv || 0) / of[i])).toFixed(3)); }); };
+    L.forEach(b => { const w = document.createElement('i'); w.setAttribute('aria-hidden', 'true'); const h = document.createElement('u'); h.className = 'mk-lv'; h.append(w); b.before(h); }); set.n = 0;
+    const read = () => { L.forEach(b => { b.dataset.lvv = String(b.textContent || '0').replace(/[٠-٩]/g, x => x.charCodeAt(0) - 1632); }); set(); }; read(); const id = setInterval(read, 1000);
+  }
+
+
+  // an accepted reply: a seat is drawn on the plan. The state is read from the form that the invitation itself fills
+  function replies(wi, en, joy) {
+    const form = wi.querySelector('#rsvp form'), done = form && form.querySelector('.done'); if (!done) return;
+    const show = () => { const on = form.querySelector('[data-att="yes"][aria-pressed="true"]'), yes = !done.hidden && !!on, box = form.querySelector('.mk-boat'); if (!yes) { if (box) box.remove(); return; } if (box) return; joy(); const n = document.createElement('p'); n.className = 'mk-boat'; n.setAttribute('role', 'status'); n.innerHTML = '<svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 8L4 15l16 7 16-7ZM11 18.500V27c0 3 18 3 18 0v-8.500M35 15.500V26"/></svg><span></span>'; n.lastChild.textContent = en ? 'Your seat is on the plan' : 'مقعدكم مرسوم على المخطط'; done.after(n); };
+    show(); new MutationObserver(show).observe(done, { childList: true, attributes: true, attributeFilter: ['hidden'] });
+  }
+
+  // the photos: swipe or use the buttons
+  function gallery(wi, dir) {
+    wi.querySelectorAll('.mk-gal').forEach(el => {
+      const F = [...el.children], nav = el.nextElementSibling, n = F.length, has = nav && nav.matches('.mk-nav'); let i = 0, x0 = null, dx = 0;
+      const lay = f => F.forEach((e, j) => { const o = j - i + f, a = Math.min(3, Math.abs(o)); e.style.setProperty('--q', (SC.clamp(o, -1, 1) * -dir).toFixed(3)); e.style.setProperty('--a', Math.min(2.4, a).toFixed(3)); e.style.setProperty('--v', a <= 1.02 ? 'visible' : 'hidden'); e.style.setProperty('--vd', a <= 1.02 ? '0s' : '.9s'); e.style.zIndex = 20 - Math.round(a * 4); });
+      const show = k => { i = SC.clamp(k, 0, n - 1); lay(0); F.forEach((e, j) => e.toggleAttribute('aria-hidden', j !== i)); if (has) { nav.children[1].textContent = `${i + 1} / ${n}`; nav.children[dir > 0 ? 2 : 0].disabled = !i; nav.children[dir > 0 ? 0 : 2].disabled = i === n - 1; } };
+      if (has) nav.addEventListener('click', e => { const b = e.target.closest('[data-go]'); if (b) show(i - b.dataset.go * dir); }); // in Arabic the next one waits on the left
+      el.addEventListener('pointerdown', e => { x0 = e.clientX; dx = 0; el.classList.add('drag'); });
+      el.addEventListener('pointermove', e => { if (x0 == null) return; dx = e.clientX - x0; lay(-dx * dir / el.clientWidth); });
+      const upp = e => { if (x0 == null) return; x0 = null; el.classList.remove('drag'); if (e.type === 'pointerup' && Math.abs(dx) < 6) return show(i === n - 1 ? 0 : i + 1); show(Math.abs(dx) > 36 ? i + Math.sign(dx) * dir : i); };
+      ['pointerup', 'pointercancel', 'pointerleave'].forEach(t => el.addEventListener(t, upp)); show(0);
+    });
+  }
+
+
+  // the «popsheet» opening: the drawing lies on the desk and the pen is at work on it. A touch, and it draws the rest at once, leaves, and the page folds itself: the project stands up
+  const OPEN_CSS = `.op-popsheet{--u:min(100vw,50lvh);--mid:50lvh}.phone .op-popsheet,.in-frame .op-popsheet{--u:294px;--mid:294px}.op-popsheet .kgl{position:absolute;inset:0;background-position:50% 50%;background-size:auto calc(var(--u)*2.164)}.op-popsheet .kgl canvas{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .5s}.op-popsheet .kgl canvas[data-ready]{opacity:1}
+  .op-popsheet .names :is(span,i){display:inline-block}
+  .op-popsheet .mk-hl,.op-popsheet .names{z-index:2;opacity:0;transition:opacity 1s 3.1s}.op-popsheet .names{transition-delay:3.6s}.op-popsheet.go .mk-hl,.op-popsheet.go .names,.op-popsheet .now{opacity:1}
+  .op-popsheet>.to{top:max(14px,calc(var(--mid) - var(--u)*1.00))!important}.op-popsheet>.hint{top:min(calc(100svh - 64px),calc(var(--mid) + var(--u)*.80))!important;bottom:auto!important}
+  .op-popsheet>.to,.op-popsheet>.hint{width:max-content;max-width:84%;inset-inline:0;margin-inline:auto;padding:7px 20px;border-radius:4px;background:color-mix(in srgb,var(--pc) 94%,transparent);color:var(--pi)!important}`;
+  // t seconds since the page came, u since the touch
+  const PEN = [.36, .80, -.48], penAt = (S, g) => { let a = S.path[0]; for (const q of S.path) { if (q[0] > g) break; a = q; } const k = SC.clamp((g - a[0]) / Math.max(.0001, a[2] - a[0]), 0, 1); return W3.place(SC.lerp(a[1][0], a[3][0], k), SC.lerp(a[1][1], a[3][1], k), FLAT); };
+  function openAt(S, t, u, box, dt) {
+    const way0 = S.way || (S.way = way(S.kind || 'gen')), A = way0[2][1], B = way0[0][1], g0 = u > 0 ? S.g0 : .06 + .40 * (1 - Math.exp(-t / 7)); if (!(u > 0)) S.g0 = g0;
+    const g = u > 0 ? g0 + (1.03 - g0) * sm(0, 1.35, u) : g0, k = u > 0 ? sm(1.15, 3.3, u) : 0, e = {}; for (const q in A) e[q] = SC.lerp(A[q], B[q], k); eye(S, e, box);
+    // the fold: let go at 1.35 s, a damped swing that passes the right angle a little and settles
+    const w = Math.max(0, u - 1.35), y = w > 0 ? 1 - Math.exp(-2.1 * w) * (Math.cos(2.5 * w) + .84 * Math.sin(2.5 * w)) : 0; S.f = SC.lerp(FLAT, UP, y); S.prog = Math.min(1, g); S.lamp = 1; S.back = B.back * (S.day ? .55 : 1) * sm(2.4, 3.8, u); S.amb = 1;
+    const at = penAt(S, Math.min(g, .97)), off = sm(1.0, 1.75, u), p = S.pp || (S.pp = at.slice()), f = 1 - Math.exp(-dt * 26); for (let i = 0; i < 3; i++) p[i] += (at[i] - p[i]) * f; const far = Math.hypot(at[0] - p[0], at[2] - p[2]); S.pen = off >= 1 ? null : { at: [p[0] + off * 1.7, .010 + Math.min(.16, far * .30) + off * 1.5, p[2] - off * 1.5], dir: PEN };
+  }
+  const scene = (p, o) => ({
+    wait: SC.RM() ? 50 : 5300,
+    html: '<div class="kgl"></div><div class="mk-hl"></div><div class="names"></div>',
+    after(d) {
+      ensureCss(); if (!document.getElementById('waad-popsheet-css')) { const s = document.createElement('style'); s.id = 'waad-popsheet-css'; s.textContent = OPEN_CSS; document.head.appendChild(s); }
+      const own = o.tpl && o.tpl.st === 'mukhattat', tpl = own ? o.tpl : window.WaadTemplates.resolve(o.tpl && !o.tpl.dark ? 'mukhattatabyad' : 'mukhattat', [], null), Q = vars(tpl), th = W3.theme(tpl); ['--li', '--la', '--hv', '--hs', '--gl2', '--ho'].forEach(k => d.style.setProperty(k, Q[k])); d.style.setProperty('--pc', tpl.p.card); d.style.setProperty('--pi', tpl.p.ink); d.style.setProperty('--fs', `'${tpl.f.s}',serif`); d.style.setProperty('--fb', `'${tpl.f.b}',sans-serif`);
+      const host = d.querySelector('.kgl'), hl = d.querySelector('.mk-hl'), nm = d.querySelector('.names'); let H = null;
+      host.style.backgroundImage = `url(${poster(tpl)})`; host.style.backgroundColor = tpl.p.bg;
+      // the same words as on the page underneath, in the same place, so nothing jumps when the opening goes
+      const same = () => {
+        const wi = d.parentNode && d.parentNode.querySelector('.wi'), page = own && wi && wi.querySelector('.st-hero'); if (page) { H = page; [[hl, '.mk-hl'], [nm, '.names']].forEach(([a, q]) => { const b = page.querySelector(q); a.innerHTML = b.innerHTML; a.dir = wi.dir || 'rtl'; ['mk-long', 'mk-xlong'].forEach(c => a.classList.toggle(c, b.classList.contains(c))); }); }
+        else { nm.innerHTML = o.nm; const x = nm.textContent.trim().length; nm.classList.toggle('mk-long', x > 17 && x <= 28); nm.classList.toggle('mk-xlong', x > 28); } return !!(wi && wi.dir === 'ltr');
+      };
+      if (SC.RM()) [hl, nm].forEach(e => e.classList.add('now')); let t0 = 0, b0 = 0, sc = null; ready(tpl.f.s, 'مشروع' + textOf(d)).then(() => { if (!host.isConnected) return; const en = same(), kind = H ? H.dataset.kind : 'gen', W = wordsOf(H, tpl.f.s, en); if (!H) W.name = textOf(nm); sc = W3.create(host, { theme: th, kind, words: W, init: S => { S.kind = kind; S.day = !tpl.dark; }, tick(S, now, dt) { if (!b0) b0 = now; if (d.classList.contains('go') && !t0) t0 = now; openAt(S, SC.RM() ? 99 : (now - b0) / 1000, SC.RM() ? 99 : t0 ? Math.max(.001, (now - t0) / 1000) : 0, host, dt); } }); if (sc) d.classList.add('gl3'); });
+      const gone = new MutationObserver(() => { if (d.classList.contains('gone')) { gone.disconnect(); setTimeout(() => sc && sc.stop(), 900); } }); gone.observe(d, { attributes: true, attributeFilter: ['class'] });
+    }
+  });
+
+  window.WaadMukhattat = { patch, mount, setAt, openAt, ensureCss, vars, poster, scene };
+})();
+
+</script>
+<script>
 /* Waad — the globe of «sirr»: a ball of water on a brass foot, two inks in it that wind round each other and never win. The inks are a real flow (velocity,
    pressure, curl on a small grid with a round wall), so a finger can stir them; each keeps its own colour because it is stored as a share, not as a mix.
    Behind it a child's room out of focus, painted once into a map of all directions: the same room is bent in the water and mirrored in the brass.
@@ -24386,7 +25003,7 @@ window.WaadSafarKit = {"suitcase":{"lo":[-0.8001,-0.0001,-0.1256],"hi":[0.8033,0
     'شكراً لكل من شاركنا فرحتنا، ودعواتكم كانت أجمل هدية.': 'Thank you for sharing our joy. Your prayers were the most beautiful gift.',
     'برنامج الحفل': 'Programme', 'برنامج اليوم': 'The day\'s programme', 'المناسبات': 'Events', 'موعدنا': 'Save the date',
     'أضف للتقويم': 'Add to calendar', 'الخريطة': 'Map', 'الموقع على الخريطة': 'Open in maps', 'افتح الخريطة': 'Open the map', 'الموقع': 'Location',
-    'قبل ما تجون': 'Good to know', 'اللباس': 'Dress code', 'الرجال:': 'Men:', 'السيدات:': 'Women:', 'من قصتنا': 'Our moments', 'المسوا الماء': 'Touch the water', 'المسوا السماء': 'Touch the sky', 'المسوا لينطلق الحمام': 'Touch to free the doves', 'أطلقوا الحمام': 'Free the doves', 'المسوا الصندوق': 'Touch the box', 'المسوا اللؤلؤة': 'Touch the pearl', 'المسوا الحرير': 'Touch the silk', 'بنت': 'Girl', 'ولد': 'Boy', 'رسالة للوالدين': 'A message for the parents', 'رسالة للوالدين (اختياري)': 'A message for the parents (optional)', 'المسوا الكرة': 'Touch the globe', 'ما بقي على كشف السر': 'Until the secret is out', 'ما بقي على لقائنا': 'Until we meet', 'يوم السر': 'The day of the secret', 'بعد السر': 'After the secret', 'فرحة أكبر': 'A bigger joy', 'الموعد': 'The date', 'المواعيد': 'The dates', 'حرّكوا القمر': 'Move the moon', 'المسوا الشمس': 'Touch the sun', 'أول اللقاء': 'First touch', 'لحظة الخاتم': 'The diamond ring', 'تمام الفرح': 'Full joy', 'أُضيء لكم نجم في سمائهما': 'A star is lit for you in their sky', 'انثروا السكّر': 'Throw some sugar', 'وُضعت لكم شريحة قرب العروسين': 'A slice was set for you beside the couple', 'هزّوا الغصن': 'Shake the bough', 'زُرعت لكم وردة على المائدة': 'A rose was planted for you on the table', 'المسوا الريش': 'Touch the feathers', 'سقطت لكم ريشة، ومكانكم بيننا': 'A feather fell for you, your place is with us', 'أطلقوا الصافرة': 'Sound the whistle', 'خُتمت تذكرتكم، ومقعدكم محجوز': 'Your ticket is stamped, your seat is kept', 'المسوا الزليج': 'Touch the tiles', 'باقي على يومنا': 'Until our day', 'وُضعت قطعتكم في الفسيفساء': 'Your tile is set in the mosaic', 'أطلقوا فانوسًا': 'Send up a lantern', 'أُضيفت وردتكم إلى الورد': 'Your rose is now with the others', 'أُضيء فانوسكم على الدرب': 'Your lantern is lit on the trail', 'أُضيفت لؤلؤتكم إلى الماء': 'Your pearl is now on the water', 'مرّروا لتدخلوا الدار': 'Scroll to step inside', 'افتحوا الدعوة': 'Open the invitation', 'تخطّي': 'Skip', 'وجّهوا الضوء': 'Steer the light', 'أُضيء قاربكم في الخليج': 'Your boat is now lit in the bay', 'لفّوا المفتاح': 'Wind the key', 'اعزفوا نغمة': 'Play a note', 'أضفنا نغمتكم إلى اللحن': 'Your note has joined the tune', 'كتم اللحن': 'Mute the tune', 'تشغيل اللحن': 'Play the tune', 'المسوا القماش': 'Touch the cloth', 'مرّروا للدخول': 'Scroll to come in', 'دعوة مخبأة تحت البريق': 'An invitation is waiting under the glitter', 'انفخوا على البريق': 'Blow on the glitter', 'المسوا هنا لتشغيل النفخ': 'Touch here to turn on blowing', 'أو امسحوه بإصبعكم': 'or wipe it with a finger', 'امسحوا البريق بإصبعكم': 'Wipe the glitter with a finger', 'انفخوا الآن': 'Now blow', 'ادخلوا': 'Come in', 'مرّروا للأسفل': 'Scroll down', 'بكل الحب والفرح': 'With love and joy', 'اضغطوا لإطلاق الحمام': 'Tap to let the doves fly', 'المسوا الماء': 'Touch the water', 'المسوا الورد': 'Touch the roses', 'المسوا البوابة': 'Touch the gate', 'المسوا المجسّم': 'Touch the model', 'عن المشروع': 'About the project', 'فريق المشروع': 'The project team', 'الفريق': 'Team', 'المشرف': 'Supervisor', 'لجنة المناقشة': 'Defence committee', 'الفكرة': 'The idea', 'البحث': 'The research', 'التنفيذ': 'The making', 'النتيجة': 'The result', 'صور المشروع': 'Project photos', 'صور من المشروع': 'Photos of the project', 'باقي على المناقشة': 'Until the defence', 'مناقشة مشروع تخرّج': 'Graduation project defence', 'رسالة لفريق المشروع': 'A note for the team', 'رسالة لفريق المشروع (اختياري)': 'A note for the team (optional)', 'بكل الحب والفرح': 'With love and joy', 'ندعوكم لمشاركتنا ليلة العمر': 'we invite you to share the night of our lives', 'المسوا القلب': 'Touch the heart', 'المسوا المنطاد': 'Touch the balloon', 'المسوا البجعتين': 'Touch the swans', 'افتحوا الزجاجة': 'Open the bottle', 'المسوا الكرة': 'Touch the globe', 'المسوا الساعة': 'Touch the watch', 'ومن هنا تبدأ حكايتنا': 'Our story',
+    'قبل ما تجون': 'Good to know', 'اللباس': 'Dress code', 'الرجال:': 'Men:', 'السيدات:': 'Women:', 'من قصتنا': 'Our moments', 'المسوا الماء': 'Touch the water', 'المسوا السماء': 'Touch the sky', 'المسوا لينطلق الحمام': 'Touch to free the doves', 'أطلقوا الحمام': 'Free the doves', 'المسوا الصندوق': 'Touch the box', 'المسوا اللؤلؤة': 'Touch the pearl', 'المسوا الحرير': 'Touch the silk', 'بنت': 'Girl', 'ولد': 'Boy', 'رسالة للوالدين': 'A message for the parents', 'رسالة للوالدين (اختياري)': 'A message for the parents (optional)', 'المسوا المخطط': 'Touch the drawing', 'اطووا المخطط': 'Fold it flat', 'أقيموا المشروع': 'Stand it up', 'المشروع على مكتبكم': 'The project on your desk', 'ورقة القص والطي': 'The page to cut and fold', 'اطبعوا الورقة، قصّوا الخطوط المتصلة، واطووا المتقطعة، فيقف المشروع أمامكم.': 'Print the page, cut the solid lines, fold the dashed ones, and the project stands up in front of you.', 'تنزيل الورقة': 'Download the page', 'المسوا الكرة': 'Touch the globe', 'ما بقي على كشف السر': 'Until the secret is out', 'ما بقي على لقائنا': 'Until we meet', 'يوم السر': 'The day of the secret', 'بعد السر': 'After the secret', 'فرحة أكبر': 'A bigger joy', 'الموعد': 'The date', 'المواعيد': 'The dates', 'حرّكوا القمر': 'Move the moon', 'المسوا الشمس': 'Touch the sun', 'أول اللقاء': 'First touch', 'لحظة الخاتم': 'The diamond ring', 'تمام الفرح': 'Full joy', 'أُضيء لكم نجم في سمائهما': 'A star is lit for you in their sky', 'انثروا السكّر': 'Throw some sugar', 'وُضعت لكم شريحة قرب العروسين': 'A slice was set for you beside the couple', 'هزّوا الغصن': 'Shake the bough', 'زُرعت لكم وردة على المائدة': 'A rose was planted for you on the table', 'المسوا الريش': 'Touch the feathers', 'سقطت لكم ريشة، ومكانكم بيننا': 'A feather fell for you, your place is with us', 'أطلقوا الصافرة': 'Sound the whistle', 'خُتمت تذكرتكم، ومقعدكم محجوز': 'Your ticket is stamped, your seat is kept', 'المسوا الزليج': 'Touch the tiles', 'باقي على يومنا': 'Until our day', 'وُضعت قطعتكم في الفسيفساء': 'Your tile is set in the mosaic', 'أطلقوا فانوسًا': 'Send up a lantern', 'أُضيفت وردتكم إلى الورد': 'Your rose is now with the others', 'أُضيء فانوسكم على الدرب': 'Your lantern is lit on the trail', 'أُضيفت لؤلؤتكم إلى الماء': 'Your pearl is now on the water', 'مرّروا لتدخلوا الدار': 'Scroll to step inside', 'افتحوا الدعوة': 'Open the invitation', 'تخطّي': 'Skip', 'وجّهوا الضوء': 'Steer the light', 'أُضيء قاربكم في الخليج': 'Your boat is now lit in the bay', 'لفّوا المفتاح': 'Wind the key', 'اعزفوا نغمة': 'Play a note', 'أضفنا نغمتكم إلى اللحن': 'Your note has joined the tune', 'كتم اللحن': 'Mute the tune', 'تشغيل اللحن': 'Play the tune', 'المسوا القماش': 'Touch the cloth', 'مرّروا للدخول': 'Scroll to come in', 'دعوة مخبأة تحت البريق': 'An invitation is waiting under the glitter', 'انفخوا على البريق': 'Blow on the glitter', 'المسوا هنا لتشغيل النفخ': 'Touch here to turn on blowing', 'أو امسحوه بإصبعكم': 'or wipe it with a finger', 'امسحوا البريق بإصبعكم': 'Wipe the glitter with a finger', 'انفخوا الآن': 'Now blow', 'ادخلوا': 'Come in', 'مرّروا للأسفل': 'Scroll down', 'بكل الحب والفرح': 'With love and joy', 'اضغطوا لإطلاق الحمام': 'Tap to let the doves fly', 'المسوا الماء': 'Touch the water', 'المسوا الورد': 'Touch the roses', 'المسوا البوابة': 'Touch the gate', 'المسوا المجسّم': 'Touch the model', 'عن المشروع': 'About the project', 'فريق المشروع': 'The project team', 'الفريق': 'Team', 'المشرف': 'Supervisor', 'لجنة المناقشة': 'Defence committee', 'الفكرة': 'The idea', 'البحث': 'The research', 'التنفيذ': 'The making', 'النتيجة': 'The result', 'صور المشروع': 'Project photos', 'صور من المشروع': 'Photos of the project', 'باقي على المناقشة': 'Until the defence', 'مناقشة مشروع تخرّج': 'Graduation project defence', 'رسالة لفريق المشروع': 'A note for the team', 'رسالة لفريق المشروع (اختياري)': 'A note for the team (optional)', 'بكل الحب والفرح': 'With love and joy', 'ندعوكم لمشاركتنا ليلة العمر': 'we invite you to share the night of our lives', 'المسوا القلب': 'Touch the heart', 'المسوا المنطاد': 'Touch the balloon', 'المسوا البجعتين': 'Touch the swans', 'افتحوا الزجاجة': 'Open the bottle', 'المسوا الكرة': 'Touch the globe', 'المسوا الساعة': 'Touch the watch', 'ومن هنا تبدأ حكايتنا': 'Our story',
     'تأكيد الحضور': 'RSVP', 'نرجو تأكيد الحضور': 'Kindly confirm your attendance', 'هل ستحضرون؟': 'Will you attend?',
     'نعم، بكل سرور': 'Joyfully accept', 'بكل سرور': 'Joyfully accept', 'للأسف، لن أستطيع': 'Regretfully decline', 'نعتذر': 'Regretfully decline', 'نعم': 'Yes', 'لا': 'No',
     'أي المناسبات ستحضرون؟': 'Which events will you attend?', 'اسمكم': 'Your name', 'الاسم': 'Name', 'عدد الحضور': 'Number of guests',
@@ -24588,8 +25205,8 @@ const NM = (d, mid, e) => { const f = e || (x => x); const C = window.WaadCore; 
   /* v0.5 motion: rise + unblur, script headings written in from the right, cards tip up in 3D, staggered timeline, ticking countdown, gold shine */
   .rv{opacity:0;transform:translateY(30px) scale(.98);filter:blur(5px);transition:opacity 1s ease,transform 1.15s cubic-bezier(.16,1,.3,1),filter 1s ease,clip-path 1.6s cubic-bezier(.65,0,.35,1)}
   .rv-in{opacity:1;transform:none;filter:none}
-  .wi h2.rv,.wi .sc.rv,.wi .names.rv,.wi .closing.rv{transform:none;filter:none;opacity:1;clip-path:inset(-45% -12% -45% 86%);opacity:.0001}
-  .wi h2.rv-in,.wi .sc.rv-in,.wi .names.rv-in,.wi .closing.rv-in{clip-path:inset(-45% -12% -45% -12%);opacity:1}
+  .wi h2.rv,.wi .sc.rv,.wi .names.rv,.wi .closing.rv{transform:none;filter:none;opacity:1;clip-path:inset(calc(-45% - 40px) -12% calc(-45% - 40px) 86%);opacity:.0001}
+  .wi h2.rv-in,.wi .sc.rv-in,.wi .names.rv-in,.wi .closing.rv-in{clip-path:inset(calc(-45% - 40px) -12%);opacity:1}
   .wi .card.rv,.wi .lx-card.rv,.wi form.rv{transform:perspective(900px) rotateX(14deg) translateY(46px);transform-origin:50% 100%}
   .wi .card.rv-in,.wi .lx-card.rv-in,.wi form.rv-in{transform:none}
   .wi .tl li,.wi .lx-tl li{opacity:0;translate:-26px 0;transition:opacity .7s ease,translate .9s cubic-bezier(.16,1,.3,1)}
@@ -24895,6 +25512,7 @@ const fl = d.showFlora === false ? null : window.WaadTemplates.flora(tpl);
     if (luxe && window.WaadManara) window.WaadManara.mount(wi, frame, tpl, root);
     if (luxe && window.WaadHareer) window.WaadHareer.mount(wi, frame, tpl, root);
     if (luxe && window.WaadSura) window.WaadSura.mount(wi, frame, tpl, root);
+    if (luxe && window.WaadMukhattat) window.WaadMukhattat.mount(wi, frame, tpl, root);
     if (luxe && window.WaadSirr) window.WaadSirr.mount(wi, frame, tpl, root);
     if (luxe && window.WaadKusoof) window.WaadKusoof.mount(wi, frame, tpl, root);
     if (luxe && window.WaadTabaqat) window.WaadTabaqat.mount(wi, frame, tpl, root);
@@ -26492,6 +27110,7 @@ const fl = d.showFlora === false ? null : window.WaadTemplates.flora(tpl);
       if (t.st === 'layla') return `<div class="thumb stt sta sth" style="background:${p.bg};color:${p.ink}"><img src="${window.WaadLayla.poster(t, true)}" alt="" loading="lazy"><div class="tx"><div class="nm" style="${fd}">${N}</div><div class="dt">14 أيار 2027</div></div><i class="d3">3D</i></div>`;
       if (t.st === 'ahd') return `<div class="thumb stt sta sth" style="background:${p.bg};color:${p.ink}"><img src="${window.WaadAhd.poster(t, true)}" alt="" loading="lazy"><div class="tx"><div class="nm" style="${fd}">${N}</div><div class="dt">14 أيار 2027</div></div><i class="d3">3D</i></div>`;
       if (t.st === 'ufuq') return `<div class="thumb stt sta sth" style="background:${p.bg};color:${p.ink}"><img src="${window.WaadUfuq.poster(t, true)}" alt="" loading="lazy"><div class="tx"><div class="nm" style="${fd}">${N}</div><div class="dt">14 أيار 2027</div></div><i class="d3">3D</i></div>`;
+      if (t.st === 'mukhattat') return `<div class="thumb stt sta sth" style="background:${p.bg};color:${p.ink}"><img src="${window.WaadMukhattat.poster(t, true)}" style="object-position:50% 22%" alt="" loading="lazy"><div class="tx"${t.dark ? ' style="color:#fff"' : ''}><div class="nm" style="${fd}">${N}</div><div class="dt">14 أيار 2027</div></div><i class="d3">مشروع تخرّج</i></div>`;
       if (t.st === 'sirr') return `<div class="thumb stt sta sth" style="background:${p.bg};color:${p.ink}"><img src="${window.WaadSirr.poster(t, true)}" alt="" loading="lazy"><div class="tx"${t.dark ? ' style="color:#fff"' : ''}><div class="nm" style="${fd}">${N}</div><div class="dt">14 أيار 2027</div></div><i class="d3">بنت أم ولد؟</i></div>`;
       if (t.st === 'kusoof') return `<div class="thumb stt sta sth" style="background:${p.bg};color:${p.ink}"><img src="${window.WaadKusoof.poster(t, true)}" alt="" loading="lazy"><div class="tx"${t.dark ? ' style="color:#fff"' : ''}><div class="nm" style="${fd}">${N}</div><div class="dt">14 أيار 2027</div></div><i class="d3">خطوبة</i></div>`;
       if (t.st === 'tabaqat') return `<div class="thumb stt sta sth" style="background:${p.bg};color:${p.ink}"><img src="${window.WaadTabaqat.poster(t, true)}" alt="" loading="lazy"><div class="tx"${t.dark ? ' style="color:#fff"' : ''}><div class="nm" style="${fd}">${N}</div><div class="dt">14 أيار 2027</div></div><i class="d3">3D</i></div>`;
@@ -26732,7 +27351,7 @@ const fl = d.showFlora === false ? null : window.WaadTemplates.flora(tpl);
   }
 
   // home showcase: a mix of the different designs, newest first, so the gallery does not repeat one look
-  const SHOWCASE = ['sirr', 'kusoof', 'tabaqat', 'ghaith', 'taous', 'safar', 'fusayfisa', 'sura', 'hareer', 'mahara', 'mashrabiya', 'manara', 'lahn', 'madd', 'wamid', 'hadil', 'waraq', 'tiraz', 'rawda', 'bahw', 'layla', 'ahd', 'ufuq', 'wisal', 'miqat', 'fusul', 'hikaya', 'riwaq', 'almas', 'injaz', 'nada', 'qurtuba', 'kanoon', 'bustan', 'qamaria', 'ghusn', 'lilac', 'amalfi', 'olive', 'night', 'alhambra', 'midnight', 'andalus', 'blush', 'royal'];
+  const SHOWCASE = ['mukhattat', 'sirr', 'kusoof', 'tabaqat', 'ghaith', 'taous', 'safar', 'fusayfisa', 'sura', 'hareer', 'mahara', 'mashrabiya', 'manara', 'lahn', 'madd', 'wamid', 'hadil', 'waraq', 'tiraz', 'rawda', 'bahw', 'layla', 'ahd', 'ufuq', 'wisal', 'miqat', 'fusul', 'hikaya', 'riwaq', 'almas', 'injaz', 'nada', 'qurtuba', 'kanoon', 'bustan', 'qamaria', 'ghusn', 'lilac', 'amalfi', 'olive', 'night', 'alhambra', 'midnight', 'andalus', 'blush', 'royal'];
   function showcase(T) { const pick = SHOWCASE.map(id => T.find(t => t.id === id)).filter(Boolean); return pick.concat(T.filter(t => !pick.includes(t))); }
 
   // the gallery keeps its filters in the address, and coming back from a design returns to the same place
