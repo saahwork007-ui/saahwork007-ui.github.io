@@ -67,3 +67,4 @@ safar*: stills of the live scene in js/safar3d.js; train, viaduct, tunnel, field
 taous*: stills of the live scene in js/taous3d.js; the peacock, its feathers and the garden are made there in code. Lantern from js/majlis.js (listed above).
 ghaith*: stills of the live scene in js/ghaith3d.js; the glasshouse, plants, table and garden are made there in code. js/ghaithkit.js: watering_can_metal_01 and planter_pot_clay from Poly Haven (polyhaven.com), CC0, simplified; lantern from js/majlis.js (listed above).
 tabaqat*: stills of the live scene in js/tabaqat3d.js; the cake, its lake and ballroom are made there in code. js/tabaqatkit.js: Chandelier_01 and tea_set_01 from Poly Haven (polyhaven.com), CC0, simplified.
+kusoof*: stills of the live scene in js/kusoof3d.js; everything is computed there in code.
