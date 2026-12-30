@@ -69,6 +69,8 @@ ghaith*: stills of the live scene in js/ghaith3d.js; the glasshouse, plants, tab
 tabaqat*: stills of the live scene in js/tabaqat3d.js; the cake, its lake and ballroom are made there in code. js/tabaqatkit.js: Chandelier_01 and tea_set_01 from Poly Haven (polyhaven.com), CC0, simplified.
 kusoof*: stills of the live scene in js/kusoof3d.js; everything is computed there in code.
 
+hilal*.webp: stills of our own scene (js/hilal3d.js): town, mosque, people, cannon and table are made there in code (original work for Waad; no external models or libraries).
+fanoos*.webp: stills of our own scene (js/fanoos3d.js): room, lantern and tools are made there in code, nothing downloaded.
 sirr*.webp: stills of our own scene (js/sirr3d.js): globe, room, blocks and rabbit are made in code, nothing downloaded.
 mukhattat*.webp: stills of our own scene (js/mukhattat3d.js); the five cut-and-fold pages (js/mukhattat-sheet.js) are our own drawings, nothing downloaded.
 itr*.webp and img/film/itr*: a film of our own scene, modelled in code and rendered with Blender (Cycles); nothing downloaded.
