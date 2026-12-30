@@ -1,0 +1,150 @@
+/* متغيرات الثيمات وحدها. ثيم جديد = كتلة واحدة هنا، وأغراضه في objects.js */
+:root,[data-theme=rose]{--tawla-bg:#FDEEDF;--tawla-bg2:#EBD5BF;--tawla-paper:#FFFAF2;--tawla-sheetc:#FBF1DF;--tawla-ink:#3A1A1C;--tawla-mu:#6B4A45;--tawla-accent:#7E1D2E;--tawla-pa:#7E1D2E;--tawla-fi:#F6E3C4;--tawla-on:#FFF6EC;--tawla-gold:#B4843F;--tawla-shade:rgba(84,40,30,.34);--tawla-lit:rgba(255,250,240,.85);--tawla-sw1:#8E2A3A;--tawla-sw2:#26306A;color-scheme:light}
+[data-theme=night]{--tawla-fi:#F6E3C4;--tawla-bg:#232658;--tawla-bg2:#0E0F2C;--tawla-paper:#F3EAD6;--tawla-sheetc:#EBDBBC;--tawla-ink:#FBF1DC;--tawla-mu:#CDC8E2;--tawla-accent:#E9B45F;--tawla-pa:#7E1D2E;--tawla-on:#1A1D3C;--tawla-gold:#E9B45F;--tawla-shade:rgba(4,6,24,.6);--tawla-lit:rgba(126,140,228,.30);color-scheme:dark}
+[data-theme=henna]{--tawla-fi:#F6E3C4;--tawla-bg:#5A1522;--tawla-bg2:#2E070F;--tawla-paper:#F7E9D6;--tawla-sheetc:#FBF1DF;--tawla-ink:#FCEBDA;--tawla-mu:#EBC8B2;--tawla-accent:#F2AA74;--tawla-pa:#7E1D2E;--tawla-on:#3A0C14;--tawla-gold:#D98A55;--tawla-shade:rgba(20,2,6,.6);--tawla-lit:rgba(255,140,80,.24);color-scheme:dark}
+[data-theme=eid]{--tawla-fi:#14382A;--tawla-bg:#DDEEDD;--tawla-bg2:#B9D8C2;--tawla-paper:#FFFCF4;--tawla-sheetc:#FBF1DF;--tawla-ink:#14382A;--tawla-mu:#38584A;--tawla-accent:#94350F;--tawla-pa:#94350F;--tawla-on:#FFF7EE;--tawla-gold:#B4843F;--tawla-shade:rgba(24,70,48,.32);--tawla-lit:rgba(255,255,250,.9);color-scheme:light}
+[data-theme=cloud]{--tawla-fi:#1D3047;--tawla-bg:#DCECF6;--tawla-bg2:#BFD9EA;--tawla-paper:#FFFDFB;--tawla-sheetc:#FBF1DF;--tawla-ink:#21354B;--tawla-mu:#465A6F;--tawla-accent:#9E3049;--tawla-pa:#9E3049;--tawla-on:#FFF8F6;--tawla-gold:#B4843F;--tawla-shade:rgba(44,72,110,.30);--tawla-lit:rgba(255,255,255,.95);color-scheme:light}
+[data-theme=plan]{--tawla-fi:#F6EBD6;--tawla-bg:#E3EAF3;--tawla-bg2:#C3D0E2;--tawla-paper:#FFFFFF;--tawla-sheetc:#FBF1DF;--tawla-ink:#12264A;--tawla-mu:#41547A;--tawla-accent:#1B4686;--tawla-pa:#1B4686;--tawla-on:#F6F9FF;--tawla-gold:#B4843F;--tawla-shade:rgba(20,38,84,.32);--tawla-lit:rgba(255,255,255,.9);color-scheme:light}
+
+/* زر الأجواء وقائمته. الرئيسية والمعرض: tawla-themes (table.js). بقية الصفحات: tawla-mood (pages.js) */
+:is(.tawla-themes,.tawla-mood){position:relative;color:#3A1A1C}
+:is(.tawla-themes,.tawla-mood)>button,:is(.tawla-tm,.tawla-ml) button{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:9px;min-height:44px;padding:0 14px 0 18px;font-size:16px;font-weight:700;white-space:nowrap}
+:is(.tawla-themes,.tawla-mood)>button{border-radius:99px;background:var(--tawla-paper);box-shadow:0 8px 18px -10px var(--tawla-shade)}
+:is(.tawla-themes,.tawla-mood) i{flex:none;width:22px;height:22px;border-radius:50%;background:radial-gradient(circle at 72% 30%,var(--s2) 0 24%,transparent 27%),radial-gradient(circle at 35% 30%,color-mix(in srgb,var(--s1) 70%,#fff),var(--s1) 62%,color-mix(in srgb,var(--s1) 70%,#000))}
+:is(.tawla-tm,.tawla-ml){position:absolute;top:52px;left:0;display:grid;grid-template-columns:1fr 1fr;width:270px;padding:8px;background:var(--tawla-paper);border-radius:6px;box-shadow:18px 24px 34px -14px var(--tawla-shade),0 0 0 1px rgba(60,30,20,.06);rotate:-1deg;transform-origin:20% 0;transition:transform .3s cubic-bezier(.2,.9,.25,1.1),opacity .2s,visibility .2s}
+:is(.tawla-tm,.tawla-ml):not(.tawla-op){transform:translateY(-10px) scale(.94);opacity:0;visibility:hidden}
+:is(.tawla-tm,.tawla-ml) button{border-radius:4px;padding:0 10px}
+:is(.tawla-tm,.tawla-ml) [aria-checked=true]{background:rgba(120,70,50,.13)}
+:is(.tawla-tm,.tawla-ml) button:hover{background:rgba(120,70,50,.08)}
+:is(.tawla,.tawla-p) :is(.tawla-themes,.tawla-mood) button:focus-visible{outline:3px solid var(--tawla-pa);outline-offset:0}
+:is(.tawla-themes,.tawla-mood) [aria-busy=true] i{animation:tawla-turn .8s linear infinite}
+@keyframes tawla-turn{to{rotate:360deg}}
+
+/* الطلب والتخصيص ولوحة المضيف: لباس الطاولة فوق صفحات الموقع نفسها.
+   لا يغيّر حقلاً ولا وظيفة. يعمل حين يضع pages.js الصنف tawla-p على body، ويُحمَّل بعد app.css وthemes.css. */
+.tawla-p{--ink:var(--tawla-ink);--mu:var(--tawla-mu);--ivory:var(--tawla-bg);--paper:var(--tawla-sheetc);--gold:var(--tawla-pa);--goldt:var(--tawla-accent);--line:rgba(110,70,50,.24);background:transparent;color:var(--tawla-ink);overflow-x:clip}
+html:has(.tawla-p){background:url(../../img/t/linen.webp) 0 0/460px,var(--tawla-bg);background-blend-mode:multiply;overflow-x:clip}
+[data-theme=plan]:has(.tawla-p){background:linear-gradient(rgba(60,105,170,.16) 1px,transparent 1px) 0 0/100% 30px,linear-gradient(90deg,rgba(60,105,170,.16) 1px,transparent 1px) 0 0/30px 100%,var(--tawla-bg);background-blend-mode:normal}
+/* الدعوة داخل المعاينة لها ألوانها، فلا يصلها شيء من هنا */
+.tawla-p :is(.phone,.inv-root,.cz-full,.thumb){--ink:#1E1C1A;--mu:#5C544A;--ivory:#F4EFE6;--paper:#FFFDF8;--gold:#C9A56A;--goldt:#7A5C26;--line:#E3D9C8}
+/* كل ما على الورق حبره غامق في كل الثيمات */
+.tawla-p :is(.form,.cz-form,.panel,.kpis,.demo,.tabs,.modal){--ink:#3A1A1C;--mu:#6B4A45;--ivory:#FFF8EE;--goldt:var(--tawla-pa);color:#3A1A1C}
+.tawla-p .nav{background:transparent;backdrop-filter:none;border:0;position:relative}
+:is([data-theme=night],[data-theme=henna]) .tawla-p :is(.nav,.site) .logo path:first-child{fill:#FBF1DC}
+.tawla-p h1{font-size:clamp(32px,4.4vw,52px)}
+.tawla-p .btn{border-radius:99px;font-weight:700}
+.tawla-p .btn.pri{background:var(--tawla-accent);border-color:transparent;color:var(--tawla-on);box-shadow:0 14px 24px -14px var(--tawla-shade),inset 0 1px 0 rgba(255,255,255,.22)}
+.tawla-p .btn.pri:hover{background:var(--tawla-accent);color:var(--tawla-on)}
+.tawla-p :is(.form,.cz-form,.panel) .btn.pri{background:var(--tawla-pa);color:#FFF8EE}
+.tawla-p :focus-visible{outline-color:var(--tawla-pa)}
+:is([data-theme=night],[data-theme=henna]) .tawla-p :is(.nav,.cz-head,.cz-nav,.cz-side,.top,.site) :focus-visible{outline-color:var(--tawla-accent)}
+
+/* الرأس: كرأس الرئيسية */
+.tawla-p .nav{z-index:60}
+.tawla-p .nav .wrap{max-width:1240px;gap:14px}
+.tawla-p .nav nav{margin-inline:18px auto;gap:4px}
+.tawla-p .nav nav a{display:flex;align-items:center;min-height:44px;padding:0 13px;font-weight:700;color:var(--tawla-ink)}
+.tawla-p .nav .btn.pri{min-height:44px;margin:0;padding:6px 20px}
+.tawla-p .nav nav .tawla-only{display:none}
+.tawla-p .tawla-ml button{color:#3A1A1C}
+
+/* الورقة */
+.tawla-p :is(.form,.cz-form,.panel,.kpis){border:26px solid transparent;border-radius:0;border-image:var(--tawla-sheet) 90 fill/34px/0 stretch;background:linear-gradient(var(--tawla-sheetc),var(--tawla-sheetc)) center/calc(100% - 32px) calc(100% - 32px) no-repeat border-box;box-shadow:none}
+.tawla-p .form{padding:12px 22px 20px}
+.tawla-p .cz-form{padding:6px 16px 14px}
+.tawla-p .form h1{color:var(--tawla-pa);font:700 clamp(40px,5vw,58px)/1.3 "Aref Ruqaa",serif;margin:0}
+
+/* الحقول: خط أسفل أوضح من بقية الحدود، كسطر في بطاقة، ومساحة لمس كاملة */
+.tawla-p .fl{font-size:16px;margin:18px 0 6px;color:#3A1A1C}
+.tawla-p :is(.form,.cz-form,.panel,.modal) .in{min-height:50px;border:1px solid rgba(110,70,50,.34);border-bottom:2px solid var(--tawla-pa);border-radius:5px 5px 2px 2px;background:#FFFEFB;font-size:17px;color:#3A1A1C}
+.tawla-p :is(.form,.cz-form,.panel) .in:focus{outline:3px solid var(--tawla-pa);outline-offset:1px}
+.tawla-p .in::placeholder{color:#7B5B55;opacity:1}
+.tawla-p textarea.in{min-height:110px;line-height:1.8}
+.tawla-p .err:not(:empty){color:#9C1B12;font-weight:700;font-size:16px;padding:10px 0}
+
+/* الطلب */
+.tawla-p #oThumb{padding:8px 14px}
+.tawla-p #oThumb .tcard{border:0;border-radius:4px;background:#FFFBF3;padding:9px 9px 4px;rotate:-2.2deg;box-shadow:1px 2px 2px rgba(60,20,10,.25),18px 26px 30px -4px var(--tawla-shade);--ink:#3A1A1C}
+.tawla-p #oThumb .thumb{border-radius:2px}
+
+/* التخصيص: الخطوات أختام على شريط */
+.tawla-p .cz-back{display:inline-flex;align-items:center;min-height:44px;color:var(--tawla-ink);font-size:16px;font-weight:700;text-decoration:underline;text-underline-offset:6px;text-decoration-color:var(--tawla-accent)}
+.tawla-p .cz-head p{font-size:17px}
+.tawla-p .cz-steps button{font-size:15px;color:var(--tawla-mu)}
+.tawla-p .cz-steps b{width:46px;height:46px;border:0;font:700 19px/1 Changa;color:#3A1A1C;background:radial-gradient(circle,var(--tawla-paper) 0 56%,transparent 58%)}
+.tawla-p .cz-steps :is(.on,.done) b{background:var(--tawla-seal) center/118% no-repeat;color:#FFF8EE;text-shadow:0 1px 3px rgba(0,0,0,.75)}
+:root:not([data-theme=rose]) .tawla-p .cz-steps :is(.on,.done) b{background:radial-gradient(circle,var(--tawla-paper) 0 34%,transparent 37%),var(--tawla-seal) center/118% no-repeat;color:#3A1A1C;text-shadow:none}
+[data-theme=rose] .tawla-p .cz-steps :is(.on,.done) b{color:#FFF8EE;text-shadow:0 1px 3px rgba(0,0,0,.75)}
+.tawla-p .cz-steps .done b{filter:saturate(.8)}
+.tawla-p .cz-steps .on{color:var(--tawla-ink);font-weight:700}
+.tawla-p .cz-bar{height:8px;border-radius:9px;background:color-mix(in srgb,var(--tawla-ink) 14%,transparent);margin:6px 0 16px}
+.tawla-p .cz-bar i{border-radius:9px;background:linear-gradient(rgba(255,255,255,.45),transparent 45%,rgba(0,0,0,.25)),var(--tawla-accent)}
+.tawla-p .cz-t{font-size:30px}
+.tawla-p .cz-chip,.tawla-p .cz-ver,.tawla-p .cz-font{min-height:46px;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;background:#FFFEFB;border:1px solid rgba(110,70,50,.34);border-radius:5px;font-size:16px;color:#3A1A1C}
+.tawla-p :is(.cz-chip,.cz-ver,.cz-font).on{background:var(--tawla-pa);border-color:var(--tawla-pa);color:#FFF8EE;box-shadow:none}
+.tawla-p .cz-card{background:rgba(255,254,251,.7);border-radius:5px}
+.tawla-p .cz-sw{width:44px;height:44px}
+.tawla-p .cz-sticky .phone{box-shadow:0 2px 2px rgba(255,255,255,.25) inset,26px 38px 50px -14px var(--tawla-shade),10px 14px 18px -6px var(--tawla-shade);rotate:1.4deg}
+.tawla-p .cz-side .note{color:var(--tawla-mu)}
+.tawla-p .cz-fab{background:var(--tawla-bg)}
+
+/* لوحة المضيف: دفتر، وعلاماته من أعلى */
+.tawla-p .demo{background:none;padding:0;margin-bottom:6px;color:var(--tawla-mu)}
+.tawla-p .top h1{font:700 clamp(40px,5vw,64px)/1.3 "Aref Ruqaa",serif;color:var(--tawla-accent)}
+.tawla-p .tabs{gap:3px;margin:22px 14px -14px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;position:relative}
+.tawla-p .tabs::-webkit-scrollbar{display:none}
+.tawla-p .tabs button{flex:none;min-height:54px;padding:4px 18px 12px;border:0;border-radius:8px 8px 0 0;background:color-mix(in srgb,var(--tawla-sheetc) 78%,#a8896c);color:#4E2A2A;font-size:16px}
+.tawla-p .tabs button[aria-selected=true]{background:var(--tawla-sheetc);color:var(--tawla-pa);box-shadow:inset 0 4px var(--tawla-pa)}
+.tawla-p [role=tabpanel]{position:relative}
+.tawla-p .kpis{display:grid;grid-template-columns:1.5fr repeat(5,1fr);gap:0;margin-bottom:6px;padding:4px 6px}
+.tawla-p .kpi{background:none;border:0;border-radius:0;padding:8px 14px;border-inline-start:1px solid var(--line)}
+.tawla-p .kpi:first-child{border:0}
+.tawla-p .kpi b{font:700 34px/1.2 Changa;color:#3A1A1C}
+.tawla-p .kpi:first-child b{font-size:62px;line-height:1;color:var(--tawla-pa)}
+.tawla-p .kpi span{color:#6B4A45;font-size:15px}
+.tawla-p .panel{margin-bottom:2px;padding:4px 14px 8px}
+.tawla-p .panel h2{font-size:24px}
+.tawla-p .panel .bar{height:10px;border-radius:9px;background:rgba(110,70,50,.18)}
+.tawla-p .panel .bar i{background:linear-gradient(rgba(255,255,255,.4),transparent 45%,rgba(0,0,0,.2)),var(--tawla-pa)}
+.tawla-p .tbl td{font-size:16px}.tawla-p .tbl th{font-size:15px;color:#6B4A45}
+.tawla-p .chip.live{background:#DDEEDF;color:#1F5A36}
+.tawla-p :is(.panel,.form,.cz-form) .btn.sm{min-height:44px}
+.tawla-p footer.site{background:none;border:0;color:var(--tawla-mu)}
+.tawla-p footer.site a{color:var(--tawla-ink);min-height:44px;display:inline-flex;align-items:center;gap:10px}
+
+/* غرضان على الأطراف فقط، خارج عمود العمل */
+.tawla-dec{display:none}
+.tawla-p .tawla-dec{display:block;position:absolute;inset:0 0 auto;height:900px;overflow:clip;pointer-events:none;z-index:0}
+.tawla-dec img{position:absolute;height:auto}
+.tawla-dec img:first-child{width:250px;right:calc(50% - 868px);top:96px;transform:rotate(8deg)}
+.tawla-dec img+img{width:280px;left:calc(50% - 890px);top:560px;transform:rotate(-10deg)}
+@media(max-width:1399px){.tawla-p .tawla-dec{display:none}}
+.tawla-p #app{position:relative;z-index:1}
+
+@media(max-width:820px){
+  .tawla-p .nav .logo{margin-inline-end:auto}
+  .tawla-p .nav .btn.pri{display:none}
+  .tawla-p .nav nav .tawla-only{display:flex;color:var(--tawla-accent)}
+  .tawla-p .nav nav a{min-height:48px}
+}
+@media(max-width:860px){
+  .tawla-p h1{font-size:34px}
+  .tawla-p .sec{padding-top:10px!important}
+  .tawla-p .wrap{padding-inline:14px}
+  .tawla-p :is(.form,.cz-form,.panel,.kpis){border-width:20px;margin-inline:-8px}
+  .tawla-p .form,.tawla-p .cz-form{padding:4px 2px 10px}
+  .tawla-p .form .row,.tawla-p .cz-form .row{gap:0 12px}
+  .tawla-p .cz{padding-top:0}
+  .tawla-p .cz-head p{font-size:16px;margin-bottom:8px}
+  .tawla-p .cz-t{font-size:26px}
+  .tawla-p .tabs{margin:14px 6px -12px}
+  .tawla-p .tabs button{padding-inline:14px}
+  .tawla-p .kpis{grid-template-columns:1.25fr 1fr 1fr;padding:0}
+  .tawla-p .kpi{padding:8px 10px}
+  .tawla-p .kpi:first-child{grid-row:span 3;align-self:center}
+  .tawla-p .kpi:nth-child(6){grid-column:2/-1;border-top:1px solid var(--line)}
+  .tawla-p .kpi:nth-child(n+4){border-top:1px solid var(--line)}
+  .tawla-p .kpi b{font-size:28px}
+  .tawla-p .panel{padding:2px 2px 6px}
+  .tawla-p .tawla-dec{display:none}
+}
