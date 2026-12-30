@@ -3366,7 +3366,7 @@ var qrcode = function() {
     baby: { label: 'مولود', word: 'استقبال مولود', pair: false, to: 'لأصحاب الفرحة', who: 'أصحاب الفرحة', name: 'جود', hosts: 'يتشرف كريم ولين', intro: 'بدعوتكم لمشاركتنا فرحتنا بقدوم مولودتنا', headline: 'أهلاً بالصغيرة', event: 'حفل استقبال المولودة', welcome: 'وصلت فرحتنا الصغيرة، ولا تكتمل إلا بوجودكم ودعواتكم.',
       verse: 'الْمَالُ وَالْبَنُونَ زِينَةُ الْحَيَاةِ الدُّنْيَا', schedule: [['17:00', 'الاستقبال'], ['17:30', 'توزيع السّبوع والحلوى'], ['18:30', 'العشاء']], dress: 'لباس مريح بألوان ناعمة.', closing: 'دعواتكم لجود بالصحة والسعادة' },
     // an iftar or suhoor in Ramadan: one family invites; no verses, and the host types the time of the meal
-    ramadan: { label: 'رمضان', word: 'دعوة إفطار', pair: false, to: 'لأصحاب الدعوة', who: 'أصحاب الدعوة', name: 'عائلة الخطيب', hosts: 'يسعدنا أن تشاركونا', intro: 'بدعوتكم إلى مائدة الإفطار في رمضان', headline: 'رمضان كريم', event: 'إفطار رمضان', welcome: 'أجمل ما في رمضان أن نجتمع على مائدة واحدة. مكانكم بيننا محفوظ.', verse: '', schedule: [['17:45', 'استقبال الضيوف'], ['18:25', 'أذان المغرب والإفطار'], ['19:10', 'القهوة والقطايف'], ['19:50', 'صلاة العشاء والتراويح']], dress: 'لباس محتشم ومريح.', colors: ['#1B2A4A', '#C9A56A', '#F3E6CF'], closing: 'بحضوركم تعمر مائدتنا', contact: { name: 'للتنسيق: سلمى', phone: '+962 7 9000 0000' },
+    ramadan: { label: 'رمضان', word: 'دعوة إفطار', pair: false, to: 'لأصحاب الدعوة', who: 'أصحاب الدعوة', name: 'عائلة الخطيب', hosts: 'يسعدنا أن تشاركونا', intro: 'بدعوتكم إلى مائدة الإفطار في رمضان', headline: 'رمضان كريم', event: 'إفطار رمضان', welcome: 'أجمل ما في رمضان أن نجتمع على مائدة واحدة. مكانكم بيننا محفوظ.', verse: '', schedule: [['17:45', 'استقبال الضيوف'], ['18:25', 'أذان المغرب والإفطار'], ['19:10', 'القهوة والقطايف'], ['19:50', 'صلاة العشاء والتراويح']], dress: 'لباس محتشم ومريح.', colors: ['#1B2A4A', '#C9A56A', '#F3E6CF'], closing: 'بحضوركم تعمر مائدتنا', contact: { name: 'سلمى', phone: '+962 7 9000 0000' },
       // the sample evening: the date is inside Ramadan 1448, the time is the sunset of that day in Amman
       place: { date: '2027-02-17', time: '18:25', venue: 'بيت العائلة', address: 'عمّان، جبل اللويبدة' }, faq: [{ q: 'متى الحضور؟', a: 'قبل أذان المغرب بنحو نصف ساعة.' }, { q: 'هل الأطفال مدعوون؟', a: 'طبعاً، رمضان أحلى معهم.' }, { q: 'هل يوجد مكان للصلاة؟', a: 'نعم، نصلي المغرب جماعة، والمصلّى جاهز للنساء والرجال.' }],
       // a design made for the last meal before dawn says so itself
@@ -4566,10 +4566,11 @@ var qrcode = function() {
     return ['الغلاف', 'بين الأقسام', '', '', 'بين الأقسام'][i] || 'معرض الصور';
   }
   // designs that are still being worked on: not in the shop, and their files are not loaded (see index.html)
-  const HOLD = ['fanoos'];
-  for (let i = T.length - 1; i >= 0; i--) if (HOLD.includes(T[i].st)) T.splice(i, 1);
+  // a design by its st, or one colour version by its id
+  const HOLD = ['fanoos', 'itroud'];
+  for (let i = T.length - 1; i >= 0; i--) if (HOLD.includes(T[i].st) || HOLD.includes(T[i].id)) T.splice(i, 1);
   if (HOLD.includes('fanoos')) delete OPENINGS.tinpunch;
-  for (let i = FAMILIES.length - 1; i >= 0; i--) if (HOLD.includes(FAMILIES[i].id)) FAMILIES.splice(i, 1);
+  for (let i = FAMILIES.length - 1; i >= 0; i--) { if (HOLD.includes(FAMILIES[i].id)) FAMILIES.splice(i, 1); else FAMILIES[i].members = FAMILIES[i].members.filter(m => !HOLD.includes(m)); }
   window.WaadTemplates = { applyDefaults, photoRole, FAMILIES, familyOf, families, colorFam, flora, SECTIONS, CUSTOM_KINDS, sectionOrder, list: T, byId, resolve, contrast, OPENINGS, hasCards, CARD_STS, setCards, AMBIENTS, ORNS, HEROS, LAYOUTS, FONTS_D, FONTS_B, FONTS_S, FONT_URL };
 })();
 
@@ -20881,7 +20882,7 @@ window.WaadMajlis = {"lamp":{"lo":[-0.0563,0,-0.0676],"hi":[0.0667,0.1778,0.0554
     html: `<div class="hgl"></div><div class="hgl-n">${o.nm}<small>${o.date || ''}</small></div>`,
     after(d) {
       if (!document.getElementById('waad-perfumemist-css')) { const s = document.createElement('style'); s.id = 'waad-perfumemist-css'; s.textContent = OPEN_CSS; document.head.appendChild(s); }
-      const own = o.tpl && o.tpl.st === 'itr', tpl = own ? o.tpl : window.WaadTemplates.resolve(o.tpl && o.tpl.dark ? 'itroud' : 'itr', [], null), V = vars(tpl); d.style.setProperty('--pc', p.card); d.style.setProperty('--pi', p.ink);
+      const own = o.tpl && o.tpl.st === 'itr', tpl = own ? o.tpl : window.WaadTemplates.resolve(o.tpl && o.tpl.dark && window.WaadTemplates.byId('itroud') ? 'itroud' : 'itr', [], null), V = vars(tpl); d.style.setProperty('--pc', p.card); d.style.setProperty('--pi', p.ink);
       const host = d.querySelector('.hgl'), nm = d.querySelector('.hgl-n'), ne = nm.querySelector('.nm') || nm, font = (tpl.f && tpl.f.s) || fontOf(ne), dir = (o.data && o.data.lang === 'en') || document.documentElement.dir === 'ltr' ? -1 : 1; nm.style.color = V['--la']; let a = null;
       // the same words as on the page underneath; alone (in the picture of the openings) only the names and the date
       const art = () => { if (a) return a; const wi = (d.parentNode && d.parentNode.querySelector('.wi.st-itr')) || document.querySelector('.wi.st-itr'); if (wi && wi.querySelector('.st-hero')) return (a = artOf(wi, tpl, wi.dir === 'ltr' ? -1 : 1)(0)); return (a = label({ names: splitNames(textOf(ne)), top: '', date: o.date || '', at: '', fs: font, fb: (tpl.f && tpl.f.b) || 'Tajawal', li: V['--li'], la: V['--la'], gd: V['--gd'], rtl: dir > 0 })); };
