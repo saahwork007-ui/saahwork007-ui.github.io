@@ -71,3 +71,4 @@ kusoof*: stills of the live scene in js/kusoof3d.js; everything is computed ther
 
 sirr*.webp: stills of our own scene (js/sirr3d.js): globe, room, blocks and rabbit are made in code, nothing downloaded.
 mukhattat*.webp: stills of our own scene (js/mukhattat3d.js); the five cut-and-fold pages (js/mukhattat-sheet.js) are our own drawings, nothing downloaded.
+itr*.webp and img/film/itr*: a film of our own scene, modelled in code and rendered with Blender (Cycles); nothing downloaded.
