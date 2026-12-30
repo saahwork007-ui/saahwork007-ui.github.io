@@ -101,7 +101,7 @@
       const dt = Math.min(.05, (now - was) / 1000 || .016); was = now; if (o.tick) o.tick(S, now, dt); const key = [S.f.toFixed(3), S.soft.toFixed(3), S.art, S.spin == null ? '' : S.spin.toFixed(4), vf, (S.hold || 0).toFixed(3), S.words].join(); if (key !== rest.key) { rest.key = key; dirty = true; }
       const live = o.petals && !o.still && S.petals > .02 && rest.p; if (!dirty && !live) return; dirty = false; if (draw()) { if (live) petals(dt); if (!ready) { ready = true; cv.dataset.ready = '1'; if (o.ready) o.ready(); } }
     }
-    function stop() { alive = false; if (ro) ro.disconnect(); if (A) A.subs.delete(touch); if (Z) Z.subs.delete(touch); if (video) { video.pause(); video.removeAttribute('src'); video.load(); video = null; } }
+    function stop() { alive = false; if (ro) ro.disconnect(); if (A) A.subs.delete(touch); if (Z) Z.subs.delete(touch); if (video) { video.pause(); video.replaceChildren(); video.removeAttribute('src'); video.load(); video = null; } }
     requestAnimationFrame(loop);
     const api = { state: S, touch, stop, meta: () => M, ready: () => ready, petal: () => PL,
       // the video of the opening. Resolves when it is over, or at once when this device will not play it

@@ -248,7 +248,7 @@ window.TABLE_SIZES=[["rose-wine",640,640],["rose-blush",560,560],["sprig-rose",3
 
   // المشهد يتبع التمرير: أربع لحظات، كل واحدة ربع القسم. لا شيء يُحجز، والرجوع يعيد المشهد
   function set(b) { if (b === beat || !st) return; beat = b; st.dataset.b = b; $$('.tawla-beats li', box).forEach((l, i) => { l.classList.toggle('tawla-on', i === b); $('button', l).setAttribute('aria-current', i === b ? 'step' : 'false'); }); $('.tawla-cord>i', box).style.transform = `scaleY(${(b + .5) / 4})`; }
-  const geo = () => { const s = $('.tawla-way'), r = s.getBoundingClientRect(); return [r.top, r.height - $('.tawla-pin').offsetHeight]; };
+  const geo = () => { const s = $('.tawla-way'), r = s.getBoundingClientRect(), p = $('.tawla-pin'); return [r.top - (parseFloat(getComputedStyle(p).top) || 0), r.height - p.offsetHeight]; };
   function follow() { if (!st) return; const [a, h] = geo(); set(Math.max(0, Math.min(3, Math.floor(-a / h * 4)))); }
   let tick = 0; addEventListener('scroll', () => { if (!tick) tick = requestAnimationFrame(() => { tick = 0; follow(); }); }, { passive: true }); addEventListener('resize', follow);
 

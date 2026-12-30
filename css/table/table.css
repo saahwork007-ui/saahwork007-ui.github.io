@@ -187,8 +187,8 @@ html:has(.tawla){scroll-behavior:smooth;overflow-x:clip;background:url(../../img
 .tawla-sub{color:var(--tawla-mu);font-size:19px;margin-top:6px}
 
 /* كيف تصل الدعوة: مشهد واحد متصل */
-.tawla-way{height:380vh;height:380svh;position:relative}
-.tawla-pin{position:sticky;top:0;height:100vh;height:100svh;max-width:1240px;margin:auto;padding:0 24px;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);align-items:center;overflow:clip;overflow-clip-margin:40px}
+.tawla-way{--ph:min(100vh,940px);--ph:min(100svh,940px);height:calc(var(--ph) + 120vh);height:calc(var(--ph) + 120svh);position:relative}   /* four steps, each about a third of a screen: one swipe */
+.tawla-pin{position:sticky;top:max(0px,calc((100vh - var(--ph))/2));height:var(--ph);max-width:1240px;margin:auto;padding:0 24px;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);align-items:center;overflow:clip;overflow-clip-margin:40px}
 .tawla-beats{list-style:none;position:relative;margin-top:26px!important;padding-inline-start:30px!important}
 .tawla-cord{position:absolute;inset-inline-start:0;top:10px;bottom:10px;width:9px;border-radius:9px;background:color-mix(in srgb,var(--tawla-ink) 12%,transparent);overflow:hidden}
 .tawla-cord>i{position:absolute;inset:0;transform-origin:0 0;transform:scaleY(0);transition:transform .9s cubic-bezier(.3,.8,.3,1);background:linear-gradient(90deg,rgba(0,0,0,.28),transparent 30%,rgba(255,255,255,.5) 46%,transparent 62%,rgba(0,0,0,.22)),var(--tawla-accent)}
@@ -199,6 +199,7 @@ html:has(.tawla){scroll-behavior:smooth;overflow-x:clip;background:url(../../img
 .tawla-beats .tawla-on button{opacity:1}
 .tawla-wst{position:relative;height:min(82vh,680px);height:min(82svh,680px);container-type:size}
 .tawla-wst>*{position:absolute;transition:transform 1.05s cubic-bezier(.4,.05,.15,1),opacity .45s;will-change:transform}
+.tawla-wst[data-b="0"] .tawla-ph{opacity:0}
 .tawla-w0,.tawla-w1{z-index:0;pointer-events:none}.tawla-w0 img,.tawla-w1 img{width:100%;height:auto}
 .tawla-w0{width:min(44cqw,290px);right:-3%;top:-9%;transform:rotate(16deg)}
 .tawla-w1{width:min(48cqw,320px);left:-7%;bottom:-13%;z-index:3;transform:rotate(-10deg)}
@@ -359,3 +360,4 @@ html:has(.tawla){scroll-behavior:smooth;overflow-x:clip;background:url(../../img
   .tawla-foot{justify-content:center;text-align:center;padding-bottom:30px}.tawla-foot nav{justify-content:center}
 }
 @media(prefers-reduced-motion:reduce){.tawla-string{clip-path:none}.tawla-bow{scale:1;opacity:1}}
+@media(max-height:480px){.tawla-face{scale:.42}.tawla-pen{scale:.6}}
