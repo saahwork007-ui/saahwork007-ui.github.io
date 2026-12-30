@@ -1,0 +1,20 @@
+/* Waad — the drawings of «mahara» (mahara3d.js), made here in code: a sheet of four, in soft pencil tones: a sea fan, kelp, a far bank
+   of coral, and sea grass. Light and dark are in the grey, the colour comes later. */
+(function () {
+  'use strict';
+  const PI = Math.PI, TAU = PI * 2, rnd = s => () => (s = s * 16807 % 2147483647) / 2147483647;
+  function sheet(S) {
+    const c = document.createElement('canvas'); c.width = c.height = S; const g = c.getContext('2d'), h = S / 2; g.lineCap = g.lineJoin = 'round';
+    const cell = (x, y, f) => { g.save(); g.beginPath(); g.rect(x * h, y * h, h, h); g.clip(); g.translate(x * h, y * h); g.scale(h / 512, h / 512); f(); g.restore(); }, G = v => { const k = Math.round(Math.max(0, Math.min(1, v)) * 255); return `rgb(${k},${k},${k})`; };
+    // the fan: ever finer branches in one plane, that keep apart from each other
+    cell(0, 0, () => { const r = rnd(11), go = (x, y, a, l, w, n) => { const m = a + (r() - .5) * .35, x1 = x + l * Math.sin(m), y1 = y - l * Math.cos(m); if (x1 < 12 || x1 > 500 || y1 < 8 || Math.hypot((x1 - 256) / 246, (y1 - 300) / 292) > 1) return; g.strokeStyle = G(.42 + .055 * (9 - n) + .12 * r()); g.lineWidth = w; g.beginPath(); g.moveTo(x, y); g.quadraticCurveTo(x + l * .5 * Math.sin(a), y - l * .5 * Math.cos(a), x1, y1); g.stroke(); if (n > 0) { go(x1, y1, m - .22 - .28 * r(), l * (.84 + .1 * r()), w * .74, n - 1); go(x1, y1, m + .22 + .28 * r(), l * (.84 + .1 * r()), w * .74, n - 1); if (r() < .22) go(x1, y1, m + (r() - .5) * .3, l * .8, w * .6, n - 1); } }; [-.62, -.2, .22, .64].forEach(a => go(256, 510, a, 74, 13, 9)); });
+    // kelp: long ribbons with waved edges and little floats
+    cell(1, 0, () => { const r = rnd(29); for (let k = 0; k < 9; k++) { const x0 = 62 + (k + .2 + .6 * r()) * 43, H = 330 + 170 * r(), ph = r() * 6, am = 14 + 18 * r(), at = u => [x0 + am * Math.sin(u * 4.2 + ph) * u + (x0 - 256) * .12 * u, 512 - H * u]; g.strokeStyle = G(.45); g.lineWidth = 3.5; g.beginPath(); for (let i = 0; i <= 40; i++) { const p = at(i / 40); i ? g.lineTo(...p) : g.moveTo(...p); } g.stroke(); for (let i = 3; i < 40; i++) { const u = i / 40, p = at(u), s = i % 2 ? 1 : -1, l = (40 + 26 * r()) * Math.sin(Math.min(1, u * 1.15 + .12) * PI * .92), a = s * (.75 + .4 * r()), dx = Math.sin(a), dy = -Math.cos(a), w = l * .15; g.fillStyle = G(.34 + .4 * u + .24 * r()); g.beginPath(); g.moveTo(...p); g.quadraticCurveTo(p[0] + dx * l * .45 - dy * w, p[1] + dy * l * .45 + dx * w, p[0] + dx * l, p[1] + dy * l - 8); g.quadraticCurveTo(p[0] + dx * l * .45 + dy * w, p[1] + dy * l * .45 - dx * w, ...p); g.fill(); if (i % 4 === 0) { g.fillStyle = G(.9); g.beginPath(); g.arc(p[0] + s * 5, p[1], 4.5, 0, TAU); g.fill(); } } } });
+    // a far bank: many bushes one before the other
+    cell(0, 1, () => { const r = rnd(43), tree = (x, y, a, l, w, n, k) => { const x1 = x + l * Math.sin(a), y1 = y - l * Math.cos(a); g.strokeStyle = G(k + .05 * (5 - n)); g.lineWidth = w; g.beginPath(); g.moveTo(x, y); g.lineTo(x1, y1); g.stroke(); if (n) for (let i = 0; i < 3; i++) tree(x1, y1, a + (i - 1) * .48 + (r() - .5) * .3, l * .74, w * .74, n - 1, k); }; for (let i = 0; i < 16; i++) { const k = .30 + .5 * i / 16, x = 40 + 432 * r(), H = 1 - Math.pow(Math.abs(x - 256) / 256, 2) * .75; if (i % 3 === 0) { const q = g.createRadialGradient(x - 20, 440, 5, x, 470, 90 * H + 20); q.addColorStop(0, G(k + .25)); q.addColorStop(1, G(k)); g.fillStyle = q; g.beginPath(); g.ellipse(x, 512, 60 + 30 * r(), 110 * H + 20, 0, PI, TAU); g.fill(); } else for (let j = -1; j < 2; j++) tree(x, 516, j * .35, (88 + 26 * r()) * H * (1 - i / 40), 15 * H, 4, k); } });
+    // grass
+    cell(1, 1, () => { const r = rnd(57); for (let i = 0; i < 70; i++) { const x = 40 + 432 * r(), H = (260 + 230 * r()) * (1 - Math.pow((x - 256) / 300, 2) * .6), b = (r() - .5) * 170, w = 6 + 7 * r(); g.fillStyle = G(.34 + .55 * i / 70 + .1 * r()); g.beginPath(); g.moveTo(x - w, 512); g.quadraticCurveTo(x - w * .4 + b * .1, 512 - H * .6, x + b, 512 - H); g.quadraticCurveTo(x + w * .8 + b * .1, 512 - H * .55, x + w, 512); g.fill(); } });
+    return c;
+  }
+  window.WaadMaharaArt = { sheet };
+})();
