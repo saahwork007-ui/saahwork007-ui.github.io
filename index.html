@@ -4221,6 +4221,8 @@ var qrcode = function() {
     ['kusoof', { id: 'kusoofrose', name: 'كُسوف الورد', va: 'rose', dark: false, desc: 'ذهب وردي وكسوف حلقي عند الفجر: حلقة نور كاملة في سماء مضيئة.',
       p: { bg: '#D8B0AA', card: '#FFF7F1', ink: '#4A2230', accent: '#96384F', soft: '#F8E3DB', light: '#FFFFFF', muted: '#74505B' }, lux: { btn: '#96384F', dark: '#4A2230', leaf: ['#96384F', '#D99A7C', '#E8B9B0'], ring: '#D08E74', line: '#C98873', gd: '#B9705A', veil: '#F6E2D8', cor: '#FFF3DA', moon: '#EFD3CB', gem: '#FFFDF8', sun: '#C9744F', dim: 'rgba(120,50,50,.16)', li: '#43202C', la: '#6E1F38', ls: '#3A1722', hv: 'rgba(250,232,218,.85)', hs: 'rgba(240,205,195,.85)', c1: '#FFFBF7', c2: '#FBE9E0', inn: 'rgba(255,255,255,.8)', cdi: '#4A1526', metal: ['#FFE9DD', '#D48E74', '#98513F', '#F2BBA2'],
         sea: { moon: .93, d0: '#F2C9AE', d1: '#D9A7A6', d2: '#8F7FA6', gold: [1, .66, .52], sea: '#5B6E7E', sand: '#CDA48E', sun: [1, .84, .62] } } }],
+    ['itr', { id: 'itroud', name: 'عِطر العود', va: 'oud', dark: true, desc: 'عنبر وعود وورد جوري داكن، وضوء شمعة خلف الحرير.',
+      p: { bg: '#2B140B', card: '#3B1E12', ink: '#FFF0DC', accent: '#F2BE74', soft: '#47271A', light: '#F6E3CC', muted: '#DEC5AA' }, lux: { btn: '#F2BE74', dark: '#1E0D07', leaf: ['#F2BE74', '#B3262E', '#FFF0DC'], ring: '#D9A650', line: '#B8803E', gd: '#C68F42', veil: '#210F08', liq: ['#7E3A0C', '#5C1A08', '#D9A268'], cdi: '#FFF6E6', li: '#46261A', la: '#7A2416' } }],
     ['tabaqat', { id: 'tabaqatcocoa', name: 'طبقات الشوكولا', va: 'cocoa', dark: true, desc: 'شوكولا داكنة وذهب وتوت أحمر، والشموع مضاءة حولها.',
       p: { bg: '#2E1A14', card: '#3F261C', ink: '#FFF3E2', accent: '#F0C67E', soft: '#4A2E23', light: '#F6E3CC', muted: '#DCC6B0' }, lux: { btn: '#F0C67E', dark: '#1E100B', leaf: ['#F0C67E', '#C4203F', '#FFF3E2'], ring: '#D9A650', line: '#D9A650', gd: '#D9AE5C', veil: '#2A1711', doily: ['#6B4431', '#E3B768', '#3F261C'], pipe: ['#8A5A40', '#6A412D', '#3C2217'], sea: { dark: 1, gold: '#F6CC78', ink: '#4E2A10', tints: [[1, .90, .80, .45], [.88, .16, .24, .35], [1, .62, .56, .20]], mer: ['#6A3F2C', '#F3E2CE', '#B0344A'], lan: [[1.9, 1.1, .56], [1.8, 1.05, .52]], c: { t1: '#5A3222', t2: '#7A4A33', t3: '#4A2719', t4: '#6A3E2A', cream: '#F1DEC6', path: '#C99B66', china: '#E9DFD2', cloth: '#5B3A2E', sponge: '#5A3222', hall: '#7A4A33', tile2: '#4A2719', hill: '#7A6A4A', sky: ['#E8B48A', '#B8748A', '#5C5A8C'] },
         a: { key: [.92, .72, .54], amb: [.27, .21, .19], hz: '#6E4634', md: '#4A2C22', tp: '#2A1812', sunc: [1.5, .90, .45] },
@@ -4472,7 +4474,7 @@ var qrcode = function() {
     { id: 'mukhattat', name: 'مُخطّط', members: ['mukhattat', 'mukhattatabyad', 'mukhattatdahab'] },
     { id: 'sirr', name: 'السِّر', members: ['sirr', 'sirrlayl', 'sirrwaraq'] },
     { id: 'kusoof', name: 'كُسوف', members: ['kusoof', 'kusoofblue', 'kusoofrose'] },
-    { id: 'itr', name: 'عِطر', members: ['itr'] },
+    { id: 'itr', name: 'عِطر', members: ['itr', 'itroud'] },
     { id: 'tabaqat', name: 'طبقات', members: ['tabaqat', 'tabaqatcocoa', 'tabaqatmint'] },
     { id: 'ghaith', name: 'غيث', members: ['ghaith', 'ghaithviolet', 'ghaithnight'] },
     { id: 'taous', name: 'طاووس', members: ['taous', 'taousemerald', 'taousrose'] },
@@ -24833,7 +24835,7 @@ window.WaadSafarKit = {"suitcase":{"lo":[-0.8001,-0.0001,-0.1256],"hi":[0.8033,0
   .st-mashrabiya .mb-dt,.wi.st-mashrabiya .mb-end .mb-at{position:absolute;top:49.5svh;inset-inline:0;margin:0 auto;max-width:12.5em;text-wrap:balance;font-size:18px;line-height:1.6}.st-mashrabiya .mb-dt b{font-weight:500}
   .wi.in-frame.st-mashrabiya :is(.mb-dt,.mb-end .mb-at){top:292px}
   /* a soft dusk behind the words over the brightest part of the court, with no edge */
-  .st-mashrabiya :is(.mb-dt,.mb-hl){isolation:isolate}.st-mashrabiya .mb-hl{position:relative}.st-mashrabiya :is(.mb-dt,.mb-hl):before{content:"";position:absolute;inset:-34px -52px;z-index:-1;background:radial-gradient(closest-side,var(--gs) 20%,transparent);pointer-events:none}
+  .st-mashrabiya :is(.mb-dt,.mb-hl){isolation:isolate}.st-mashrabiya .mb-hl{position:relative}.st-mashrabiya :is(.mb-dt,.mb-hl):before{content:"";position:absolute;inset:-34px -52px;z-index:-1;background:radial-gradient(closest-side,var(--gs) 20%,transparent);pointer-events:none}.st-mashrabiya .mb-hl:before{background:radial-gradient(closest-side,var(--gs) 52%,transparent)}
   .st-mashrabiya .mb-tap{position:absolute;bottom:max(2.2svh,16px);left:50%;translate:-50% 0;display:flex;align-items:center;gap:8px;width:max-content;min-height:44px;padding:6px 20px;border:0;cursor:pointer;background:none;font:500 14.5px var(--fb)}
   .wi.in-frame.st-mashrabiya .mb-tap{bottom:8px}.st-mashrabiya .mb-tap svg{width:20px;height:20px;color:inherit}
   /* at the door the words stand lower than under the arch: over them is the carved lattice */
@@ -28606,7 +28608,7 @@ const fl = d.showFlora === false ? null : window.WaadTemplates.flora(tpl);
     ahd: [11, 10, 1, 12, 3, 13, 2], ahdpearl: [1, 12, 11, 8, 3, 13, 2], ahdnight: [12, 10, 8, 1, 3, 13, 2],
     ufuq: [1, 12, 8, 9, 3, 13, 2], ufuqsunset: [12, 8, 1, 11, 3, 13, 2], ufuqnight: [10, 12, 1, 8, 3, 13, 2],
     kusoof: [1, 6, 10, 13, 3, 12], kusoofblue: [10, 6, 1, 3, 13, 12], kusoofrose: [1, 13, 6, 3, 12, 10],
-    itr: [7, 1, 9, 4, 12, 6, 3],
+    itr: [7, 1, 9, 4, 12, 6, 3], itroud: [3, 10, 5, 13, 8, 2, 6],
     tabaqat: [2, 8, 1, 10, 3, 6, 9], tabaqatcocoa: [4, 13, 6, 2, 9, 1, 12], tabaqatmint: [6, 9, 3, 1, 8, 10, 2],
     ghaith: [10, 1, 6, 3, 9, 2, 8], ghaithviolet: [3, 6, 8, 10, 1, 12, 9], ghaithnight: [13, 4, 2, 1, 6, 9, 12],
     taous: [9, 2, 4, 1, 12, 6, 8], taousemerald: [4, 13, 9, 1, 2, 12, 6], taousrose: [1, 6, 10, 2, 9, 3, 8],
