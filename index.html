@@ -20644,7 +20644,7 @@ window.WaadMajlis = {"lamp":{"lo":[-0.0563,0,-0.0676],"hi":[0.0667,0.1778,0.0554
   .wi.wi.st-itr h2.sc{font-family:var(--fs);font-weight:400;font-size:clamp(30px,9cqi,42px)}
   /* no boxes: the words lie straight on the scene, on a soft veil of its own colour that fades away above and below */
   .wi.wi.st-itr:not(.boxed) section>.wrap{position:relative;width:100%;max-width:none;box-sizing:border-box;margin:0;padding:72px max(28px,50% - 245px) 80px;border:0;border-radius:0;box-shadow:none;background:none}
-  .st-itr .it-veil{position:absolute;inset:0;background:var(--vl,var(--bg));opacity:0;z-index:2;pointer-events:none}
+  .st-itr .it-veil{position:absolute;inset:0;background:var(--vl,var(--bg));opacity:0;z-index:2;pointer-events:none}.st-itr .it-veil.it-flat{-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}
   .wi.wi.st-itr:not(.boxed) :is(section,.it-end){text-shadow:0 0 12px var(--vl)}.wi.wi.st-itr:not(.boxed) :is(p.m,.lead,.lx-card p){color:var(--ink)}
   .st-itr .it-ic{display:block;width:112px;height:64px;margin:0 auto 10px;color:var(--ac)}.st-itr .it-ic svg{display:block;width:100%;height:100%;overflow:visible}
   .st-itr .it-ic .w{color:var(--rim)}.st-itr .it-ic .s{stroke-dasharray:1}
@@ -20810,13 +20810,15 @@ window.WaadMajlis = {"lamp":{"lo":[-0.0563,0,-0.0676],"hi":[0.0667,0.1778,0.0554
     let last = null, was = 0, vh = 0, s = 0, fl = null, seen = false, vel = 0, grab = false, tw = null;
     // the first scroll already leads through the arch; every open stretch then takes the way on
     const story = ft => { let x = .34 * SC.clamp((ft - wi.getBoundingClientRect().top) / Math.max(1, vh * 1.25), 0, 1); const step = (to, p) => { x += (to - x) * SC.clamp(p, 0, 1); }; gaps.forEach(g => { const r = g.getBoundingClientRect(); step(+g.dataset.sea, (vh * .80 - (r.top - ft)) / (r.height * .74)); }); if (end) step(4, (vh * 1.5 - (end.getBoundingClientRect().top - ft)) / (vh * 1.36)); return x; };
-    const open = [hero, ...gaps, end].filter(Boolean), words = ft => { let c = 0; open.forEach(g => { const r = g.getBoundingClientRect(); c += Math.max(0, Math.min(r.bottom - ft, vh) - Math.max(r.top - ft, 0)) / vh; }); return 1 - E(c, .3, .8); };
+    const open = [hero, ...gaps, end].filter(Boolean), words = ft => { const h = stage.clientHeight || 1, H = frame ? h : Math.min(h, innerHeight); let c = 0, m = 0; open.forEach(g => { const r = g.getBoundingClientRect(), v = Math.max(0, Math.min(r.bottom - ft, H) - Math.max(r.top - ft, 0)); c += v / H; if (g === hero || g === end) m = Math.max(m, v / r.height); }); return 1 - E(Math.max(c, m), .84, .99); }; // the veil stays until the last line of the page has left
     // the words of the label step back while a line of the page still stands over them
     const clear = ft => { const h = hero ? hero.getBoundingClientRect() : null, a = h ? E((h.bottom - ft) / vh, .25, .55) : 0; let c = 0; [...gaps, end].filter(Boolean).forEach(g => { const r = g.getBoundingClientRect(); const v = Math.min(r.bottom - ft, vh) - Math.max(r.top - ft, 0); c = Math.max(c, v / (g === end ? Math.min(vh, r.height) : vh)); }); return Math.max(a, E(c, .86, .99)); };
-    gallery(wi, dir); drain(wi); const font = fontOf(wi), most = wi.classList.contains('boxed') ? .18 : tpl.dark ? .60 : .74;
+    gallery(wi, dir); drain(wi); const font = fontOf(wi), most = wi.classList.contains('boxed') ? .18 : tpl.dark ? .76 : .74;
     const art = artOf(wi, tpl, dir);
+    // the film did not come: its poster stays behind the page, blurred and veiled wherever there are words
+    const flat = () => { stage.append(veil); veil.classList.add('it-flat'); wi.classList.add('b3'); const on = frame ? scroller : window, set = () => { if (!wi.isConnected) { on.removeEventListener('scroll', set); window.removeEventListener('resize', set); return; } veil.style.opacity = (words(frame ? scroller.getBoundingClientRect().top : 0) * (most > .5 ? .90 : .45)).toFixed(3); }; on.addEventListener('scroll', set, { passive: true }); window.addEventListener('resize', set); set(); };
     const start = () => { if (!stage.isConnected) return; stage.append(veil); fl = FM.create(stage, { near: .585,
-      id: 'itr', va: tpl.va || '', poster: poster(tpl), art, petals: true, still: rm, from: 120, bg: tpl.p.bg, ready: () => requestAnimationFrame(() => wi.classList.add('b3')),
+      id: 'itr', va: tpl.va || '', poster: poster(tpl), art, petals: true, fail: flat, still: rm, from: 120, bg: tpl.p.bg, ready: () => requestAnimationFrame(() => wi.classList.add('b3')),
       skip: () => { if (fl && fl.ready() && (frame || document).querySelector('.op:not(.gone)')) return true; const r = stage.getBoundingClientRect(); return r.bottom <= 0 || r.top >= innerHeight; },
       tick(S, now, dt) {
         const ft = frame ? scroller.getBoundingClientRect().top : 0, t = ft - wi.getBoundingClientRect().top; vh = stage.clientHeight; seen = true;
@@ -20834,7 +20836,9 @@ window.WaadMajlis = {"lamp":{"lo":[-0.0563,0,-0.0676],"hi":[0.0667,0.1778,0.0554
     };
     const can = () => fl && fl.ready() && !rm && s < .10, spinTo = () => { if (!can() || tw) return; fl.turn(); const S = fl.state, a = S.spin == null ? 0 : S.spin % 1; S.spin = a; tw = { a, b: Math.ceil(a + .5), t: performance.now() }; S.gust = .35; };
     // the film waits behind the opening until the guest has touched it, so the opening has the line for itself
-    const op = (frame || document).querySelector('.op'), go = () => ready(font, textOf(wi.querySelector('.names'))).then(start); if (op && !op.classList.contains('go') && !rm) { let on = false; const g1 = () => { if (on) return; on = true; mo.disconnect(); go(); }, mo = new MutationObserver(() => { if (op.classList.contains('go')) setTimeout(g1, 900); }); mo.observe(op, { attributes: true, attributeFilter: ['class'] }); setTimeout(g1, 3200); } else setTimeout(go, 0);
+    const go = () => ready(font, textOf(wi.querySelector('.names'))).then(start);
+    // the opening is laid over the page only after this has run, so look for it a moment later
+    setTimeout(() => { const op = (frame || document).querySelector('.op:not(.gone)'); if (!op || op.classList.contains('go') || rm) return go(); let on = false; const g1 = () => { if (on) return; on = true; mo.disconnect(); clearInterval(iv); go(); }, mo = new MutationObserver(() => { if (op.classList.contains('gone')) g1(); else if (op.classList.contains('go')) setTimeout(g1, 900); }), iv = setInterval(() => { if (!op.isConnected) g1(); }, 700); mo.observe(op, { attributes: true, attributeFilter: ['class'] }); }, 0);
     if (hero) { let p = null; hero.addEventListener('pointerdown', e => { if (!e.target.closest('a,button')) { p = { x: e.clientX, y: e.clientY, side: false, a: 0, lx: e.clientX, lt: e.timeStamp }; if (can()) fl.turn(); } });
       hero.addEventListener('pointermove', e => { if (!p) return; const dx = e.clientX - p.x, dy = e.clientY - p.y; if (!p.side) { if (Math.abs(dy) > 10 && Math.abs(dy) > Math.abs(dx)) { p = null; return; } if (Math.abs(dx) < 8 || !can()) return; p.side = true; grab = true; tw = null; vel = 0; p.a = fl.state.spin == null ? 0 : fl.state.spin; p.x = e.clientX; try { hero.setPointerCapture(e.pointerId); } catch (x) {} } const dt = Math.max(8, e.timeStamp - p.lt) / 1000; vel = SC.lerp(vel, (e.clientX - p.lx) / stage.clientWidth * .62 / dt, .4); p.lx = e.clientX; p.lt = e.timeStamp; fl.state.spin = p.a + (e.clientX - p.x) / stage.clientWidth * .62; });
       const off = e => { if (p && !p.side && e.type === 'pointerup') spinTo(); if (p && p.side && e.timeStamp - p.lt > 90) vel = 0; p = null; grab = false; }; hero.addEventListener('pointerup', off); hero.addEventListener('pointercancel', off); }
