@@ -192,7 +192,7 @@ window.TABLE_SIZES=[["rose-wine",640,640],["rose-blush",560,560],["sprig-rose",3
   'use strict';
   const W = window.TW, T = window.TABLE, { src, im, esc } = W, $ = (s, r) => (r || document).querySelector(s), $$ = (s, r) => [...(r || document).querySelectorAll(s)], root = document.documentElement;
   const HOME = 'عائلة أبو خالد', keep = (k, v) => { try { if (v === undefined) return sessionStorage.getItem(k); sessionStorage.setItem(k, v); } catch (e) { /* التصفح الخاص */ } return null; };
-  let guest = keep('tawla-guest') || HOME;
+  const guest = HOME;
   const th = () => W.THEMES[W.now()], lazy = n => im(n).replace('<img', '<img loading="lazy"');
   const seats = n => n === 1 ? 'شخص واحد' : n === 2 ? 'شخصان' : n + (n < 11 ? ' أشخاص' : ' شخصاً');
 
@@ -210,7 +210,7 @@ window.TABLE_SIZES=[["rose-wine",640,640],["rose-blush",560,560],["sprig-rose",3
         <div class="tawla-ph"><div class="tawla-psc"><div class="tawla-chat"><p class="tawla-from">${esc(t.from)}</p><div class="tawla-bub"><p><span data-g></span>، ${esc(t.msg)}</p><span class="tawla-lk"><img src="${src(t.inv[0])}" alt="" loading="lazy" width="432" height="900"><b>${esc(t.link)}</b></span></div><i class="tawla-bar" aria-hidden="true"></i></div>
           <div class="tawla-inv"><img src="${src(t.inv[1])}" alt="الدعوة بعد فتحها" loading="lazy" width="432" height="900"><img class="tawla-shut" src="${src(t.inv[0])}" alt="الدعوة مغلقة" loading="lazy" width="432" height="900"><span class="tawla-pill">إلى <span data-g></span></span></div></div></div>
         <div class="tawla-log tawla-sheet"><h3>من سيحضر</h3><ul>${t.log.map(([n, k]) => `<li><span>${esc(n)}</span><i>${k || 'يعتذر'}</i></li>`).join('')}<li class="tawla-new"><span data-g></span><i>4</i></li></ul><p><span>المجموع</span><b class="tawla-sum"><i>${t.log.reduce((a, r) => a + r[1], 0)}</i><i>${t.log.reduce((a, r) => a + r[1], 4)}</i></b></p><small>مثال على دفتر الحضور</small></div>
-        <div class="tawla-face">${lazy(t.face)}<label><span>إلى</span><input id="tawla-guest" maxlength="20" autocomplete="off" enterkeyhint="done" value="${esc(guest)}" aria-label="اكتبوا اسم أحد ضيوفكم"></label></div>
+        <div class="tawla-face">${lazy(t.face)}<p><span>إلى</span><b>من نحب</b></p></div>
         <div class="tawla-pen">${lazy(t.pen)}</div>
         <div class="tawla-ans tawla-sheet"><b>بكل سرور</b><span>سنحضر، 4 من 4</span></div>
       </div></div></section>`;
@@ -254,8 +254,6 @@ window.TABLE_SIZES=[["rose-wine",640,640],["rose-blush",560,560],["sprig-rose",3
 
   let pen = 0; const ink = () => { if (pen++) return; const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = 'https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@700&display=swap'; document.head.append(l); }; // الخط الكامل حين يبدأ الزائر الكتابة فقط
   document.addEventListener('focusin', e => { if (e.target.matches('.tawla input')) ink(); });
-  document.addEventListener('input', e => { if (e.target.id !== 'tawla-guest') return; guest = e.target.value.trim() || HOME; keep('tawla-guest', guest); name(); });
-  document.addEventListener('keydown', e => { if (e.target.id === 'tawla-guest' && e.key === 'Enter') { e.target.blur(); go(1); } });
   const go = b => { const [a, h] = geo(); scrollTo({ top: scrollY + a + h * (b + .3) / 4, behavior: W.still ? 'auto' : 'smooth' }); };
   document.addEventListener('click', e => { const b = e.target.closest('[data-beat]'); if (b) go(+b.dataset.beat); });
   document.addEventListener('submit', e => { if (!e.target.matches('.tawla-knot')) return; e.preventDefault(); const v = $$('input', e.target).map(i => i.value.trim() || i.placeholder); keep('tw-names', JSON.stringify(v)); location.hash = '#/templates'; });

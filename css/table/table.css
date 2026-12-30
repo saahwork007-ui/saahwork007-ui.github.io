@@ -207,10 +207,11 @@ html:has(.tawla){scroll-behavior:smooth;overflow-x:clip;background:url(../../img
 .tawla-wst[data-b="1"] .tawla-w1{transform:rotate(-2deg)}.tawla-wst[data-b="2"] .tawla-w1{transform:rotate(7deg) translate(5%,-3%)}.tawla-wst[data-b="3"] .tawla-w1{transform:rotate(14deg) translate(-8%,8%)}
 .tawla-face{left:50%;top:50%;width:min(98cqw,650px);margin-left:max(-49cqw,-325px);aspect-ratio:4.7/3.5;margin-top:max(-36.5cqw,-242px);z-index:3;transform:rotate(-4deg);container-type:inline-size}
 .tawla-face img,.tawla-pen img{width:100%;height:auto}
-.tawla-face label{position:absolute;inset:26% 14% 24%;display:grid;align-content:center;justify-items:center;color:var(--tawla-fi);cursor:text}
+.tawla-face p{position:absolute;margin:0!important;inset:26% 14% 24%;display:grid;align-content:center;justify-items:center;color:var(--tawla-fi)}
 .tawla-face span{font:700 6cqw/1 "Aref Ruqaa",serif;opacity:.85}
-.tawla-face input,.tawla-two input{all:unset;box-sizing:border-box;width:100%;min-height:52px;text-align:center;font:700 max(18px,10.4cqw)/1.5 "Aref Ruqaa",serif;text-shadow:.015em .03em .03em rgba(0,0,0,.45);background:linear-gradient(currentColor,currentColor) 50% 96%/34% 1px no-repeat;transition:background-size .35s}
-.tawla-face input:hover{background-size:60% 1px}.tawla-face input:focus,.tawla-two input:focus{background-size:88% 2px}
+.tawla-face b{font:700 max(18px,12cqw)/1.5 "Aref Ruqaa",serif;text-shadow:.015em .03em .03em rgba(0,0,0,.45)}
+.tawla-two input{all:unset;box-sizing:border-box;width:100%;min-height:52px;text-align:center;font:700 max(18px,10.4cqw)/1.5 "Aref Ruqaa",serif;text-shadow:.015em .03em .03em rgba(0,0,0,.45);background:linear-gradient(currentColor,currentColor) 50% 96%/34% 1px no-repeat;transition:background-size .35s}
+.tawla-two input:focus{background-size:88% 2px}
 .tawla-pen{width:clamp(44px,11cqw,74px);left:13%;top:40%;z-index:4;transform:rotate(152deg)}
 .tawla-ph{left:50%;top:50%;height:96cqh;aspect-ratio:300/616;translate:-50% -50%;z-index:2;transform:translateY(130%) rotate(5deg);border-radius:46px;padding:9px;background:linear-gradient(145deg,#3b3533,#0f0d0d 28%,#0b0a0a 70%,#2d2826);box-shadow:0 2px 2px rgba(255,255,255,.25) inset,26px 38px 50px -14px var(--tawla-shade),10px 14px 18px -6px var(--tawla-shade)}
 .tawla-psc{position:relative;height:100%;border-radius:38px;overflow:hidden;background:#EFE6DA;container-type:inline-size}
@@ -273,7 +274,7 @@ html:has(.tawla){scroll-behavior:smooth;overflow-x:clip;background:url(../../img
 .tawla-pr0 img,.tawla-pr1 img,.tawla-tag img,.tawla-bow img{width:100%;height:auto}
 
 [data-theme=plan] .tawla-pr1{width:44px;rotate:72deg;top:-112px;right:54%}[data-theme=cloud] .tawla-pr1{width:92px;rotate:64deg;top:-74px;right:37%}
-:is([data-theme=eid],[data-theme=cloud]) .tawla-face :is(span,input){text-shadow:.015em .025em 0 rgba(255,255,255,.35)}
+:is([data-theme=eid],[data-theme=cloud]) .tawla-face :is(span,b){text-shadow:.015em .025em 0 rgba(255,255,255,.35)}
 
 /* بطاقات السعر معلّقة على خيط */
 .tawla-price{position:relative;max-width:1240px;margin:auto;padding:110px 0 40px;text-align:center}
