@@ -76,3 +76,5 @@ mukhattat*.webp: stills of our own scene (js/mukhattat3d.js); the five cut-and-f
 itr*.webp and img/film/itr*: a film of our own scene, modelled in code and rendered with Blender (Cycles); nothing downloaded.
 miraat*: stills of our own scene (js/miraat-hall.js, js/miraat3d.js); hall and light made in code and Blender, nothing downloaded.
 finjan*: stills of our own scene (js/finjan-kit.js, js/finjan3d.js); room and light made in code and Blender, nothing downloaded.
+
+eidiyya*.webp: stills of our own scene (js/eidiyya3d.js): the lane, swings, cakes, shoes, coin and handkerchief are models made in code for Waad (no external models or libraries).

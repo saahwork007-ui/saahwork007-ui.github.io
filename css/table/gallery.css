@@ -125,3 +125,7 @@
   .tawla-ct>div{flex-wrap:nowrap}.tawla-ct .tawla-btn{flex:1;padding-inline:8px;font-size:16px}.tawla-ct small{margin-top:4px;text-align:center}
 }
 @media(max-width:380px){.tawla-ct .tawla-btn{font-size:15px}}
+
+.tawla-live{position:absolute;inset:0 auto auto 0;width:360px;height:600px;max-width:none;border:0;transform-origin:0 0;pointer-events:none;opacity:0;transition:opacity .6s;z-index:3}
+.tawla-live.tawla-on{opacity:1}
+.tawla-it>a:not(:has(.tawla-eb)):has(.tawla-on) .tawla-who{visibility:hidden}

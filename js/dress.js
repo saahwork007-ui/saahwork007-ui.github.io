@@ -73,7 +73,7 @@ window.TABLE_SIZES=[["rose-wine",640,640],["rose-blush",560,560],["sprig-rose",3
   }
   // رأس واحد في كل الصفحات: القوالب، الأسعار، الأسئلة، وزر الأجواء. app.js يبقى كما هو
   let hand = '', from = '';
-  const dot = k => `<i style="--s1:${W.THEMES[k].sw[0]};--s2:${W.THEMES[k].sw[1]}"></i>`, late = W.preview ? [] : W.late || ['eid'];
+  const dot = k => `<i style="--s1:${W.THEMES[k].sw[0]};--s2:${W.THEMES[k].sw[1]}"></i>`, late = W.preview ? [] : W.late || [];
   function head() {
     const nav = $('.nav .wrap'); if (!nav) return; let m = $('.tawla-mood');
     if (!m) {

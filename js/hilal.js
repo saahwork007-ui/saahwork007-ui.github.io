@@ -8,6 +8,7 @@
   'use strict';
   const SC = window.WaadScene, H3 = window.WaadHilal3D, sm = (a, b, x) => { const t = SC.clamp((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); };
   const CSS = `
+  .wi.wi.st-hilal .hl-end .by a{display:inline-block;min-width:44px;padding:15px 8px;margin:-15px -8px;text-align:center}
   .wi.wi.st-hilal{overflow:clip;--gold:#F2C879;--gold2:#B9863C;--veil:color-mix(in srgb,var(--vl) 74%,transparent)}
   .st-hilal .hl-stage{position:sticky;top:0;height:100vh;height:100lvh;margin-bottom:-100vh;margin-bottom:-100lvh;z-index:0;overflow:hidden;background:var(--vl) var(--poster) 50% 50%/cover no-repeat;pointer-events:none}
   .st-hilal .hl-stage canvas{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .5s}.st-hilal .hl-stage canvas[data-ready]{opacity:1}
