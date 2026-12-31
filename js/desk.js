@@ -2723,7 +2723,7 @@ var qrcode = function() {
 
   function shell(cur, inner) {
     const W = window.Waad;
-    const links = [['', 'نظرة عامة'], ['invites', 'الدعوات'], ['orders', 'الطلبات', counts.orders], ['factory', 'مصنع القوالب'], ['cards', 'شكل القوالب'], ['site', 'محتوى الموقع'], ['settings', 'الإعدادات']];
+    const links = [['', 'نظرة عامة'], ['invites', 'الدعوات'], ['orders', 'الطلبات', counts.orders], ['factory', 'مصنع القوالب'], ['templates', 'إدارة القوالب'], ['site', 'محتوى الموقع'], ['settings', 'الإعدادات']];
     app.innerHTML = `<div class="dash"><aside class="side"><a class="logo" href="#/">${W.LOGO('#F4EFE6')}<span>وعد</span></a>
       ${links.map(l => `<a class="t" href="#/admin${l[0] ? '/' + l[0] : ''}"${cur === l[0] ? ' aria-current="page"' : ''}><span>${l[1]}</span>${l[2] ? `<span class="cnt">${l[2]}</span>` : ''}</a>`).join('')}
       <div class="foot">${API.mode === 'local' ? 'وضع تجريبي: البيانات في هذا المتصفح' : '<a href="#" data-logout style="color:#D8CFC1">تسجيل الخروج</a>'}</div></aside>
@@ -2743,7 +2743,8 @@ var qrcode = function() {
     if (a === 'guests') return guests(b);
     if (a === 'orders') return orders();
     if (a === 'factory') return factory(b);
-    if (a === 'cards') return cardsPage();
+    if (a === 'cards') return location.replace('#/admin/templates');   // its old address
+    if (a === 'templates') return window.WaadAdminTemplates.page(shell, contrastReport);
     if (a === 'settings') return settingsPage();
     if (a === 'site') return siteEditor();
     return overview();
@@ -2937,35 +2938,6 @@ var qrcode = function() {
       <td>${o.inviteId ? `<a class="btn sm" href="#/admin/edit/${esc(o.inviteId)}">فتح الدعوة</a>` : `<button class="btn sm pri" data-mk="${esc(o.id)}">إنشاء الدعوة</button>`}</td></tr>`).join('')}</tbody></table>` : '<p class="empty">لا طلبات بعد. الطلبات تصل من صفحة «اطلبوا دعوتكم».</p>'}</div>`);
     $$('[data-st]').forEach(s => s.addEventListener('change', async () => { await API.call('updateOrder', { id: s.dataset.st, status: s.value }); W.toast('تم التحديث'); }));
     $$('[data-mk]').forEach(b => b.addEventListener('click', async () => { const r = await API.call('orderToInvite', { id: b.dataset.mk }); location.hash = '#/admin/edit/' + r.id; }));
-  }
-
-  // ---------- which designs open with cards ----------
-  async function cardsPage() {
-    const W = window.Waad, { esc, $, $$ } = W;
-    const st = await API.call('getSettings', {});
-    const list = TP.CARD_STS.map(k => TP.list.find(t => t.st === k)).filter(Boolean);
-    const on = new Set(list.filter(t => TP.resolve(t.id).boxed).map(t => t.st));
-    shell('cards', `<div class="top"><div><h1 style="margin:0">شكل القوالب</h1><p class="muted" style="margin:0">لكل قالب: هل يظهر العدّ التنازلي والمناسبات بكارد أو بدون. يسري على كل نسخه اللونية، وعلى الدعوات التي لم تحدّد شكلاً خاصاً بها.</p></div><div class="acts"><button class="btn" data-copy>نسخ الاختيارات</button></div></div>
-      <div class="ed"><div id="crList">${list.map(t => `<div class="panel" style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:10px 14px;margin-bottom:8px"><b style="flex:1">${esc(t.name)}</b>${[[0, 'بدون كارد'], [1, 'بكارد']].map(([v, l]) => `<button type="button" class="btn sm" data-st="${t.st}" data-v="${v}">${l}</button>`).join('')}<button type="button" class="btn sm ghost" data-see="${t.st}">معاينة</button></div>`).join('')}</div>
-      <div class="pv"><div id="crPhone"></div></div></div>`);
-    const P = W.phone($('#crPhone'));
-    const mark = () => $$('#crList [data-v]').forEach(b => { const sel = on.has(b.dataset.st) === (b.dataset.v === '1'); b.classList.toggle('pri', sel); b.setAttribute('aria-pressed', sel); });
-    const show = k => {
-      const t = list.find(x => x.st === k);
-      P.show(W.samplePayload(t.id), TP.resolve(t.id, null, { boxed: on.has(k) }), { skipOpening: true });
-      // bring the countdown into the phone's view without moving the dashboard itself
-      setTimeout(() => { const e = P.scr.querySelector('.wi [data-s=countdown]>.wrap') || P.scr.querySelector('.wi [data-s=events]>.wrap'); if (!e) return; let box = e.parentElement; while (box && box !== P.scr.parentElement && !(box.scrollHeight > box.clientHeight + 1 && /auto|scroll/.test(getComputedStyle(box).overflowY))) box = box.parentElement; if (box) { const r = box.getBoundingClientRect(); box.scrollTop += (e.getBoundingClientRect().top - r.top) / (r.height / box.offsetHeight || 1); } }, 1200);
-    };
-    $('#crList').addEventListener('click', async e => {
-      const b = e.target.closest('button'); if (!b) return;
-      if (b.dataset.see) return show(b.dataset.see);
-      on[b.dataset.v === '1' ? 'add' : 'delete'](b.dataset.st);
-      st.cards = TP.CARD_STS.filter(k => on.has(k));
-      mark(); show(b.dataset.st);
-      try { await API.call('saveSettings', st); await W.reloadPublic(); W.toast('تم الحفظ'); } catch (x) { W.toast(x.message); }
-    });
-    $('[data-copy]').addEventListener('click', () => W.copy('القوالب بكارد: ' + (list.filter(t => on.has(t.st)).map(t => `${t.name} (${t.st})`).join('، ') || 'ولا واحد')));
-    mark(); show(list[0].st);
   }
 
   // ---------- template factory ----------
@@ -3175,6 +3147,138 @@ var qrcode = function() {
 })();
 
 ;
+/* Team dashboard, #/admin/templates: every design of the gallery, and what the team may change in it. Nothing is saved before «حفظ»;
+   until then the draft is laid over the originals (WaadTemplates.setTpls), so the phone shows exactly what a visitor would get. */
+(function () {
+  'use strict';
+  const API = window.WaadAPI, TP = window.WaadTemplates, Core = window.WaadCore, clone = o => JSON.parse(JSON.stringify(o));
+  const TEXTS = [['headline', 'العنوان الكبير'], ['greeting', 'التحية'], ['hosts', 'الداعون'], ['intro', 'جملة الدعوة'], ['welcome', 'كلمة الترحيب', 1], ['verse', 'الآية أو العبارة', 1], ['story', 'حكايتنا', 1], ['closing', 'جملة الختام', 1]];
+  // the fields below change something visible in every design (measured: work/tests/tpl-fields.js), except the background of a dark one, which its
+  // painted scene owns: there the page says so instead of showing a dead field. The plain designs write the names in their title font (`d`)
+  const norm = s => String(s || '').toLowerCase().replace(/[\u064B-\u065F\u0670\u0640]/g, '').replace(/[أإآٱ]/g, 'ا').replace(/ة/g, 'ه').replace(/ى/g, 'ي');
+  const CSS = `.tpm-bar{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:12px}.tpm-bar .in{flex:1 1 150px;width:auto;margin:0}
+.tpm-l{list-style:none;margin:0;padding:0}.tpm{background:var(--paper);border:1px solid var(--line);border-radius:14px;margin-bottom:10px}.tpm.off .tpm-h img{opacity:.4;filter:grayscale(1)}
+.tpm-h{display:grid;grid-template-columns:54px minmax(0,1fr) auto;gap:4px 12px;align-items:center;padding:10px 12px}.tpm-h>img{width:54px;height:90px;object-fit:cover;border-radius:8px;background:var(--line)}
+.tpm-h b{font-size:17px}.tpm-h small{display:block;color:var(--mu);font-size:13px;line-height:1.5}.tpm-h .chip{font-size:12px}
+.tpm-a{display:flex;gap:6px;align-items:center;flex-wrap:wrap;justify-content:flex-end}.tpm-a .btn,.tpm-f .btn{min-height:44px;min-width:44px;padding:0 12px}.tpm-a [aria-pressed=true]{background:#2E5E45;color:#fff;border-color:#2E5E45}
+.tpm-f{border-top:1px solid var(--line);padding:6px 14px 16px}.tpm-f fieldset{border:0;padding:0;margin:14px 0 0;min-width:0}.tpm-f legend{font-weight:700;padding:0}.tpm-o{display:flex;flex-wrap:wrap;gap:4px 16px}.tpm-o label{display:flex;gap:8px;align-items:center;min-height:44px}.tpm-o input{width:20px;height:20px}
+.tpm-v{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}.tpm-no{background:#F3ECDD;border-radius:10px;padding:8px 12px;font-size:14px;margin:8px 0}.tpm-c{display:flex;gap:18px;flex-wrap:wrap}.tpm-c label{display:flex;align-items:center;gap:8px;min-height:44px}.tpm-c input{width:54px;height:44px;padding:2px}
+.tpm-save{position:sticky;bottom:0;z-index:5;display:flex;gap:10px;align-items:center;flex-wrap:wrap;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:10px 14px;box-shadow:0 -10px 30px -18px rgba(30,28,26,.5)}.tpm-save span{flex:1 1 160px}
+.tpm-wm{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}.tpm-wm i{height:120px;border-radius:12px;display:grid;place-items:center;font:700 22px Tajawal,sans-serif}.tpm-pv{margin-top:14px;display:flex;flex-direction:column;align-items:center;gap:10px}
+.tpm :is(button,input,select,textarea):focus-visible,.tpm-bar :focus-visible,.tpm-save :focus-visible{outline:3px solid #8A6A2B;outline-offset:2px}
+@media(max-width:560px){.tpm-h{grid-template-columns:54px minmax(0,1fr)}.tpm-a{grid-column:1/-1;justify-content:space-between}.tpm-a .btn{padding:0 9px;font-size:14px}}`;
+
+  let away = null;   // removes this page's guards against leaving with unsaved work
+
+  async function page(shell, contrastReport) {
+    if (away) away();
+    const W = window.Waad, { esc, $, $$ } = W, st = await API.call('getSettings', {}), pub = window.WAAD_TPLS || null, local = API.mode === 'local';
+    if (!$('#tpmCss')) { const s = document.createElement('style'); s.id = 'tpmCss'; s.textContent = CSS; document.head.append(s); }
+    // the originals, read before anything is laid over them
+    TP.setTpls(null); const O = TP.families(W.showcase(TP.list)).map(f => ({ id: f.id, name: f.name, st: f.members[0].st, desc: f.members[0].desc || '', ids: f.members.map(m => m.id), t: Object.fromEntries(f.members.map(m => [m.id, clone(TP.resolve(m.id))])) }));
+    const G = Object.fromEntries(O.map(f => [f.id, f])), HOME = {}, OCC0 = {}; O.forEach(f => { HOME[f.id] = W.homeOcc(f.ids[0]) || 'wedding'; OCC0[f.id] = Object.keys(Core.OCC).filter(k => f.ids.some(i => W.fitsOcc(i, k))); });
+    const blank = () => ({ f: {}, v: {}, order: [], mark: { on: true, text: '' } }), start = () => Object.assign(blank(), clone(st.tpls || pub || {})), cards0 = () => st.cards || (pub && pub.cards) || [];
+    let d = start(), cards = new Set(cards0()), open = '', ver = '', q = '', occ = '', stat = '', dirty = false;
+    const order = () => { const o = d.order.filter(id => G[id]); return o.length ? o.concat(O.map(f => f.id).filter(id => !o.includes(id))) : O.map(f => f.id); };
+    const of = id => d.f[id] || {}, name = f => of(f.id).name || f.name, occs = f => of(f.id).occ || OCC0[f.id], home = id => (of(id).occ && !of(id).occ.includes(HOME[id]) ? of(id).occ[0] : HOME[id]);
+    const own = f => !!(d.f[f.id] || f.ids.some(i => d.v[i]) || (f.st && cards.has(f.st))), hid = f => !!of(f.id).hide;
+    const out = () => { const x = clone(d); Object.entries(x.f).forEach(([id, y]) => { if (!G[id]) return; y.ids = G[id].ids; if (y.text) y.home = home(id); }); return Core.cleanTpls(x); };
+    const lay = () => { TP.setTpls(out()); TP.setCards([...cards]); };
+    // one field of one design: an empty value, or the original one, is no change at all
+    function put(id, k, v) { const x = d.f[id] = d.f[id] || {}; if (v === undefined || v === '' || v === false) delete x[k]; else x[k] = v; if (!Object.keys(x).length) delete d.f[id]; }
+
+    shell('templates', `<div class="top"><div><h1 style="margin:0">إدارة القوالب</h1><p class="muted" style="margin:0">ما يراه الزائر من كل تصميم: ظهوره وترتيبه واسمه ومناسباته ونصوصه وألوانه. ما تغيّرونه في الشكل يسري أيضاً على الدعوات القائمة التي لم تحدّد شكلاً خاصاً بها.</p></div></div>
+      ${local ? `<div class="tpm-no" data-local><b>الحفظ هنا في متصفحكم أنتم فقط.</b> زوّار الموقع لا يرون التعديل حتى يُنشر: احفظوا، ثم نزّلوا ملف التعديلات، وضعوه مكان <code dir="ltr">app/templates.config.json</code> وابنوا الموقع (أو أرسلوه لمن ينشره).</div>` : ''}
+      <details class="panel" id="tpmM"><summary><b>العلامة المائية على المعاينة</b></summary><p class="note">كلمات شفافة مائلة فوق كل معاينة قبل الاشتراك، ولا تظهر في الدعوة المنشورة. تذكّر الناظر أن هذه معاينة، ولا تمنع أحداً من التصوير أو النسخ.</p>
+        <div class="tpm-o"><label><input type="checkbox" data-mon${d.mark.on !== false ? ' checked' : ''}> ظاهرة على المعاينة</label></div><label class="fl" for="tpmT">نص العلامة</label><input class="in" id="tpmT" data-mt maxlength="40" value="${esc(d.mark.text || '')}" placeholder="معاينة · ${esc((window.BRAND || {}).name || st.brand)}"><div class="tpm-wm" aria-hidden="true"><i style="background-color:#FBF6EC;color:#1E1C1A">لين وكريم</i><i style="background-color:#171A2C;color:#F4EFE6">لين وكريم</i></div></details>
+      <div class="ed"><div><div class="tpm-bar" role="search"><input class="in" type="search" data-q placeholder="ابحثوا عن تصميم" aria-label="بحث"><select class="in" data-occ aria-label="المناسبة"><option value="">كل المناسبات</option>${Object.entries(Core.OCC).map(([k, o]) => `<option value="${k}">${esc(o.label)}</option>`).join('')}</select><select class="in" data-stat aria-label="الحالة"><option value="">كل الحالات</option><option value="on">ظاهر</option><option value="off">مخفي</option><option value="own">معدّل</option></select></div>
+        <p class="muted" role="status" data-say style="margin:0 0 8px"></p><ul class="tpm-l"></ul>
+        <div class="tpm-save"><span data-state role="status"></span><button type="button" class="btn sm" data-down>تنزيل التعديلات</button>${local && st.tpls ? '<button type="button" class="btn sm ghost" data-drop>رجوع إلى المنشور</button>' : ''}<button type="button" class="btn sm ghost" data-all>الكل للأصل</button><button type="button" class="btn pri" data-save>حفظ</button></div></div>
+      <div class="pv" id="tpmSide"><div class="tpm-pv" id="tpmPv"><div class="tpm-v" data-vers></div><div id="tpmPhone"></div><button type="button" class="btn sm" data-play>شاهدوا الافتتاحية</button></div></div></div>`);
+    const L = $('.tpm-l'), P = W.phone($('#tpmPhone')), pv = $('#tpmPv'), say = t => { $('[data-say]').textContent = t; };
+
+    const shown = () => { const w = norm(q).split(/\s+/).filter(Boolean); return order().map(id => G[id]).filter(f => (!occ || occs(f).includes(occ)) && (!stat || (stat === 'own' ? own(f) : hid(f) === (stat === 'off'))) && w.every(x => norm([name(f), f.name, f.id, of(f.id).desc || f.desc, ...f.ids.map(i => f.t[i].name)].join(' ')).includes(x))); };
+    const row = f => { const id = f.id, on = !hid(f), at = order().indexOf(id), n = O.length, b = (k, l, a, dis) => `<button type="button" class="btn sm" data-${k}="${id}" aria-label="${a} «${esc(name(f))}»"${dis ? ' disabled' : ''}>${l}</button>`;
+      return `<li class="tpm${on ? '' : ' off'}" data-id="${id}"><div class="tpm-h"><img src="img/g/${f.ids[0]}.webp" alt="" width="54" height="90" loading="lazy"><div><b>${esc(name(f))}</b> ${on ? '' : '<span class="chip">مخفي</span>'} ${own(f) ? '<span class="chip live">معدّل</span>' : ''}<small>${at + 1} من ${n} · ${f.ids.length === 1 ? 'لون واحد' : f.ids.length === 2 ? 'لونان' : f.ids.length + ' ألوان'}</small><small>${occs(f).map(k => esc(Core.OCC[k].label)).join('، ')}</small></div>
+        <div class="tpm-a"><button type="button" class="btn sm" data-eye="${id}" aria-pressed="${on}" aria-label="إظهار «${esc(name(f))}» في المعرض">${on ? 'ظاهر' : 'مخفي'}</button>${b('top', '⇈', 'إلى أول القائمة', !at)}${b('up', '↑', 'رفع', !at)}${b('dn', '↓', 'تنزيل', at === n - 1)}<button type="button" class="btn sm${open === id ? ' pri' : ''}" data-open="${id}" aria-expanded="${open === id}">${open === id ? 'إغلاق' : 'تعديل'}</button></div></div>${open === id ? form(f) : ''}</li>`; };
+    function form(f) {
+      const id = f.id, x = of(id), t0 = f.t[ver] || f.t[f.ids[0]], v = d.v[ver] || {}, p = v.p || {}, dark = !!t0.dark, big = t0.layout === 'luxe' ? 's' : 'd', fs = x.f || {}, h = home(id);
+      const sel = (k, list, l) => `<div><label class="fl" for="tpm_${k}">${l}</label><select class="in" id="tpm_${k}" data-font="${k}"><option value="">خط التصميم (${esc(t0.f[k] || t0.f.d)})</option>${list.filter(y => y !== (t0.f[k] || t0.f.d)).map(y => `<option${fs[k] === y ? ' selected' : ''}>${esc(y)}</option>`).join('')}</select></div>`;
+      return `<div class="tpm-f"><div data-slot></div><label class="fl" for="tpm_n">الاسم</label><input class="in" id="tpm_n" data-t="name" maxlength="40" value="${esc(x.name || f.name)}"><label class="fl" for="tpm_d">الوصف (لكل ألوانه)</label><textarea class="in" id="tpm_d" data-t="desc" maxlength="600">${esc(x.desc || f.desc)}</textarea>
+        <fieldset><legend>المناسبات التي يظهر فيها</legend><div class="tpm-o">${Object.entries(Core.OCC).map(([k, o]) => `<label><input type="checkbox" data-oc="${k}"${occs(f).includes(k) ? ' checked' : ''}> ${esc(o.label)}</label>`).join('')}</div></fieldset>
+        <fieldset><legend>العدّ التنازلي والمناسبات</legend>${f.st && TP.CARD_STS.includes(f.st) ? `<div class="tpm-v">${[[0, 'بدون كارد'], [1, 'بكارد']].map(([k, l]) => `<button type="button" class="btn sm${cards.has(f.st) === !!k ? ' pri' : ''}" data-card="${k}" aria-pressed="${cards.has(f.st) === !!k}">${l}</button>`).join('')}</div>` : '<p class="tpm-no">هذا التصميم مرسوم بشكل واحد، فلا خيار «بكارد أو بدون» فيه.</p>'}</fieldset>
+        <fieldset><legend>الألوان${f.ids.length > 1 ? ' — «' + esc(TP.resolve(ver).name) + '»' : ''}</legend>${f.ids.length > 1 ? '<p class="note">لكل لون من ألوان التصميم تعديله. اختاروا اللون من فوق المعاينة.</p>' : ''}<div class="tpm-c"><label><input type="color" data-col="accent" value="${p.accent || t0.p.accent}"> اللون المميز</label>${dark ? '' : `<label><input type="color" data-col="bg" value="${p.bg || t0.p.bg}"> الخلفية</label>`}</div>${dark ? '<p class="tpm-no" data-fixed>خلفية هذا اللون الداكن جزء من مشهده المرسوم، فلا تُعدَّل من هنا.</p>' : ''}<div data-contrast></div>${f.st ? '<p class="note">اللون يغيّر النصوص والأزرار والزخارف. المشهد المرسوم نفسه وصورة المعرض يبقيان كما هما.</p>' : '<p class="note">صورة المعرض تبقى بألوانها الأصلية حتى تُصوَّر من جديد.</p>'}</fieldset>
+        <fieldset><legend>الخطوط</legend><div class="row">${sel(big, big === 's' ? TP.FONTS_S : TP.FONTS_D, 'خط الأسماء والعناوين')}${sel('b', TP.FONTS_B, 'خط النص')}</div></fieldset>
+        <fieldset><legend>النصوص الجاهزة</legend><p class="note">تدخل في كل دعوة جديدة من هذا التصميم حين تكون مناسبتها «${esc(Core.OCC[h].label)}»؛ لبقية المناسبات نصوصها. الحقل الفارغ يعني النص الأصلي، والمعاينة الإنجليزية لا تتغير.</p>${TEXTS.map(([k, l, a]) => `<label class="fl" for="tpm_${k}">${l}</label>${a ? `<textarea class="in" id="tpm_${k}" data-x="${k}">${esc((x.text || {})[k])}</textarea>` : `<input class="in" id="tpm_${k}" data-x="${k}" value="${esc((x.text || {})[k])}">`}`).join('')}</fieldset>
+        <div class="acts" style="margin-top:16px"><button type="button" class="btn sm" data-orig${own(f) ? '' : ' disabled'}>رجّع الأصل</button></div></div>`;
+    }
+    const seat = () => { const s = $('[data-slot]', L); (s && matchMedia('(max-width:1000px)').matches ? s : $('#tpmSide')).append(pv); };
+    let pvFor = '';
+    function show(play) {
+      const f = G[open] || shown()[0]; pv.hidden = !f || (!open && matchMedia('(max-width:1000px)').matches); if (!f) return; if (!f.ids.includes(ver)) ver = f.ids[0]; lay(); const t = TP.resolve(ver);
+      $('[data-vers]').innerHTML = f.ids.length < 2 ? '' : f.ids.map(i => `<button type="button" class="btn sm${i === ver ? ' pri' : ''}" data-ver="${i}" aria-pressed="${i === ver}">${esc(TP.byId(i).name)}</button>`).join('');
+      const y = pvFor === ver ? P.scr.scrollTop : 0; pvFor = ver; if (!pv.hidden) { const o = home(f.id); P.show(W.samplePayload(ver, o === 'wedding' ? '' : o), t, { skipOpening: !play }); if (play) setTimeout(() => P.open(), 1500); else P.scr.scrollTop = y; }
+      const c = $('[data-contrast]', L); if (c && (d.v[ver] || {}).p) contrastReport(c, t); else if (c) c.innerHTML = '';
+    }
+    let wait; const later = () => { clearTimeout(wait); wait = setTimeout(() => show(), 450); };
+    const state = () => { $('[data-state]').textContent = dirty ? 'تعديلات لم تُحفظ بعد' : 'كل شيء محفوظ'; $('[data-save]').disabled = !dirty; };
+    const chips = f => { const r = $(`.tpm[data-id="${f.id}"]`, L); if (!r) return; const x = document.createElement('ul'); const o = open; open = ''; x.innerHTML = row(f); open = o; $('.tpm-h>div', r).replaceWith($('.tpm-h>div', x)); const b = $('[data-orig]', r); if (b) b.disabled = !own(f); };
+    const touch = () => { dirty = true; state(); if (G[open]) chips(G[open]); later(); };
+    function draw(keep) {
+      const S = shown(), y = scrollY; $('#tpmSide').append(pv); L.innerHTML = S.map(row).join(''); say(S.length === O.length ? `${O.length} تصميماً، الظاهر منها ${O.filter(f => !hid(f)).length}` : S.length ? `${S.length} من ${O.length} تصميماً` : 'لا تصميم يطابق هذا البحث'); seat(); state();
+      if (keep) { const b = $(keep, L); if (b) { (b.disabled ? $('[data-open]', b.closest('.tpm')) : b).focus({ preventScroll: true }); } scrollTo(scrollX, y); }
+    }
+    const samples = () => $$('.tpm-wm i').forEach(i => { const m = window.WaadInvite.markTile(d.mark.text || $('[data-mt]').placeholder); i.style.backgroundImage = d.mark.on === false ? 'none' : m.url; i.style.backgroundSize = m.w + 'px ' + m.h + 'px'; });
+
+    L.addEventListener('click', e => {
+      const b = e.target.closest('button'); if (!b || b.closest('#tpmPv')) return; const z = b.dataset;
+      if (z.open) { const was = open === z.open; open = was ? '' : z.open; ver = was ? '' : G[open].ids[0]; draw(`[data-open="${z.open}"]`); show(); if (!was) { const r = $(`.tpm[data-id="${open}"]`, L).getBoundingClientRect(); if (r.top < 0 || r.top > innerHeight * .5) scrollBy(0, r.top - 12); } return; }
+      if (z.eye) { put(z.eye, 'hide', !hid(G[z.eye])); if (O.every(hid)) { put(z.eye, 'hide', false); W.toast('يجب أن يبقى تصميم واحد ظاهراً على الأقل'); return; } dirty = true; draw(`[data-eye="${z.eye}"]`); return; }
+      const k = z.top ? 'top' : z.up ? 'up' : z.dn ? 'dn' : '';
+      if (k) { // past the next one in view, so a move is always visible under a filter too
+        const id = z[k], o = order(), S = shown().map(f => f.id), i = S.indexOf(id), to = k === 'top' ? o[0] : S[i + (k === 'up' ? -1 : 1)]; o.splice(o.indexOf(id), 1);
+        if (to && to !== id) o.splice(o.indexOf(to) + (k === 'dn' ? 1 : 0), 0, id); else if (k === 'up') o.unshift(id); else o.push(id);
+        d.order = O.every((f, j) => f.id === o[j]) ? [] : o; dirty = true; draw(`[data-${k}="${id}"]`); const r = $(`.tpm[data-id="${id}"]`, L).getBoundingClientRect(); if (k !== 'top' && (r.top < 60 || r.bottom > innerHeight - 80)) scrollBy(0, r.top - innerHeight / 3); say(`«${name(G[id])}» صار ${order().indexOf(id) + 1} من ${O.length}`); return;
+      }
+      const f = G[open]; if (!f) return;
+      if (z.card) { cards[z.card === '1' ? 'add' : 'delete'](f.st); dirty = true; draw(`[data-card="${z.card}"]`); show(); const c = P.scr; setTimeout(() => { const s = c.querySelector('.wi [data-s=countdown]'); if (s && c.isConnected) c.scrollTop = s.offsetTop; }, 900); }
+      else if ('orig' in z) { if (!confirm('إرجاع «' + name(f) + '» إلى أصله؟ يعود اسمه ووصفه ومناسباته ونصوصه وألوانه وخطوطه، ويظهر في المعرض. ترتيبه يبقى.')) return; delete d.f[f.id]; f.ids.forEach(i => delete d.v[i]); if (f.st) cards.delete(f.st); dirty = true; draw(`[data-open="${f.id}"]`); show(); }
+    });
+    L.addEventListener('input', e => {
+      const i = e.target, f = G[open], z = i.dataset; if (!f || i.closest('#tpmPv')) return; const id = f.id;
+      if (z.t) { const v = i.value.trim(); put(id, z.t, v === f[z.t] ? '' : v); }
+      else if (z.x) { const t = Object.assign({}, of(id).text); if (i.value.trim()) t[z.x] = i.value; else delete t[z.x]; put(id, 'text', Object.keys(t).length ? t : undefined); }
+      else if (z.oc) { const l = $$('[data-oc]:checked', L).map(x => x.dataset.oc); if (!l.length) { i.checked = true; W.toast('اختاروا مناسبة واحدة على الأقل، أو أخفوا التصميم'); return; } put(id, 'occ', l.join() === OCC0[id].join() ? undefined : l); }
+      else if (z.font) { const t = Object.assign({}, of(id).f); if (i.value) t[z.font] = i.value; else delete t[z.font]; put(id, 'f', Object.keys(t).length ? t : undefined); }
+      else if (z.col) { const p = Object.assign({}, (d.v[ver] || {}).p); if (i.value.toLowerCase() === f.t[ver].p[z.col].toLowerCase()) delete p[z.col]; else p[z.col] = i.value; if (Object.keys(p).length) d.v[ver] = { p }; else delete d.v[ver]; }
+      else return; touch();
+    });
+    pv.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.ver) { ver = b.dataset.ver; draw(); show(); const n = $(`[data-ver="${ver}"]`); if (n) n.focus({ preventScroll: true }); } else if ('play' in b.dataset) show(true); });
+    const bar = $('.tpm-bar'); bar.addEventListener('input', e => { const z = e.target.dataset; if ('q' in z) q = e.target.value; else if ('occ' in z) occ = e.target.value; else stat = e.target.value; open = ''; draw(); show(); });
+    $('#tpmM').addEventListener('input', e => { if ('mon' in e.target.dataset) d.mark.on = e.target.checked; else d.mark.text = e.target.value.trim(); dirty = true; state(); samples(); });
+
+    // leaving with unsaved work: the browser's own question for a closed tab, ours for a link or the back button
+    const here = location.hash, unload = e => { if (dirty) { e.preventDefault(); e.returnValue = ''; } };
+    const go = () => { if (location.hash === here) return true; if (dirty && !confirm('عندكم تعديلات لم تُحفظ. هل تتركون الصفحة من دون حفظ؟')) { history.pushState(null, '', here); return false; } dirty = false; away(); return true; };
+    const fit = matchMedia('(max-width:1000px)'), turn = () => { seat(); show(); };
+    away = () => { away = null; clearTimeout(wait); removeEventListener('beforeunload', unload); window.WaadLeave = null; fit.removeEventListener('change', turn); const own = window.WAAD_TPLS || {}, s = W.settings; TP.setTpls(s.tpls || window.WAAD_TPLS); TP.setCards(s.cards || own.cards); };
+    addEventListener('beforeunload', unload); window.WaadLeave = go; fit.addEventListener('change', turn);
+
+    async function save(tpls, list) {
+      try { await API.call('saveSettings', Object.assign(await API.call('getSettings', {}), { tpls, cards: list })); st.tpls = tpls; st.cards = list; await W.reloadPublic(); dirty = false; state(); return true; }
+      catch (x) { W.toast(/quota/i.test(x.message) ? 'مساحة المتصفح امتلأت، فلم يُحفظ التعديل' : x.message); return false; }
+    }
+    const list = () => TP.CARD_STS.filter(k => cards.has(k));
+    $('[data-save]').addEventListener('click', async () => { if (await save(out(), list())) W.toast(local ? 'حُفظ في هذا المتصفح. لينشر للزوار: نزّلوا التعديلات' : 'تم الحفظ. الموقع محدّث'); });
+    $('[data-down]').addEventListener('click', () => { W.download('templates.config.json', JSON.stringify(Object.assign(out(), { cards: list() }), null, 2) + '\n', 'application/json'); if (dirty) W.toast('الملف فيه ما على الشاشة، والتعديلات لم تُحفظ بعد'); });
+    $('[data-all]').addEventListener('click', () => { if (!confirm('إرجاع كل التصاميم والترتيب والعلامة المائية إلى الأصل؟ لا يُحفظ قبل «حفظ».')) return; d = blank(); cards = new Set(); open = ver = ''; dirty = true; $('[data-mon]').checked = true; $('[data-mt]').value = ''; samples(); draw(); show(); });
+    const drop = $('[data-drop]'); if (drop) drop.addEventListener('click', async () => { if (!confirm('حذف تعديلات القوالب المحفوظة في هذا المتصفح والرجوع إلى ما يراه الزوار؟')) return; if (await save(null, null)) page(shell, contrastReport); });
+    samples(); draw(); show();
+  }
+  window.WaadAdminTemplates = { page };
+})();
+
+;
 /* Waad customise page: after choosing a template the customer fills in their invitation step by step
    and sees it live in a phone. The draft stays on their device until they send the order. */
 (function () {
@@ -3214,12 +3318,12 @@ var qrcode = function() {
   function page(app, id, q) {
     const W = window.Waad, { esc, $, $$ } = W;
     const tpl0 = W.tplOf(id);
-    if (!tpl0 || tpl0.id !== id && !W.allTemplates().some(t => t.id === id)) { location.replace('#/templates'); return; }
+    if (!tpl0 || tpl0.off || tpl0.id !== id && !W.allTemplates().some(t => t.id === id)) { location.replace('#/templates'); return; }
     const KEY = 'waad-design-' + id;
     const occQ = Core.OCC[q.get('o')] ? q.get('o') : '';
     const fresh = () => {
       const d = Core.blankInvite(id); TP.applyDefaults(d, W.tplOf(id));
-      const o0 = occQ || W.homeOcc(id); if (o0 && o0 !== 'wedding') Core.applyOccasion(d, o0);
+      const o0 = occQ || W.homeOcc(id); if (o0 && o0 !== 'wedding') Core.applyOccasion(d, o0); Core.tplTexts(TP.tpls, d);
       d.overrides = {}; d.photos = (d.photos || []).filter(u => !/^img\/demo\//.test(u));
       return d;
     };
@@ -3269,13 +3373,13 @@ var qrcode = function() {
     const tpl = () => W.tplOf(id, cur.overrides);
     const preview = withOpening => {
       if (innerWidth < 980) return; // phones: the preview opens on demand
-      lastPl = payload(); P.show(lastPl, tpl(), { skipOpening: !withOpening }); markPhotos(P.scr);
+      lastPl = payload(); P.show(lastPl, tpl(), { skipOpening: !withOpening, mark: W.markText() }); markPhotos(P.scr);
     };
     const later = debounce(() => { preview(false); save(); }, 450);
     function full() {
       const box = $('.cz-full'); box.hidden = false; document.body.classList.add('cz-lock');
       lastPl = payload(); markPhotos(box);
-      INV.render(box.querySelector('.inv-root'), lastPl, tpl(), { preview: true, onRsvp: async a => { W.toast('هذه معاينة: الرد لا يُحفظ'); return { rsvp: a }; }, onWish: async () => { W.toast('هذه معاينة'); } });
+      INV.render(box.querySelector('.inv-root'), lastPl, tpl(), { preview: true, mark: W.markText(), onRsvp: async a => { W.toast('هذه معاينة: الرد لا يُحفظ'); return { rsvp: a }; }, onWish: async () => { W.toast('هذه معاينة'); } });
     }
     function closeFull() { const box = $('.cz-full'); box.hidden = true; box.querySelector('.inv-root').innerHTML = ''; window.WaadFX.closeOpening(); document.body.classList.remove('cz-lock'); }
 
