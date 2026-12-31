@@ -91,7 +91,7 @@ html:has(.tawla-p){background:url(../../img/t/linen.webp) 0 0/460px,var(--tawla-
 /* لوحة المضيف: دفتر، وعلاماته من أعلى */
 .tawla-p .demo{background:none;padding:0;margin-bottom:6px;color:var(--tawla-mu)}
 .tawla-p .top h1{font:700 clamp(40px,5vw,64px)/1.3 "Aref Ruqaa",serif;color:var(--tawla-accent)}
-.tawla-p .tabs{gap:3px;margin:22px 14px -14px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;position:relative}
+.tawla-p .tabs{gap:3px;margin:22px 14px -14px;flex-wrap:nowrap;overflow:auto hidden;scrollbar-width:none;position:relative}
 .tawla-p .tabs::-webkit-scrollbar{display:none}
 .tawla-p .tabs button{flex:none;min-height:54px;padding:4px 18px 12px;border:0;border-radius:8px 8px 0 0;background:color-mix(in srgb,var(--tawla-sheetc) 78%,#a8896c);color:#4E2A2A;font-size:16px}
 .tawla-p .tabs button[aria-selected=true]{background:var(--tawla-sheetc);color:var(--tawla-pa);box-shadow:inset 0 4px var(--tawla-pa)}

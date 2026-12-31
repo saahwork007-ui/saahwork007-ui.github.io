@@ -4487,7 +4487,7 @@ const NM = (d, mid, e) => { const f = e || (x => x); const C = window.WaadCore; 
   function render(root, pl, tpl, opts) {
     const L = window.WaadLoad, d0 = pl && pl.data, work = !!(d0 && d0.occasion === 'project' && d0.project), turn = root._wiTurn = {};
     if (!L || !L.missing(tpl, work).length) return draw(root, pl, tpl, opts);
-    if (!root.firstElementChild) root.innerHTML = `<div class="wi-wait" role="status" style="min-height:100vh;display:grid;place-content:center;background:${tpl.p.bg};color:${tpl.p.ink}"><span style="font:500 17px/1.7 Tajawal,sans-serif;opacity:.8">نفتح الدعوة…</span></div>`;
+    if (!root.firstElementChild) root.innerHTML = `<div class="wi-wait wl-w" role="status" style="min-height:100vh;display:grid;place-content:center;background:${tpl.p.bg};color:${tpl.p.ink}"><span style="font:500 17px/1.7 Tajawal,sans-serif;opacity:.8">نفتح الدعوة…</span></div>`;
     L.design(tpl, work).then(() => { if (root._wiTurn === turn && root.isConnected) draw(root, pl, tpl, opts); }, () => {
       if (root._wiTurn === turn && root.isConnected) root.innerHTML = '<div class="err-page"><div><p>تعذّر تحميل الدعوة. تأكدوا من الاتصال.</p><button type="button" class="btn pri" onclick="location.reload()">حاولوا مرة أخرى</button></div></div>';
     });
@@ -5546,7 +5546,7 @@ const fl = d.showFlora === false ? null : window.WaadTemplates.flora(tpl);
     // pages that need more than an invitation does (js/load.js)
     const L = window.WaadLoad, more = [...(/^(order|customize|h)$/.test(a) ? ['dress'] : []), ...(/^(admin|customize|h)$/.test(a) ? ['desk'] : [])];
     if (more.length) {
-      const here = location.hash; app.innerHTML = '<div class="err-page"><p>جاري التحميل…</p></div>';
+      const here = location.hash; app.innerHTML = '<div class="err-page wl-w"><p>جاري التحميل…</p></div>';
       try { await Promise.all(more.map(L.group)); if (a === 'customize' && b) await L.design(tplOf(b)); }
       catch (e) { app.innerHTML = '<div class="err-page"><div><p>تعذّر تحميل الصفحة. تأكدوا من الاتصال.</p><button type="button" class="btn pri" onclick="location.reload()">حاولوا مرة أخرى</button></div></div>'; return; }
       if (location.hash !== here) return;

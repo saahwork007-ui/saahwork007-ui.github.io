@@ -9,7 +9,7 @@
   .wi.wi.st-itr{overflow:clip;--sheen:color-mix(in srgb,var(--rim) 13%,transparent);--rim:var(--ln3,#D9A184);--hl:color-mix(in srgb,var(--rim) 55%,transparent);--glass:color-mix(in srgb,var(--card) 94%,transparent);--veil:color-mix(in srgb,var(--vl,var(--so)) 95%,transparent)}
   .st-itr .it-stage{position:sticky;top:0;height:100vh;height:100lvh;margin-bottom:-100vh;margin-bottom:-100lvh;z-index:0;overflow:hidden;background:var(--bg) var(--poster) 50% 50%/cover no-repeat;pointer-events:none}
   /* the still picture behind the live one, for the moment before it is ready and for devices without WebGL */
-  @media(min-aspect-ratio:31/50){.st-itr .it-stage{background-image:var(--wide)}}
+  @media(min-aspect-ratio:31/50){.st-itr .it-stage{background-image:var(--wide)}.st-itr.it-bare .it-stage{background-image:var(--poster);background-size:auto 100%}}
   @media(min-aspect-ratio:16/9) and (min-height:540px){.wi.wi.st-itr:not(.in-frame) :is(.st-hero,.it-end){--fh:56.25vw;--fo:calc(28.125vw - 50lvh)}}
   /* a phone on its side: the film comes nearer (film.js, near), so that the label can be read */
   @media(min-aspect-ratio:6/5) and (max-height:539px){.wi.st-itr:not(.in-frame) .it-stage{background-size:auto 160%;background-position:50% 62.7%}.wi.wi.st-itr:not(.in-frame) :is(.st-hero,.it-end){--fh:160lvh;--fo:37.6lvh}.wi.wi.wi.st-itr:not(.in-frame) .st-hero .lx-to{top:10px}}
@@ -209,7 +209,7 @@
     gallery(wi, dir); drain(wi); const font = fontOf(wi), most = wi.classList.contains('boxed') ? .18 : tpl.dark ? .76 : .74;
     const art = artOf(wi, tpl, dir);
     // the film did not come: its poster stays behind the page, blurred and veiled wherever there are words
-    const flat = () => { stage.append(veil); veil.classList.add('it-flat'); const on = frame ? scroller : window, set = () => { if (!wi.isConnected) { on.removeEventListener('scroll', set); window.removeEventListener('resize', set); return; } veil.style.opacity = (words(frame ? scroller.getBoundingClientRect().top : 0) * (most > .5 ? .90 : .45)).toFixed(3); }; on.addEventListener('scroll', set, { passive: true }); window.addEventListener('resize', set); set(); };
+    const flat = () => { stage.append(veil); veil.classList.add('it-flat'); wi.classList.add('it-bare'); const on = frame ? scroller : window, set = () => { if (!wi.isConnected) { on.removeEventListener('scroll', set); window.removeEventListener('resize', set); return; } veil.style.opacity = (words(frame ? scroller.getBoundingClientRect().top : 0) * (most > .5 ? .90 : .45)).toFixed(3); }; on.addEventListener('scroll', set, { passive: true }); window.addEventListener('resize', set); set(); };
     const start = () => { if (!stage.isConnected) return; stage.append(veil); fl = FM.create(stage, { near: .585,
       id: 'itr', va: tpl.va || '', poster: poster(tpl), art, petals: true, fail: flat, still: rm, from: 120, bg: tpl.p.bg, ready: () => requestAnimationFrame(() => wi.classList.add('b3')),
       skip: () => { if (fl && fl.ready() && (frame || document).querySelector('.op:not(.gone)')) return true; const r = stage.getBoundingClientRect(); return r.bottom <= 0 || r.top >= innerHeight; },

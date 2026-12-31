@@ -88,7 +88,7 @@ window.TABLE_SIZES=[["rose-wine",640,640],["rose-blush",560,560],["sprig-rose",3
   const late = W.preview ? [] : T.occ.filter(o => o.soon).map(o => o.theme), THEMES = W.THEMES = Object.fromEntries(Object.entries(W.THEMES).filter(([k]) => !late.includes(k)));
   if (!W.preview) T.occ = T.occ.filter(o => !o.soon); if (!THEMES[root.dataset.theme]) root.dataset.theme = 'rose';
   const now = () => THEMES[root.dataset.theme] ? root.dataset.theme : 'rose';
-  let show = 0, cur = 'wedding';
+  let show = 0, cur = 'wedding'; const later = window.WaadLoad && WaadLoad.later || (f => f());
 
   const o = (html, x, y, w, r, d, z, dl, fx, fy) => `<div class="tawla-o" data-d="${d}" style="--x:${x}%;--y:${y}%;--w:${w}%;z-index:${z}"><div class="tawla-in" style="--dl:${dl}ms;--fx:${fx || 0}px;--fy:${fy || -50}px;rotate:0deg"><div style="rotate:${r}deg">${html}</div></div></div>`;
   // في المعرض لا تُبنى الواجهة ولا تُحمّل صورها قبل الرجوع إليها
@@ -107,11 +107,11 @@ window.TABLE_SIZES=[["rose-wine",640,640],["rose-blush",560,560],["sprig-rose",3
       o(`<div class="tawla-env">${im(t.env[0], 1)}<div class="tawla-cds"><div class="tawla-cd tawla-c0" style="--up:-39%;--cr:${phone.matches ? -9 : -15}deg">${im(t.env[2])}<div class="tawla-f">${c[0]}</div></div><div class="tawla-cd tawla-c1" style="--up:-22%;--cr:7deg">${im(t.env[2])}<div class="tawla-f">${c[1]}</div></div></div>${im(t.env[1], 1)}</div>`, phone.matches ? 30 : 26, 58, 60, phone.matches ? -9 : -13, 10, 2, 0, -60, 60)
       + (t.glow ? o(im(t.glow).replace('<img', '<img class="tawla-glow"'), phone.matches ? 16 : 12, phone.matches ? 82 : 82, 190, 0, 1, 1, 500, 0, 1) : '')
       + t.set.map((a, i) => o(im(a[0]), ...(phone.matches ? a[9] : a.slice(1, 4)), a[4], a[5], a[6], 180 + i * 130, a[7], a[8])).join('')
-      + o(`<button type="button" class="tawla-phone" aria-label="افتحوا الدعوة على الجوال"><span class="tawla-scr"><img class="tawla-op" src="${src('s-' + s + '-1')}" alt="الدعوة بعد فتحها" width="540" height="1140"><img class="tawla-cl" src="${src('s-' + s + '-0')}" alt="الدعوة قبل فتحها" width="540" height="1140" fetchpriority="high"></span></button>`, 63, 50, 44, 0, 18, 6, 60, 0, -30)
+      + o(`<button type="button" class="tawla-phone" aria-label="افتحوا الدعوة على الجوال"><span class="tawla-scr"><img class="tawla-op" alt="الدعوة بعد فتحها" width="540" height="1140"><img class="tawla-cl" src="${src('s-' + s + '-0')}" alt="الدعوة قبل فتحها" width="540" height="1140" fetchpriority="high"></span></button>`, 63, 50, 44, 0, 18, 6, 60, 0, -30)
       + o(`<div class="tawla-mk">${im(t.seal)}${BRAND.mark('#fff', '#fff')}</div>`, 44, t.sy || 11, 19, -8, 34, 8, 620, 0, -140)
       + o(`<span class="tawla-slip"><i></i>هكذا يصلكم تأكيد الحضور</span>`, phone.matches ? 75 : 93, 15, 28, 3, 42, 40, 800, 40, -30)
       + o(`<span class="tawla-slip"><b>${T.total}</b>${count(T.total).replace(/^\d+ /, '')} ${T.total % 100 > 10 ? 'متحركاً' : T.total % 100 > 2 ? 'متحركة' : 'متحرك'}</span>`, phone.matches ? 38 : 40, 99, 26, -3, 42, 40, 900, -40, 30);
-    $('.tawla-rib img').src = src(t.ribbon); if (W.home) W.home(); layers = $$('.tawla-o'); room(); opening();
+    const op = $('.tawla-op'); later(() => { op.src = src('s-' + s + '-1'); $('.tawla-rib img').src = src(THEMES[now()].ribbon); }); if (W.home) W.home(); layers = $$('.tawla-o'); room(); clearTimeout(t1); clearTimeout(t2); later(() => opening());
   }
   // الدعوة داخل الجوال تُفتح، ثم تأتي التي بعدها
   let t1, t2; const pic = n => { const i = new Image(); i.src = n; return i.decode ? i.decode().catch(() => 0) : Promise.resolve(); };
@@ -183,6 +183,7 @@ window.TABLE_SIZES=[["rose-wine",640,640],["rose-blush",560,560],["sprig-rose",3
   $$('[data-brand]').forEach(b => { b.innerHTML = BRAND.lockup(); });
   W.fit = k => change(THEMES[k] ? k : mine); W.now = now; W.still = still; W.phone = phone; W.count = count; W.esc = v => String(v).replace(/[&<>"]/g, c => '&#' + c.charCodeAt(0) + ';');
   W.show = () => { if (stale) stage(); if (now() !== mine) change(mine, null, () => mark(THEMES[mine].occ)); else mark(THEMES[mine].occ); measure(); }; W.paper = () => root.style.setProperty('--tawla-sheet', W.url(THEMES[now()].sheet));
+  if (root.classList.contains('wl-on')) later(() => { mark(cur); measure(); });
   stage(); mark(THEMES[now()].occ); measure(); addEventListener('load', () => { measure(); room(); }); if (document.fonts) document.fonts.ready.then(room);
 })();
 
@@ -224,11 +225,13 @@ window.TABLE_SIZES=[["rose-wine",640,640],["rose-blush",560,560],["sprig-rose",3
   }
   // خيط البطاقات: لكل بطاقة قطعتها منه، فتمرّ عروتها حوله: نصفها خلفه ونصفها أمامه
   const string = (i, n) => { const d = 'M0 22C25 22 30 40 49 40S75 22 100 22', p = (i ? '' : 'M400 -30C220 0 150 22 100 22') + d + (i === n - 1 ? 'M0 22C-50 22 -120 0 -300 -30' : ''); return `<svg class="tawla-string" viewBox="0 0 100 60" preserveAspectRatio="none" aria-hidden="true"><path d="${p}"/><path d="${p}"/></svg>`; };
-  const cord = (d, c) => `<svg class="tawla-loop ${c || ''}" viewBox="0 -60 460 64" aria-hidden="true"><path d="${d}"/><path d="${d}"/></svg>`;
+  const cord = (d, c) => `<svg class="tawla-loop ${c || ''}" viewBox="0 -60 460 64" aria-hidden="true">${`<path d="${d}"/>`.repeat(3)}</svg>`;
+  // one cord: out of the ring, up in front of the line, over it and down behind it. The front half lies over the line, the whole of it under
+  const FRONT = 'M228 165C226 150 225 138 223 118C220 80 215 40 216 8C216 -16 217 -40 226 -40', BACK = 'C235 -40 238 -16 239 8C241 40 242 80 240 118C239 138 237 150 235 165';
   function price() {
     const t = th();
     return `<section class="tawla-price" id="tawla-pricing" aria-labelledby="tawla-prh"><h2 id="tawla-prh">تدفعون مرة واحدة، والضيوف بلا حد</h2><p class="tawla-sub">لا دفع الآن: نتفق أولاً، ثم نبدأ.</p>
-      <ul class="tawla-tags">${T.packages.map((k, i) => `<li${i === 1 ? ' class="tawla-main"' : ''} style="--i:${i}"><div class="tawla-tag">${lazy(t.tag)}${cord('M226 -38C238 -38 236 -14 232 3')}<div><h3>${esc(k.name)}</h3><p class="tawla-amt" dir="ltr">${esc(T.currency || '$')}${esc(k.price)}</p><ul>${(T.feats[i] || []).map(f => `<li>${esc(f)}</li>`).join('')}</ul><a class="tawla-btn tawla-small${i === 1 ? '' : ' tawla-line'}" href="${W.live}#/order?p=${esc(k.id)}">${i === 1 ? 'نبدأ بهذه' : 'اختاروها'}</a></div></div>${string(i, T.packages.length)}${cord('M220 3C216 -14 214 -38 226 -38', 'tawla-hook')}</li>`).join('')}</ul></section>`;
+      <ul class="tawla-tags">${T.packages.map((k, i) => `<li${i === 1 ? ' class="tawla-main"' : ''} style="--i:${i}"><div class="tawla-tag">${lazy(t.tag)}${cord(FRONT + BACK)}<div><h3>${esc(k.name)}</h3><p class="tawla-amt" dir="ltr">${esc(T.currency || '$')}${esc(k.price)}</p><ul>${(T.feats[i] || []).map(f => `<li>${esc(f)}</li>`).join('')}</ul><a class="tawla-btn tawla-small${i === 1 ? '' : ' tawla-line'}" href="${W.live}#/order?p=${esc(k.id)}">${i === 1 ? 'نبدأ بهذه' : 'اختاروها'}</a></div></div>${string(i, T.packages.length)}${cord(FRONT, 'tawla-hook')}</li>`).join('')}</ul></section>`;
   }
   const faq = () => !FAQ().length ? '' : `<section class="tawla-faq" id="tawla-faqs" aria-labelledby="tawla-fh"><div><h2 id="tawla-fh">أسئلة قبل أن تبدؤوا</h2><div class="tawla-fpen" aria-hidden="true">${lazy(th().pen)}</div></div><div class="tawla-sheet tawla-qs">${FAQ().map(f => `<details><summary>${esc(f.q)}</summary><p>${esc(f.a)}</p></details>`).join('')}</div></section>`;
   function last() {
@@ -243,7 +246,7 @@ window.TABLE_SIZES=[["rose-wine",640,640],["rose-blush",560,560],["sprig-rose",3
     if (th().names.length < 2) $('.tawla-last .tawla-btn').textContent = 'شاهدوه على التصاميم';
     st = $('.tawla-wst'); name(); beat = -1; follow();
     if (io) io.disconnect(); io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('tawla-in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -18% 0px' }); $$('.tawla-price,.tawla-prog,.tawla-last', box).forEach(e => io.observe(e));
-    const g = $('.tawla-tags'); if (W.phone.matches) g.scrollLeft = -(g.scrollWidth - g.clientWidth) / 2;
+    const g = $('.tawla-tags'), mid = () => { if (W.phone.matches) g.scrollLeft = -(g.scrollWidth - g.clientWidth) / 2; follow(); }; mid(); if (document.documentElement.classList.contains('wl-on')) WaadLoad.later(mid);
   };
   const name = () => $$('[data-g]', box).forEach(e => { e.textContent = guest; });
   $('#tawla-foot').innerHTML = `<a class="tawla-logo" href="#">${window.BRAND.lockup()}</a><nav aria-label="روابط الموقع"><a href="#/templates">كل التصاميم</a><a href="#tawla-way">كيف تصل الدعوة</a><a href="#tawla-pricing">الأسعار</a><a href="#tawla-faqs">الأسئلة</a><a href="${W.live}#/admin">دخول الفريق</a></nav>`;
