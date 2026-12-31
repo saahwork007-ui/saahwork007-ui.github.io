@@ -246,13 +246,13 @@
       put(M.horse, [1.55, 0, -.42], turn(2.6)); put(M.horse, [3.75, 0, .5], turn(-2.2));
       const gy = STEP < 0 ? 0 : -DROP; put(M.popper, [STEP + .34, gy + .0, .3], turn(0)); put(M.popper, [STEP + .36, gy, -.3], turn(1)); 
       // two boat swings, as slow as their ropes make them (the whole world runs at half speed)
-      [[3.35, .46, A, 0], [4.05, -.5, A * .8, 2.2]].forEach(([x, z, a, ph]) => { const sw = RL.swing(t, L, a, ph), co = Math.cos(sw), si = Math.sin(sw); put(M.swing, [x, 1.62, z], [.7, 0, 0, 0, .7 * co, .7 * si, 0, -.7 * si, .7 * co]); });
+      [[3.35, .46, A, 0], [4.05, -.5, A * .8, 2.2]].forEach(([x, z, a, ph]) => { const sw = RL.swing(t, L, a, ph), co = Math.cos(sw), si = Math.sin(sw), c = S.cam.eye; /* a boat the eye would pass through is left out: it would fill the whole screen */ if (Math.abs(c[0] - x) < .55 && Math.abs(c[1] - (1.62 - .7 * L * co)) < .32 && Math.abs(c[2] - (z - .7 * L * si)) < .45) return; put(M.swing, [x, 1.62, z], [.7, 0, 0, 0, .7 * co, .7 * si, 0, -.7 * si, .7 * co]); });
       return L0;
     }
     function draw(now, v) {
       if (!M) return; const { W, H, px, py, rm } = v; if (o.tick) o.tick(S, now, { asp: W / H, W, H });
       const s = nz([.74, .46, .17]), R = S.sh.r, e = S.sh.at.map((x, i) => x + s[i] * R * 3), OR = [1 / R, 0, 0, 0, 0, 1 / R, 0, 0, 0, 0, -1 / (3 * R), 0, 0, 0, -1, 1], SMx = mul(OR, look(e, S.sh.at));
-      const eye = [S.cam.eye[0], S.cam.eye[1] - py * .004, S.cam.eye[2] + px * .008], n = .012, f = 60, k = 1 / Math.tan(S.cam.fov * PI / 360), view = look(eye, S.cam.at), VP = mul([k * H / W, 0, 0, 0, 0, k, 0, 0, 0, 0, (f + n) / (n - f), -1, 0, 0, 2 * f * n / (n - f), 0], view);
+      const eye = [S.cam.eye[0], S.cam.eye[1] - py * .004, S.cam.eye[2] + px * .008], n = S.near || .012, f = 60, k = 1 / Math.tan(S.cam.fov * PI / 360), view = look(eye, S.cam.at), VP = mul([k * H / W, 0, 0, 0, 0, k, 0, 0, 0, 0, (f + n) / (n - f), -1, 0, 0, 2 * f * n / (n - f), 0], view);
       const items = list(), popping = S.pop >= 0; if (popping) confetti(S.pop, S.land || S.coin.p);
       let U = PR.dep.u; gl.bindFramebuffer(gl.FRAMEBUFFER, sh.f); gl.viewport(0, 0, SZ, SZ); gl.enable(gl.DEPTH_TEST); gl.clear(gl.DEPTH_BUFFER_BIT); gl.useProgram(PR.dep.p); gl.uniformMatrix4fv(U.SM, false, SMx);
       for (const [mesh, at, m3] of items) { if (mesh === M.room && S.cam.eye[0] < -.95) continue; gl.uniformMatrix3fv(U.M, false, m3); gl.uniform3fv(U.at, at); gl.bindVertexArray(mesh.a); gl.drawElements(gl.TRIANGLES, mesh.n, gl.UNSIGNED_INT, 0); }

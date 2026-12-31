@@ -166,6 +166,7 @@
     // the swing throws the eye up: the lane from above with both boats in it, then down again
     const up = sm(2.7, 3.05, s) * (1 - sm(3.3, 3.62, s));
     if (up > 0) { const wide = box.clientWidth > box.clientHeight * 1.05; S.cam.eye = add(S.cam.eye, [wide ? -.9 : -1.75, wide ? 1.55 : .92, 0], up); S.cam.eye[2] *= 1 - up * .9; S.cam.at = add(S.cam.at, [.95, .22, 0], up); S.cam.at[2] *= 1 - up * .8; S.cam.fov = fov + (wide ? 6 : 19) * up; }
+    S.near = .012 + up * up * .6; // high over the lane, what comes close to the eye (a flag, a boat) is cut away
     S.sh = { at: add(w.p, [.3 + up * .6, -w.p[1], 0]), r: 1.15 + up * 1.6 };
     if (since >= 0) climax(S, s, box, since, joy);
   }

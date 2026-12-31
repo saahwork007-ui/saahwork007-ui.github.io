@@ -976,6 +976,8 @@
         sea: { moon: .93, d0: '#F2C9AE', d1: '#D9A7A6', d2: '#8F7FA6', gold: [1, .66, .52], sea: '#5B6E7E', sand: '#CDA48E', sun: [1, .84, .62] } } }],
     ['itr', { id: 'itroud', name: 'عِطر العود', va: 'oud', dark: true, desc: 'عنبر وعود وورد جوري داكن، وضوء شمعة خلف الحرير.',
       p: { bg: '#2B140B', card: '#3B1E12', ink: '#FFF0DC', accent: '#F2BE74', soft: '#47271A', light: '#F6E3CC', muted: '#DEC5AA' }, lux: { btn: '#F2BE74', dark: '#1E0D07', leaf: ['#F2BE74', '#B3262E', '#FFF0DC'], ring: '#D9A650', line: '#B8803E', gd: '#C68F42', veil: '#210F08', liq: ['#7E3A0C', '#5C1A08', '#D9A268'], cdi: '#FFF6E6', li: '#46261A', la: '#7A2416' } }],
+    ['itr', { id: 'itryasmin', name: 'عِطر الياسمين', va: 'yasmin', desc: 'ياسمين أبيض وشاي أخضر، وحرير بلون المريمية.',
+      p: { bg: '#B4C7AB', card: '#FDFEF9', ink: '#22372A', accent: '#2C5E40', soft: '#ECF3E6', light: '#FFFFFF', muted: '#4B6151' }, lux: { btn: '#2C5E40', dark: '#22372A', leaf: ['#2C5E40', '#C39A4C', '#A6CC86'], ring: '#C39A4C', line: '#9DB88F', gd: '#AE8638', veil: '#EEF4E9', liq: ['#F0DC8C', '#A3CB88', '#5E8862'], cdi: '#1E3A26', li: '#2C3F33', la: '#275A3C' } }],
     ['tabaqat', { id: 'tabaqatcocoa', name: 'طبقات الشوكولا', va: 'cocoa', dark: true, desc: 'شوكولا داكنة وذهب وتوت أحمر، والشموع مضاءة حولها.',
       p: { bg: '#2E1A14', card: '#3F261C', ink: '#FFF3E2', accent: '#F0C67E', soft: '#4A2E23', light: '#F6E3CC', muted: '#DCC6B0' }, lux: { btn: '#F0C67E', dark: '#1E100B', leaf: ['#F0C67E', '#C4203F', '#FFF3E2'], ring: '#D9A650', line: '#D9A650', gd: '#D9AE5C', veil: '#2A1711', doily: ['#6B4431', '#E3B768', '#3F261C'], pipe: ['#8A5A40', '#6A412D', '#3C2217'], sea: { dark: 1, gold: '#F6CC78', ink: '#4E2A10', tints: [[1, .90, .80, .45], [.88, .16, .24, .35], [1, .62, .56, .20]], mer: ['#6A3F2C', '#F3E2CE', '#B0344A'], lan: [[1.9, 1.1, .56], [1.8, 1.05, .52]], c: { t1: '#5A3222', t2: '#7A4A33', t3: '#4A2719', t4: '#6A3E2A', cream: '#F1DEC6', path: '#C99B66', china: '#E9DFD2', cloth: '#5B3A2E', sponge: '#5A3222', hall: '#7A4A33', tile2: '#4A2719', hill: '#7A6A4A', sky: ['#E8B48A', '#B8748A', '#5C5A8C'] },
         a: { key: [.92, .72, .54], amb: [.27, .21, .19], hz: '#6E4634', md: '#4A2C22', tp: '#2A1812', sunc: [1.5, .90, .45] },
@@ -1230,7 +1232,7 @@
     { id: 'fanoos', name: 'فانوس', members: ['fanoos', 'fanoosfayrouz', 'fanoosrumman'] },
     { id: 'sirr', name: 'السِّر', members: ['sirr', 'sirrlayl', 'sirrwaraq'] },
     { id: 'kusoof', name: 'كُسوف', members: ['kusoof', 'kusoofblue', 'kusoofrose'] },
-    { id: 'itr', name: 'عِطر', members: ['itr', 'itroud'] },
+    { id: 'itr', name: 'عِطر', members: ['itr', 'itroud', 'itryasmin'] },
     { id: 'tabaqat', name: 'طبقات', members: ['tabaqat', 'tabaqatcocoa', 'tabaqatmint'] },
     { id: 'ghaith', name: 'غيث', members: ['ghaith', 'ghaithviolet', 'ghaithnight'] },
     { id: 'taous', name: 'طاووس', members: ['taous', 'taousemerald', 'taousrose'] },
@@ -1292,7 +1294,7 @@
   }
   // designs that are still being worked on: not in the shop, and their files are not loaded (see index.html)
   // a design by its st, or one colour version by its id
-  const HOLD = ['fanoos'];
+  const HOLD = [];
   for (let i = T.length - 1; i >= 0; i--) if (HOLD.includes(T[i].st) || HOLD.includes(T[i].id)) T.splice(i, 1);
   if (HOLD.includes('fanoos')) delete OPENINGS.tinpunch;
   for (let i = FAMILIES.length - 1; i >= 0; i--) { if (HOLD.includes(FAMILIES[i].id)) FAMILIES.splice(i, 1); else FAMILIES[i].members = FAMILIES[i].members.filter(m => !HOLD.includes(m)); }
@@ -5033,7 +5035,7 @@ const fl = d.showFlora === false ? null : window.WaadTemplates.flora(tpl);
     ahd: [11, 10, 1, 12, 3, 13, 2], ahdpearl: [1, 12, 11, 8, 3, 13, 2], ahdnight: [12, 10, 8, 1, 3, 13, 2],
     ufuq: [1, 12, 8, 9, 3, 13, 2], ufuqsunset: [12, 8, 1, 11, 3, 13, 2], ufuqnight: [10, 12, 1, 8, 3, 13, 2],
     kusoof: [1, 6, 10, 13, 3, 12], kusoofblue: [10, 6, 1, 3, 13, 12], kusoofrose: [1, 13, 6, 3, 12, 10],
-    itr: [7, 1, 9, 4, 12, 6, 3], itroud: [3, 10, 5, 13, 8, 2, 6],
+    itr: [7, 1, 9, 4, 12, 6, 3], itroud: [3, 10, 5, 13, 8, 2, 6], itryasmin: [9, 2, 11, 6, 1, 13, 4],
     tabaqat: [2, 8, 1, 10, 3, 6, 9], tabaqatcocoa: [4, 13, 6, 2, 9, 1, 12], tabaqatmint: [6, 9, 3, 1, 8, 10, 2],
     ghaith: [10, 1, 6, 3, 9, 2, 8], ghaithviolet: [3, 6, 8, 10, 1, 12, 9], ghaithnight: [13, 4, 2, 1, 6, 9, 12],
     taous: [9, 2, 4, 1, 12, 6, 8], taousemerald: [4, 13, 9, 1, 2, 12, 6], taousrose: [1, 6, 10, 2, 9, 3, 8],
