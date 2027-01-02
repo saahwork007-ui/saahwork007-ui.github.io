@@ -50,7 +50,7 @@
   .st-injaz .j-dt{margin:10px 0 0;font-size:16px;line-height:1.6;color:var(--ink)}.wi.in-frame.st-injaz .j-dt{font-size:13px}
   .st-injaz .j-tap{position:absolute;bottom:max(2.6svh,20px);left:50%;translate:-50% 0;display:flex;align-items:center;gap:8px;width:max-content;padding:7px 18px;border-radius:6px;background:var(--glass);border:1px solid var(--hl);color:var(--ink);font-size:14px}
   .wi.in-frame.st-injaz .j-tap{bottom:14px}.st-injaz .j-tap svg{width:15px;height:15px;color:var(--ac)}
-  .st-injaz .y-gap{height:170svh;touch-action:manipulation}.wi.in-frame.st-injaz .y-gap{height:900px}
+  .st-injaz .y-gap{height:calc(170svh*var(--gp,1));touch-action:manipulation}.wi.in-frame.st-injaz .y-gap{height:calc(900px*var(--gp,1))}
   /* the long stretch where the model is built, one caption for each stage */
   .st-injaz .y-gap.j-build{position:relative;height:400svh}.wi.in-frame.st-injaz .y-gap.j-build{height:2200px}
   .st-injaz .j-cap{position:absolute;left:50%;translate:-50% 0;width:min(82%,370px);box-sizing:border-box;padding:12px 20px 15px;border-radius:6px;border:1px solid var(--hl);border-top:3px solid var(--ac);background:var(--glass);text-align:center;color:var(--ink);box-shadow:0 14px 22px -18px var(--shade)}
@@ -78,8 +78,8 @@
   .st-injaz .y-nav button{width:48px;height:48px;border:1px solid var(--hl);border-radius:6px;background:var(--card);color:var(--ink);cursor:pointer;display:grid;place-items:center}
   .st-injaz .y-nav button[disabled]{opacity:.4;cursor:default}.st-injaz .y-nav svg{width:20px;height:20px}.st-injaz .y-nav span{min-width:64px;text-align:center;color:var(--ink);font-size:15px}
   /* closing: the words stand on the screen of the hall */
-  .wi.wi.st-injaz .j-end{min-height:100svh;margin-top:120svh;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding:13svh 20px 8svh;background:none;box-sizing:border-box;text-align:center;touch-action:manipulation}
-  .wi.in-frame.in-frame.st-injaz .j-end{min-height:588px;margin-top:640px;padding:78px 16px 50px}
+  .wi.wi.st-injaz .j-end{min-height:100svh;margin-top:calc(120svh*var(--gp,1));display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding:13svh 20px 8svh;background:none;box-sizing:border-box;text-align:center;touch-action:manipulation}
+  .wi.in-frame.in-frame.st-injaz .j-end{min-height:588px;margin-top:calc(640px*var(--gp,1));padding:78px 16px 50px}
   .wi.st-injaz .j-end .wrap{padding:16px 22px 20px;max-width:340px;border:0;border-radius:8px;background:color-mix(in srgb,var(--wl) 74%,transparent)}
   .wi.st-injaz .j-end .sc{font-family:var(--fb);font-weight:500;font-size:17px;line-height:1.6;margin:0 auto;max-width:16em;text-wrap:balance;color:var(--ink)}
   .wi.st-injaz .j-end .nm{font-family:var(--fs);font-weight:700;font-size:clamp(30px,9cqi,48px);line-height:1.45;margin:.1em 0 0;color:var(--ac)}
@@ -193,7 +193,7 @@
       if (!SC.supported()) { host.style.backgroundImage = `url(${poster(tpl)})`; return; } el.classList.add('gl3');
       let t0 = 0; load(font).then(() => { if (!host.isConnected) return; const wi = el.parentNode && el.parentNode.querySelector && el.parentNode.querySelector('.wi'), latin = !!wi && wi.dir === 'ltr', dir = latin ? -1 : 1;
         I3.create(host, { theme: I3.theme(tpl), kind: kindOf(o.data), words: wordsOf(o.data, nm, font, latin), mirror: latin, tick(S, now, v) {
-          if (el.classList.contains('go') && !t0) t0 = now; const u = t0 ? (now - t0) / 1000 : 0, go = !SC.RM(), end = setAt(S, 0, v, dir);
+          if (el.classList.contains('go') && !t0) t0 = now; const u = t0 ? (now - t0) * (el.pace || 1) / 1000 : 0, go = !SC.RM(), end = setAt(S, 0, v, dir);
           // the folder lies closed under the lamp, the cover turns, the lines climb out of the paper and the camera sits down at the desk
           const top = { x: -1.1 * dir, y: .1, z: 0, yaw: 0, pitch: 1.02, dist: Math.max(1.75 / (.3 * v.asp), 2.45 / .3), hv: .3, sx: 0, sy: 0 };
           S.open = go ? E(u, .1, 1.9) : 1; S.wire = go ? E(u, 1.3, 3.9) : 1; S.cam = mixp(top, end, go ? E(u, .7, 4.2) : 1); if (go && !u) { S.cam.yaw = .05 * Math.sin(now / 2400); S.cam.pitch += .03 * Math.sin(now / 3100); }

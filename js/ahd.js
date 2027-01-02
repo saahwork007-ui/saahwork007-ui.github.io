@@ -34,7 +34,7 @@
   .st-ahd .k-dt{margin:2px 0 0;font-size:16.5px;line-height:1.55;color:var(--ink)}.st-ahd .k-dt b{font-weight:500}
   .st-ahd .k-tap{position:absolute;bottom:max(2.6svh,20px);left:50%;translate:-50% 0;display:flex;align-items:center;gap:8px;width:max-content;padding:6px 18px;border-radius:99px;background:var(--glass);color:var(--ink);font-size:14px;box-shadow:0 8px 16px -8px var(--shade)}
   .wi.in-frame.st-ahd .k-tap{bottom:14px}.st-ahd .k-tap svg{width:15px;height:15px;color:var(--ac)}
-  .st-ahd .k-gap{height:180svh;touch-action:manipulation}.wi.in-frame.st-ahd .k-gap{height:960px}
+  .st-ahd .k-gap{height:calc(180svh*var(--gp,1));touch-action:manipulation}.wi.in-frame.st-ahd .k-gap{height:calc(960px*var(--gp,1))}
   .st-ahd .k-ph{position:relative;margin:0 auto 26px;padding:7px;max-width:330px;border-radius:50% 50% 24px 24px/40% 40% 24px 24px;background:linear-gradient(150deg,color-mix(in srgb,var(--rim) 45%,#fff),var(--rim) 45%,color-mix(in srgb,var(--rim) 72%,#402010));box-shadow:0 18px 26px -18px var(--shade)}
   .st-ahd .k-ph img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:50% 50% 18px 18px/40% 40% 18px 18px;border:3px solid var(--card);box-sizing:border-box}
   .st-ahd .k-band{width:calc(100% - 44px);max-width:470px;margin:0 auto}.st-ahd .k-band .k-ph{margin:0}
@@ -60,8 +60,8 @@
   .st-ahd .k-nav button[disabled]{opacity:.4;cursor:default}
   .st-ahd .k-nav svg{width:20px;height:20px}.st-ahd .k-nav span{min-width:64px;text-align:center;color:var(--ink);font-size:15px}
   /* closing */
-  .wi.wi.st-ahd .k-end{min-height:100svh;margin-top:112svh;display:flex;flex-direction:column;align-items:center;padding:8svh 20px 0;background:none;box-sizing:border-box;text-align:center;touch-action:manipulation}
-  .wi.in-frame.in-frame.st-ahd .k-end{min-height:588px;margin-top:640px;padding-top:46px}
+  .wi.wi.st-ahd .k-end{min-height:100svh;margin-top:calc(112svh*var(--gp,1));display:flex;flex-direction:column;align-items:center;padding:8svh 20px 0;background:none;box-sizing:border-box;text-align:center;touch-action:manipulation}
+  .wi.in-frame.in-frame.st-ahd .k-end{min-height:588px;margin-top:calc(640px*var(--gp,1));padding-top:46px}
   .wi.st-ahd .k-end .wrap{padding:0}
   .wi.st-ahd .k-end .sc{font-family:var(--fb);font-size:17.5px;line-height:1.6;margin:0;color:var(--ink)}
   .wi.st-ahd .k-end .nm{font-family:var(--fs);font-size:clamp(42px,13.5cqi,80px);line-height:1.3;margin:0;color:var(--ink)}
@@ -197,7 +197,7 @@
       if (!SC.supported()) { host.style.backgroundImage = `url(${poster(tpl)})`; return; } d.classList.add('gl3');
       let t0 = 0; ready(font, text).then(() => { if (!host.isConnected) return; const wi = d.parentNode && d.parentNode.querySelector && d.parentNode.querySelector('.wi'), latin = !!wi && wi.dir === 'ltr', dir = latin ? -1 : 1, th = A3.theme(tpl);
         A3.create(host, { theme: th, face: () => A3.face(text, o.date || '', font, latin), tick(S, now, v) {
-          if (d.classList.contains('go') && !t0) t0 = now; const u = t0 ? (now - t0) / 1000 : 0, rm = SC.RM(); v.frame = host.clientHeight < 640 && host.clientWidth < 340;
+          if (d.classList.contains('go') && !t0) t0 = now; const u = t0 ? (now - t0) * (d.pace || 1) / 1000 : 0, rm = SC.RM(); v.frame = host.clientHeight < 640 && host.clientWidth < 340;
           const end = setAt(S, 0, v, dir), P = places(v, dir)[1], go = rm ? 0 : 1;
           // the two halves stand apart with the roses between them; they close into one heart, the key turns and goes back to its ribbon
           S.open = go * (.8 + .035 * Math.sin(now / 900)) * (1 - E(u, .25, 1.5)); S.bloom = go * (1 - E(u, .1, 1.15)); S.kin = E(u, 1.35, 2.45) - E(u, 3.1, 4); S.turn = E(u, 2.4, 2.85) * (1 - E(u, 3.1, 3.7)); S.fire = Math.sin(PI * E(u, 2.5, 3.7)) * 1.1;

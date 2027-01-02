@@ -38,7 +38,7 @@
   .wi.in-frame.st-bahw :is(.bh-dt,.bh-end .bh-at){top:448px}
   .st-bahw .bh-tap{position:absolute;bottom:max(2.6svh,20px);left:50%;translate:-50% 0;display:flex;align-items:center;gap:8px;width:max-content;color:#FFF8EA;font-weight:500;text-shadow:0 1px 2px rgba(38,20,8,.95),0 0 3px rgba(38,20,8,.9),0 0 7px rgba(38,20,8,.9),0 0 12px rgba(38,20,8,.85),0 0 24px rgba(38,20,8,.75),0 0 44px rgba(38,20,8,.5);font-size:14px}
   .wi.in-frame.st-bahw .bh-tap{bottom:14px}.st-bahw .bh-tap svg{width:15px;height:15px;color:#FFF8EA}
-  .st-bahw .bh-gap{height:180svh;touch-action:manipulation}.wi.in-frame.st-bahw .bh-gap{height:960px}
+  .st-bahw .bh-gap{height:calc(180svh*var(--gp,1));touch-action:manipulation}.wi.in-frame.st-bahw .bh-gap{height:calc(960px*var(--gp,1))}
   .st-bahw .bh-ph{position:relative;margin:0 auto 26px;padding:7px;max-width:320px;border-radius:999px 999px 20px 20px;background:linear-gradient(150deg,color-mix(in srgb,var(--rim) 45%,#fff),var(--rim) 45%,color-mix(in srgb,var(--rim) 72%,#402010));box-shadow:0 18px 26px -18px var(--shade)}
   .st-bahw .bh-ph img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:999px 999px 14px 14px;border:3px solid var(--card);box-sizing:border-box}
   .st-bahw .bh-band{width:calc(100% - 44px);max-width:470px;margin:0 auto}.st-bahw .bh-band .bh-ph{margin:0}
@@ -63,8 +63,8 @@
   .st-bahw .bh-nav button[disabled]{opacity:.4;cursor:default}
   .st-bahw .bh-nav svg{width:20px;height:20px}.st-bahw .bh-nav span{min-width:64px;text-align:center;color:var(--ink);font-size:15px}
   /* closing */
-  .wi.wi.st-bahw .bh-end{margin-top:112svh}
-  .wi.in-frame.in-frame.st-bahw .bh-end{min-height:588px;margin-top:640px;padding-top:46px!important}
+  .wi.wi.st-bahw .bh-end{margin-top:calc(112svh*var(--gp,1))}
+  .wi.in-frame.in-frame.st-bahw .bh-end{min-height:588px;margin-top:calc(640px*var(--gp,1));padding-top:46px!important}
   .wi.st-bahw .bh-end .wrap{padding:0;position:static}
   /* once the live picture is up, the names shine in gold inside the wreath; the written ones stay for readers */
   .wi.wi.st-bahw.b3 :is(.names,.bh-end .nm){opacity:0!important}
@@ -189,7 +189,7 @@
       if (!SC.supported()) { host.style.backgroundImage = `url(${poster(tpl)})`; return; } d.classList.add('gl3');
       let t0 = 0; ready(font, text).then(() => { if (!host.isConnected) return; const wi = d.parentNode && d.parentNode.querySelector && d.parentNode.querySelector('.wi'), latin = !!wi && wi.dir === 'ltr', dir = latin ? -1 : 1, th = B3.theme(tpl);
         B3.create(host, { theme: th, names: () => B3.names(text, font, latin), tick(S, now, v) {
-          if (d.classList.contains('go') && !t0) t0 = now; const u = t0 ? (now - t0) / 1000 : 0, rm = SC.RM();
+          if (d.classList.contains('go') && !t0) t0 = now; const u = t0 ? (now - t0) * (d.pace || 1) / 1000 : 0, rm = SC.RM();
           // the door opens inwards, the light comes out, the camera goes in and the flowers fly together round the names
           const end = setAt(S, 0, v, dir), hv = end.hv, far = B3.DZ + Math.max(1.98 / (hv * v.asp), v.asp > 1.05 ? 3.1 / hv : 0), go = rm ? 1 : 0, z0 = B3.W1 + 6;
           if (go) S.cam = end; else {

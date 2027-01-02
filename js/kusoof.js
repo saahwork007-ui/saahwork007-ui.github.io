@@ -64,7 +64,7 @@
   .wi.wi.st-kusoof :is(.ks-tap,.ks-end .by){background:var(--glass);border-radius:99px;color:var(--ink)!important;text-shadow:none!important}.wi.wi.st-kusoof .ks-end .by{padding:3px 14px 5px}
   .st-kusoof .ks-tap{position:absolute;top:min(calc(100svh - 58px),calc(var(--mid) + var(--u)*.915));left:50%;translate:-50% 0;display:flex;align-items:center;gap:8px;width:max-content;min-height:44px;padding:6px 20px;border:0;cursor:pointer;background:none;font:500 14.5px var(--fb)}
   .wi.in-frame.st-kusoof .ks-tap{top:538px}.st-kusoof .ks-tap svg{width:20px;height:20px;color:inherit}
-  .st-kusoof .ks-gap{height:165svh;touch-action:pan-y}.wi.in-frame.st-kusoof .ks-gap{height:960px}
+  .st-kusoof .ks-gap{height:calc(165svh*var(--gp,1));touch-action:pan-y}.wi.in-frame.st-kusoof .ks-gap{height:calc(960px*var(--gp,1))}
   .st-kusoof .ks-ph{position:relative;margin:44px auto 34px;width:min(100%,320px);padding:0;background:none}
   .st-kusoof .ks-ph:before{content:"";position:absolute;inset:0;border-radius:50%;background:var(--metal);box-shadow:0 24px 34px -16px var(--shade)}.st-kusoof .ks-ph:after{content:"";position:absolute;left:50%;top:-45px;width:132px;height:88px;translate:-50% 0;background:var(--stone) 50%/100% 100% no-repeat}
   .st-kusoof .ks-ph img{position:relative;display:block;width:calc(100% - 22px);margin:0 auto;aspect-ratio:1;object-fit:cover;object-position:50% 30%;border-radius:50%;border:11px solid transparent;box-sizing:content-box;margin:0;box-shadow:inset 0 0 0 1px var(--gd)}
@@ -101,8 +101,8 @@
   .st-kusoof .ks-nav button[disabled]{opacity:.4;cursor:default}
   .st-kusoof .ks-nav svg{width:20px;height:20px}.st-kusoof .ks-nav span{min-width:64px;text-align:center;color:var(--ink);font-size:15px}
   /* closing */
-  .wi.wi.st-kusoof .ks-end{margin-top:118svh}
-  .wi.in-frame.in-frame.st-kusoof .ks-end{min-height:588px;margin-top:640px}
+  .wi.wi.st-kusoof .ks-end{margin-top:calc(118svh*var(--gp,1))}
+  .wi.in-frame.in-frame.st-kusoof .ks-end{min-height:588px;margin-top:calc(640px*var(--gp,1))}
   .wi.st-kusoof .ks-end .wrap{padding:0;position:static}
   .wi.st-kusoof .ks-end .by{position:absolute;top:min(calc(100svh - 34px),calc(var(--mid) + var(--u)*.965));left:50%;translate:-50% 0;width:max-content;margin:0;font-size:13px}.wi.st-kusoof .ks-end .by a{color:inherit}
   .wi.in-frame.st-kusoof .ks-end .by{top:554px}
@@ -268,7 +268,7 @@
       const host = d.querySelector('.hgl'), nm = d.querySelector('.hgl-n'), ne = nm.querySelector('.nm') || nm, wi = d.parentNode && d.parentNode.querySelector('.wi.st-kusoof .names'); host.style.backgroundImage = `url(${poster(tpl)})`;
       // the same words as on the page underneath, in the same place, so nothing jumps when the opening goes
       if (wi) { nm.innerHTML = wi.innerHTML; nm.classList.toggle('long', wi.classList.contains('ks-long')); nm.classList.toggle('xlong', wi.classList.contains('ks-xlong')); } else { const n = textOf(ne).split(/\s*&\s*/).filter(Boolean); nm.textContent = ''; n.forEach((x, i) => { if (i) { const a = document.createElement('i'); a.textContent = '&'; nm.append(a); } nm.append(x); }); const l = n.join('').length; nm.classList.toggle('long', l > 13 && l <= 24); nm.classList.toggle('xlong', l > 24); }
-      if (SC.RM()) nm.classList.add('now'); let t0 = 0, sc = null; ready(tpl.f.s, textOf(nm)).then(() => { if (!host.isConnected) return; sc = W3.create(host, { theme: th, tick(S, now) { if (d.classList.contains('go') && !t0) t0 = now; const rm = SC.RM(); openAt(S, rm ? 9 : t0 ? (now - t0) / 1000 : -now / 2600 % 6.283, host, th); } }); if (sc) d.classList.add('gl3'); });
+      if (SC.RM()) nm.classList.add('now'); let t0 = 0, sc = null; ready(tpl.f.s, textOf(nm)).then(() => { if (!host.isConnected) return; sc = W3.create(host, { theme: th, tick(S, now) { if (d.classList.contains('go') && !t0) t0 = now; const rm = SC.RM(); openAt(S, rm ? 9 : t0 ? (now - t0) * (d.pace || 1) / 1000 : -now / 2600 % 6.283, host, th); } }); if (sc) d.classList.add('gl3'); });
       const gone = new MutationObserver(() => { if (d.classList.contains('gone')) { gone.disconnect(); setTimeout(() => sc && sc.stop(), 900); } }); gone.observe(d, { attributes: true, attributeFilter: ['class'] });
     }
   });

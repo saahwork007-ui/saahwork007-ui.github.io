@@ -30,7 +30,7 @@
   .st-almas .a-dn{position:absolute;bottom:22px;left:50%;width:22px;height:34px;margin-left:-11px;border:1.5px solid var(--ink);border-radius:12px;opacity:.55}
   .st-almas .a-dn:before{content:"";position:absolute;left:50%;top:6px;width:3px;height:7px;margin-left:-1.5px;border-radius:2px;background:var(--ink)}
   /* empty stretches where the scene has the screen */
-  .st-almas .a-gap{height:74svh}.wi.in-frame.st-almas .a-gap{height:430px}
+  .st-almas .a-gap{height:calc(74svh*var(--gp,1))}.wi.in-frame.st-almas .a-gap{height:calc(430px*var(--gp,1))}
   /* cover photo: a thick glass plate */
   .st-almas .a-ph{position:relative;margin:-20px -6px 30px;border-radius:22px;padding:8px;background:linear-gradient(145deg,rgba(255,255,255,.9),rgba(255,255,255,.25) 40%,rgba(255,255,255,.7));box-shadow:0 1px 0 #fff inset,0 -2px 0 var(--x1) inset,0 30px 46px -26px var(--shade)}
   .st-almas .a-ph img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:16px}
@@ -195,7 +195,7 @@
       const host = d.querySelector('.rxb'), tpl = o.tpl || { p }; let t0 = 0, dir = 0; if (!SC.supported() && tpl.st === 'almas') host.style.backgroundImage = `url(${poster(tpl)})`;
       requestAnimationFrame(() => { if (!host.isConnected) return; SC.create(host, { box: true, theme: SC.theme(tpl, p), tick(S, now, v) {
         if (!dir) { const wi = (d.parentNode && d.parentNode.querySelector && d.parentNode.querySelector('.wi')); dir = wi && wi.dir === 'ltr' ? -1 : 1; }
-        if (d.classList.contains('go') && !t0) t0 = now; const u = t0 ? (now - t0) / 3300 : 0, land = v.wv > v.hv * 1.05 && host.clientHeight < 520;
+        if (d.classList.contains('go') && !t0) t0 = now; const u = t0 ? (now - t0) * (d.pace || 1) / 3300 : 0, land = v.wv > v.hv * 1.05 && host.clientHeight < 520;
         const wide = v.wv > v.hv * 1.05, b = Math.min(v.wv * .52, v.hv * (wide ? .3 : .34)) * (land ? 1.6 : 1), y = land ? -.15 : v.hv * (wide ? .2 : .1), idle = SC.RM() ? 0 : Math.sin(now / 900) * .02, out = E(u, .52, .86);
         S.box = { hide: u < .07, x: land ? -v.wv * .25 : 0, y: y + idle - out * v.hv * 2.6, z: 0, s: b, tilt: .52 - v.py * .06, turn: -.5 + v.px * .2 + E(u, 0, .5) * .3, lid: E(u, 0, .34) * 1.95, glow: E(u, .05, .25) * (1 - E(u, .5, .8)) };
         const up = E(u, .1, .5), low = { x: S.box.x / v.wv, y: SC.lerp((y - b * .35) / v.hv, (y + b * 1.05) / v.hv, up), s: b * SC.lerp(.2, .46, up), ax: .25, ay: -2.2 + up * 1.8, az: .62, gem: 0 };

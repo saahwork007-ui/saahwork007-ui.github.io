@@ -22,8 +22,8 @@
   .st-lahn .names i{font-style:normal;font-size:.5em;color:var(--ac);padding:0 .18em;vertical-align:.16em}
   .st-lahn .k-dt{margin:2px 0 0;font-size:16.5px;line-height:1.6;color:var(--ink)}.st-lahn .k-dt b{font-weight:500}
   .st-lahn .k-tap{position:absolute;bottom:max(2.6svh,20px);left:50%;translate:-50% 0;width:max-content;padding:7px 20px;border-radius:99px;background:var(--glass);color:var(--ink);font-size:14px;box-shadow:0 8px 16px -8px rgba(50,10,24,.5)}
-  .st-lahn .k-gap{touch-action:manipulation}.st-lahn .k-gap[data-sea="1"]{height:150svh}.st-lahn .k-gap[data-sea="2"]{height:130svh}.st-lahn .k-gap[data-sea="3"]{height:130svh}
-  .wi.in-frame.st-lahn .k-gap[data-sea="1"]{height:880px}.wi.in-frame.st-lahn .k-gap[data-sea="2"],.wi.in-frame.st-lahn .k-gap[data-sea="3"]{height:760px}
+  .st-lahn .k-gap{touch-action:manipulation}.st-lahn .k-gap[data-sea="1"]{height:calc(150svh*var(--gp,1))}.st-lahn .k-gap[data-sea="2"]{height:calc(130svh*var(--gp,1))}.st-lahn .k-gap[data-sea="3"]{height:calc(130svh*var(--gp,1))}
+  .wi.in-frame.st-lahn .k-gap[data-sea="1"]{height:calc(880px*var(--gp,1))}.wi.in-frame.st-lahn .k-gap[data-sea="2"],.wi.in-frame.st-lahn .k-gap[data-sea="3"]{height:calc(760px*var(--gp,1))}
   /* the button that plays the comb: it stays near the thumb while the cylinder is on screen */
   .st-lahn .k-note-b{position:sticky;top:calc(100svh - 150px);display:block;margin:0 auto;padding:10px 22px;border:1px solid var(--rim);border-radius:99px;background:var(--glass);color:var(--ink);font:inherit;font-size:14px;cursor:pointer}
   .wi.in-frame.st-lahn .k-note-b{top:500px}
@@ -47,8 +47,8 @@
   @media(prefers-reduced-motion:no-preference){.st-lahn .k-note.new .pin{animation:kPin .9s cubic-bezier(.3,1.6,.5,1) .25s both}.st-lahn .k-note.new .drum{animation:kDrum 1.6s cubic-bezier(.3,0,.2,1) both}}
   @keyframes kPin{from{transform:translateY(-16px);opacity:0}}@keyframes kDrum{from{transform:translateY(8px);opacity:0}}
   @media(prefers-reduced-motion:reduce){.st-lahn .k-gal figure{transition:none}}
-  .wi.wi.st-lahn .k-end{min-height:100svh;margin-top:100svh;display:flex;flex-direction:column;align-items:center;padding:6svh 18px 0;background:none;box-sizing:border-box;text-align:center}
-  .wi.in-frame.in-frame.st-lahn .k-end{min-height:588px;margin-top:588px;padding-top:36px}
+  .wi.wi.st-lahn .k-end{min-height:100svh;margin-top:calc(100svh*var(--gp,1));display:flex;flex-direction:column;align-items:center;padding:6svh 18px 0;background:none;box-sizing:border-box;text-align:center}
+  .wi.in-frame.in-frame.st-lahn .k-end{min-height:588px;margin-top:calc(588px*var(--gp,1));padding-top:36px}
   .wi.st-lahn .k-end .wrap{padding:16px 26px 20px;border-radius:18px;background:var(--glass);width:auto;max-width:92%}
   .wi.st-lahn .k-end .sc{font-family:var(--fb);font-size:17px;line-height:1.6;margin:0;color:var(--ink)}
   .wi.st-lahn .k-end .nm{font-family:var(--fs);font-size:clamp(40px,12.5cqi,76px);line-height:1.35;margin:0;color:var(--ink)}
@@ -281,7 +281,7 @@
           if (d.classList.contains('go') && !t0) t0 = now;
           if (d.classList.contains('go') && !cued) { cued = true; TUNE.cue(wiOf() || d, rm ? 0 : 1.6); }
           if (!t0 && Math.floor(wound / 45) > ticks) TUNE.click(); ticks = Math.floor(wound / 45);
-          const u = t0 ? (rm ? 9 : (now - t0) / 1000) : 0;
+          const u = t0 ? (rm ? 9 : (now - t0) * (d.pace || 1) / 1000) : 0;
           const front = places(v, dir).front, side = Object.assign({}, front, { yaw: .66 * dir, pitch: .34, y: -.9, dist: front.dist * (v.asp > 1.05 ? .84 : .92), sx: v.asp > 1.05 ? 0 : -.04 * dir, sy: v.asp > 1.05 ? 0 : -.1 });
           const c = mix(side, front, E(u, 2.6, 4.2)); S.cam = { t: [c.x, c.y, c.z], yaw: c.yaw, pitch: c.pitch, dist: c.dist, fov: c.fov, sx: c.sx, sy: c.sy };
           // the lid: up with a small bounce past its stop

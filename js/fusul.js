@@ -32,7 +32,7 @@
   .st-fusul .f-dt{margin:6px 0 0;font-size:17px;line-height:1.6;color:var(--ink)}.st-fusul .f-dt b{font-weight:500}
   .st-fusul .f-tap{position:absolute;bottom:max(7.6svh,66px);left:50%;translate:-50% 0;display:flex;align-items:center;gap:8px;width:max-content;padding:7px 18px;border-radius:99px;background:var(--glass);color:var(--ink);font-size:14.5px;box-shadow:0 8px 16px -8px var(--shade)}
   .wi.in-frame.st-fusul .f-tap{bottom:26px}.st-fusul .f-tap svg{width:15px;height:15px;color:var(--ac)}
-  .st-fusul .f-gap{height:134svh;touch-action:manipulation}.wi.in-frame.st-fusul .f-gap{height:720px}
+  .st-fusul .f-gap{height:calc(134svh*var(--gp,1));touch-action:manipulation}.wi.in-frame.st-fusul .f-gap{height:calc(720px*var(--gp,1))}
   /* photos: framed in a rounded pane */
   .st-fusul .f-ph{position:relative;margin:0 0 26px;border-radius:28px;padding:7px;background:color-mix(in srgb,var(--card) 70%,var(--gs) 30%);box-shadow:0 18px 30px -20px var(--shade)}
   .st-fusul .f-ph img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:22px}
@@ -68,8 +68,8 @@
   .st-fusul .f-nav button[disabled]{opacity:.4;cursor:default}
   .st-fusul .f-nav svg{width:20px;height:20px}.st-fusul .f-nav span{min-width:64px;text-align:center;padding:5px 10px;border-radius:99px;background:var(--glass);color:var(--ink);font-size:15px}
   /* closing */
-  .wi.wi.st-fusul .f-end{min-height:100svh;margin-top:104svh;display:flex;flex-direction:column;align-items:center;padding:14svh 20px 0;background:none;box-sizing:border-box;text-align:center;touch-action:manipulation}
-  .wi.in-frame.in-frame.st-fusul .f-end{min-height:588px;margin-top:540px;padding-top:76px}
+  .wi.wi.st-fusul .f-end{min-height:100svh;margin-top:calc(104svh*var(--gp,1));display:flex;flex-direction:column;align-items:center;padding:14svh 20px 0;background:none;box-sizing:border-box;text-align:center;touch-action:manipulation}
+  .wi.in-frame.in-frame.st-fusul .f-end{min-height:588px;margin-top:calc(540px*var(--gp,1));padding-top:76px}
   .wi.st-fusul .f-end .wrap{padding:0}
   .wi.st-fusul .f-end .sc{font-family:var(--fb);font-size:18px;line-height:1.6;margin:0;color:var(--ink)}
   .wi.st-fusul .f-end .nm{font-family:var(--fs);font-size:clamp(46px,15cqi,84px);line-height:1.35;margin:0;color:var(--ink)}
@@ -202,7 +202,7 @@
       if (!SC.supported()) { host.style.backgroundImage = `url(${poster(tpl)})`; return; } d.classList.add('gl3');
       let t0 = 0; ready(font, text).then(() => { if (!host.isConnected) return; const wi = d.parentNode && d.parentNode.querySelector && d.parentNode.querySelector('.wi'), dir = wi && wi.dir === 'ltr' ? -1 : 1;
         F3.create(host, { theme: F3.theme(tpl, text.includes('&')), plate: () => F3.plate(text, o.date || '', font), tick(S, now, v) {
-          if (d.classList.contains('go') && !t0) { t0 = now; S.shake(1); } const u = t0 ? (now - t0) / 3700 : 0, w = poseOf('hero', v, dir, 0), wide = v.asp > 1.05;
+          if (d.classList.contains('go') && !t0) { t0 = now; S.shake(1); } const u = t0 ? (now - t0) * (d.pace || 1) / 3700 : 0, w = poseOf('hero', v, dir, 0), wide = v.asp > 1.05;
           const a = Object.assign({}, w, { y: wide ? -.36 : -.5, pitch: .1, dist: Math.max(1.24 / (w.hv * (wide ? .98 : .8)), .74 / (w.hv * v.asp * .98)), sx: 0, sy: 0 });
           S.cam = mixp(a, w, E(u, .05, .95)); S.fog = 1 - E(u, .02, .62); S.turn = (1 - E(u, 0, .9)) * .0 + (SC.RM() ? 0 : Math.sin(now / 2600) * .035) + Math.sin(E(u, 0, .9) * Math.PI) * .5; S.season = 0;
         } }); });

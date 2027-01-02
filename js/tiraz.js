@@ -36,7 +36,7 @@
   .wi.in-frame.st-tiraz :is(.tz-dt,.tz-end .tz-at){top:292px}
   .st-tiraz .tz-tap{position:absolute;bottom:max(2.6svh,20px);left:50%;translate:-50% 0;display:flex;align-items:center;gap:8px;width:max-content;color:var(--ink);font-weight:500;text-shadow:0 0 4px var(--bg),0 0 12px var(--bg),0 0 22px var(--bg);font-size:14px}
   .wi.in-frame.st-tiraz .tz-tap{bottom:14px}.st-tiraz .tz-tap svg{width:15px;height:15px;color:var(--ac)}
-  .st-tiraz .tz-gap{height:180svh;touch-action:manipulation}.wi.in-frame.st-tiraz .tz-gap{height:960px}
+  .st-tiraz .tz-gap{height:calc(180svh*var(--gp,1));touch-action:manipulation}.wi.in-frame.st-tiraz .tz-gap{height:calc(960px*var(--gp,1))}
   .st-tiraz .tz-ph{position:relative;margin:0 auto 26px;padding:11px;max-width:320px;border-radius:18px;background:var(--card);box-shadow:0 14px 24px -16px var(--shade),0 1px 3px var(--shade)}
   .st-tiraz :is(.tz-ph,.tz-gal figure):after{content:"";position:absolute;inset:4px;border:2px dashed var(--rim);border-radius:14px;pointer-events:none}
   .st-tiraz .tz-ph img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:10px;box-sizing:border-box}
@@ -63,8 +63,8 @@
   .st-tiraz .tz-nav button[disabled]{opacity:.4;cursor:default}
   .st-tiraz .tz-nav svg{width:20px;height:20px}.st-tiraz .tz-nav span{min-width:64px;text-align:center;color:var(--ink);font-size:15px}
   /* closing */
-  .wi.wi.st-tiraz .tz-end{margin-top:112svh}
-  .wi.in-frame.in-frame.st-tiraz .tz-end{min-height:588px;margin-top:640px;padding-top:72px!important}
+  .wi.wi.st-tiraz .tz-end{margin-top:calc(112svh*var(--gp,1))}
+  .wi.in-frame.in-frame.st-tiraz .tz-end{min-height:588px;margin-top:calc(640px*var(--gp,1));padding-top:72px!important}
   .wi.st-tiraz .tz-end .wrap{padding:0;position:static}
   /* once the live cloth is up, the words of both cards are sewn on it; the written ones stay for readers */
   .wi.wi.st-tiraz.b3 :is(.lx-to,.tz-hl,.names,.tz-dt,.tz-end .sc,.tz-end .nm,.tz-at){opacity:0!important}
@@ -204,7 +204,7 @@
       const c = {}, read = () => { const src = (d.parentNode && d.parentNode.querySelector && d.parentNode.querySelector('[data-card]')) || document.querySelector('.wi [data-card]'); Object.assign(c, textsOf(src || d, font)); if (!src) { c.names = (nm ? nm.textContent : '').replace(/\s+/g, ' ').split(/ ?& ?/).map(x => x.trim()).filter(Boolean); c.ini = c.names.map(x => x[0]).slice(0, 2); c.at = [o.date || '']; } if (!c.date) c.date = c.ini && c.ini.length > 1 ? c.ini.join(' & ') : (c.names || [''])[0]; }; read();
       let t0 = 0; ready(font, c).then(() => { if (!host.isConnected) return; read();
         B3.create(host, { theme: B3.theme(tpl), only: true, ...pieces(c), tick(S, now, v) {
-          if (d.classList.contains('go') && !t0) t0 = now; const u = t0 ? (now - t0) / 1000 : 0, rm = SC.RM(), end = above(S, 0, v.asp, S.H);
+          if (d.classList.contains('go') && !t0) t0 = now; const u = t0 ? (now - t0) * (d.pace || 1) / 1000 : 0, rm = SC.RM(), end = above(S, 0, v.asp, S.H);
           if (rm && t0) { S.cam = end; S.date = 2; S.mach = null; S.mac = 0; return; }
           // the date, figure by figure; then the heart; then the needle lifts and the camera draws back
           const N = 26, q = SC.clamp((u - .3) / 3.6, 0, 1), h = SC.clamp((u - 4.05) / .75, 0, 1), [w, m, z] = prick(q * N), [w2, m2, z2] = prick(h * 5), A = S.point(0, 0, m / N) || [0, S.yd], B = S.point(0, 1, m2 / 5) || [0, S.yh], go = E(u, 3.85, 4.08), k = E(u, 4.95, 8.3), idle = u ? 0 : .04 * Math.sin(now / 900);

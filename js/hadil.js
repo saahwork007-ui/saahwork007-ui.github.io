@@ -34,7 +34,7 @@
   .st-hadil .hd-dt{display:flex;justify-content:center;align-items:center;gap:12px;margin:0;font-size:13px;font-weight:700;color:inherit}.st-hadil .hd-dt b{font-size:22px}
   .st-hadil .hd-tap{position:absolute;bottom:max(1.6svh,10px);left:50%;translate:-50% 0;display:flex;align-items:center;gap:8px;width:max-content;color:var(--ink);font-weight:500;text-shadow:0 0 4px var(--bg),0 0 12px var(--bg),0 0 20px var(--bg);font-size:14px}
   .wi.in-frame.st-hadil .hd-tap{bottom:6px}.st-hadil .hd-tap svg{width:15px;height:15px;color:var(--ac)}
-  .st-hadil .hd-gap{height:180svh;touch-action:manipulation}.wi.in-frame.st-hadil .hd-gap{height:960px}
+  .st-hadil .hd-gap{height:calc(180svh*var(--gp,1));touch-action:manipulation}.wi.in-frame.st-hadil .hd-gap{height:calc(960px*var(--gp,1))}
   .st-hadil .hd-ph{position:relative;margin:0 auto 26px;padding:11px;max-width:320px;border-radius:18px;background:var(--card);box-shadow:0 14px 24px -16px var(--shade),0 1px 3px var(--shade)}
   .st-hadil :is(.hd-ph,.hd-gal figure):after{content:"";position:absolute;inset:4px;border:1.5px solid var(--rim);border-radius:14px;pointer-events:none}
   .st-hadil .hd-ph img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:10px;box-sizing:border-box}
@@ -61,8 +61,8 @@
   .st-hadil .hd-nav button[disabled]{opacity:.4;cursor:default}
   .st-hadil .hd-nav svg{width:20px;height:20px}.st-hadil .hd-nav span{min-width:64px;text-align:center;color:var(--ink);font-size:15px}
   /* closing: the names stand in the heart of the picture, the last words on the marble under it */
-  .wi.wi.st-hadil .hd-end{margin-top:112svh}
-  .wi.in-frame.in-frame.st-hadil .hd-end{min-height:588px;margin-top:640px}
+  .wi.wi.st-hadil .hd-end{margin-top:calc(112svh*var(--gp,1))}
+  .wi.in-frame.in-frame.st-hadil .hd-end{min-height:588px;margin-top:calc(640px*var(--gp,1))}
   .wi.wi.wi.st-hadil .hd-end .wrap{position:absolute;inset:auto 0 max(6svh,44px);padding:0 20px;width:100%;box-sizing:border-box;max-width:none;margin:0;display:block}
   .wi.st-hadil .hd-end :is(.sc,.nm,.hd-at,.by){color:var(--ink);font-weight:600;text-shadow:0 0 3px var(--bg),0 0 9px var(--bg),0 0 18px var(--bg),0 0 28px var(--bg)}
   .wi.st-hadil .hd-end .sc{margin:0 auto;font-family:var(--fb);font-size:19px;line-height:1.5;max-width:min(86cqi,24em);text-wrap:balance}
@@ -192,7 +192,7 @@
       const read = () => { const src = (d.parentNode && d.parentNode.querySelector && d.parentNode.querySelector('[data-card]')) || document.querySelector('.wi [data-card]'), c = wordsOf(src || d, font); if (!src) { c.names = (nm ? nm.textContent : '').replace(/\s+/g, ' ').split(/ ?& ?/).map(x => x.trim()).filter(Boolean); c.day = []; c.where = o.date || ''; } return c; };
       let t0 = 0; ready(font, read()).then(() => { if (!host.isConnected) return;
         B3.create(host, { theme: B3.theme(tpl), only: true, words: read(), tick(S, now, v) {
-          if (d.classList.contains('go') && !t0) t0 = now; const u = SC.RM() ? (t0 ? 99 : 0) : t0 ? (now - t0) / 1000 : 0; B3.opening(S, u, v.asp, now / 1000);
+          if (d.classList.contains('go') && !t0) t0 = now; const u = SC.RM() ? (t0 ? 99 : 0) : t0 ? (now - t0) * (d.pace || 1) / 1000 : 0; B3.opening(S, u, v.asp, now / 1000);
         } }); });
     }
   });

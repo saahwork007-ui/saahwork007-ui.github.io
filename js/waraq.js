@@ -36,7 +36,7 @@
   .wi.in-frame.st-waraq :is(.wq-dt,.wq-end .wq-at){top:532px}
   .st-waraq .wq-tap{position:absolute;bottom:max(1.2svh,8px);left:50%;translate:-50% 0;display:flex;align-items:center;gap:8px;width:max-content;color:var(--ink);font-weight:500;text-shadow:0 0 4px var(--bg),0 0 12px var(--bg);font-size:13px}
   .wi.in-frame.st-waraq .wq-tap{bottom:4px}.st-waraq .wq-tap svg{width:15px;height:15px;color:var(--ac)}
-  .st-waraq .wq-gap{height:180svh;touch-action:manipulation}.wi.in-frame.st-waraq .wq-gap{height:960px}
+  .st-waraq .wq-gap{height:calc(180svh*var(--gp,1));touch-action:manipulation}.wi.in-frame.st-waraq .wq-gap{height:calc(960px*var(--gp,1))}
   .st-waraq .wq-ph{position:relative;margin:0 auto 26px;padding:11px;max-width:320px;border-radius:18px;background:var(--card);box-shadow:0 14px 24px -16px var(--shade),0 1px 3px var(--shade)}
   .st-waraq :is(.wq-ph,.wq-gal figure):after{content:"";position:absolute;inset:4px;border:1.5px solid var(--rim);border-radius:14px;pointer-events:none}
   .st-waraq .wq-ph img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:10px;box-sizing:border-box}
@@ -63,8 +63,8 @@
   .st-waraq .wq-nav button[disabled]{opacity:.4;cursor:default}
   .st-waraq .wq-nav svg{width:20px;height:20px}.st-waraq .wq-nav span{min-width:64px;text-align:center;color:var(--ink);font-size:15px}
   /* closing */
-  .wi.wi.st-waraq .wq-end{margin-top:112svh}
-  .wi.in-frame.in-frame.st-waraq .wq-end{min-height:588px;margin-top:640px;padding-top:72px!important}
+  .wi.wi.st-waraq .wq-end{margin-top:calc(112svh*var(--gp,1))}
+  .wi.in-frame.in-frame.st-waraq .wq-end{min-height:588px;margin-top:calc(640px*var(--gp,1));padding-top:72px!important}
   .wi.st-waraq .wq-end .wrap{padding:0;position:static}
   /* once the live picture is up, the words of both cards are printed in it; the written ones stay for readers */
   .wi.wi.st-waraq.b3 :is(.lx-to,.wq-hl,.names,.wq-dt,.wq-end .sc,.wq-end .nm,.wq-at){opacity:0!important}
@@ -193,7 +193,7 @@
       const read = () => { const src = (d.parentNode && d.parentNode.querySelector && d.parentNode.querySelector('[data-card]')) || document.querySelector('.wi [data-card]'), c = wordsOf(src || d, font); if (!src) { c.names = (nm ? nm.textContent : '').replace(/\s+/g, ' ').split(/ ?& ?/).map(x => x.trim()).filter(Boolean); c.at = [o.date || '']; } return c; };
       let t0 = 0; ready(font, read()).then(() => { if (!host.isConnected) return;
         B3.create(host, { theme: B3.theme(tpl), only: true, words: read(), tick(S, now, v) {
-          if (d.classList.contains('go') && !t0) t0 = now; const u = SC.RM() ? (t0 ? 99 : 0) : t0 ? (now - t0) / 1000 : 0; B3.opening(S, u, v.asp);
+          if (d.classList.contains('go') && !t0) t0 = now; const u = SC.RM() ? (t0 ? 99 : 0) : t0 ? (now - t0) * (d.pace || 1) / 1000 : 0; B3.opening(S, u, v.asp);
         } }); });
     }
   });

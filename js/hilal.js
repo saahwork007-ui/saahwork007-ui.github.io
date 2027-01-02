@@ -31,9 +31,9 @@
   .wi.wi.st-hilal .lx-cd{gap:8px;margin:14px auto 4px}.wi.wi.st-hilal .lx-cd em{display:none}
   .wi.wi.st-hilal .lx-cd div{display:flex;flex-direction:column;align-items:center;gap:4px;flex:0 1 74px;padding:14px 4px 10px;border:1px solid color-mix(in srgb,var(--gold) 55%,transparent);border-radius:40px 40px 10px 10px;background:color-mix(in srgb,var(--vl) 72%,transparent)}
   .wi.wi.st-hilal .lx-cd b{color:var(--gold);font-size:clamp(28px,9cqi,40px)}
-  .st-hilal .hl-gap{height:118svh;touch-action:pan-y}.wi.in-frame.st-hilal .hl-gap{height:680px}
+  .st-hilal .hl-gap{height:calc(118svh*var(--gp,1));touch-action:pan-y}.wi.in-frame.st-hilal .hl-gap{height:calc(680px*var(--gp,1))}
   /* the day going by and the cannon have the screen to themselves for longer */
-  .st-hilal .hl-gap[data-sea="3"]{height:230svh}.st-hilal .hl-gap[data-sea="4"]{height:240svh}.wi.in-frame.st-hilal .hl-gap:is([data-sea="3"],[data-sea="4"]){height:1400px}
+  .st-hilal .hl-gap[data-sea="3"]{height:calc(230svh*var(--gp,1))}.st-hilal .hl-gap[data-sea="4"]{height:calc(240svh*var(--gp,1))}.wi.in-frame.st-hilal .hl-gap:is([data-sea="3"],[data-sea="4"]){height:1400px}
   /* the first and the last view: everything stands on the sky and the town; lengths follow the screen */
   .wi.wi.st-hilal .st-hero,.wi.wi.st-hilal .hl-end{position:relative;height:100svh;min-height:560px;display:block;padding:0!important;box-sizing:border-box;background:none;text-align:center;touch-action:pan-y;overflow:visible}
   .wi.in-frame.in-frame.st-hilal .st-hero,.wi.in-frame.in-frame.st-hilal .hl-end{min-height:588px;height:588px}
@@ -217,7 +217,7 @@
         sc = H3.create(host, {
           theme: H3.theme(tpl), warm: 24,
           tick(S, now, v) {
-            if (d.classList.contains('go') && !t0) t0 = now; const u = SC.RM() ? (t0 ? 99 : 0) : t0 ? (now - t0) / 1000 : 0;
+            if (d.classList.contains('go') && !t0) t0 = now; const u = SC.RM() ? (t0 ? 99 : 0) : t0 ? (now - t0) * (d.pace || 1) / 1000 : 0;
             openAt(S, u, host); if (!t0) { if (y0 == null) pull *= Math.exp(-v.dt * 3); pre(S, pull); } else if (u < 3 * pull) S.tod = Math.max(S.tod, .9 * pull);
           }
         });

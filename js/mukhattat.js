@@ -70,7 +70,7 @@
   /* the steps of the work, lettered like the revisions of a drawing */
   .st-mukhattat .pj-st{counter-reset:rv;gap:0!important;border-top:1px solid var(--hl)}.st-mukhattat .pj-st li{position:relative;padding:13px 0 13px;padding-inline-start:52px;border-bottom:1px solid var(--hl)}.st-mukhattat .pj-st li:before{content:"أ";position:absolute;inset-inline-start:4px;top:16px;display:grid;place-items:center;width:32px;height:32px;box-sizing:border-box;border:1.500px solid var(--ac);border-radius:50%;color:var(--ac);font:600 16px/1 var(--fs)}.st-mukhattat .pj-st li:nth-child(2):before{content:"ب"}.st-mukhattat .pj-st li:nth-child(3):before{content:"ج"}.st-mukhattat .pj-st li:nth-child(4):before{content:"د"}
   .wi[lang=en].st-mukhattat .pj-st li:before{content:"A"}.wi[lang=en].st-mukhattat .pj-st li:nth-child(2):before{content:"B"}.wi[lang=en].st-mukhattat .pj-st li:nth-child(3):before{content:"C"}.wi[lang=en].st-mukhattat .pj-st li:nth-child(4):before{content:"D"}
-  .st-mukhattat .mk-gap{height:165svh;touch-action:pan-y}.wi.in-frame.st-mukhattat .mk-gap{height:960px}
+  .st-mukhattat .mk-gap{height:calc(165svh*var(--gp,1));touch-action:pan-y}.wi.in-frame.st-mukhattat .mk-gap{height:calc(960px*var(--gp,1))}
   .st-mukhattat .mk-ph{position:relative;margin:44px auto 34px;width:min(100%,320px);padding:0;background:none}
   .st-mukhattat .mk-ph:before{content:"";position:absolute;inset:0;border-radius:2px;background:var(--grid),linear-gradient(170deg,var(--c1),var(--c2));outline:1.500px solid var(--fr);outline-offset:-6px;box-shadow:0 24px 34px -16px var(--shade);rotate:-1.200deg}.st-mukhattat .mk-ph:after{content:"";position:absolute;left:50%;top:-14px;width:96px;height:26px;translate:-50% 0;rotate:-2deg;background:var(--tape)}
   .st-mukhattat .mk-ph img{position:relative;display:block;width:100%;margin:0;aspect-ratio:1;object-fit:cover;object-position:50% 30%;border:15px solid transparent;border-radius:0;box-sizing:border-box;rotate:-1.200deg}
@@ -104,8 +104,8 @@
   .st-mukhattat .mk-nav button[disabled]{opacity:.4;cursor:default}
   .st-mukhattat .mk-nav svg{width:20px;height:20px}.st-mukhattat .mk-nav span{min-width:64px;text-align:center;color:var(--ink);font-size:15px}
   /* closing */
-  .wi.wi.st-mukhattat .mk-end{margin-top:118svh}
-  .wi.in-frame.in-frame.st-mukhattat .mk-end{min-height:588px;margin-top:640px}
+  .wi.wi.st-mukhattat .mk-end{margin-top:calc(118svh*var(--gp,1))}
+  .wi.in-frame.in-frame.st-mukhattat .mk-end{min-height:588px;margin-top:calc(640px*var(--gp,1))}
   .wi.st-mukhattat .mk-end .wrap{padding:0;position:static}
   .wi.st-mukhattat .mk-end .by{position:absolute;top:min(calc(100svh - 38px),calc(var(--mid) + var(--u)*.905));left:50%;translate:-50% 0;width:max-content;margin:0;font-size:13px}.wi.st-mukhattat .mk-end .by a{color:inherit}
   .wi.in-frame.st-mukhattat .mk-end .by{top:554px}
@@ -303,7 +303,7 @@
         const wi = d.parentNode && d.parentNode.querySelector('.wi'), page = own && wi && wi.querySelector('.st-hero'); if (page) { H = page; [[hl, '.mk-hl'], [nm, '.names']].forEach(([a, q]) => { const b = page.querySelector(q); a.innerHTML = b.innerHTML; a.dir = wi.dir || 'rtl'; ['mk-long', 'mk-xlong'].forEach(c => a.classList.toggle(c, b.classList.contains(c))); }); }
         else { nm.innerHTML = o.nm; const x = nm.textContent.trim().length; nm.classList.toggle('mk-long', x > 17 && x <= 28); nm.classList.toggle('mk-xlong', x > 28); } return !!(wi && wi.dir === 'ltr');
       };
-      if (SC.RM()) [hl, nm].forEach(e => e.classList.add('now')); let t0 = 0, b0 = 0, sc = null; ready(tpl.f.s, 'مشروع' + textOf(d)).then(() => { if (!host.isConnected) return; const en = same(), kind = H ? H.dataset.kind : 'gen', W = wordsOf(H, tpl.f.s, en); if (!H) W.name = textOf(nm); sc = W3.create(host, { theme: th, kind, words: W, init: S => { S.kind = kind; S.day = !tpl.dark; }, tick(S, now, dt) { if (!b0) b0 = now; if (d.classList.contains('go') && !t0) t0 = now; openAt(S, SC.RM() ? 99 : (now - b0) / 1000, SC.RM() ? 99 : t0 ? Math.max(.001, (now - t0) / 1000) : 0, host, dt); } }); if (sc) d.classList.add('gl3'); });
+      if (SC.RM()) [hl, nm].forEach(e => e.classList.add('now')); let t0 = 0, b0 = 0, sc = null; ready(tpl.f.s, 'مشروع' + textOf(d)).then(() => { if (!host.isConnected) return; const en = same(), kind = H ? H.dataset.kind : 'gen', W = wordsOf(H, tpl.f.s, en); if (!H) W.name = textOf(nm); sc = W3.create(host, { theme: th, kind, words: W, init: S => { S.kind = kind; S.day = !tpl.dark; }, tick(S, now, dt) { if (!b0) b0 = now; if (d.classList.contains('go') && !t0) t0 = now; openAt(S, SC.RM() ? 99 : (now - b0) / 1000, SC.RM() ? 99 : t0 ? Math.max(.001, (now - t0) * (d.pace || 1) / 1000) : 0, host, dt); } }); if (sc) d.classList.add('gl3'); });
       const gone = new MutationObserver(() => { if (d.classList.contains('gone')) { gone.disconnect(); setTimeout(() => sc && sc.stop(), 900); } }); gone.observe(d, { attributes: true, attributeFilter: ['class'] });
     }
   });

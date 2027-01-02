@@ -41,7 +41,7 @@
   @keyframes wmPen{from{-webkit-mask-position:0 0;mask-position:0 0}to{-webkit-mask-position:100% 0;mask-position:100% 0}}@keyframes wmPenL{from{-webkit-mask-position:100% 0;mask-position:100% 0}to{-webkit-mask-position:0 0;mask-position:0 0}}
   .st-wamid .wm-tap{position:absolute;bottom:max(1.6svh,10px);left:50%;translate:-50% 0;display:flex;align-items:center;gap:8px;width:max-content;color:var(--ink);font-weight:500;text-shadow:0 0 4px var(--bg),0 0 12px var(--bg);font-size:14px}
   .wi.in-frame.st-wamid .wm-tap{bottom:6px}.st-wamid .wm-tap svg{width:15px;height:15px;color:var(--ac)}
-  .st-wamid .wm-gap{height:100svh;margin-bottom:24px;touch-action:manipulation}.wi.in-frame.st-wamid .wm-gap{height:588px}
+  .st-wamid .wm-gap{height:calc(100svh*var(--gp,1));margin-bottom:24px;touch-action:manipulation}.wi.in-frame.st-wamid .wm-gap{height:calc(588px*var(--gp,1))}
   .st-wamid .wm-ph{position:relative;margin:0 auto 26px;padding:11px;max-width:320px;border-radius:18px;background:var(--card);box-shadow:0 14px 24px -16px var(--shade),0 1px 3px var(--shade)}
   .st-wamid :is(.wm-ph,.wm-gal figure):after{content:"";position:absolute;inset:4px;border:1.5px solid var(--rim);border-radius:14px;pointer-events:none}
   .st-wamid .wm-ph img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:10px;box-sizing:border-box}
@@ -68,7 +68,7 @@
   .st-wamid .wm-nav button[disabled]{opacity:.4;cursor:default}
   .st-wamid .wm-nav svg{width:20px;height:20px}.st-wamid .wm-nav span{min-width:64px;text-align:center;color:var(--ink);font-size:15px}
   /* closing: the names over the heart of light, the last words under the stage */
-  .wi.wi.st-wamid .wm-end{margin-top:34svh}.wi.in-frame.in-frame.st-wamid .wm-end{min-height:588px;margin-top:200px}
+  .wi.wi.st-wamid .wm-end{margin-top:34svh}.wi.in-frame.in-frame.st-wamid .wm-end{min-height:588px;margin-top:calc(200px*var(--gp,1))}
   .wi.wi.wi.st-wamid .wm-end .wrap{position:absolute;inset:8.5svh 0 auto;padding:0 20px;width:100%;box-sizing:border-box;max-width:none;margin:0;display:block}.wi.in-frame.in-frame.st-wamid .wm-end .wrap{top:40px}
   .wi.st-wamid .wm-end :is(.sc,.nm,.wm-at,.by){color:var(--wl);text-shadow:0 0 3px var(--bg),0 0 10px var(--bg),0 0 22px var(--bg)}
   .wi.st-wamid .wm-end .sc{margin:0 auto;font-family:'Amiri',serif;font-size:19px;line-height:1.5;max-width:min(86cqi,24em);text-wrap:balance}
@@ -229,7 +229,7 @@ W.st-wamid .wm-end :is(.sc,.wm-at){font-size:clamp(18px,2.2svh,24px)}
         if (wind > .02) { G.take(.5 + .25 * Math.sin(now * .0013), .62 + .14 * Math.sin(now * .0021), .30 + .55 * wind, dt * 1.9 * wind, .25 * Math.sin(now * .003), -.5 * wind, v.asp); wind *= Math.pow(.05, dt); }
         if (!rm && !over && G.left < .60) open(); if (over && G.left > 0) G.fall(dt * (auto ? .55 : .75));
         if (d.classList.contains('go') && !t0) { t0 = now; over = true; off(); quiet(); write(); }
-        const u = rm ? 99 : t0 ? (now - t0) / 1000 : 0; if (u > 1.2 && !gone) gone = 1; S.op = E(u, .9, 6.2); S.mv = E(u, .9, 1.6) * (1 - E(u, 5, 7)); S.ring = E(u, .5, 2.2); if (!d.isConnected) quiet();
+        const u = rm ? 99 : t0 ? (now - t0) * (d.pace || 1) / 1000 : 0; if (u > 1.2 && !gone) gone = 1; S.op = E(u, .9, 6.2); S.mv = E(u, .9, 1.6) * (1 - E(u, 5, 7)); S.ring = E(u, .5, 2.2); if (!d.isConnected) quiet();
       } }); const look = new MutationObserver(() => { if (d.classList.contains('gone')) { quiet(); look.disconnect(); } }); look.observe(d, { attributes: true, attributeFilter: ['class'] });
     }
   });

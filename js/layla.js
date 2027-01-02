@@ -34,7 +34,7 @@
   .st-layla .y-dt{margin:2px 0 0;font-size:16.5px;line-height:1.55;color:var(--ink)}.st-layla .y-dt b{font-weight:500}.wi.in-frame.st-layla .y-dt{font-size:13.500px}
   .st-layla .y-tap{position:absolute;bottom:max(2.6svh,20px);left:50%;translate:-50% 0;display:flex;align-items:center;gap:8px;width:max-content;padding:6px 18px;border-radius:99px;background:var(--glass);color:var(--ink);font-size:14px;box-shadow:0 8px 16px -8px var(--shade)}
   .wi.in-frame.st-layla .y-tap{bottom:14px}.st-layla .y-tap svg{width:15px;height:15px;color:var(--ac)}
-  .st-layla .y-gap{height:180svh;touch-action:manipulation}.wi.in-frame.st-layla .y-gap{height:960px}
+  .st-layla .y-gap{height:calc(180svh*var(--gp,1));touch-action:manipulation}.wi.in-frame.st-layla .y-gap{height:calc(960px*var(--gp,1))}
   .st-layla .y-ph{position:relative;margin:0 auto 26px;padding:7px;max-width:320px;border-radius:999px 999px 16px 16px;background:linear-gradient(150deg,color-mix(in srgb,var(--rim) 45%,#fff),var(--rim) 45%,color-mix(in srgb,var(--rim) 72%,#402010));box-shadow:0 18px 26px -18px var(--shade)}
   .st-layla .y-ph:after{content:"";position:absolute;bottom:-6%;left:50%;width:104%;aspect-ratio:2.4;transform:translateX(-50%);background:var(--swag) 50% 50%/contain no-repeat;pointer-events:none}.st-layla .y-ph{margin-bottom:44px}
   .st-layla .y-ph img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:999px 999px 10px 10px;border:3px solid var(--card);box-sizing:border-box}
@@ -61,8 +61,8 @@
   .st-layla .y-nav button[disabled]{opacity:.4;cursor:default}
   .st-layla .y-nav svg{width:20px;height:20px}.st-layla .y-nav span{min-width:64px;text-align:center;color:var(--ink);font-size:15px}
   /* closing */
-  .wi.wi.st-layla .y-end{min-height:100svh;margin-top:112svh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0 20px 8svh;background:none;box-sizing:border-box;text-align:center;touch-action:manipulation}
-  .wi.in-frame.in-frame.st-layla .y-end{min-height:588px;margin-top:640px;padding:0 20px 50px}
+  .wi.wi.st-layla .y-end{min-height:100svh;margin-top:calc(112svh*var(--gp,1));display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0 20px 8svh;background:none;box-sizing:border-box;text-align:center;touch-action:manipulation}
+  .wi.in-frame.in-frame.st-layla .y-end{min-height:588px;margin-top:calc(640px*var(--gp,1));padding:0 20px 50px}
   .wi.st-layla .y-end .wrap{padding:0}
   .wi.st-layla .y-end{--ei:#4A2A22}.wi.st-layla .y-end .wrap{max-width:250px;border:0;background:none}
   .wi.st-layla .y-end .sc{font-family:var(--fb);font-size:15px;line-height:1.5;margin:0 auto;max-width:13em;text-wrap:balance;color:var(--ei)}
@@ -188,7 +188,7 @@
       if (!SC.supported()) { host.style.backgroundImage = `url(${poster(tpl)})`; return; } d.classList.add('gl3');
       let t0 = 0; ready(font, text).then(() => { if (!host.isConnected) return; const wi = d.parentNode && d.parentNode.querySelector && d.parentNode.querySelector('.wi'), latin = !!wi && wi.dir === 'ltr', dir = latin ? -1 : 1, th = L3.theme(tpl);
         L3.create(host, { theme: th, mono: () => L3.mono(text, font, latin), tick(S, now, v) {
-          if (d.classList.contains('go') && !t0) t0 = now; const u = t0 ? (now - t0) / 1000 : 0, rm = SC.RM(); v.frame = host.clientHeight < 640 && host.clientWidth < 340;
+          if (d.classList.contains('go') && !t0) t0 = now; const u = t0 ? (now - t0) * (d.pace || 1) / 1000 : 0, rm = SC.RM(); v.frame = host.clientHeight < 640 && host.clientWidth < 340;
           const end = setAt(S, 0, v, dir), near = mixp(end, { dist: end.dist * .84, sy: end.sy * .5, y: end.y - .1 }, 1), go = rm ? 0 : 1;
           // the doors stand closed with a line of light between them; they open, the light comes out, then the two letters rise
           S.open = go ? Math.pow(E(u, .1, 2.5), 1.15) : 1; S.lit = go ? .75 + .25 * E(u, .2, 2) : 1; S.mono = go ? E(u, 1.5, 3.1) : 1; S.cam = mixp(near, end, go ? E(u, 1.9, 4.5) : 1); if (go) S.cam.yaw += .03 * Math.sin(now / 2600) * (1 - E(u, 2, 4.4));

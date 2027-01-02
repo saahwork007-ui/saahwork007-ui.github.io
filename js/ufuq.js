@@ -34,7 +34,7 @@
   .st-ufuq .u-dt{margin:2px 0 0;font-size:16.5px;line-height:1.55;color:var(--ink)}.st-ufuq .u-dt b{font-weight:500}
   .st-ufuq .u-tap{position:absolute;bottom:max(2.6svh,20px);left:50%;translate:-50% 0;display:flex;align-items:center;gap:8px;width:max-content;padding:6px 18px;border-radius:99px;background:var(--glass);color:var(--ink);font-size:14px;box-shadow:0 8px 16px -8px var(--shade)}
   .wi.in-frame.st-ufuq .u-tap{bottom:14px}.st-ufuq .u-tap svg{width:15px;height:15px;color:var(--ac)}
-  .st-ufuq .u-gap{height:180svh;touch-action:manipulation}.wi.in-frame.st-ufuq .u-gap{height:960px}
+  .st-ufuq .u-gap{height:calc(180svh*var(--gp,1));touch-action:manipulation}.wi.in-frame.st-ufuq .u-gap{height:calc(960px*var(--gp,1))}
   .st-ufuq .u-ph{position:relative;margin:0 0 28px;padding:9px 9px 34px;background:#fffdf8;box-shadow:0 14px 24px -16px var(--shade);rotate:-1.6deg}
   .st-ufuq .u-ph:after{content:"";position:absolute;inset:auto 0 11px;height:13px;background:radial-gradient(circle at 50% 50%,var(--ph,#B5432C) 0 3.4px,transparent 4px),linear-gradient(90deg,transparent 20%,rgba(60,40,30,.28) 20% 43%,transparent 43% 57%,rgba(60,40,30,.28) 57% 80%,transparent 80%) 50% 50%/100% 1px no-repeat}
   .st-ufuq .u-ph img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover}
@@ -62,8 +62,8 @@
   .st-ufuq .u-nav button[disabled]{opacity:.4;cursor:default}
   .st-ufuq .u-nav svg{width:20px;height:20px}.st-ufuq .u-nav span{min-width:64px;text-align:center;color:var(--ink);font-size:15px}
   /* closing */
-  .wi.wi.st-ufuq .u-end{min-height:100svh;margin-top:112svh;display:flex;flex-direction:column;align-items:center;padding:8svh 20px 0;background:none;box-sizing:border-box;text-align:center;touch-action:manipulation}
-  .wi.in-frame.in-frame.st-ufuq .u-end{min-height:588px;margin-top:640px;padding-top:46px}
+  .wi.wi.st-ufuq .u-end{min-height:100svh;margin-top:calc(112svh*var(--gp,1));display:flex;flex-direction:column;align-items:center;padding:8svh 20px 0;background:none;box-sizing:border-box;text-align:center;touch-action:manipulation}
+  .wi.in-frame.in-frame.st-ufuq .u-end{min-height:588px;margin-top:calc(640px*var(--gp,1));padding-top:46px}
   .wi.st-ufuq .u-end .wrap{padding:0}
   .wi.st-ufuq .u-end .sc{font-family:var(--fb);font-size:17.5px;line-height:1.6;margin:0;color:var(--ink)}
   .wi.st-ufuq .u-end .nm{font-family:var(--fs);font-size:clamp(42px,13.5cqi,80px);line-height:1.3;margin:0;color:var(--ink)}
@@ -193,7 +193,7 @@
       if (!SC.supported()) { host.style.backgroundImage = `url(${poster(tpl)})`; return; } d.classList.add('gl3');
       let t0 = 0; ready(font, text).then(() => { if (!host.isConnected) return; const wi = d.parentNode && d.parentNode.querySelector && d.parentNode.querySelector('.wi'), latin = !!wi && wi.dir === 'ltr', dir = latin ? -1 : 1, th = U3.theme(tpl);
         U3.create(host, { theme: th, band: () => U3.band(text, o.date || '', font, latin), field: () => U3.field(text, font, latin), tick(S, now, v) {
-          if (d.classList.contains('go') && !t0) t0 = now; const u = t0 ? (now - t0) / 1000 : 0, rm = SC.RM(), wide = v.asp > 1.05; v.frame = host.clientHeight < 640 && host.clientWidth < 340;
+          if (d.classList.contains('go') && !t0) t0 = now; const u = t0 ? (now - t0) * (d.pace || 1) / 1000 : 0, rm = SC.RM(), wide = v.asp > 1.05; v.frame = host.clientHeight < 640 && host.clientWidth < 340;
           const end = setAt(S, 0, v, dir), up = rm ? 1 : E(u, .9, 4.3), fill = rm ? 1 : E(u, 0, 1.5);
           // it stands half full among the flowers; the burner fills it, then it rises and the valley opens below
           S.inf = .42 + .58 * fill; S.alt = UP * (1 - up); S.nm = .9; S.fire = rm ? 0 : u > 0 ? 1.1 * (1 - E(u, 2.4, 3.6)) : .22 + .14 * Math.sin(now / 700); S.part = .55 * (1 - up);

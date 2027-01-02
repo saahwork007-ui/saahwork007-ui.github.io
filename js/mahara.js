@@ -61,7 +61,7 @@
   .st-mahara :is(.m-dt,.m-end .m-at){isolation:isolate}.st-mahara :is(.m-dt,.m-end .m-at):before{content:"";position:absolute;inset:-34px -52px;z-index:-1;background:radial-gradient(closest-side,var(--gs) 20%,transparent);pointer-events:none}
   .st-mahara .m-tap{position:absolute;bottom:max(2.2svh,16px);left:50%;translate:-50% 0;display:flex;align-items:center;gap:8px;width:max-content;min-height:44px;padding:6px 20px;border:0;cursor:pointer;background:none;font:500 14.5px var(--fb)}
   .wi.in-frame.st-mahara .m-tap{bottom:8px}.st-mahara .m-tap svg{width:20px;height:20px;color:inherit}
-  .st-mahara .m-gap{height:170svh;touch-action:pan-y}.wi.in-frame.st-mahara .m-gap{height:960px}
+  .st-mahara .m-gap{height:calc(170svh*var(--gp,1));touch-action:pan-y}.wi.in-frame.st-mahara .m-gap{height:calc(960px*var(--gp,1))}
   .st-mahara .m-ph{position:relative;margin:4px auto 28px;max-width:320px;padding:7px;border-radius:50% 50% 30px 30px/36% 36% 30px 30px;background:linear-gradient(135deg,#fff,#F6DEDC 35%,#DDE4F0 62%,#FBF0E6);box-shadow:0 18px 26px -18px var(--shade)}
   .st-mahara .m-ph img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:50% 50% 24px 24px/36% 36% 24px 24px}
   .st-mahara .m-band{width:calc(100% - 44px);max-width:470px;margin:0 auto}.st-mahara .m-band .m-ph{margin:0}
@@ -91,8 +91,8 @@
   .st-mahara .m-nav button[disabled]{opacity:.4;cursor:default}
   .st-mahara .m-nav svg{width:20px;height:20px}.st-mahara .m-nav span{min-width:64px;text-align:center;color:var(--ink);font-size:15px}
   /* closing */
-  .wi.wi.st-mahara .m-end{margin-top:112svh}
-  .wi.in-frame.in-frame.st-mahara .m-end{min-height:588px;margin-top:640px;padding-top:72px!important}
+  .wi.wi.st-mahara .m-end{margin-top:calc(112svh*var(--gp,1))}
+  .wi.in-frame.in-frame.st-mahara .m-end{min-height:588px;margin-top:calc(640px*var(--gp,1));padding-top:72px!important}
   .wi.st-mahara .m-end .wrap{padding:0;position:static}
   .wi.st-mahara .m-end .by{position:absolute;bottom:max(2.6svh,20px);left:50%;translate:-50% 0;width:max-content;margin:0;font-size:13px}.wi.st-mahara .m-end .by a{color:inherit}
   .wi.in-frame.st-mahara .m-end .by{bottom:14px}
@@ -239,7 +239,7 @@
       const host = d.querySelector('.mgl'), box = d.querySelector('.mgl-n'), nm = box.querySelector('.nm') || box, text = textOf(nm), font = fontOf(nm); box.style.color = tpl.p.ink;
       if (!SC.supported()) { host.style.backgroundImage = `url(${poster(tpl)})`; return; } d.classList.add('gl3');
       let t0 = 0; const th = W3.theme(tpl); Promise.all([W3.prepare(th), ready(font, text)]).then(() => { if (!host.isConnected) return; const wi = d.parentNode && d.parentNode.querySelector && d.parentNode.querySelector('.wi'), latin = !!wi && wi.dir === 'ltr';
-        W3.create(host, { theme: th, names: () => W3.names(text, font, latin), tick(S, now, v) { if (d.classList.contains('go') && !t0) t0 = now; const rm = SC.RM(); if (rm && t0) { S.op = null; S.fl = 0; S.cam = setAt(S, 0, v, now); return; } openAt(S, t0 ? (now - t0) / 1000 : 0, v, now); } }); });
+        W3.create(host, { theme: th, names: () => W3.names(text, font, latin), tick(S, now, v) { if (d.classList.contains('go') && !t0) t0 = now; const rm = SC.RM(); if (rm && t0) { S.op = null; S.fl = 0; S.cam = setAt(S, 0, v, now); return; } openAt(S, t0 ? (now - t0) * (d.pace || 1) / 1000 : 0, v, now); } }); });
     }
   });
 

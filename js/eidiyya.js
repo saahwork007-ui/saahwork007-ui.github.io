@@ -30,7 +30,7 @@
   .wi.wi.st-eidiyya .lx-cd{gap:8px;margin:14px auto 4px}.wi.wi.st-eidiyya .lx-cd em{display:none}
   .wi.wi.st-eidiyya .lx-cd div{display:flex;flex-direction:column;align-items:center;gap:4px;flex:0 1 74px;padding:14px 4px 10px;border:1px solid color-mix(in srgb,var(--gold) 55%,transparent);border-radius:14px;background:color-mix(in srgb,var(--vl) 72%,transparent)}
   .wi.wi.st-eidiyya .lx-cd b{color:var(--gold);font-size:clamp(28px,9cqi,40px)}
-  .st-eidiyya .ei-gap{height:118svh;touch-action:pan-y}.wi.in-frame.st-eidiyya .ei-gap{height:680px}.wi.wi.st-eidiyya .ei-gap[data-sea="4"]{height:250svh}.wi.wi.in-frame.st-eidiyya .ei-gap[data-sea="4"]{height:1470px}
+  .st-eidiyya .ei-gap{height:calc(118svh*var(--gp,1));touch-action:pan-y}.wi.in-frame.st-eidiyya .ei-gap{height:calc(680px*var(--gp,1))}.wi.wi.st-eidiyya .ei-gap[data-sea="4"]{height:calc(250svh*var(--gp,1))}.wi.wi.in-frame.st-eidiyya .ei-gap[data-sea="4"]{height:calc(1470px*var(--gp,1))}
   /* the first and the last view: everything stands on the sky and the town; lengths follow the screen */
   .wi.wi.st-eidiyya .st-hero,.wi.wi.st-eidiyya .ei-end{position:relative;height:100svh;min-height:560px;display:block;padding:0!important;box-sizing:border-box;background:none;text-align:center;touch-action:pan-y;overflow:visible}
   .wi.in-frame.in-frame.st-eidiyya .st-hero,.wi.in-frame.in-frame.st-eidiyya .ei-end{min-height:588px;height:588px}
@@ -300,7 +300,7 @@
         sc = E.create(host, {
           theme: E.theme(tpl), warm: 24,
           tick(S, now) {
-            if (d.classList.contains('go') && !t0) t0 = now; const u = SC.RM() ? (t0 ? 99 : 0) : t0 ? (now - t0) / 1000 : 0;
+            if (d.classList.contains('go') && !t0) t0 = now; const u = SC.RM() ? (t0 ? 99 : 0) : t0 ? (now - t0) * (d.pace || 1) / 1000 : 0;
             if (!t0 && y0 == null) pull *= .9; S.world = now / 2000; openAt(S, u, host, pull);
             if (u > 1.42 && !rung) { rung = 1; ring(); }
           }

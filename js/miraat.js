@@ -57,7 +57,7 @@
   .wi.wi.st-miraat .st-hero :is(.mr-hl,.names).rv{opacity:1;transform:none;filter:none;transition:none}
   .wi.wi.st-miraat.mr-still .mr-end .sc{width:max-content;max-width:86%;padding:6px 22px 12px;border-radius:26px;background:rgba(36,18,8,.80);color:#FFF1DB!important;text-shadow:none!important}.st-miraat.mr-still .mr-end .sc:before{content:none}
   .wi.wi.st-miraat .phone-big{white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;min-height:46px;box-sizing:border-box;font-size:clamp(20px,6.6cqi,30px)}
-  .st-miraat .mr-gap{height:165svh;touch-action:pan-y}.wi.in-frame.st-miraat .mr-gap{height:960px}
+  .st-miraat .mr-gap{height:calc(165svh*var(--gp,1));touch-action:pan-y}.wi.in-frame.st-miraat .mr-gap{height:calc(960px*var(--gp,1))}
   /* a photo hangs in a frame of its own */
   .st-miraat .mr-ph{position:relative;width:min(100%,300px);margin:6px auto 30px;padding:11px;box-sizing:border-box;border-radius:150px 150px 14px 14px;background:var(--gilt);box-shadow:0 24px 32px -16px var(--shade),0 0 0 1px var(--gd2)}
   .st-miraat .mr-ph img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 30%;border-radius:139px 139px 6px 6px;box-shadow:0 0 0 1px var(--gd2)}.st-miraat .mr-ph:after{content:"";position:absolute;left:50%;top:-34px;width:150px;height:64px;translate:-50% 0;background:var(--crown) 50%/100% 100% no-repeat;filter:drop-shadow(0 5px 4px var(--shade))}
@@ -90,8 +90,8 @@
   .st-miraat .mr-nav button[disabled]{opacity:.4;cursor:default}
   .st-miraat .mr-nav svg{width:20px;height:20px}.st-miraat .mr-nav span{min-width:64px;text-align:center;color:var(--ink);font-size:15px}
   /* closing */
-  .wi.wi.st-miraat .mr-end{margin-top:118svh}
-  .wi.in-frame.in-frame.st-miraat .mr-end{min-height:588px;margin-top:640px}
+  .wi.wi.st-miraat .mr-end{margin-top:calc(118svh*var(--gp,1))}
+  .wi.in-frame.in-frame.st-miraat .mr-end{min-height:588px;margin-top:calc(640px*var(--gp,1))}
   .wi.st-miraat .mr-end .wrap{padding:0;position:static}
   .wi.st-miraat .mr-end .by{position:absolute;top:min(calc(100svh - 38px),calc(var(--mid) + var(--u)*.965));left:50%;translate:-50% 0;width:max-content;margin:0;font-size:13px}.wi.st-miraat .mr-end .by a{color:inherit}
   .wi.in-frame.st-miraat .mr-end .by{top:554px}
@@ -255,7 +255,7 @@
       if (a) { nm.innerHTML = a.innerHTML; nm.className = a.className.replace(/\brv\S*/g, ''); if (b) { hl.textContent = b.textContent; hl.className = b.className.replace(/\brv\S*/g, ''); } } else { const ne = nm.querySelector('.nm') || nm, n = textOf(ne).split(/\s*&\s*/).filter(Boolean); nm.textContent = ''; n.forEach((x, i) => { if (i) { const q = document.createElement('i'); q.textContent = '&'; nm.append(q); } nm.append(x); }); const l = n.join('').length; nm.classList.toggle('mr-long', l > 13 && l <= 24); nm.classList.toggle('mr-xlong', l > 24); nm.classList.toggle('mr-xxl', l > 34); }
       if (SC.RM()) [nm, hl].forEach(x => x.classList.add('now')); const hd = pg && pg.querySelector('.st-hero'); th.when = when(hd && hd.dataset.date); let t0 = 0, sc = null, fx = null, at = null; if (!SC.supported()) return; const text = textOf(nm);
       d.addEventListener('pointerdown', e => { const r = host.getBoundingClientRect(); fx = [(e.clientX - r.left) / r.width * 2 - 1, 1 - (e.clientY - r.top) / r.height * 2]; });
-      Promise.all([W3.prepare(th), ready(tpl.f.s, text)]).then(() => { if (!host.isConnected) return; sc = W3.create(host, { theme: th, still: true, letters: () => pic(tpl.f.s, text.split(' & ')), tick(S, now, v) { if (d.classList.contains('go') && !t0) { t0 = now; const c = S.cam, q = fx ? { x: c.x + (fx[0] - c.sx) * c.hv * v.asp * c.z, y: c.y + (fx[1] - c.sy) * c.hv * c.z } : null; at = q && Math.abs(q.x) < W3.MW && q.y > W3.M0 && q.y < W3.MS + W3.MW ? q : { x: 0, y: 2 }; S.touch(at.x, at.y, 1.25); S.at = at; } const u = t0 ? (now - t0) / 1000 : 0; openAt(S, SC.RM() ? 9 : u, v, th); if (sc && sc.touch) sc.touch(); } }); if (sc.ok) d.classList.add('gl3'); }, () => {});
+      Promise.all([W3.prepare(th), ready(tpl.f.s, text)]).then(() => { if (!host.isConnected) return; sc = W3.create(host, { theme: th, still: true, letters: () => pic(tpl.f.s, text.split(' & ')), tick(S, now, v) { if (d.classList.contains('go') && !t0) { t0 = now; const c = S.cam, q = fx ? { x: c.x + (fx[0] - c.sx) * c.hv * v.asp * c.z, y: c.y + (fx[1] - c.sy) * c.hv * c.z } : null; at = q && Math.abs(q.x) < W3.MW && q.y > W3.M0 && q.y < W3.MS + W3.MW ? q : { x: 0, y: 2 }; S.touch(at.x, at.y, 1.25); S.at = at; } const u = t0 ? (now - t0) * (d.pace || 1) / 1000 : 0; openAt(S, SC.RM() ? 9 : u, v, th); if (sc && sc.touch) sc.touch(); } }); if (sc.ok) d.classList.add('gl3'); }, () => {});
     }
   });
 

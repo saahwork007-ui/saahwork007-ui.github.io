@@ -441,7 +441,7 @@ globalThis.WAAD_TPLS=null;
   function deleteTemplate(db, { id }) { db.templates = db.templates.filter(t => t.id !== id); return { ok: true }; }
   function getSettings(db) { return clone(db.settings); }
   /* what the team changed in the designs (#/admin/templates), the same shape as app/templates.config.json:
-     f: {design: {ids, hide, name, desc, occ, f: fonts, text, home}}, v: {version: {p: colours}}, order: [design], mark: {on, text} */
+     f: {design: {ids, hide, name, desc, occ, f: fonts, text, home, say: {fixed words: new words}, pace, openPace: 0.6–1.6}}, v: {version: {p: colours}}, order: [design], mark: {on, text} */
   const TPL_TEXTS = ['headline', 'greeting', 'hosts', 'intro', 'welcome', 'verse', 'story', 'closing'], TPL_ID = /^[a-z][a-z0-9-]{1,30}$/i;
   function cleanTpls(o) {
     if (!o || typeof o !== 'object' || Array.isArray(o)) return null;
@@ -452,6 +452,8 @@ globalThis.WAAD_TPLS=null;
       if (x.hide) y.hide = true;
       ['name', 'desc'].forEach(k => { const v = clip(x[k], k === 'name' ? 40 : 600).trim(); if (v) y[k] = v; });
       if (Array.isArray(x.occ)) { const l = Object.keys(OCC).filter(k => x.occ.includes(k)); if (l.length) y.occ = l; }
+      ['pace', 'openPace'].forEach(k => { const v = Math.round(Math.min(1.6, Math.max(.6, +x[k] || 1)) * 10) / 10; if (v !== 1) y[k] = v; });
+      const w = {}; Object.entries(ob(x.say)).slice(0, 120).forEach(([a, b]) => { if (a === '__proto__' || a.length > 300 || typeof b !== 'string') return; const v = clip(b, 300).trim(); if (v && v !== a) w[a] = v; }); if (Object.keys(w).length) y.say = w;
       const f = {}; ['s', 'd', 'b'].forEach(k => { const v = ob(x.f)[k]; if (typeof v === 'string' && /^[A-Za-z ]{2,40}$/.test(v)) f[k] = v; }); if (Object.keys(f).length) y.f = f;
       const t = {}; TPL_TEXTS.forEach(k => { const v = clip(ob(x.text)[k], 1200); if (v.trim()) t[k] = v; }); if (Object.keys(t).length) { y.text = t; y.home = OCC[x.home] ? x.home : 'wedding'; }
       if (Object.keys(y).length) { y.ids = ids(x.ids); if (!y.ids.length) y.ids = [id]; out.f[id] = y; }
@@ -1351,7 +1353,7 @@ globalThis.WAAD_TPLS=null;
       const f = FAMILIES.find(y => y.id === id), L = (f ? f.members : [id]).map(byId).filter(Boolean); if (!L.length) return; const was = f ? f.name : L[0].name;
       L.forEach(t => {
         if (x.name) t.name = t.name === was || L.length === 1 ? x.name : t.name.replace(was, x.name);
-        if (x.desc) t.desc = x.desc; if (x.occ) { t.occ = x.occ.slice(); t.occSet = true; } if (x.f) t.f = Object.assign({}, t.f, x.f); if (x.hide) t.off = true;
+        if (x.desc) t.desc = x.desc; if (x.occ) { t.occ = x.occ.slice(); t.occSet = true; } if (x.f) t.f = Object.assign({}, t.f, x.f); if (x.hide) t.off = true; ['say', 'pace', 'openPace'].forEach(k => { if (x[k]) t[k] = x[k]; });
       });
       if (f && x.name) f.name = x.name;
     });
@@ -1593,7 +1595,8 @@ globalThis.WAAD_TPLS=null;
     const to = o.to ? `<div class="to">${o.to}</div>` : '';
     const hint = `<div class="hint">${o.hint || 'اضغطوا لفتح الدعوة'}</div>`;
     const lens = 'M128 69.43A66 66 0 0 1 128 182.57A66 66 0 0 1 128 69.43Z';
-    let waitX = 0;
+    let waitX = 0; const pace = d.pace = +(o.tpl && o.tpl.openPace) || 1; // the team's speed for this design's opening: every scene reads d.pace, the flat ones are paced below
+    if (pace !== 1 && d.getAnimations) { const set = () => { if (d.classList.contains('go') && !d.classList.contains('gone')) d.getAnimations({ subtree: true }).forEach(a => { if (a.playbackRate !== pace) a.playbackRate = pace; }); }; ['transitionrun', 'animationstart'].forEach(k => d.addEventListener(k, set)); }
     if (window.WaadOpen && window.WaadOpen.has(type)) waitX = window.WaadOpen.build(type, d, p, o, to, hint);
     else if (type === 'wreath' && window.WaadLuxe && o.tpl) { window.WaadLuxe.ensureCss(); d.innerHTML = window.WaadLuxe.openingHtml(o.tpl, o, o.cover); }
     else if (type === 'wreath') { d.className = 'op op-fade'; d.innerHTML = `${to}<div class="mono"><div style="font-family:var(--fd);font-size:min(120px,30vw);line-height:1;color:${p.accent}">${o.mono}</div><div style="font-family:var(--fd);font-size:26px;margin-top:10px">${o.names}</div></div>${hint}`; }
@@ -1609,7 +1612,7 @@ globalThis.WAAD_TPLS=null;
     const go = () => {
       if (opened) return; opened = true;
       d.classList.add('go'); if (d._onOpen) d._onOpen();
-      const wait = RM() ? 50 : waitX ? waitX : (type === 'letter' ? 2150 : type === 'envelope' ? 1700 : 1300);
+      const wait = RM() ? 50 : (waitX ? waitX : (type === 'letter' ? 2150 : type === 'envelope' ? 1700 : 1300)) / pace;
       let over = false; const end = () => { if (over) return; over = true; d.classList.add('gone'); done && done(); setTimeout(() => d.remove(), 800); }; fin = end;
       if (d._until && !RM()) d._until(end); // a film says itself when it is over; the wait is then the longest it may take
       setTimeout(end, wait);
@@ -4343,7 +4346,16 @@ globalThis.WAAD_TPLS=null;
     o.months = 'en'; o.showVerse = e.verse === false ? false : o.showVerse;
     return o;
   }
-  window.WaadI18n = { apply, enData, tr, D };
+  /* the fixed words of a design, as the team rewrote them (#/admin/templates): {what the design says: what it should say}. Also for words that
+     come later. `seen(words, element)` hears every original, which is how the dashboard knows what there is to rewrite */
+  function say(root, map, seen) {
+    map = map || {}; if (root._say) root._say.disconnect(); if (!seen && !Object.keys(map).length) return; const has = k => Object.prototype.hasOwnProperty.call(map, k);
+    const one = n => { const t = n.nodeValue.trim(), p = n.parentElement; if (!t || !p || /^(SCRIPT|STYLE|TEXTAREA|OPTION)$/.test(p.nodeName)) return; if (seen) seen(t, p); if (has(t)) n.nodeValue = n.nodeValue.replace(t, () => map[t]); };
+    const all = r => { const w = document.createTreeWalker(r, NodeFilter.SHOW_TEXT), L = []; while (w.nextNode()) L.push(w.currentNode); L.forEach(one); [r, ...r.querySelectorAll('[aria-label],[placeholder]')].forEach(e => ['aria-label', 'placeholder'].forEach(a => { const v = e.getAttribute(a); if (v && has(v.trim())) e.setAttribute(a, map[v.trim()]); })); };
+    const opt = { childList: true, subtree: true, characterData: true }, mo = root._say = new MutationObserver(ms => { mo.disconnect(); ms.forEach(m => m.type === 'characterData' ? one(m.target) : m.addedNodes.forEach(n => n.nodeType === 1 ? all(n) : n.nodeType === 3 && one(n))); mo.observe(root, opt); });
+    all(root); mo.observe(root, opt);
+  }
+  window.WaadI18n = { say, apply, enData, tr, D };
 })();
 
 ;
@@ -4541,6 +4553,7 @@ const NM = (d, mid, e) => { const f = e || (x => x); const C = window.WaadCore; 
     el.style.setProperty('--fd', `'${tpl.f.d}', 'Amiri', serif`); el.style.setProperty('--fb', `'${tpl.f.b}', 'Tajawal', system-ui, sans-serif`);
     el.style.setProperty('--fs', `'${tpl.f.s || tpl.f.d}', '${tpl.f.d}', 'Amiri', serif`);
     const L = tpl.lux || {}, btn = L.btn || p.accent;
+    el.style.setProperty('--gp', String(1 / (+tpl.pace || 1)));   // the scroll between the scenes: every design's gap is its own length times this
     el.style.setProperty('--btn', btn); el.style.setProperty('--onbtn', onColor(btn)); el.style.setProperty('--dk', L.dark || (tpl.dark ? p.card : p.ink));
   }
 
@@ -4710,7 +4723,7 @@ const fl = d.showFlora === false ? null : window.WaadTemplates.flora(tpl);
     wi.innerHTML = h;
     const wl = wi.querySelector('.wlang');
     if (wl) wl.addEventListener('click', () => { render(root, pl0, tpl, Object.assign({}, opts, { lang: EN ? 'ar' : 'en', skipOpening: true })); const w2 = root.querySelector('.wi'); if (w2 && !opts.frame) w2.scrollIntoView(); });
-    if (EN) I18.apply(wi);
+    if (EN) I18.apply(wi); else I18.say(wi, tpl.say, opts.seen);
 
     // countdown
     const cd = wi.querySelector('.cd');
@@ -4846,6 +4859,7 @@ const fl = d.showFlora === false ? null : window.WaadTemplates.flora(tpl);
     if (opts.skipOpening || tpl.opening === 'none') start();
     else {
       const op = window.WaadFX.opening(tpl.opening, p, { to: g ? 'إلى ' + esc(g.name) : '', names: NM(d, ' &amp; ', esc), mono: esc(NM(d, ' ', x => (x || ' ')[0])), date: esc(String((luxe ? (d.events || []).map(e => e.date || '').sort().pop() : ((d.events || [])[0] || {}).date) || '').split('-').reverse().join(' . ')), tpl, data: d, cover: d.cover || (d.photos || [])[0] }, start, frame || undefined);
+      if (op && !EN) I18.say(op, tpl.say, opts.seen);
       if (op) { ['--fs', '--dk', '--btn'].forEach(k => op.style.setProperty(k, wi.style.getPropertyValue(k))); op.style.setProperty('--fd', `'${tpl.f.d}', 'Amiri', serif`); op.style.fontFamily = `'${tpl.f.b}', 'Tajawal', sans-serif`; }
     }
   }

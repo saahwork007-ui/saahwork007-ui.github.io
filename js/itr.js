@@ -60,7 +60,7 @@
   .wi.wi.st-itr :is(.it-tap,.it-end .by){background:var(--glass);border-radius:99px;color:var(--ink)!important;text-shadow:none!important}.wi.wi.st-itr .it-end .by{padding:4px 16px 6px}
   .st-itr .it-tap{position:absolute;bottom:max(1.8svh,12px);left:50%;translate:-50% 0;display:flex;align-items:center;gap:8px;width:max-content;min-height:44px;padding:6px 20px;border:0;cursor:pointer;background:none;font:500 14.5px var(--fb)}
   .wi.in-frame.st-itr .it-tap{bottom:8px}.st-itr .it-tap svg{width:20px;height:20px;color:inherit}
-  .st-itr .it-gap{height:195svh;touch-action:pan-y}.wi.in-frame.st-itr .it-gap{height:1130px}
+  .st-itr .it-gap{height:calc(195svh*var(--gp,1));touch-action:pan-y}.wi.in-frame.st-itr .it-gap{height:calc(1130px*var(--gp,1))}
   .st-itr .it-ph{position:relative;margin:4px auto 30px;max-width:340px;padding:0;background:none}
   .st-itr .it-ph img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:170px 170px 4px 4px;box-shadow:0 0 0 1.500px var(--gd),0 0 0 9px var(--card),0 0 0 10px var(--gd),0 22px 30px -14px var(--shade)}
   .st-itr .it-band{width:calc(100% - 44px);max-width:470px;margin:0 auto}.st-itr .it-band .it-ph{margin:0}
@@ -92,8 +92,8 @@
   .st-itr .it-nav button[disabled]{opacity:.4;cursor:default}
   .st-itr .it-nav svg{width:20px;height:20px}.st-itr .it-nav span{min-width:64px;text-align:center;color:var(--ink);font-size:15px}
   /* closing */
-  .wi.wi.st-itr .it-end{margin-top:112svh}
-  .wi.in-frame.in-frame.st-itr .it-end{min-height:588px;margin-top:640px}
+  .wi.wi.st-itr .it-end{margin-top:calc(112svh*var(--gp,1))}
+  .wi.in-frame.in-frame.st-itr .it-end{min-height:588px;margin-top:calc(640px*var(--gp,1))}
   .wi.st-itr .it-end .wrap{padding:0;position:static}
   .wi.st-itr .it-end .by{position:absolute;bottom:max(2.6svh,20px);left:50%;translate:-50% 0;width:max-content;margin:0;font-size:13px}.wi.st-itr .it-end .by a{color:inherit}
   .wi.in-frame.st-itr .it-end .by{bottom:14px}
@@ -284,7 +284,7 @@
       // the same words as on the page underneath; alone (in the picture of the openings) only the names and the date
       const art = () => { if (a) return a; const wi = (d.parentNode && d.parentNode.querySelector('.wi.st-itr')) || document.querySelector('.wi.st-itr'); if (wi && wi.querySelector('.st-hero')) return (a = artOf(wi, tpl, wi.dir === 'ltr' ? -1 : 1)(0)); return (a = label({ names: splitNames(textOf(ne)), top: '', date: o.date || '', at: '', fs: font, fb: (tpl.f && tpl.f.b) || 'Tajawal', li: V['--li'], la: V['--la'], gd: V['--gd'], rtl: dir > 0 })); };
       let fl = null, hold = 0, fade = 0, done = null, broke = false; ready(font, textOf(ne)).then(() => { if (!host.isConnected) return; fl = FM.create(host, { id: 'itr', va: tpl.va || '', poster: poster(tpl), from: 0, way: false, near: .585, art, bg: tpl.p.bg, fail: () => { host.style.backgroundImage = `url(${poster(tpl)})`; broke = true; if (done) { const e = done; done = null; setTimeout(e, 500); } }, ready: () => d.classList.add('gl3'), tick(S, now) { if (hold) { S.hold = Math.min(1, (now - hold) / fade); if (S.hold >= 1 && done) { const e = done; done = null; setTimeout(e, 1000); } } } }); fl.cue(); if (d._go) d._go(); });
-      d._until = end => { const run = () => broke ? setTimeout(end, 500) : fl.play().then(ok => { hold = performance.now(); fade = ok ? 420 : 1100; done = end; }); if (fl) run(); else d._go = run; };
+      d._until = end => { const run = () => broke ? setTimeout(end, 500) : (fl.cue().playbackRate = d.pace || 1, fl.play()).then(ok => { hold = performance.now(); fade = ok ? 420 : 1100; done = end; }); if (fl) run(); else d._go = run; };
       const gone = new MutationObserver(() => { if (d.classList.contains('gone')) { gone.disconnect(); setTimeout(() => fl && fl.stop(), 900); } }); gone.observe(d, { attributes: true, attributeFilter: ['class'] });
     }
   });

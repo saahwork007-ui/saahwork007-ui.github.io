@@ -55,7 +55,7 @@
   .wi.wi.st-finjan .st-hero :is(.fj-hl,.names).rv{opacity:1;transform:none;filter:none;transition:none}
   .wi.wi.st-finjan.fj-still .fj-end .sc{width:max-content;max-width:86%;padding:6px 22px 12px;border-radius:26px;background:rgba(36,18,8,.80);color:#FFF1DB!important;text-shadow:none!important}.st-finjan.fj-still .fj-end .sc:before{content:none}
   .wi.wi.st-finjan .phone-big{white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;min-height:46px;box-sizing:border-box;font-size:clamp(20px,6.6cqi,30px)}
-  .st-finjan .fj-gap{height:165svh;touch-action:pan-y}.wi.in-frame.st-finjan .fj-gap{height:960px}
+  .st-finjan .fj-gap{height:calc(165svh*var(--gp,1));touch-action:pan-y}.wi.in-frame.st-finjan .fj-gap{height:calc(960px*var(--gp,1))}
   .st-finjan .fj-line{position:sticky;top:calc(13svh);margin:0 auto;width:max-content;max-width:84%;padding:0 18px;text-align:center;font-family:var(--fs);font-weight:700;font-size:clamp(25px,7.6cqi,40px);line-height:1.6;color:var(--la);text-shadow:0 2px 14px var(--hs),0 0 5px var(--hs),0 1px 2px var(--hs);opacity:var(--o,0)}
   .st-finjan .fj-line:before{content:"";position:absolute;inset:-22px -34px;z-index:-1;background:radial-gradient(closest-side,var(--hs) 46%,transparent);opacity:.82}
   .st-finjan .fj-gap{position:relative}
@@ -90,8 +90,8 @@
   .st-finjan .fj-nav button[disabled]{opacity:.4;cursor:default}
   .st-finjan .fj-nav svg{width:20px;height:20px}.st-finjan .fj-nav span{min-width:64px;text-align:center;color:var(--ink);font-size:15px}
   /* closing */
-  .wi.wi.st-finjan .fj-end{margin-top:118svh}
-  .wi.in-frame.in-frame.st-finjan .fj-end{min-height:588px;margin-top:640px}
+  .wi.wi.st-finjan .fj-end{margin-top:calc(118svh*var(--gp,1))}
+  .wi.in-frame.in-frame.st-finjan .fj-end{min-height:588px;margin-top:calc(640px*var(--gp,1))}
   .wi.st-finjan .fj-end .wrap{padding:0;position:static}
   .wi.st-finjan .fj-end .by{position:absolute;top:min(calc(100svh - 38px),calc(var(--mid) + var(--u)*.965));left:50%;translate:-50% 0;width:max-content;margin:0;font-size:13px}.wi.st-finjan .fj-end .by a{color:inherit}
   .wi.in-frame.st-finjan .fj-end .by{top:554px}
@@ -267,7 +267,7 @@
       // the same words as on the page underneath, in the same place, so nothing jumps when the opening goes
       if (a) { nm.innerHTML = a.innerHTML; nm.className = a.className.replace(/\brv\S*/g, ''); if (b) { hl.textContent = b.textContent; hl.className = b.className.replace(/\brv\S*/g, ''); } } else { const ne = nm.querySelector('.nm') || nm, n = textOf(ne).split(/\s*&\s*/).filter(Boolean); nm.textContent = ''; n.forEach((x, i) => { if (i) { const q = document.createElement('i'); q.textContent = '&'; nm.append(q); } nm.append(x); }); const l = n.join('').length; nm.classList.toggle('fj-long', l > 13 && l <= 24); nm.classList.toggle('fj-xlong', l > 24); nm.classList.toggle('fj-xxl', l > 34); }
       if (SC.RM()) [nm, hl].forEach(x => x.classList.add('now')); let t0 = 0, sc = null; if (!SC.supported()) return; const text = textOf(nm);
-      Promise.all([W3.prepare(th), ready(tpl.f.s, text)]).then(() => { if (!host.isConnected) return; sc = W3.create(host, { theme: th, still: true, chase: () => W3.chase(names2(text), tpl.f.s), tick(S, now, v) { if (d.classList.contains('go') && !t0) t0 = now; S.eve = th.eve0; openAt(S, SC.RM() ? 9 : t0 ? (now - t0) / 1000 : 0, v); if (sc && sc.touch) sc.touch(); } }); if (sc.ok) d.classList.add('gl3'); }, () => {});
+      Promise.all([W3.prepare(th), ready(tpl.f.s, text)]).then(() => { if (!host.isConnected) return; sc = W3.create(host, { theme: th, still: true, chase: () => W3.chase(names2(text), tpl.f.s), tick(S, now, v) { if (d.classList.contains('go') && !t0) t0 = now; S.eve = th.eve0; openAt(S, SC.RM() ? 9 : t0 ? (now - t0) * (d.pace || 1) / 1000 : 0, v); if (sc && sc.touch) sc.touch(); } }); if (sc.ok) d.classList.add('gl3'); }, () => {});
     }
   });
 

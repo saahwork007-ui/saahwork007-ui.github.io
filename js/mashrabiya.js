@@ -56,7 +56,7 @@
   /* at the door the words stand lower than under the arch: over them is the carved lattice */
   .wi.wi.wi.st-mashrabiya:not(.in-frame) .st-hero{padding-top:21svh!important}.st-mashrabiya .names{top:41.8svh}.st-mashrabiya .mb-dt{top:54.5svh}
   .wi.in-frame.in-frame.in-frame.st-mashrabiya .st-hero{padding-top:124px!important}.wi.in-frame.st-mashrabiya .names{top:236px}.wi.in-frame.st-mashrabiya .mb-dt{top:310px}
-  .st-mashrabiya .mb-gap{height:170svh}.wi.in-frame.st-mashrabiya .mb-gap{height:960px}
+  .st-mashrabiya .mb-gap{height:calc(170svh*var(--gp,1))}.wi.in-frame.st-mashrabiya .mb-gap{height:calc(960px*var(--gp,1))}
   /* the scene has its own doves and its own carving: the drawn ones stay away */
   .wi.wi.st-mashrabiya .lx-dv,.wi.wi.st-mashrabiya .lx-notch{display:none}
   /* the date inside a star */
@@ -74,8 +74,8 @@
   .wi.wi.st-mashrabiya #rsvp button,.wi.wi.st-mashrabiya .wf :is(button,input){min-height:46px}
   .wi.wi.wi.st-mashrabiya .lx-form .seg button{min-height:46px;min-width:44px}
   .wi.wi.wi.st-mashrabiya .wlang{min-height:44px;min-width:46px;color:#2E1B0E}
-  .wi.wi.st-mashrabiya .mb-end{margin-top:112svh}
-  .wi.in-frame.in-frame.st-mashrabiya .mb-end{min-height:588px;margin-top:640px;padding-top:72px!important}
+  .wi.wi.st-mashrabiya .mb-end{margin-top:calc(112svh*var(--gp,1))}
+  .wi.in-frame.in-frame.st-mashrabiya .mb-end{min-height:588px;margin-top:calc(640px*var(--gp,1));padding-top:72px!important}
   .wi.st-mashrabiya .mb-end .wrap{padding:0;position:static}
   .wi.st-mashrabiya .mb-end .by{position:absolute;bottom:max(2.6svh,20px);left:50%;translate:-50% 0;width:max-content;margin:0;font-size:13px}.wi.st-mashrabiya .mb-end .by a{color:inherit}
   .wi.in-frame.st-mashrabiya .mb-end .by{bottom:14px}
@@ -230,7 +230,7 @@
       setTimeout(() => Promise.all([L3.prepare(th), ready(font, text)]).then(() => {
         if (!host.isConnected || fired) return; const dir = en() ? -1 : 1;
         sc = L3.create(host, { theme: th, solo, names: () => L3.names(text, font, dir < 0), tick(S, now, v) {
-          if (asked && !t0) t0 = now; const u = rm ? (asked ? 9 : 0) : t0 ? (now - t0) / 1000 : 0;
+          if (asked && !t0) t0 = now; const u = rm ? (asked ? 9 : 0) : t0 ? (now - t0) * (d.pace || 1) / 1000 : 0;
           if (rm && asked) { setAt(S, 0, v, now, dir); return; } openAt(S, u, v, now, dir); if (u >= END) fire();
         } });
       }), 30);

@@ -30,7 +30,7 @@
   .wi.wi.st-fanoos .lx-cd{gap:8px;margin:14px auto 4px}.wi.wi.st-fanoos .lx-cd em{display:none}
   .wi.wi.st-fanoos .lx-cd div{display:flex;flex-direction:column;align-items:center;gap:4px;flex:0 1 74px;padding:14px 4px 10px;border:1px solid color-mix(in srgb,var(--gold) 55%,transparent);border-radius:14px;background:color-mix(in srgb,var(--vl) 72%,transparent)}
   .wi.wi.st-fanoos .lx-cd b{color:var(--gold);font-size:clamp(28px,9cqi,40px)}
-  .st-fanoos .fn-gap{height:118svh;touch-action:pan-y}.wi.in-frame.st-fanoos .fn-gap{height:680px}
+  .st-fanoos .fn-gap{height:calc(118svh*var(--gp,1));touch-action:pan-y}.wi.in-frame.st-fanoos .fn-gap{height:calc(680px*var(--gp,1))}
   /* the first and the last view: everything stands on the sky and the town; lengths follow the screen */
   .wi.wi.st-fanoos .st-hero,.wi.wi.st-fanoos .fn-end{position:relative;height:100svh;min-height:560px;display:block;padding:0!important;box-sizing:border-box;background:none;text-align:center;touch-action:pan-y;overflow:visible}
   .wi.in-frame.in-frame.st-fanoos .st-hero,.wi.in-frame.in-frame.st-fanoos .fn-end{min-height:588px;height:588px}
@@ -222,7 +222,7 @@
         sc = F3.create(host, {
           theme: F3.theme(tpl), warm: 24,
           tick(S, now) {
-            if (d.classList.contains('go') && !t0) t0 = now; const u = SC.RM() ? (t0 ? 99 : 0) : t0 ? (now - t0) / 1000 : 0;
+            if (d.classList.contains('go') && !t0) t0 = now; const u = SC.RM() ? (t0 ? 99 : 0) : t0 ? (now - t0) * (d.pace || 1) / 1000 : 0;
             openAt(S, u, host, taps, (now - hitAt) / 1000);
           }
         });

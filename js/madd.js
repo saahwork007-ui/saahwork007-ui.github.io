@@ -56,7 +56,7 @@
   .st-madd .v-dt{margin:2px 0 0;font-size:16.5px;line-height:1.55;color:var(--ink)}.st-madd .v-dt b{font-weight:500}
   .st-madd .v-tap{position:absolute;bottom:max(2.6svh,20px);left:50%;translate:-50% 0;display:flex;align-items:center;gap:8px;width:max-content;padding:6px 18px;border-radius:99px;background:var(--glass);color:var(--ink);font-size:14px;box-shadow:0 8px 16px -8px var(--shade)}
   .wi.in-frame.st-madd .v-tap{bottom:14px}.st-madd .v-tap svg{width:15px;height:15px;color:var(--ac)}
-  .st-madd .v-gap{height:180svh;touch-action:manipulation}.wi.in-frame.st-madd .v-gap{height:960px}
+  .st-madd .v-gap{height:calc(180svh*var(--gp,1));touch-action:manipulation}.wi.in-frame.st-madd .v-gap{height:calc(960px*var(--gp,1))}
   .st-madd .v-ph{position:relative;margin:4px 0 28px;padding:7px;border:1px solid var(--rim);border-radius:8px;background:var(--card)}
   .st-madd .v-ph img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:4px}
   .st-madd .v-band{width:calc(100% - 44px);max-width:470px;margin:0 auto}.st-madd .v-band .v-ph{margin:0}
@@ -88,8 +88,8 @@
   .st-madd .v-nav button[disabled]{opacity:.4;cursor:default}
   .st-madd .v-nav svg{width:20px;height:20px}.st-madd .v-nav span{min-width:64px;text-align:center;color:var(--ink);font-size:15px}
   /* closing */
-  .wi.wi.st-madd .v-end{min-height:100svh;margin-top:112svh;display:flex;flex-direction:column;align-items:center;padding:8svh 20px 0;background:none;box-sizing:border-box;text-align:center;touch-action:manipulation}
-  .wi.in-frame.in-frame.st-madd .v-end{min-height:588px;margin-top:640px;padding-top:46px}
+  .wi.wi.st-madd .v-end{min-height:100svh;margin-top:calc(112svh*var(--gp,1));display:flex;flex-direction:column;align-items:center;padding:8svh 20px 0;background:none;box-sizing:border-box;text-align:center;touch-action:manipulation}
+  .wi.in-frame.in-frame.st-madd .v-end{min-height:588px;margin-top:calc(640px*var(--gp,1));padding-top:46px}
   .wi.st-madd .v-end .wrap{padding:0}
   .wi.st-madd .v-end .sc{font-family:var(--fb);font-size:17.5px;line-height:1.6;margin:0;color:var(--ink)}
   .wi.st-madd .v-end .nm{font-family:var(--fs);font-size:clamp(42px,13.5cqi,80px);line-height:1.3;margin:0;color:var(--ink)}
@@ -227,7 +227,7 @@
       if (!SC.supported()) { host.style.backgroundImage = `url(${poster(tpl)})`; return; } d.classList.add('gl3');
       let t0 = 0; const th = W3.theme(tpl);
       setTimeout(() => { if (!host.isConnected) return; W3.create(host, { theme: th, tick(S, now, v) {
-        if (d.classList.contains('go') && !t0) t0 = now; const u = t0 ? (now - t0) / 1000 : 0, rm = SC.RM(); v.frame = host.clientHeight < 640 && host.clientWidth < 340;
+        if (d.classList.contains('go') && !t0) t0 = now; const u = t0 ? (now - t0) * (d.pace || 1) / 1000 : 0, rm = SC.RM(); v.frame = host.clientHeight < 640 && host.clientWidth < 340;
         const P = places(v), near = Object.assign({}, P[1], { sy: -.16 }), m = rm ? 1 : E(u, 1.5, 3.4);
         S.cam = mixp(near, P[0], m); S.cork = rm ? 1 : E(u, 0, 1.4); S.run = .3 + .45 * Math.sin(PI * E(u, .8, 3.4)); S.nm = 0; S.day = 0;
       } }); }, 0);

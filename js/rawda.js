@@ -37,7 +37,7 @@
   .wi.in-frame.st-rawda :is(.rd-dt,.rd-end .rd-at){top:292px}
   .st-rawda .rd-tap{position:absolute;bottom:max(2.6svh,20px);left:50%;translate:-50% 0;display:flex;align-items:center;gap:8px;width:max-content;color:var(--ink);font-weight:500;text-shadow:0 0 4px var(--bg),0 0 12px var(--bg),0 0 22px var(--bg);font-size:14px}
   .wi.in-frame.st-rawda .rd-tap{bottom:14px}.st-rawda .rd-tap svg{width:15px;height:15px;color:var(--ac)}
-  .st-rawda .rd-gap{height:180svh;touch-action:manipulation}.wi.in-frame.st-rawda .rd-gap{height:960px}
+  .st-rawda .rd-gap{height:calc(180svh*var(--gp,1));touch-action:manipulation}.wi.in-frame.st-rawda .rd-gap{height:calc(960px*var(--gp,1))}
   .st-rawda .rd-ph{position:relative;margin:0 auto 26px;padding:7px;max-width:320px;border-radius:999px 999px 20px 20px;background:linear-gradient(150deg,color-mix(in srgb,var(--rim) 45%,#fff),var(--rim) 45%,color-mix(in srgb,var(--rim) 72%,#402010));box-shadow:0 18px 26px -18px var(--shade)}
   .st-rawda .rd-ph img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:999px 999px 14px 14px;border:3px solid var(--card);box-sizing:border-box}
   .st-rawda .rd-band{width:calc(100% - 44px);max-width:470px;margin:0 auto}.st-rawda .rd-band .rd-ph{margin:0}
@@ -63,8 +63,8 @@
   .st-rawda .rd-nav button[disabled]{opacity:.4;cursor:default}
   .st-rawda .rd-nav svg{width:20px;height:20px}.st-rawda .rd-nav span{min-width:64px;text-align:center;color:var(--ink);font-size:15px}
   /* closing */
-  .wi.wi.st-rawda .rd-end{margin-top:112svh}
-  .wi.in-frame.in-frame.st-rawda .rd-end{min-height:588px;margin-top:640px;padding-top:72px!important}
+  .wi.wi.st-rawda .rd-end{margin-top:calc(112svh*var(--gp,1))}
+  .wi.in-frame.in-frame.st-rawda .rd-end{min-height:588px;margin-top:calc(640px*var(--gp,1));padding-top:72px!important}
   .wi.st-rawda .rd-end .wrap{padding:0;position:static}
   /* once the live picture is up, the names are written in gold in the air; the written ones stay for readers */
   .wi.wi.st-rawda.b3 :is(.names,.rd-end .nm){opacity:0!important}
@@ -196,7 +196,7 @@
       if (!SC.supported()) { host.style.backgroundImage = `url(${poster(tpl)})`; return; } d.classList.add('gl3');
       let t0 = 0; ready(font, text).then(() => { if (!host.isConnected) return; const wi = d.parentNode && d.parentNode.querySelector && d.parentNode.querySelector('.wi'), latin = !!wi && wi.dir === 'ltr';
         B3.create(host, { theme: B3.theme(tpl), initials: first(text), font, names: () => B3.names(text, font, latin), tick(S, now, v) {
-          if (d.classList.contains('go') && !t0) t0 = now; const u = t0 ? (now - t0) / 1000 : 0, rm = SC.RM(), end = setAt(S, 0, v, now);
+          if (d.classList.contains('go') && !t0) t0 = now; const u = t0 ? (now - t0) * (d.pace || 1) / 1000 : 0, rm = SC.RM(), end = setAt(S, 0, v, now);
           if (rm && t0) { S.cam = end; S.env = S.cur = null; return; }
           // the flaps turn back one after the other, the curtains part, the camera goes in and the names are written
           const k = E(u, .9, 6.2); S.cam = view(SC.lerp(end.z + 5.2, end.z, k), v.asp); S.env = SC.clamp((u - .15) / 3.7, 0, 1); S.cur = E(u, 1.7, 4.6); S.nm = SC.clamp((u - 4.9) / 2.1, 0, 1); S.k = E(u, 3.6, 7) * .001;

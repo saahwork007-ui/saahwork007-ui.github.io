@@ -70,7 +70,7 @@
   .wi.wi.st-sirr .st-hero :is(.sr-hl,.names).rv{opacity:1;transform:none;filter:none;transition:none}
   .st-sirr .st-hero:not([data-rvl=""]) .sr-tap svg{display:none}
   .st-sirr .sr-conf{position:absolute;inset:0;width:100%;height:100%;opacity:1!important}
-  .st-sirr .sr-gap{height:165svh;touch-action:pan-y}.wi.in-frame.st-sirr .sr-gap{height:960px}
+  .st-sirr .sr-gap{height:calc(165svh*var(--gp,1));touch-action:pan-y}.wi.in-frame.st-sirr .sr-gap{height:calc(960px*var(--gp,1))}
   .st-sirr .sr-ph{position:relative;margin:44px auto 34px;width:min(100%,320px);padding:0;background:none}
   .st-sirr .sr-ph:before{content:"";position:absolute;inset:0;border-radius:50%;background:var(--wood);box-shadow:0 24px 34px -16px var(--shade)}.st-sirr .sr-ph:after{content:"";position:absolute;left:50%;top:-62px;width:84px;height:84px;translate:-50% 0;background:var(--ball) 50%/100% 100% no-repeat}
   .st-sirr .sr-ph img{position:relative;display:block;width:calc(100% - 22px);margin:0 auto;aspect-ratio:1;object-fit:cover;object-position:50% 30%;border-radius:50%;border:11px solid transparent;box-sizing:content-box;margin:0;box-shadow:inset 0 0 0 1px var(--gd)}
@@ -106,8 +106,8 @@
   .st-sirr .sr-nav button[disabled]{opacity:.4;cursor:default}
   .st-sirr .sr-nav svg{width:20px;height:20px}.st-sirr .sr-nav span{min-width:64px;text-align:center;color:var(--ink);font-size:15px}
   /* closing */
-  .wi.wi.st-sirr .sr-end{margin-top:118svh}
-  .wi.in-frame.in-frame.st-sirr .sr-end{min-height:588px;margin-top:640px}
+  .wi.wi.st-sirr .sr-end{margin-top:calc(118svh*var(--gp,1))}
+  .wi.in-frame.in-frame.st-sirr .sr-end{min-height:588px;margin-top:calc(640px*var(--gp,1))}
   .wi.st-sirr .sr-end .wrap{padding:0;position:static}
   .wi.st-sirr .sr-end .by{position:absolute;top:min(calc(100svh - 38px),calc(var(--mid) + var(--u)*.905));left:50%;translate:-50% 0;width:max-content;margin:0;font-size:13px}.wi.st-sirr .sr-end .by a{color:inherit}
   .wi.in-frame.st-sirr .sr-end .by{top:554px}
@@ -304,7 +304,7 @@
         const wi = d.parentNode && d.parentNode.querySelector('.wi'), page = own && wi && wi.querySelector('.st-hero'); if (page) { R = page.dataset.rvl; [[hl, '.sr-hl'], [nm, '.names']].forEach(([a, q]) => { const b = page.querySelector(q); a.innerHTML = b.innerHTML; a.dir = wi.dir || 'rtl'; ['sr-long', 'sr-xlong'].forEach(c => a.classList.toggle(c, b.classList.contains(c))); }); }
         else { nm.innerHTML = o.nm; const x = nm.textContent.trim().length; nm.classList.toggle('sr-long', x > 17 && x <= 28); nm.classList.toggle('sr-xlong', x > 28); } return !!(wi && wi.dir === 'ltr');
       };
-      if (SC.RM()) [hl, nm].forEach(e => e.classList.add('now')); let t0 = 0, sc = null; ready(tpl.f.s, 'بنت ولد' + textOf(d)).then(() => { if (!host.isConnected) return; const en = same(); sc = W3.create(host, { theme: th, warm: 24, words: faces(en, tpl.f.s), init: S => { S.col = 0; S.col0 = 0; S.share = .5; }, tick(S, now) { if (d.classList.contains('go') && !t0) t0 = now; openAt(S, t0 ? (now - t0) / 1000 : 0, host, R); } }); if (sc) d.classList.add('gl3'); });
+      if (SC.RM()) [hl, nm].forEach(e => e.classList.add('now')); let t0 = 0, sc = null; ready(tpl.f.s, 'بنت ولد' + textOf(d)).then(() => { if (!host.isConnected) return; const en = same(); sc = W3.create(host, { theme: th, warm: 24, words: faces(en, tpl.f.s), init: S => { S.col = 0; S.col0 = 0; S.share = .5; }, tick(S, now) { if (d.classList.contains('go') && !t0) t0 = now; openAt(S, t0 ? (now - t0) * (d.pace || 1) / 1000 : 0, host, R); } }); if (sc) d.classList.add('gl3'); });
       const gone = new MutationObserver(() => { if (d.classList.contains('gone')) { gone.disconnect(); setTimeout(() => sc && sc.stop(), 900); } }); gone.observe(d, { attributes: true, attributeFilter: ['class'] });
     }
   });

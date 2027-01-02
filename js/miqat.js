@@ -32,7 +32,7 @@
   .st-miqat .k-dt{margin:2px 0 0;font-size:16.5px;line-height:1.55;color:var(--ink)}.st-miqat .k-dt b{font-weight:500}
   .st-miqat .k-tap{position:absolute;bottom:max(2.6svh,20px);left:50%;translate:-50% 0;display:flex;align-items:center;gap:8px;width:max-content;padding:6px 18px;border-radius:99px;background:var(--glass);color:var(--ink);font-size:14px;box-shadow:0 8px 16px -8px var(--shade)}
   .wi.in-frame.st-miqat .k-tap{bottom:14px}.st-miqat .k-tap svg{width:15px;height:15px;color:var(--ac)}
-  .st-miqat .k-gap{height:168svh;touch-action:manipulation}.wi.in-frame.st-miqat .k-gap{height:900px}
+  .st-miqat .k-gap{height:calc(168svh*var(--gp,1));touch-action:manipulation}.wi.in-frame.st-miqat .k-gap{height:calc(900px*var(--gp,1))}
   .st-miqat .k-ph{position:relative;margin:0 0 30px;padding:8px;border-radius:6px;background:linear-gradient(140deg,color-mix(in srgb,var(--rim) 50%,#fff),var(--rim) 45%,color-mix(in srgb,var(--rim) 70%,#3a2410));box-shadow:0 18px 30px -20px var(--shade)}
   .st-miqat .k-ph img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:2px}
   .st-miqat .k-band{width:calc(100% - 44px);max-width:470px;margin:0 auto}.st-miqat .k-band .k-ph{margin:0}
@@ -60,8 +60,8 @@
   .st-miqat .k-nav button[disabled]{opacity:.4;cursor:default}
   .st-miqat .k-nav svg{width:20px;height:20px}.st-miqat .k-nav span{min-width:64px;text-align:center;color:var(--ink);font-size:15px}
   /* closing */
-  .wi.wi.st-miqat .k-end{min-height:100svh;margin-top:112svh;display:flex;flex-direction:column;align-items:center;padding:7svh 20px 0;background:none;box-sizing:border-box;text-align:center;touch-action:manipulation}
-  .wi.in-frame.in-frame.st-miqat .k-end{min-height:588px;margin-top:640px;padding-top:46px}
+  .wi.wi.st-miqat .k-end{min-height:100svh;margin-top:calc(112svh*var(--gp,1));display:flex;flex-direction:column;align-items:center;padding:7svh 20px 0;background:none;box-sizing:border-box;text-align:center;touch-action:manipulation}
+  .wi.in-frame.in-frame.st-miqat .k-end{min-height:588px;margin-top:calc(640px*var(--gp,1));padding-top:46px}
   .wi.st-miqat .k-end .wrap{padding:0}
   .wi.st-miqat .k-end .sc{font-family:var(--fb);font-size:17.5px;line-height:1.6;margin:0;color:var(--ink)}
   .wi.st-miqat .k-end .nm{font-family:var(--fs);font-size:clamp(42px,13.5cqi,80px);line-height:1.3;margin:0;color:var(--ink)}
@@ -203,7 +203,7 @@
       if (!SC.supported()) { host.style.backgroundImage = `url(${poster(tpl)})`; return; } d.classList.add('gl3');
       let t0 = 0; ready(font, text).then(() => { if (!host.isConnected) return; const wi = d.parentNode && d.parentNode.querySelector && d.parentNode.querySelector('.wi'), latin = !!wi && wi.dir === 'ltr', dir = latin ? -1 : 1, th = M3.theme(tpl);
         M3.create(host, { theme: th, faces: faces(th, text, o.date || '', font, latin), photo: o.cover, tick(S, now, v) {
-          if (d.classList.contains('go') && !t0) { t0 = now; S.bu = 1; } const u = t0 ? (now - t0) / 1000 : 0, w = setAt(S, 0, v, dir), wide = v.asp > 1.05, rm = SC.RM(), sway = rm ? 0 : Math.sin(now / 2300);
+          if (d.classList.contains('go') && !t0) { t0 = now; S.bu = 1; } const u = t0 ? (now - t0) * (d.pace || 1) / 1000 : 0, w = setAt(S, 0, v, dir), wide = v.asp > 1.05, rm = SC.RM(), sway = rm ? 0 : Math.sin(now / 2300);
           const a = Object.assign({}, w, { y: .22, z: 0, yaw: .16 * sway, pitch: .06 + .05 * Math.cos(now / 3100), dist: Math.max((wide ? 1.75 : 2.1) / w.hv, 1.2 / (w.hv * v.asp)), sx: 0, sy: 0 });
           S.cam = mixp(a, w, E(u, .25, 3.2)); S.press = E(u, 0, .22) * (1 - E(u, .4, .8));
           // a spring: quick at first, past its stop, back again
