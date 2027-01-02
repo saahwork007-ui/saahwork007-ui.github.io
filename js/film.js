@@ -13,8 +13,8 @@
   const image = url => keep(url, () => new Promise((ok, no) => { const i = new Image(); i.onload = () => (i.decode ? i.decode().catch(() => {}) : Promise.resolve()).then(() => ok(i)); i.onerror = no; i.src = url; }));
 
   // ---------- a pack: [length of the head][head: {n, order, size}][picture][picture]… The first ones to arrive are spread over the whole way, so it can be walked at once
-  function pack(url) {
-    return keep(url, () => {
+  function pack(url, own) { // own: not shared, for a second player that walks the same film at the same time
+    return (own ? (k, f) => f() : keep)(url, () => {
       const P = { n: 0, blob: [], bmp: new Map(), busy: new Set(), subs: new Set(), fail: false };
       const take = (() => { let buf = new Uint8Array(1 << 16), len = 0, head = null, at = 0, i = 0;
         return x => {
@@ -36,7 +36,8 @@
     });
   }
 
-  // ---------- the player. o: { id, va, still, skip(), tick(S, now), art(k) → canvas with the words of label k, petals }
+  // ---------- the player. o: { id, va, still, skip(), tick(S, now), art(k) → canvas with the words of label k, petals,
+  // size: [w, h] and no clock of its own, for a video made picture by picture (frame, below; used by video.js) }
   function create(host, o) {
     const base = `img/film/${o.id}${o.va ? '-' + o.va : ''}`, cv = document.createElement('canvas'), g = cv.getContext('2d', { alpha: false }); if (!g) return null;
     const T = document.createElement('canvas'), t = T.getContext('2d'), F = document.createElement('canvas'), f2 = F.getContext('2d'), B = document.createElement('canvas'), b2 = B.getContext('2d'); host.append(cv);
@@ -46,9 +47,9 @@
     const sides = () => { const small = m => { const c = document.createElement('canvas'); c.width = 48; c.height = 27; c.getContext('2d').drawImage(m, 0, 0, 48, 27); const c2 = document.createElement('canvas'); c2.width = 192; c2.height = 108; const x = c2.getContext('2d'); x.imageSmoothingQuality = 'high'; x.drawImage(c, 0, 0, 192, 108); return c2; };
       if (!wide || !M || W5.length) return; if (S.f < M.open) image(`${base}-wo.webp`).then(m => { still.wo = m; rest.wo = small(m); touch(); }, () => {});
       M.keys.forEach((k, i) => { W5[i] = null; image(`${base}-w${i}.webp`).then(m => { W5[i] = m; back[i] = small(m); touch(); }, () => {}); }); };
-    const size = () => { const r = host.getBoundingClientRect(), d = Math.min(2, window.devicePixelRatio || 1), w = Math.max(1, Math.round(host.clientWidth * d)), h = Math.max(1, Math.round(host.clientHeight * d)); if (w === W && h === H || !r.width) return; W = cv.width = T.width = w; H = cv.height = T.height = h; wide = W / H > .62; sides(); touch(); };
-    const ro = window.ResizeObserver ? new ResizeObserver(size) : null; if (ro) ro.observe(host);
-    json(`img/film/${o.id}.json`).then(m => { if (!alive) return; M = m; size(); sides(); if (S.f < M.open) load('o', `${base}-o.webp`); if (o.way !== false) { load('h', o.poster); A = pack(base + '.bin'); A.subs.add(touch); load('z', `${base}-z.webp`); } else load('h', o.poster); if (o.petals) image(`${base}-p.webp`).then(i => { rest.p = i; }, () => {}); touch(); }, () => { if (o.fail) o.fail(); });
+    const size = () => { if (o.size) { if (W) return; [W, H] = o.size; cv.width = T.width = W; cv.height = T.height = H; wide = false; return touch(); } const r = host.getBoundingClientRect(), d = Math.min(2, window.devicePixelRatio || 1), w = Math.max(1, Math.round(host.clientWidth * d)), h = Math.max(1, Math.round(host.clientHeight * d)); if (w === W && h === H || !r.width) return; W = cv.width = T.width = w; H = cv.height = T.height = h; wide = W / H > .62; sides(); touch(); };
+    const ro = window.ResizeObserver && !o.size ? new ResizeObserver(size) : null; if (ro) ro.observe(host);
+    json(`img/film/${o.id}.json`).then(m => { if (!alive) return; M = m; size(); sides(); if (S.f < M.open) load('o', `${base}-o.webp`); if (o.way !== false) { load('h', o.poster); A = pack(base + '.bin', !!o.size); A.subs.add(touch); load('z', `${base}-z.webp`); } else load('h', o.poster); if (o.petals) image(`${base}-p.webp`).then(i => { rest.p = i; }, () => {}); touch(); }, () => { if (o.fail) o.fail(); });
     // the place of the film on the stage: it fills a phone; on a wide screen it stands in the middle of a wide picture taken from the same place
     const place = () => { if (!wide) { const h = Math.max(H, W * M.h / M.w), w = h * M.w / M.h; return { x: (W - w) / 2, y: (H - h) / 2, w, h }; } const near = o.near && innerHeight < 540 && innerWidth > innerHeight * 1.2, h = Math.max(near ? H * 1.6 : H, W * 9 / 16), w = h * M.w / M.h; return { x: (W - w) / 2, y: near ? H * .56 - h * o.near : (H - h) / 2, w, h }; }; // near: on a phone lying on its side the picture is larger, held at this height of it
     const quad = f => { const i = clamp(Math.floor(f), 0, M.q.length - 1), j = Math.min(M.q.length - 1, i + 1), u = f - i, a = M.q[i], b = M.q[j]; return a[8] * b[8] < 0 ? a : a.map((x, k) => lerp(x, b[k], u)); };
@@ -102,8 +103,17 @@
       const live = o.petals && !o.still && S.petals > .02 && rest.p; if (!dirty && !live) return; dirty = false; if (draw()) { if (live) petals(dt); if (!ready) { ready = true; cv.dataset.ready = '1'; if (o.ready) o.ready(); } }
     }
     function stop() { alive = false; if (ro) ro.disconnect(); if (A) A.subs.delete(touch); if (Z) Z.subs.delete(touch); if (video) { video.pause(); video.replaceChildren(); video.removeAttribute('src'); video.load(); video = null; } }
-    requestAnimationFrame(loop);
+    if (!o.size) requestAnimationFrame(loop);
     const api = { state: S, touch, stop, meta: () => M, ready: () => ready, petal: () => PL,
+      // one exact picture of the film, whatever time it takes: the state is set, the pictures it needs are opened, and the canvas is given back
+      async frame(s, dt) {
+        const rest0 = (t, f) => new Promise((ok, no) => { const t0 = performance.now(), look = () => { if (f()) return ok(); if (!alive || performance.now() - t0 > t) return no(new Error('film')); const c = new MessageChannel(); c.port1.onmessage = look; setTimeout(() => c.port2.postMessage(0), 4); }; look(); });
+        Object.assign(S, s); await rest0(30000, () => M && still.h && still.z && still.o && (!o.petals || rest.p)); if (S.f >= M.open - .01) {
+          await A.done; if (!A.n) throw new Error('film'); const i = Math.floor((S.f - M.open) / M.step + 1e-4), need = [i, i + 1].map(k => A.near(clamp(k, 0, A.n - 1))); A.at = i; await rest0(15000, () => { need.forEach(A.want); return need.every(k => A.bmp.has(k)); });
+        } else if (s.video) { const k = Math.min(M.open - 1, Math.floor(S.f)); if (k !== Math.floor(vf) || !video) { const v = api.cue(); await rest0(20000, () => v.readyState > 1 || v.error); await new Promise((ok, no) => { const t = setTimeout(() => no(new Error('film')), 6000); v.onseeked = () => { clearTimeout(t); ok(); }; v.currentTime = (k + .5) / M.fps; }); vf = k; } }
+        else if (video) vf = M.open - 1;
+        if (!draw()) throw new Error('film'); if (o.petals && S.petals > .02) petals(dt || 0); return cv;
+      },
       // the video of the opening. Resolves when it is over, or at once when this device will not play it
       cue() { if (video) return video; video = document.createElement('video'); video.muted = video.playsInline = true; video.setAttribute('muted', ''); video.setAttribute('playsinline', ''); video.preload = 'auto'; [['mp4', 'video/mp4; codecs="avc1.640028"'], ['webm', 'video/webm; codecs="vp9"']].forEach(([e, y]) => { const s = document.createElement('source'); s.src = `${base}.${e}`; s.type = y; video.append(s); }); video.load(); return video; },
       play() { const v = api.cue(); return new Promise(end => { let over = false, seen = 0; const fin = r => { if (over) return; over = true; end(r); }, fps = (M && M.fps) || 24, on = (n, m) => { if (over && !(v.currentTime < v.duration)) return; seen = performance.now(); vf = Math.min(M.open, m.mediaTime * fps); touch(); if (!over || !v.ended) v.requestVideoFrameCallback(on); };

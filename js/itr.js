@@ -188,8 +188,8 @@
   const textOf = e => (e ? e.textContent : '').replace(/\s+/g, ' ').replace(/ ?& ?/, ' & ').trim();
 
   // the two labels of an invitation, from its own words
-  function artOf(wi, tpl, dir) {
-    const A = [], V = vars(tpl), txt = q => textOf(wi.querySelector(q)), look = { fs: fontOf(wi), fb: fontOf2(wi), li: V['--li'], la: V['--la'], gd: V['--gd'], rtl: dir > 0 };
+  function artOf(wi, tpl, dir, f) { // f: the two fonts, for a page that is not on the screen
+    const A = [], V = vars(tpl), txt = q => textOf(wi.querySelector(q)), look = { fs: f ? f.s : fontOf(wi), fb: f ? f.b : fontOf2(wi), li: V['--li'], la: V['--la'], gd: V['--gd'], rtl: dir > 0 };
     const two = q => { const e = wi.querySelector(q), p = e ? e.innerHTML.split(/<br\s*\/?>/).map(x => { const n = document.createElement('i'); n.innerHTML = x; return textOf(n); }) : []; return { date: p[0] || '', at: p[1] || '' }; };
     return k => { if (!A[k]) { const n = splitNames(txt('.st-hero .names')); A[k] = label(Object.assign({}, look, { names: n.length ? n : [''] }, k ? { top: txt('.it-end .sc') } : { top: txt('.it-hl') }, two(k ? '.it-end .it-at' : '.it-dt'))); } return A[k]; };
   }
@@ -289,5 +289,5 @@
     }
   });
 
-  window.WaadItr = { patch, mount, filmOf, label, ensureCss, vars, poster, scene };
+  window.WaadItr = { patch, mount, filmOf, label, artOf, ready, ensureCss, vars, poster, scene };
 })();

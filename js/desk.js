@@ -2485,7 +2485,12 @@ var qrcode = function() {
     return cv;
   }
   const blob = cv => new Promise(r => cv.toBlob(r, 'image/jpeg', .88));
-  window.WaadShare = { card, blob };
+  // «فيديو لواتساب»: its code (js/video.js) comes only when it is asked for. o: { data, slug, live }
+  async function video(o, b) {
+    if (b) b.disabled = true;
+    try { await window.WaadLoad.group('video'); await window.WaadVideo.open(o); } catch (e) { window.Waad.toast('تعذّر فتح الفيديو. تأكدوا من الاتصال.'); } finally { if (b) b.disabled = false; }
+  }
+  window.WaadShare = { video, card, blob };
 })();
 
 ;
@@ -2544,6 +2549,7 @@ var qrcode = function() {
     } else if (tab === 'links') {
       const gen = W.shareLink(slug);
       body = `<div class="panel shp"><h2>صورة الدعوة للمشاركة</h2><p class="muted">صورة بأسمائكم وتاريخ ${esc(WaadCore.OCC[WaadCore.occOf(d)].word)} بألوان قالبكم. أرسلوها مع الرابط، أو انشروها في الحالة.${API.mode === 'server' ? ' وتظهر تلقائياً عند إرسال الرابط على واتساب.' : ''}</p><div class="shp-img" aria-live="polite"><span class="muted">جاري تجهيز الصورة…</span></div><div class="acts" style="margin-top:12px"><button class="btn sm pri" data-shdl disabled>تنزيل الصورة</button><button class="btn sm" data-shsend hidden>مشاركة</button>${API.mode === 'server' ? '<button class="btn sm ghost" data-shset disabled>تحديث صورة الرابط</button>' : ''}</div></div>
+        <div class="panel"><h2>فيديو لواتساب</h2><p class="muted">فيديو قصير من دعوتكم، ترسلونه مع الرابط أو تضعونه في الحالة. يُصنع على جهازكم.</p><div class="acts"><button class="btn sm pri" data-video>فيديو لواتساب</button></div></div>
         ${reminders(s, slug)}
         <div class="panel"><h2>الرابط العام</h2><p class="muted">لأي شخص بدون اسم محدد. الحد ${esc(d.maxSeats || 6)} أشخاص للرد.</p><p dir="ltr" style="word-break:break-all"><a href="${esc(gen)}" target="_blank" rel="noopener">${esc(gen)}</a></p>
         <div class="acts"><button class="btn sm" data-copy="${esc(gen)}">نسخ</button><button class="btn sm" data-qr="${esc(gen)}" data-t="الدعوة العامة">QR</button><a class="btn sm" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(msgFor(d, null, gen))}">مشاركة واتساب</a></div></div>
@@ -2666,6 +2672,7 @@ var qrcode = function() {
       try { await API.call('hostReveal', { slug: ctx.slug, key: ctx.key, reveal: k }); st = await API.call('hostView', { slug: ctx.slug, key: ctx.key }); W.toast(k ? 'أُعلن السر، ألف مبروك!' : 'عاد السر سراً'); draw(); } catch (e) { W.toast(e.message); }
     }));
     const getCsv = () => csv(st);
+    const vb = $('[data-video]', app); if (vb) vb.addEventListener('click', () => window.WaadShare.video({ data: st.data, slug: ctx.slug, live: st.status === 'live' }, vb));
     const c1 = $('[data-csv]', app); if (c1) c1.addEventListener('click', () => W.download('waad-' + ctx.slug + '-rsvps.csv', getCsv(), 'text/csv'));
     const c2 = $('[data-csvcopy]', app); if (c2) c2.addEventListener('click', () => W.copy(getCsv().replace('﻿', '')));
     // photos: every change is saved right away
@@ -2776,8 +2783,9 @@ var qrcode = function() {
     shell('invites', `<div class="top"><h1>الدعوات</h1><a class="btn pri" href="#/admin/edit/new">+ دعوة جديدة</a></div>
       <div class="panel tblw">${list.length ? `<table class="tbl"><thead><tr><th>العروسان</th><th>القالب</th><th>التاريخ</th><th>الحالة</th><th>الضيوف</th><th>مؤكد</th><th>مشاهدات</th><th></th></tr></thead><tbody>
       ${list.map(i => `<tr><td><b>${esc(i.names)}</b><br><span class="muted" dir="ltr" style="font-size:13px">/${esc(i.slug)}</span></td><td>${esc((W.allTemplates().find(t => t.id === i.template) || {}).name || i.template)}</td><td>${esc(W.fmtDate(i.date))}</td><td><span class="chip ${i.status === 'live' ? 'live' : ''}">${i.status === 'live' ? 'منشورة' : 'مسودة'}</span></td><td>${i.stats.guests}</td><td>${i.stats.seats}</td><td>${i.stats.views}</td>
-      <td class="acts"><a class="btn sm pri" href="#/admin/edit/${esc(i.id)}">تعديل</a><a class="btn sm" href="#/admin/guests/${esc(i.id)}">الضيوف</a><a class="btn sm ghost" target="_blank" rel="noopener" href="${esc(W.inviteLink(i.slug))}">فتح</a><button class="btn sm ghost" data-host="${esc(W.hostLink(i.slug, i.hostKey))}">رابط العروسين</button><button class="btn sm ghost" data-dup="${esc(i.id)}">نسخ</button><button class="btn sm danger" data-rm="${esc(i.id)}" data-n="${esc(i.names)}">حذف</button></td></tr>`).join('')}</tbody></table>` : '<p class="empty">لا دعوات بعد.</p>'}</div>`);
+      <td class="acts"><a class="btn sm pri" href="#/admin/edit/${esc(i.id)}">تعديل</a><a class="btn sm" href="#/admin/guests/${esc(i.id)}">الضيوف</a><a class="btn sm ghost" target="_blank" rel="noopener" href="${esc(W.inviteLink(i.slug))}">فتح</a><button class="btn sm ghost" data-host="${esc(W.hostLink(i.slug, i.hostKey))}">رابط العروسين</button><button class="btn sm ghost" data-video="${esc(i.id)}">فيديو لواتساب</button><button class="btn sm ghost" data-dup="${esc(i.id)}">نسخ</button><button class="btn sm danger" data-rm="${esc(i.id)}" data-n="${esc(i.names)}">حذف</button></td></tr>`).join('')}</tbody></table>` : '<p class="empty">لا دعوات بعد.</p>'}</div>`);
     $$('[data-host]').forEach(b => b.addEventListener('click', () => W.copy(b.dataset.host)));
+    $$('[data-video]').forEach(b => b.addEventListener('click', async () => { try { const x = await API.call('adminInviteFull', { id: b.dataset.video }); await window.WaadShare.video({ data: x.data, slug: x.slug, live: x.status === 'live' }, b); } catch (e) { W.toast(e.message); } }));
     $$('[data-dup]').forEach(b => b.addEventListener('click', async () => { await API.call('duplicateInvite', { id: b.dataset.dup }); W.toast('تم إنشاء نسخة'); invites(); }));
     $$('[data-rm]').forEach(b => b.addEventListener('click', async () => { if (!confirm('حذف دعوة ' + b.dataset.n + ' مع كل ضيوفها وردودها؟ لا يمكن التراجع.')) return; await API.call('deleteInvite', { id: b.dataset.rm }); W.toast('تم الحذف'); invites(); }));
   }
@@ -2853,7 +2861,7 @@ var qrcode = function() {
     }
 
     shell('invites', `<div class="top"><div><a href="#/admin/invites">← الدعوات</a><h1 style="margin:4px 0 0">${esc(WaadCore.namesOf(cur))}</h1></div>
-      <div class="acts"><span class="chip ${inv.status === 'live' ? 'live' : ''}" id="stChip">${inv.status === 'live' ? 'منشورة' : 'مسودة'}</span><button class="btn sm" data-save>حفظ</button><button class="btn sm pri" data-pub>${inv.status === 'live' ? 'إخفاء' : 'حفظ ونشر'}</button><a class="btn sm ghost" href="#/admin/guests/${esc(inv.id)}">الضيوف</a><button class="btn sm ghost" data-links>الروابط</button></div></div>
+      <div class="acts"><span class="chip ${inv.status === 'live' ? 'live' : ''}" id="stChip">${inv.status === 'live' ? 'منشورة' : 'مسودة'}</span><button class="btn sm" data-save>حفظ</button><button class="btn sm pri" data-pub>${inv.status === 'live' ? 'إخفاء' : 'حفظ ونشر'}</button><a class="btn sm ghost" href="#/admin/guests/${esc(inv.id)}">الضيوف</a><button class="btn sm ghost" data-links>الروابط</button><button class="btn sm ghost" data-video>فيديو لواتساب</button></div></div>
       <div class="ed"><div id="edForm">${form()}</div><div class="pv"><div id="pvPhone"></div><div class="acts"><button class="btn sm" data-replay>إعادة الافتتاح</button></div><p class="note">المعاينة تتحدث وأنتم تكتبون.</p></div></div>`);
 
     const P = W.phone($('#pvPhone'));
@@ -2914,6 +2922,7 @@ var qrcode = function() {
       } catch (x) { W.toast(x.message); }
     };
     $('[data-save]').addEventListener('click', () => save());
+    $('[data-video]').addEventListener('click', e => window.WaadShare.video({ data: cur, slug: inv.slug, live: inv.status === 'live' }, e.currentTarget));
     $('[data-pub]').addEventListener('click', () => save(inv.status === 'live' ? 'draft' : 'live'));
     $('[data-replay]').addEventListener('click', () => { preview(true); setTimeout(() => P.open(), 1500); });
     $('[data-links]').addEventListener('click', () => {

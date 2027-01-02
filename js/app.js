@@ -4749,7 +4749,7 @@ const fl = d.showFlora === false ? null : window.WaadTemplates.flora(tpl);
     }
 
     // RSVP form
-    const form = wi.querySelector('#rsvp form');
+    const form = wi.querySelector('#rsvp form') || Object.assign(document.createElement('form'), { innerHTML: '<i class="ifyes"></i><i class="done"></i><i id="wiMsg"></i>' });   // the team may have switched the reply section off
     let att = 'yes';
     const setAtt = v => { att = v; form.querySelectorAll('[data-att]').forEach(b => b.setAttribute('aria-pressed', b.dataset.att === v)); form.querySelector('.ifyes').hidden = v === 'no'; };
     form.querySelectorAll('[data-att]').forEach(b => b.addEventListener('click', () => setAtt(b.dataset.att)));
@@ -4864,7 +4864,7 @@ const fl = d.showFlora === false ? null : window.WaadTemplates.flora(tpl);
     }
   }
 
-  window.WaadInvite = { markTile, render, fmt, orn, applyVars, esc };
+  window.WaadInvite = { markTile, render, fmt, nl, orn, applyVars, esc };
 })();
 
 ;
